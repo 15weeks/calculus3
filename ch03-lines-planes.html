@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MATH241 Ch 3 · Lines and Planes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/c3.css">
+</head>
+<body data-chapter="3" data-base="ch03-lines-planes">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">MATH241 CALCULUS III · CHAPTER 3 · PART I · WEEK 3</p>
+  <h1>Lines and Planes</h1>
+  <p class="topic">Vector, parametric and symmetric equations of a line, parallel, intersecting and skew lines, planes from a normal, the plane through three points, angles and intersection lines of planes, distances between points, lines and planes</p>
+  <p class="lead">In plane geometry a line was <span class="m" data-tex="y = mx + b">y = mx + b</span>. In space a single slope cannot fix a direction, so we restart from two pictures: <b>a line = a point + a direction</b>, <b>a plane = a point + a normal</b>. Chapter 2's dot product gives the 'perpendicular' condition (the plane's equation), and the cross product gives 'the direction perpendicular to two directions' (normals, the direction of an intersection line). Every distance formula comes from one idea: the shortest path is perpendicular, and its length is measured by a projection (a shadow). Colours: the first line and starting vectors are <span class="c-fa"><span class="ck"></span>red</span>, directions and normals <span class="c-vio"><span class="ck"></span>violet</span>, results black. Lines and dots called 'black' in the figures appear white in dark mode.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 214" role="img" aria-label="Chapter 3 map" style="font-family: var(--sans);">
+      <defs><marker id="m3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">Chapter map (click a box to jump to its section)</text>
+      <text x="16" y="44" font-size="11.5" font-weight="700" fill="var(--fa)">A line = a point + a direction</text>
+      <a href="#s1"><rect x="16" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">r = <tspan font-style="italic">r</tspan><tspan dy="3.3" font-size="7.92">0</tspan><tspan dy="-3.3"> + t v</tspan></text><text x="101" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① Line equations</text></a>
+      <a href="#s2"><rect x="206" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">parallel · meet · skew</text><text x="291" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② Two lines</text></a>
+      <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--vio)">A plane = a point + a normal</text>
+      <a href="#s3"><rect x="16" y="144" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="101" y="168" font-size="11" text-anchor="middle" fill="var(--ink)">n · (r − <tspan font-style="italic">r</tspan><tspan dy="3.3" font-size="7.92">0</tspan><tspan dy="-3.3">) = 0</tspan></text><text x="101" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ Plane equations</text></a>
+      <a href="#s4"><rect x="206" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">n = PQ × PR</text><text x="291" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ Three points</text></a>
+      <a href="#s5"><rect x="396" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">u = <tspan font-style="italic">n</tspan><tspan dy="3.3" font-size="7.92">1</tspan><tspan dy="-3.3"> × </tspan><tspan font-style="italic">n</tspan><tspan dy="3.3" font-size="7.92">2</tspan><tspan dy="-3.3"></tspan></text><text x="481" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ Two planes</text></a>
+      <a href="#s6"><rect x="594" y="96" width="170" height="62" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="679" y="120" font-size="11" text-anchor="middle" fill="var(--ink)">|n · b| / |n|</text><text x="679" y="144" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ Distances</text></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M186 81H204" marker-end="url(#m3a)"/><path d="M186 173H204" marker-end="url(#m3a)"/><path d="M376 173H394" marker-end="url(#m3a)"/><path d="M376 81H580V112H592" marker-end="url(#m3a)"/><path d="M566 173H580V142H592" marker-end="url(#m3a)"/></g>
+      <text x="420" y="74" font-size="10.5" fill="var(--muted)">distance between skew lines</text>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="Line equations"><span class="no">1</span>Lines: a point plus a direction</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>What does it take to write down one line in space? Can you use <span class="m" data-tex="y = mx + b">y = mx + b</span> as in the plane?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt><span class="m" data-tex="r_0">r₀</span></dt><dd>The position vector of one point <span class="m" data-tex="P_0(x_0, y_0, z_0)">P_0(x_0, y_0, z_0)</span> on the line (the starting point).</dd>
+    <dt>v</dt><dd>Direction vector <span class="m" data-tex="\langle a, b, c\rangle">\langle a, b, c\rangle</span>: the way the line runs; any nonzero multiple gives the same line.</dd>
+    <dt>t</dt><dd>Parameter: a number that moves you along the line (like time); t = 0 is the starting point.</dd>
+    <dt>parametric / symmetric</dt><dd>Parametric equations (each component as a function of t) and symmetric equations (t eliminated).</dd>
+  </dl></div>
+  <div class="derive" aria-label="Line-equation derivation strip: a point and a direction, walking t times, all t">
+    <div class="dstep"><span class="dn">1</span><canvas id="d1a" aria-label="The starting point's position vector and the direction vector"></canvas>
+      <p class="dt">Only two things are needed: the starting point <span class="m" data-tex="P_0">P_0</span> (red <span class="m" data-tex="\mathbf r_0">\mathbf r_0</span> from the origin) and the direction v (violet).</p>
+      <div class="dm" data-tex="\Cr{\mathbf r_0} = \langle 1, 0, 2\rangle, \quad \Cv{\mathbf v} = \langle 2, 1, -1\rangle"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d1b" aria-label="Walking t times the direction from the starting point"></canvas>
+      <p class="dt">Walk t times the direction from <span class="m" data-tex="P_0">P_0</span> and you reach a point P on the line. Pictured: t = 2 (v twice).</p>
+      <div class="dm" data-tex="\overrightarrow{P_0P} = t\,\Cv{\mathbf v}"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d1c" aria-label="The line traced by all t, with t marks"></canvas>
+      <p class="dt">Let t run over all real numbers (negative goes backward) and you get the whole line. From the origin, <span class="m" data-tex="\mathbf r = \mathbf r_0 + \overrightarrow{P_0P}">\mathbf r = \mathbf r_0 + \overrightarrow{P_0P}</span>.</p>
+      <div class="dm" data-tex="\mathbf r(t) = \Cr{\mathbf r_0} + t\,\Cv{\mathbf v}"></div></div>
+  </div>
+  <p class="derive-cap">The three pictures rotate together. Example: <span class="m" data-tex="P_0(1, 0, 2)">P_0(1, 0, 2)</span>, <span class="m" data-tex="\mathbf v = \langle 2, 1, -1\rangle">\mathbf v = \langle 2, 1, -1\rangle</span>.</p>
+  <div class="eq" data-tex="\mathbf r(t) = \Cr{\mathbf r_0} + t\,\Cv{\mathbf v} \iff \begin{cases} x = \Co{x_0 + at} \\ y = \Cg{y_0 + bt} \\ z = \Cb{z_0 + ct} \end{cases} \iff \frac{x - x_0}{a} = \frac{y - y_0}{b} = \frac{z - z_0}{c}"></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Move the t slider: the black point P(t) runs along the line; t &lt; 0 goes behind the starting point.</li>
+      <li>Drag <span class="m" data-tex="P_0">P_0</span> or the tip of the violet direction. Doubling the direction keeps the same line (only the spacing of the t marks changes).</li>
+    </ol></div>
+    <div class="ctl"><label>t <input type="range" id="i1t" min="-2" max="3" step="0.1" value="1.5"><output id="o1t"></output></label></div>
+    <canvas id="cv1" aria-label="A point moving along the line fixed by a starting point and a direction"></canvas>
+    <div class="read" id="r1" aria-live="polite"></div>
+  </div>
+  <p class="say">In words: a point on the line = the starting point + (some multiple of the direction vector). Letting t run over all real numbers gives the whole line. Written per component these are the parametric equations; eliminate t from the three and you get the symmetric equations (the denominators a, b, c are the direction's components; if one is 0, that coordinate is fixed and is written separately, like '<span class="m" data-tex="x = x_0">x = x_0</span>'). In space one 'slope' number cannot fix a direction, so there is no <span class="m" data-tex="y = mx + b">y = mx + b</span> form.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p>The line through <span class="m" data-tex="P_0(1, 0, 2)">P_0(1, 0, 2)</span> parallel to <span class="m" data-tex="\mathbf v = \langle 2, 1, -1\rangle">\mathbf v = \langle 2, 1, -1\rangle</span>: <span class="m" data-tex="x = 1 + 2t">x = 1 + 2t</span>, <span class="m" data-tex="y = t">y = t</span>, <span class="m" data-tex="z = 2 - t">z = 2 - t</span>; symmetric form <span class="m" data-tex="\frac{x - 1}{2} = \frac{y}{1} = \frac{z - 2}{-1}">\frac{x - 1}{2} = \frac{y}{1} = \frac{z - 2}{-1}</span>. t = −1, 0, 1, 2 give (−1, −1, 3), (1, 0, 2), (3, 1, 1), (5, 2, 0). The last point has z = 0, so the line pierces the xy-plane at (5, 2, 0) when t = 2.</p></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §2.5</b> (Equations of Lines and Planes in Space: lines).</p>
+  <p class="key"><b>One line to remember.</b> A line = a point + t × a direction: <span class="m" data-tex="\mathbf r = \mathbf r_0 + t\mathbf v">\mathbf r = \mathbf r_0 + t\mathbf v</span>; per component it is parametric, with t eliminated it is symmetric.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="Two lines"><span class="no">2</span>Two lines: parallel, intersecting, skew</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>In the plane two lines are either parallel or they meet. Space has a third case. How do you tell which one you have?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>parallel</dt><dd>Parallel directions: <span class="m" data-tex="\mathbf v_1\times\mathbf v_2 = \mathbf 0">\mathbf v_1\times\mathbf v_2 = \mathbf 0</span> (equal component ratios).</dd>
+    <dt>intersecting</dt><dd>The lines share one point (where their angle is measured).</dd>
+    <dt>skew</dt><dd>Neither parallel nor meeting; this happens only in space.</dd>
+    <dt>common perpendicular</dt><dd>The shortest segment perpendicular to both lines; its length is the distance between them.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Use the three buttons to change how red <span class="m" data-tex="L_1">L_1</span> and violet <span class="m" data-tex="L_2">L_2</span> relate. The dashed segment joins the closest points of the two lines (length 0 when they meet).</li>
+      <li>Drag <span class="m" data-tex="L_2">L_2</span>'s point or the tip of its direction. Rotate the figure: skew lines never meet from any viewpoint (where they seem to cross, one is in front of the other).</li>
+    </ol></div>
+    <div class="ctl"><div class="seg" id="i2p"><span>Choose <span class="m" data-tex="L_2">L₂</span></span><button type="button" data-v="meet" aria-pressed="true">Intersecting</button><button type="button" data-v="skew" aria-pressed="false">Skew</button><button type="button" data-v="par" aria-pressed="false">Parallel</button></div></div>
+    <canvas id="cv2" aria-label="Two lines, their closest points and the distance between them"></canvas>
+    <div class="read" id="r2" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\Cr{\mathbf v_1}\times\Cv{\mathbf v_2} = \mathbf 0 \;\;(\parallel), \qquad d = \frac{|(\mathbf r_2 - \mathbf r_1)\cdot(\Cr{\mathbf v_1}\times\Cv{\mathbf v_2})|}{|\Cr{\mathbf v_1}\times\Cv{\mathbf v_2}|}, \qquad \cos\theta = \frac{|\Cr{\mathbf v_1}\cdot\Cv{\mathbf v_2}|}{|\Cr{\mathbf v_1}|\,|\Cv{\mathbf v_2}|}"></div>
+  <p class="say">In words: first look at the directions. Parallel directions mean parallel lines (or the same line). Otherwise check whether they meet: write the x, y, z equations with different parameters t and s, solve two of them for t and s, and if the third also holds they meet; if not, they are skew. The distance between skew lines is the shadow of the vector joining a point of each line on <span class="m" data-tex="\mathbf v_1\times\mathbf v_2">\mathbf v_1\times\mathbf v_2</span>, the direction perpendicular to both (the same idea as §6). If it is 0 the lines meet, and their angle is the acute angle between the direction vectors.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="L_1">L_1</span>: <span class="m" data-tex="\langle 1, 0, 1\rangle + t\langle 2, 1, 0\rangle">\langle 1, 0, 1\rangle + t\langle 2, 1, 0\rangle</span>, <span class="m" data-tex="L_2">L_2</span>: <span class="m" data-tex="\langle 2, 1, 3\rangle + s\langle 1, 0, -2\rangle">\langle 2, 1, 3\rangle + s\langle 1, 0, -2\rangle</span>. The z equation <span class="m" data-tex="1 = 3 - 2s">1 = 3 - 2s</span> gives s = 1, the y equation t = 1, and the x equation <span class="m" data-tex="1 + 2 = 2 + 1">1 + 2 = 2 + 1</span> ✓: they meet at (3, 1, 1). Angle: <span class="m" data-tex="\cos\theta = 2/5">\cos\theta = 2/5</span> → θ ≈ 66.42°.</li>
+      <li><span class="m" data-tex="L_3">L_3</span>: <span class="m" data-tex="\langle 0, 2, -1\rangle + s\langle 1, 0, 1\rangle">\langle 0, 2, -1\rangle + s\langle 1, 0, 1\rangle</span> with <span class="m" data-tex="L_1">L_1</span>: the y equation gives t = 2, the z equation <span class="m" data-tex="1 = -1 + s">1 = -1 + s</span> gives s = 2, and the x equation fails (<span class="m" data-tex="5 \ne 2">5 \ne 2</span>): skew. <span class="m" data-tex="\mathbf v_1\times\mathbf v_3 = \langle 1, -2, -1\rangle">\mathbf v_1\times\mathbf v_3 = \langle 1, -2, -1\rangle</span>; its dot product with the joining vector ⟨−1, 2, −2⟩ is −3, so the distance is <span class="m" data-tex="3/\sqrt 6 \approx 1.225">3/\sqrt 6 \approx 1.225</span>. The closest points are (3, 1, 1) and (2.5, 2, 1.5).</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §2.5</b> (intersecting, parallel and skew lines).</p>
+  <p class="key"><b>One line to remember.</b> Parallel directions → parallel. Otherwise solve with separate t and s: consistent → intersecting, inconsistent → skew (distance = the shadow along <span class="m" data-tex="\mathbf v_1\times\mathbf v_2">\mathbf v_1\times\mathbf v_2</span>).</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="Plane equations"><span class="no">3</span>Planes: a point plus a normal</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>What is the shortest piece of information that fixes a plane? Why is a plane's equation always of the form <span class="m" data-tex="ax + by + cz = d">ax + by + cz = d</span>?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>n</dt><dd>Normal vector <span class="m" data-tex="\langle a, b, c\rangle">\langle a, b, c\rangle</span>: a vector perpendicular to the plane.</dd>
+    <dt>r − <span class="m" data-tex="r_0">r₀</span></dt><dd>The vector from a point <span class="m" data-tex="P_0">P_0</span> of the plane to another point P: it lies in the plane.</dd>
+    <dt>d</dt><dd>The constant <span class="m" data-tex="d = \mathbf n\cdot\mathbf r_0">d = \mathbf n\cdot\mathbf r_0</span>; changing only d slides the plane along its normal.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Plane-equation derivation strip: a point and a normal, every in-plane vector is perpendicular to the normal, expanding">
+    <div class="dstep"><span class="dn">1</span><canvas id="d3a" aria-label="A point on the plane and the normal vector"></canvas>
+      <p class="dt">Fix the point <span class="m" data-tex="P_0(1, 1, 1)">P_0(1, 1, 1)</span> and the normal <span class="m" data-tex="\mathbf n = \langle 2, 1, 2\rangle">\mathbf n = \langle 2, 1, 2\rangle</span> (violet). The plane must pass through the point and be perpendicular to n.</p>
+      <div class="dm" data-tex="P_0(1, 1, 1), \quad \Cv{\mathbf n} = \langle 2, 1, 2\rangle"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d3b" aria-label="Several vectors in the plane, all at right angles to the normal"></canvas>
+      <p class="dt">For every point P of the plane, the red vector <span class="m" data-tex="\mathbf r - \mathbf r_0">\mathbf r - \mathbf r_0</span> lies in the plane, at a right angle to n: its dot product is 0 (chapter 2 §2).</p>
+      <div class="dm" data-tex="\Cv{\mathbf n}\cdot\Cr{(\mathbf r - \mathbf r_0)} = 0"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d3c" aria-label="The plane drawn by the expanded equation"></canvas>
+      <p class="dt">Expand the dot product in components and you get a linear equation whose x, y, z coefficients are the normal's components.</p>
+      <div class="dm" data-tex="\begin{aligned}&amp;\Cv{2}(x - 1) + \Cv{1}(y - 1) + \Cv{2}(z - 1) = 0 \\ &amp;\iff \Cv{2}x + y + \Cv{2}z = 5\end{aligned}"></div></div>
+  </div>
+  <p class="derive-cap">The three pictures rotate together. The right-angle marks in ② show 'every vector in the plane ⟂ n'.</p>
+  <div class="eq" data-tex="\Cv{\mathbf n}\cdot\Cr{(\mathbf r - \mathbf r_0)} = 0 \iff \Cv{a}(x - x_0) + \Cv{b}(y - y_0) + \Cv{c}(z - z_0) = 0 \iff \Cv{a}x + \Cv{b}y + \Cv{c}z = d"></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Drag the tip of the violet normal to tilt the plane: the equation's coefficients follow the normal's components.</li>
+      <li>Drag <span class="m" data-tex="P_0">P_0</span>: the plane slides along its normal and only d changes. The black dashed line is the perpendicular from the origin, of length <span class="m" data-tex="|d|/|\mathbf n|">|d|/|\mathbf n|</span>.</li>
+    </ol></div>
+    <canvas id="cv3" aria-label="A plane fixed by a normal and a point, with its distance from the origin"></canvas>
+    <div class="read" id="r3" aria-live="polite"></div>
+  </div>
+  <p class="say">In words: join any two points of the plane and the vector lies in the plane, so it is perpendicular to the normal. This one condition (dot product = 0) picks out every point of the plane. Expanded, the x, y, z coefficients are exactly the normal's components, so you can read the normal off the equation: the normal of <span class="m" data-tex="2x + y + 2z = 5">2x + y + 2z = 5</span> is ⟨2, 1, 2⟩. Changing d gives a parallel plane with the same normal, at distance <span class="m" data-tex="|d|/|\mathbf n|">|d|/|\mathbf n|</span> from the origin.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p>Normal <span class="m" data-tex="\mathbf n = \langle 2, 1, 2\rangle">\mathbf n = \langle 2, 1, 2\rangle</span>, point <span class="m" data-tex="P_0(1, 1, 1)">P_0(1, 1, 1)</span>: <span class="m" data-tex="2(x - 1) + (y - 1) + 2(z - 1) = 0">2(x - 1) + (y - 1) + 2(z - 1) = 0</span> → <span class="m" data-tex="2x + y + 2z = 5">2x + y + 2z = 5</span> (d = n · <span class="m" data-tex="r_0">r₀</span> = 2 + 1 + 2). Since <span class="m" data-tex="|\mathbf n| = 3">|\mathbf n| = 3</span>, the distance from the origin is <span class="m" data-tex="5/3 \approx 1.667">5/3 \approx 1.667</span>. The equation <span class="m" data-tex="2x + y + 2z = 0">2x + y + 2z = 0</span> is the parallel plane through the origin.</p></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §2.5</b> (equations of planes).</p>
+  <p class="key"><b>One line to remember.</b> A plane = a point + a normal: <span class="m" data-tex="\mathbf n\cdot(\mathbf r - \mathbf r_0) = 0">\mathbf n\cdot(\mathbf r - \mathbf r_0) = 0</span>, coefficients = the normal.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="Three points"><span class="no">4</span>The plane through three points</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>What is the equation of the plane through three points P, Q, R? Where does the normal come from?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>PQ, PR</dt><dd>Two vectors in the plane given by the three points.</dd>
+    <dt>n = PQ × PR</dt><dd>Perpendicular to both = the plane's normal (chapter 2 §5).</dd>
+    <dt>collinear</dt><dd>Three points on one line: the cross product is 0 and no single plane is fixed.</dd>
+    <dt>intercept form</dt><dd><span class="m" data-tex="x/p + y/q + z/r = 1">x/p + y/q + z/r = 1</span>: the plane meeting the axes at (p, 0, 0), (0, q, 0), (0, 0, r).</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Drag the three points P, Q, R. The cross product (black) of red PQ and violet PR is always perpendicular to the plane.</li>
+      <li>Line the three points up: the normal vanishes and no plane is fixed (warning).</li>
+    </ol></div>
+    <canvas id="cv4" aria-label="Three points, the two vectors between them, the cross-product normal and the plane"></canvas>
+    <div class="read" id="r4" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\mathbf n = \Cr{\overrightarrow{PQ}}\times\Cv{\overrightarrow{PR}}, \qquad \mathbf n\cdot(\mathbf r - \mathbf r_P) = 0"></div>
+  <p class="say">In words: the three points give two vectors PQ and PR lying in the plane. Their cross product, perpendicular to both, is the normal. Then proceed as in §3 (any of the points can serve as <span class="m" data-tex="P_0">P_0</span>). If the three points are on one line, the two vectors are parallel, the cross product is 0, and infinitely many planes contain that line.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p>P(1, 0, 0), Q(0, 2, 0), R(0, 0, 3): <span class="m" data-tex="\overrightarrow{PQ} = \langle -1, 2, 0\rangle">\overrightarrow{PQ} = \langle -1, 2, 0\rangle</span>, <span class="m" data-tex="\overrightarrow{PR} = \langle -1, 0, 3\rangle">\overrightarrow{PR} = \langle -1, 0, 3\rangle</span>, <span class="m" data-tex="\mathbf n = \langle 6, 3, 2\rangle">\mathbf n = \langle 6, 3, 2\rangle</span>. <span class="m" data-tex="6(x - 1) + 3y + 2z = 0">6(x - 1) + 3y + 2z = 0</span> → <span class="m" data-tex="6x + 3y + 2z = 6">6x + 3y + 2z = 6</span>, that is <span class="m" data-tex="\frac{x}{1} + \frac{y}{2} + \frac{z}{3} = 1">\frac{x}{1} + \frac{y}{2} + \frac{z}{3} = 1</span> (the intercept form, meeting the axes at 1, 2, 3). Check: Q gives 6 and R gives 6.</p></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §2.5</b> (the plane through three points).</p>
+  <p class="key"><b>One line to remember.</b> Three points → two vectors → cross product = normal → the equation of §3.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="Two planes"><span class="no">5</span>Two planes: angle and intersection line</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Two planes that are not parallel meet in a line. How do you find that line's direction and the angle between the planes?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>angle between planes</dt><dd>The acute angle between the two normals (0°–90°).</dd>
+    <dt>line of intersection</dt><dd>The points satisfying both equations.</dd>
+    <dt><span class="m" data-tex="n_1">n₁</span> × <span class="m" data-tex="n_2">n₂</span></dt><dd>Perpendicular to both normals = lying in both planes = the direction of the intersection line.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Switch the second plane with the buttons: the example, perpendicular (normals with dot product 0), parallel (no intersection line).</li>
+      <li>Slide the second plane with the <span class="m" data-tex="d_2">d_2</span> slider: the intersection line moves along, but its direction stays (it depends only on the normals).</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i5p"><span>Second plane</span><button type="button" data-v="ex" aria-pressed="true">x − 2y + 3z</button><button type="button" data-v="perp" aria-pressed="false">x − y</button><button type="button" data-v="par" aria-pressed="false">x + y + z</button></div>
+      <label><span class="m" data-tex="d_2">d₂</span> <input type="range" id="i5d" min="-3" max="4" step="0.5" value="1"><output id="o5d"></output></label>
+    </div>
+    <canvas id="cv5" aria-label="Two planes, their intersection line and the angle between the normals"></canvas>
+    <div class="read" id="r5" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\cos\theta = \frac{|\Cr{\mathbf n_1}\cdot\Cv{\mathbf n_2}|}{|\Cr{\mathbf n_1}|\,|\Cv{\mathbf n_2}|}, \qquad \mathbf u = \Cr{\mathbf n_1}\times\Cv{\mathbf n_2}"></div>
+  <p class="say">In words: how differently two planes tilt is how differently their normals point, so the angle between the planes = the angle between the normals (the absolute value picks the acute one). The intersection line lies in both planes, so it is perpendicular to both normals: direction = <span class="m" data-tex="\mathbf n_1\times\mathbf n_2">\mathbf n_1\times\mathbf n_2</span>. A point on it comes from fixing one coordinate (e.g. z = 0) and solving the other two equations. If <span class="m" data-tex="\mathbf n_1\times\mathbf n_2 = \mathbf 0">\mathbf n_1\times\mathbf n_2 = \mathbf 0</span> the planes are parallel (or the same).</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p><span class="m" data-tex="x + y + z = 1">x + y + z = 1</span> and <span class="m" data-tex="x - 2y + 3z = 1">x - 2y + 3z = 1</span>: <span class="m" data-tex="\mathbf n_1\cdot\mathbf n_2 = 1 - 2 + 3 = 2">\mathbf n_1\cdot\mathbf n_2 = 1 - 2 + 3 = 2</span>, <span class="m" data-tex="|\mathbf n_1| = \sqrt 3">|\mathbf n_1| = \sqrt 3</span>, <span class="m" data-tex="|\mathbf n_2| = \sqrt{14}">|\mathbf n_2| = \sqrt{14}</span> → <span class="m" data-tex="\cos\theta = 2/\sqrt{42} \approx 0.309">\cos\theta = 2/\sqrt{42} \approx 0.309</span>, θ ≈ 72.02°. Direction <span class="m" data-tex="\mathbf u = \langle 5, -2, -3\rangle">\mathbf u = \langle 5, -2, -3\rangle</span>. With z = 0: <span class="m" data-tex="x + y = 1">x + y = 1</span>, <span class="m" data-tex="x - 2y = 1">x - 2y = 1</span> → (1, 0, 0). The line: <span class="m" data-tex="\mathbf r = \langle 1, 0, 0\rangle + t\langle 5, -2, -3\rangle">\mathbf r = \langle 1, 0, 0\rangle + t\langle 5, -2, -3\rangle</span> (the point (6, −2, −3) at t = 1 satisfies both equations too).</p></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §2.5</b> (angle between planes, line of intersection).</p>
+  <p class="key"><b>One line to remember.</b> Angle between planes = angle between normals; direction of the intersection = <span class="m" data-tex="\mathbf n_1\times\mathbf n_2">\mathbf n_1\times\mathbf n_2</span>.</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="Distances"><span class="no">6</span>Distances: points, lines, planes</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>What is the shortest distance from a point to a plane? To a line? Between two skew lines?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>distance</dt><dd>The length of the shortest path, which is the perpendicular one.</dd>
+    <dt>foot of the perpendicular</dt><dd>The point reached by going straight down: the closest point.</dd>
+    <dt>b</dt><dd>The vector from any point <span class="m" data-tex="P_0">P_0</span> of the plane (or line) to the given point <span class="m" data-tex="P_1">P_1</span>.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Point-to-plane distance derivation strip: b, its shadow along the normal, the coordinate formula">
+    <div class="dstep"><span class="dn">1</span><canvas id="d6a" aria-label="The vector b from a point of the plane to the given point"></canvas>
+      <p class="dt">Draw the red vector b from any point <span class="m" data-tex="P_0">P_0</span> of the plane to <span class="m" data-tex="P_1">P_1</span>. Example: <span class="m" data-tex="P_0(0, 1, 1)">P_0(0, 1, 1)</span>, <span class="m" data-tex="P_1(2, 1, 3)">P_1(2, 1, 3)</span> → b = ⟨2, 0, 2⟩.</p>
+      <div class="dm" data-tex="\Cr{\mathbf b} = \overrightarrow{P_0P_1}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d6b" aria-label="The shadow of b along the normal"></canvas>
+      <p class="dt">Distance = the length of b's shadow along the normal n (chapter 2 §3); the part along the plane does not matter. Example: 6/3 = 2.</p>
+      <div class="dm" data-tex="D = \dfrac{|\Cv{\mathbf n}\cdot\Cr{\mathbf b}|}{|\Cv{\mathbf n}|}"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d6c" aria-label="The perpendicular from the given point to the plane and its foot"></canvas>
+      <p class="dt"><span class="m" data-tex="P_0">P_0</span> is on the plane, so <span class="m" data-tex="ax_0 + by_0 + cz_0 = d">ax_0 + by_0 + cz_0 = d</span>; expanded in components, <span class="m" data-tex="P_0">P_0</span> drops out and only <span class="m" data-tex="P_1">P_1</span> and the equation remain.</p>
+      <div class="dm" data-tex="D = \dfrac{|ax_1 + by_1 + cz_1 - d|}{\sqrt{a^2 + b^2 + c^2}}"></div></div>
+  </div>
+  <p class="derive-cap">Pictured plane: <span class="m" data-tex="x + 2y + 2z = 4">x + 2y + 2z = 4</span> (normal ⟨1, 2, 2⟩ of length 3). The three pictures rotate together.</p>
+  <div class="eq" data-tex="D_{\text{plane}} = \frac{|\Cv{\mathbf n}\cdot\Cr{\mathbf b}|}{|\Cv{\mathbf n}|} = \frac{|ax_1 + by_1 + cz_1 - d|}{\sqrt{a^2 + b^2 + c^2}}, \qquad D_{\text{line}} = \frac{|\overrightarrow{P_0Q}\times\Cv{\mathbf v}|}{|\Cv{\mathbf v}|}"></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>'Point–plane': drag the red point. The black perpendicular's length equals the formula's value; below the plane the signed value turns negative.</li>
+      <li>'Point–line': distance = the area of the parallelogram of <span class="m" data-tex="P_0">P₀</span>Q and v (the shaded patch) ÷ the base |v| = its height.</li>
+      <li>'Skew lines': the two lines of §2 and their common perpendicular (length 1.225).</li>
+    </ol></div>
+    <div class="ctl"><div class="seg" id="i6m"><span>Distance</span><button type="button" data-v="plane" aria-pressed="true">Point–plane</button><button type="button" data-v="line" aria-pressed="false">Point–line</button><button type="button" data-v="skew" aria-pressed="false">Skew lines</button></div></div>
+    <canvas id="cv6" aria-label="Perpendicular distances: point to plane, point to line, between skew lines"></canvas>
+    <div class="read" id="r6" aria-live="polite"></div>
+  </div>
+  <p class="say">In words: the shortest path goes straight down. To a plane: project the vector b from any point of the plane onto the normal; the shadow's length is the distance, and choosing a different starting point only changes the part along the plane, not the shadow. To a line: the area of the parallelogram of <span class="m" data-tex="\overrightarrow{P_0Q}">\overrightarrow{P_0Q}</span> and v divided by the base |v| is the height, which is the distance. Between skew lines: the shadow along <span class="m" data-tex="\mathbf v_1\times\mathbf v_2">\mathbf v_1\times\mathbf v_2</span>, the direction perpendicular to both (§2).</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li>From (2, 1, 3) to <span class="m" data-tex="x + 2y + 2z = 4">x + 2y + 2z = 4</span>: <span class="m" data-tex="|2 + 2 + 6 - 4|/3 = 2">|2 + 2 + 6 - 4|/3 = 2</span>. Foot of the perpendicular <span class="m" data-tex="(4/3, -1/3, 5/3) \approx (1.333, -0.333, 1.667)">(4/3, -1/3, 5/3) \approx (1.333, -0.333, 1.667)</span>.</li>
+      <li>From Q(1, 3, 2) to the line <span class="m" data-tex="t\langle 1, 1, 1\rangle">t\langle 1, 1, 1\rangle</span>: <span class="m" data-tex="\overrightarrow{OQ}\times\mathbf v = \langle 1, 1, -2\rangle">\overrightarrow{OQ}\times\mathbf v = \langle 1, 1, -2\rangle</span> of length <span class="m" data-tex="\sqrt 6">\sqrt 6</span>, <span class="m" data-tex="|\mathbf v| = \sqrt 3">|\mathbf v| = \sqrt 3</span> → distance <span class="m" data-tex="\sqrt 2 \approx 1.414">\sqrt 2 \approx 1.414</span>. Closest point (2, 2, 2).</li>
+      <li>Between the parallel planes <span class="m" data-tex="x + 2y + 2z = 4">x + 2y + 2z = 4</span> and <span class="m" data-tex="x + 2y + 2z = 13">x + 2y + 2z = 13</span>: <span class="m" data-tex="|13 - 4|/3 = 3">|13 - 4|/3 = 3</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §2.5</b> (distance from a point to a plane or line, distance between skew lines).</p>
+  <p class="key"><b>One line to remember.</b> Distance = the shadow in the perpendicular direction: to a plane <span class="m" data-tex="|\mathbf n\cdot\mathbf b|/|\mathbf n|">|\mathbf n\cdot\mathbf b|/|\mathbf n|</span>, to a line area ÷ base.</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="Problems"><span class="no">7</span>Problems</h2>
+  <div class="prob"><p class="q"><b>P1.</b> Write parametric and symmetric equations of the line through (2, −1, 3) and (4, 0, 1), and find where it meets the xy-plane.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>Direction v = ⟨2, 1, −2⟩ (the difference of the points).</li><li><span class="m" data-tex="x = 2 + 2t">x = 2 + 2t</span>, <span class="m" data-tex="y = -1 + t">y = -1 + t</span>, <span class="m" data-tex="z = 3 - 2t">z = 3 - 2t</span>; <span class="m" data-tex="\frac{x - 2}{2} = \frac{y + 1}{1} = \frac{z - 3}{-2}">\frac{x - 2}{2} = \frac{y + 1}{1} = \frac{z - 3}{-2}</span>.</li><li>z = 0 → t = 1.5 → (5, 0.5, 0).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P2.</b> Are <span class="m" data-tex="L_1">L_1</span>: <span class="m" data-tex="\langle 1, 2, 0\rangle + t\langle 1, -1, 2\rangle">\langle 1, 2, 0\rangle + t\langle 1, -1, 2\rangle</span> and <span class="m" data-tex="L_2">L_2</span>: <span class="m" data-tex="\langle 2, 0, 3\rangle + s\langle 2, 1, -1\rangle">\langle 2, 0, 3\rangle + s\langle 2, 1, -1\rangle</span> parallel, intersecting or skew?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>The direction ratios differ: not parallel.</li><li>The y and z equations: <span class="m" data-tex="2 - t = s">2 - t = s</span>, <span class="m" data-tex="2t = 3 - s">2t = 3 - s</span> → t = 1, s = 1. The x equation: <span class="m" data-tex="1 + 1 = 2">1 + 1 = 2</span> versus <span class="m" data-tex="2 + 2 = 4">2 + 2 = 4</span>, which fails: skew.</li><li>(Extra) distance: <span class="m" data-tex="\mathbf v_1\times\mathbf v_2 = \langle -1, 5, 3\rangle">\mathbf v_1\times\mathbf v_2 = \langle -1, 5, 3\rangle</span> and <span class="m" data-tex="(\mathbf r_2 - \mathbf r_1)\cdot">(\mathbf r_2 - \mathbf r_1)\cdot</span> it <span class="m" data-tex="= -2">= -2</span> → <span class="m" data-tex="2/\sqrt{35} \approx 0.338">2/\sqrt{35} \approx 0.338</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P3.</b> Find the plane through (1, −2, 3) with normal ⟨2, 1, −1⟩.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="2(x - 1) + (y + 2) - (z - 3) = 0">2(x - 1) + (y + 2) - (z - 3) = 0</span>.</li><li><span class="m" data-tex="2x + y - z = -3">2x + y - z = -3</span>. Check: 2 − 2 − 3 = −3.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P4.</b> Find the plane through A(1, 1, 0), B(2, 0, 1), C(0, 2, 2).</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="\overrightarrow{AB} = \langle 1, -1, 1\rangle">\overrightarrow{AB} = \langle 1, -1, 1\rangle</span>, <span class="m" data-tex="\overrightarrow{AC} = \langle -1, 1, 2\rangle">\overrightarrow{AC} = \langle -1, 1, 2\rangle</span>, cross product ⟨−3, −3, 0⟩ → normal ⟨1, 1, 0⟩.</li><li><span class="m" data-tex="x + y = 2">x + y = 2</span> (A, B, C all give 2). z is missing, so it is a vertical plane parallel to the z axis (chapter 1 §3).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P5.</b> Find the angle between <span class="m" data-tex="2x - y + z = 3">2x - y + z = 3</span> and <span class="m" data-tex="x + y + 2z = 1">x + y + 2z = 1</span>, and their line of intersection.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="\mathbf n_1\cdot\mathbf n_2 = 2 - 1 + 2 = 3">\mathbf n_1\cdot\mathbf n_2 = 2 - 1 + 2 = 3</span>, <span class="m" data-tex="|\mathbf n_1| = |\mathbf n_2| = \sqrt 6">|\mathbf n_1| = |\mathbf n_2| = \sqrt 6</span> → cos θ = 0.5, θ = 60°.</li><li>Direction <span class="m" data-tex="\mathbf n_1\times\mathbf n_2 = \langle -3, -3, 3\rangle">\mathbf n_1\times\mathbf n_2 = \langle -3, -3, 3\rangle</span> ∥ ⟨1, 1, −1⟩.</li><li>z = 0: <span class="m" data-tex="2x - y = 3">2x - y = 3</span>, <span class="m" data-tex="x + y = 1">x + y = 1</span> → (4/3, −1/3, 0). Line: <span class="m" data-tex="\langle 4/3, -1/3, 0\rangle + t\langle 1, 1, -1\rangle">\langle 4/3, -1/3, 0\rangle + t\langle 1, 1, -1\rangle</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P6.</b> Find the distance from (1, 2, 3) to the plane <span class="m" data-tex="2x - 2y + z = 5">2x - 2y + z = 5</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="|2 - 4 + 3 - 5|/\sqrt{4 + 4 + 1} = 4/3 \approx 1.333">|2 - 4 + 3 - 5|/\sqrt{4 + 4 + 1} = 4/3 \approx 1.333</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P7.</b> Where does the line <span class="m" data-tex="\langle 2, -1, 1\rangle + t\langle 1, 2, -1\rangle">\langle 2, -1, 1\rangle + t\langle 1, 2, -1\rangle</span> meet the plane <span class="m" data-tex="x + y + z = 4">x + y + z = 4</span>?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>Substitute: <span class="m" data-tex="(2 + t) + (-1 + 2t) + (1 - t) = 2 + 2t = 4">(2 + t) + (-1 + 2t) + (1 - t) = 2 + 2t = 4</span> → t = 1.</li><li>The point (3, 1, 0).</li></ol></details></div>
+</section>
+
+<!-- 8 -->
+<section id="sx">
+  <h2 data-short="Exam prep"><span class="no">8</span>Exam-style problems</h2>
+  <div class="tip"><p class="tag">WHAT EXAMS USUALLY ASK</p><ul class="plain">
+    <li>Line equations from two points or a point and a parallel direction; parametric ↔ symmetric.</li>
+    <li>Deciding parallel, intersecting or skew; the intersection point and angle.</li>
+    <li>The plane through three points, or through a point and a line (normal by cross product).</li>
+    <li>The intersection line and the angle of two planes.</li>
+    <li>Distances: point–plane, point–line, skew lines; how a line and a plane relate (parallel, contained, crossing).</li>
+  </ul></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: plane containing a point and a line</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E1.</b> Given the point A(1, −1, 2) and the line <span class="m" data-tex="x = 2 + t">x = 2 + t</span>, <span class="m" data-tex="y = 1 - t">y = 1 - t</span>, <span class="m" data-tex="z = 3t">z = 3t</span>:</p>
+    <ol class="parts"><li>Find an equation of the plane containing A and the line.</li><li>Find where that plane meets the z axis.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol" type="a">
+      <li>On the line, B(2, 1, 0) and direction v = ⟨1, −1, 3⟩. <span class="m" data-tex="\overrightarrow{AB} = \langle 1, 2, -2\rangle">\overrightarrow{AB} = \langle 1, 2, -2\rangle</span>. Normal <span class="m" data-tex="\overrightarrow{AB}\times\mathbf v = \langle 4, -5, -3\rangle">\overrightarrow{AB}\times\mathbf v = \langle 4, -5, -3\rangle</span>. <span class="m" data-tex="4(x - 1) - 5(y + 1) - 3(z - 2) = 0">4(x - 1) - 5(y + 1) - 3(z - 2) = 0</span> → <span class="m" data-tex="4x - 5y - 3z = 3">4x - 5y - 3z = 3</span>. Check: B gives 8 − 5 − 0 = 3, and B + v = (3, 0, 3) gives 12 − 9 = 3.</li>
+      <li>x = y = 0 → −3z = 3 → (0, 0, −1).</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Using the line's direction v as the normal. The normal must be perpendicular to both in-plane directions (AB and v), so you need their cross product.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: two lines</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E2.</b> <span class="m" data-tex="L_1">L_1</span>: <span class="m" data-tex="\langle 1, 1, 0\rangle + t\langle 2, -1, 1\rangle">\langle 1, 1, 0\rangle + t\langle 2, -1, 1\rangle</span>, <span class="m" data-tex="L_2">L_2</span>: <span class="m" data-tex="\langle 2, -1, 0\rangle + s\langle 1, 1, 1\rangle">\langle 2, -1, 0\rangle + s\langle 1, 1, 1\rangle</span>.</p>
+    <ol class="parts"><li>Show that the lines intersect and find the point.</li><li>Find the angle between the lines.</li><li>Find the plane containing both lines.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol" type="a">
+      <li>The z equation gives t = s, the y equation <span class="m" data-tex="1 - t = -1 + s">1 - t = -1 + s</span> gives t = s = 1, and the x equation <span class="m" data-tex="1 + 2 = 2 + 1">1 + 2 = 2 + 1</span> ✓: they meet at (3, 0, 1).</li>
+      <li><span class="m" data-tex="\cos\theta = |2 - 1 + 1|/(\sqrt 6\sqrt 3) = 2/\sqrt{18} \approx 0.471">\cos\theta = |2 - 1 + 1|/(\sqrt 6\sqrt 3) = 2/\sqrt{18} \approx 0.471</span> → θ ≈ 61.87°.</li>
+      <li>Normal <span class="m" data-tex="\mathbf v_1\times\mathbf v_2 = \langle -2, -1, 3\rangle">\mathbf v_1\times\mathbf v_2 = \langle -2, -1, 3\rangle</span>; through the intersection point, <span class="m" data-tex="-2x - y + 3z = -3">-2x - y + 3z = -3</span>, i.e. <span class="m" data-tex="2x + y - 3z = 3">2x + y - 3z = 3</span>. Check: (1, 1, 0) gives 3 and (2, −1, 0) gives 3.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Using the same parameter t for both lines. The points need not arrive 'at the same time', so keep t and s separate.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: skew lines and distance</span><span class="chip lvl">★★★</span><span class="chip">about 10 min</span></p>
+    <p class="q"><b>E3.</b> <span class="m" data-tex="L_1">L_1</span>: <span class="m" data-tex="t\langle 1, 1, 0\rangle">t\langle 1, 1, 0\rangle</span> (through the origin), <span class="m" data-tex="L_2">L_2</span>: <span class="m" data-tex="\langle 1, 0, 3\rangle + s\langle 0, 1, 1\rangle">\langle 1, 0, 3\rangle + s\langle 0, 1, 1\rangle</span>.</p>
+    <ol class="parts"><li>Show that the lines are skew.</li><li>Find the distance between them.</li><li>Find two parallel planes, one containing each line, and check (b) with the distance between them.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol" type="a">
+      <li>The directions ⟨1, 1, 0⟩ and ⟨0, 1, 1⟩ are not parallel. The x equation gives t = 1, the y equation t = s so s = 1, and the z equation <span class="m" data-tex="0 = 3 + 1">0 = 3 + 1</span> fails: skew.</li>
+      <li><span class="m" data-tex="\mathbf n = \mathbf v_1\times\mathbf v_2 = \langle 1, -1, 1\rangle">\mathbf n = \mathbf v_1\times\mathbf v_2 = \langle 1, -1, 1\rangle</span>; its dot product with the joining vector ⟨1, 0, 3⟩ is 4 → distance <span class="m" data-tex="4/\sqrt 3 \approx 2.309">4/\sqrt 3 \approx 2.309</span>.</li>
+      <li>With normal n: <span class="m" data-tex="x - y + z = 0">x - y + z = 0</span> contains <span class="m" data-tex="L_1">L_1</span> and <span class="m" data-tex="x - y + z = 4">x - y + z = 4</span> contains <span class="m" data-tex="L_2">L_2</span>. The distance between these parallel planes is <span class="m" data-tex="|4 - 0|/\sqrt 3 \approx 2.309">|4 - 0|/\sqrt 3 \approx 2.309</span> ✓.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Concluding 'skew' just because the directions are not parallel (the lines might still meet). Another slip: dividing by <span class="m" data-tex="|\mathbf r_2 - \mathbf r_1|">|\mathbf r_2 - \mathbf r_1|</span> in the distance; you divide by <span class="m" data-tex="|\mathbf n|">|\mathbf n|</span>.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: intersection of planes</span><span class="chip lvl">★★</span><span class="chip">about 7 min</span></p>
+    <p class="q"><b>E4.</b> For the planes <span class="m" data-tex="2x - y + 2z = 1">2x - y + 2z = 1</span> and <span class="m" data-tex="x + 2y - 2z = 3">x + 2y - 2z = 3</span>:</p>
+    <ol class="parts"><li>Find parametric equations of their line of intersection.</li><li>Find the angle between the planes.</li><li>Find the plane through the origin perpendicular to the line.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol" type="a">
+      <li>Direction <span class="m" data-tex="\mathbf n_1\times\mathbf n_2 = \langle -2, 6, 5\rangle">\mathbf n_1\times\mathbf n_2 = \langle -2, 6, 5\rangle</span>. z = 0: <span class="m" data-tex="2x - y = 1">2x - y = 1</span>, <span class="m" data-tex="x + 2y = 3">x + 2y = 3</span> → (1, 1, 0). <span class="m" data-tex="x = 1 - 2t">x = 1 - 2t</span>, <span class="m" data-tex="y = 1 + 6t">y = 1 + 6t</span>, <span class="m" data-tex="z = 5t">z = 5t</span> (the point (−1, 7, 5) at t = 1 gives 1 and 3).</li>
+      <li><span class="m" data-tex="|\mathbf n_1\cdot\mathbf n_2| = |2 - 2 - 4| = 4">|\mathbf n_1\cdot\mathbf n_2| = |2 - 2 - 4| = 4</span>, <span class="m" data-tex="|\mathbf n_1| = |\mathbf n_2| = 3">|\mathbf n_1| = |\mathbf n_2| = 3</span> → cos θ = 4/9 ≈ 0.444, θ ≈ 63.61°.</li>
+      <li>The line's direction is the normal: <span class="m" data-tex="-2x + 6y + 5z = 0">-2x + 6y + 5z = 0</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Using <span class="m" data-tex="\mathbf n_1">\mathbf n_1</span> or <span class="m" data-tex="\mathbf n_1 + \mathbf n_2">\mathbf n_1 + \mathbf n_2</span> as the line's direction. The line lies in both planes, so it is perpendicular to both normals: <span class="m" data-tex="\mathbf n_1\times\mathbf n_2">\mathbf n_1\times\mathbf n_2</span>.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: distance, foot, reflection</span><span class="chip lvl">★★</span><span class="chip">about 7 min</span></p>
+    <p class="q"><b>E5.</b> For the point P(3, 1, −2) and the plane <span class="m" data-tex="x + 2y - 2z = 4">x + 2y - 2z = 4</span>:</p>
+    <ol class="parts"><li>Find the distance from P to the plane.</li><li>Find the point of the plane closest to P (the foot of the perpendicular).</li><li>Find the reflection of P across the plane.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol" type="a">
+      <li><span class="m" data-tex="\mathbf n\cdot P - d = 3 + 2 + 4 - 4 = 5">\mathbf n\cdot P - d = 3 + 2 + 4 - 4 = 5</span> and <span class="m" data-tex="|\mathbf n| = 3">|\mathbf n| = 3</span> → distance 5/3 ≈ 1.667.</li>
+      <li>Step back along the normal by <span class="m" data-tex="5/|\mathbf n|^2 = 5/9">5/|\mathbf n|^2 = 5/9</span>: <span class="m" data-tex="P - (5/9)\langle 1, 2, -2\rangle = (22/9, -1/9, -8/9) \approx (2.444, -0.111, -0.889)">P - (5/9)\langle 1, 2, -2\rangle = (22/9, -1/9, -8/9) \approx (2.444, -0.111, -0.889)</span>. Check: <span class="m" data-tex="(22 - 2 + 16)/9 = 4">(22 - 2 + 16)/9 = 4</span>.</li>
+      <li>Step back twice as far: <span class="m" data-tex="P - (10/9)\langle 1, 2, -2\rangle = (17/9, -11/9, 2/9) \approx (1.889, -1.222, 0.222)">P - (10/9)\langle 1, 2, -2\rangle = (17/9, -11/9, 2/9) \approx (1.889, -1.222, 0.222)</span> (its midpoint with P is the point of (b)).</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Dividing by <span class="m" data-tex="|\mathbf n|">|\mathbf n|</span> instead of <span class="m" data-tex="|\mathbf n|^2">|\mathbf n|^2</span> for the foot (wrong unless n is a unit vector). Dropping the absolute value and reporting a negative distance is common too.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: a line and a plane</span><span class="chip lvl">★★★</span><span class="chip">about 9 min</span></p>
+    <p class="q"><b>E6.</b> For the line L: <span class="m" data-tex="x = 2 + t">x = 2 + t</span>, <span class="m" data-tex="y = -1 + 2t">y = -1 + 2t</span>, <span class="m" data-tex="z = 1 - t">z = 1 - t</span>:</p>
+    <ol class="parts"><li>Show that L lies entirely in the plane <span class="m" data-tex="3x - y + z = 8">3x - y + z = 8</span>.</li><li>Show that L is parallel to the plane <span class="m" data-tex="x - y - z = 0">x - y - z = 0</span> but not in it, and find the distance between them.</li><li>Find the angle between L and the plane <span class="m" data-tex="x + y + z = 4">x + y + z = 4</span>.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol" type="a">
+      <li>Substitute: <span class="m" data-tex="3(2 + t) - (-1 + 2t) + (1 - t) = 8">3(2 + t) - (-1 + 2t) + (1 - t) = 8</span> (t cancels completely), true for every t.</li>
+      <li><span class="m" data-tex="\mathbf n\cdot\mathbf v = 1 - 2 + 1 = 0">\mathbf n\cdot\mathbf v = 1 - 2 + 1 = 0</span> → parallel. The point (2, −1, 1) gives 2 + 1 − 1 = 2 ≠ 0 → not in the plane. Distance <span class="m" data-tex="|2|/\sqrt 3 \approx 1.155">|2|/\sqrt 3 \approx 1.155</span>.</li>
+      <li>The angle φ between a line and a plane is the complement of its angle with the normal: <span class="m" data-tex="\sin\varphi = |\mathbf v\cdot\mathbf n|/(|\mathbf v||\mathbf n|) = 2/(\sqrt 6\sqrt 3) \approx 0.471">\sin\varphi = |\mathbf v\cdot\mathbf n|/(|\mathbf v||\mathbf n|) = 2/(\sqrt 6\sqrt 3) \approx 0.471</span> → φ ≈ 28.13°.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Using cos for the line–plane angle: <span class="m" data-tex="|\mathbf v\cdot\mathbf n|/(|\mathbf v||\mathbf n|)">|\mathbf v\cdot\mathbf n|/(|\mathbf v||\mathbf n|)</span> is the cosine of the angle with the normal; the angle with the plane is its complement, so it is a sine.</p></details></div>
+</section>
+
+<!-- 9 -->
+<section id="sm">
+  <h2 data-short="MATLAB practice"><span class="no">9</span>MATLAB practice</h2>
+  <p class="note">Copy the code below into MATLAB. The expected values were checked by doing the same calculation in Python (tools/ch03_numbers.py); MATLAB itself was not available here, so check the plots yourself.</p>
+  <div class="prob"><p class="q"><b>M1.</b> <b class="qt">The plane through three points</b> Solve the example of §4 with cross and dot and draw the plane.</p>
+    <div class="codebox"><pre>P = [1 0 0];  Q = [0 2 0];  R = [0 0 3];
+n = cross(Q - P, R - P)              % normal
+d = dot(n, P)                        % the d of n·r = d
+fimplicit3(@(x,y,z) n(1)*x + n(2)*y + n(3)*z - d, [-1 3 -1 3 -1 4]); hold on
+plot3([P(1) Q(1) R(1) P(1)], [P(2) Q(2) R(2) P(2)], [P(3) Q(3) R(3) P(3)], 'ko-', 'LineWidth', 2)
+axis equal; view(40, 22)</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">n = 6  3  2
+d = 6</p></details></div>
+  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">Intersection line and angle of two planes</b> The example of §5: the direction by cross, one point by setting z = 0 and solving a 2×2 system.</p>
+    <div class="codebox"><pre>n1 = [1 1 1];  n2 = [1 -2 3];  d1 = 1;  d2 = 1;
+v = cross(n1, n2)                              % direction of the line
+p = [n1(1:2); n2(1:2)] \ [d1; d2]              % (x, y) at z = 0
+theta = acosd(abs(dot(n1, n2)) / (norm(n1) * norm(n2)))   % angle in degrees</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">v = 5  -2  -3
+p = 1  0        (point (1, 0, 0))
+theta = 72.0247</p></details></div>
+  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">Two distances</b> Point-to-plane (§6) and skew-line (§2) distances.</p>
+    <div class="codebox"><pre>n = [1 2 2];  d = 4;  P1 = [2 1 3];
+D = abs(dot(n, P1) - d) / norm(n)              % point to plane
+A1 = [1 0 1];  v1 = [2 1 0];  A2 = [0 2 -1];  v2 = [1 0 1];
+m  = cross(v1, v2);
+Dl = abs(dot(A2 - A1, m)) / norm(m)            % skew lines</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">D = 2
+Dl = 1.2247</p></details></div>
+</section>
+
+<!-- 10 -->
+<section id="s8">
+  <h2 data-short="Summary and dictionary"><span class="no">10</span>Summary and dictionary</h2>
+  <div class="tbl"><table>
+    <caption>At a glance</caption>
+    <thead><tr><th class="num">§</th><th>What to remember</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>Line <span class="m" data-tex="\mathbf r = \mathbf r_0 + t\mathbf v">\mathbf r = \mathbf r_0 + t\mathbf v</span>; per component parametric, t eliminated symmetric.</td></tr>
+      <tr><td class="num">2</td><td>Parallel directions → parallel; else solve with t, s: consistent → intersecting, otherwise skew.</td></tr>
+      <tr><td class="num">3</td><td>Plane <span class="m" data-tex="\mathbf n\cdot(\mathbf r - \mathbf r_0) = 0">\mathbf n\cdot(\mathbf r - \mathbf r_0) = 0</span>, i.e. <span class="m" data-tex="ax + by + cz = d">ax + by + cz = d</span>; coefficients = normal.</td></tr>
+      <tr><td class="num">4</td><td>Three points → <span class="m" data-tex="\mathbf n = \overrightarrow{PQ}\times\overrightarrow{PR}">\mathbf n = \overrightarrow{PQ}\times\overrightarrow{PR}</span>.</td></tr>
+      <tr><td class="num">5</td><td>Angle of planes = angle of normals; line direction = <span class="m" data-tex="\mathbf n_1\times\mathbf n_2">\mathbf n_1\times\mathbf n_2</span>.</td></tr>
+      <tr><td class="num">6</td><td>Distance = shadow along the perpendicular: <span class="m" data-tex="|\mathbf n\cdot\mathbf b|/|\mathbf n|">|\mathbf n\cdot\mathbf b|/|\mathbf n|</span>, <span class="m" data-tex="|\overrightarrow{P_0Q}\times\mathbf v|/|\mathbf v|">|\overrightarrow{P_0Q}\times\mathbf v|/|\mathbf v|</span>.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl"><table>
+    <caption>Dictionary</caption>
+    <thead><tr><th>Term</th><th>Full name</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><span class="m" data-tex="r_0">r₀</span>, v</td><td>position vector, direction vector</td><td>the starting point and the direction</td></tr>
+      <tr><td>t</td><td>parameter</td><td>the number that moves along the line</td></tr>
+      <tr><td>parametric</td><td>parametric equations</td><td>each component as a function of t</td></tr>
+      <tr><td>symmetric</td><td>symmetric equations</td><td>t eliminated</td></tr>
+      <tr><td>skew</td><td>skew lines</td><td>lines that are neither parallel nor meeting</td></tr>
+      <tr><td>n</td><td>normal vector</td><td>a vector perpendicular to the plane</td></tr>
+      <tr><td>ax + by + cz = d</td><td>scalar equation of a plane</td><td>coefficients = normal</td></tr>
+      <tr><td>collinear</td><td>collinear</td><td>on one line</td></tr>
+      <tr><td>intercept form</td><td>intercept form</td><td>x/p + y/q + z/r = 1</td></tr>
+      <tr><td>line of intersection</td><td>line of intersection</td><td>where two planes meet</td></tr>
+      <tr><td>foot</td><td>foot of the perpendicular</td><td>the closest point</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Next: chapter 4, vector functions and motion. This chapter's line <span class="m" data-tex="\mathbf r_0 + t\mathbf v">\mathbf r_0 + t\mathbf v</span> is the simplest vector function; next come curves <span class="m" data-tex="\mathbf r(t)">\mathbf r(t)</span> that bend with t and their tangent vectors (derivatives).</p>
+</section>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/plan.js"></script>
+<script src="assets/c3.js"></script>
+<script src="assets/c3d.js"></script>
+<script src="ch03.js"></script>
+</body>
+</html>

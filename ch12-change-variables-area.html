@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MATH241 Ch 12 · Change of Variables and Surface Area</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/c3.css">
+</head>
+<body data-chapter="12" data-base="ch12-change-variables-area">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">MATH241 CALCULUS III · CHAPTER 12 · PART IV · WEEK 12</p>
+  <h1>Change of Variables and Surface Area</h1>
+  <p class="topic">Transformations T(u, v) and curved grids, the Jacobian as an area scale factor, the change-of-variables formula, parallelogram and ellipse regions, 3D Jacobians, parametric surfaces, surface area |<span class="m" data-tex="r_u">r_u</span> × <span class="m" data-tex="r_v">r_v</span>|</p>
+  <p class="lead">In chapter 10's polar coordinates, the <span class="m" data-tex="r">r</span> in <span class="m" data-tex="dA = r\,dr\,d\theta">dA = r\,dr\,d\theta</span> told how much larger a small polar piece becomes. This chapter extends that idea to every transformation. The key picture is a single one: a small rectangle of the (u, v)-plane becomes, after the map, the parallelogram spanned by the two vectors <span class="m" data-tex="\mathbf T_u\Delta u">\mathbf T_u\Delta u</span> and <span class="m" data-tex="\mathbf T_v\Delta v">\mathbf T_v\Delta v</span>, whose area is <span class="m" data-tex="|J|\,\Delta u\,\Delta v">|J|\,\Delta u\,\Delta v</span> (chapter 2's cross-product area). Put the same picture on a curved surface in 3D and the surface-area formula <span class="m" data-tex="|\mathbf r_u \times \mathbf r_v|\,du\,dv">|\mathbf r_u \times \mathbf r_v|\,du\,dv</span> comes out. In this chapter the u-direction side is <span class="c-fa"><span class="ck"></span>red</span>, the v-direction side <span class="c-vio"><span class="ck"></span>violet</span> and a third direction <span class="c-ok"><span class="ck"></span>green</span>; components are coloured as in chapter 1: x <span class="c-miss"><span class="ck"></span>orange</span>, y green, z <span class="c-sig"><span class="ck"></span>blue</span>. Lines and dots called 'black' in the figures appear white in dark mode.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 214" role="img" aria-label="Chapter 12 map" style="font-family: var(--sans);">
+      <defs><marker id="m12a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">Chapter map (click a box to jump to its section)</text>
+      <text x="16" y="44" font-size="11.5" font-weight="700" fill="var(--sig)">Maps of the plane</text>
+      <a href="#s1"><rect x="16" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">T(u, v) = (x, y)</text><text x="101" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① The grid bends</text></a>
+      <a href="#s2"><rect x="206" y="52" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="291" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">|J| Δu Δv</text><text x="291" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② The Jacobian</text></a>
+      <a href="#s3"><rect x="396" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">∬ f |J| du dv</text><text x="481" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ The formula</text></a>
+      <a href="#s4"><rect x="586" y="52" width="178" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="675" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">parallelogram, ellipse</text><text x="675" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ Examples</text></a>
+      <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--fa)">3D and surfaces</text>
+      <a href="#s5"><rect x="16" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">ρ² sin φ</text><text x="101" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ 3D Jacobians</text></a>
+      <a href="#s6"><rect x="206" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">r(u, v)</text><text x="291" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ Parametric surfaces</text></a>
+      <a href="#s7"><rect x="396" y="144" width="170" height="58" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="481" y="168" font-size="11" text-anchor="middle" fill="var(--ink)">|<tspan font-style="italic">r</tspan><tspan dy="3.3" font-size="7.92" font-style="italic">u</tspan><tspan dy="-3.3"> × </tspan><tspan font-style="italic">r</tspan><tspan dy="3.3" font-size="7.92" font-style="italic">v</tspan><tspan dy="-3.3">|</tspan></text><text x="481" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑦ Surface area</text></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M186 81H204" marker-end="url(#m12a)"/><path d="M376 81H394" marker-end="url(#m12a)"/><path d="M566 81H584" marker-end="url(#m12a)"/><path d="M186 173H204" marker-end="url(#m12a)"/><path d="M376 173H394" marker-end="url(#m12a)"/><path d="M291 110V124H496V142" stroke-dasharray="3 3" marker-end="url(#m12a)"/></g>
+      <text x="506" y="134" font-size="10.5" fill="var(--muted)">the same parallelogram picture</text>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="The grid bends"><span class="no">1</span>Transformations: the grid bends</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>In polar coordinates <span class="m" data-tex="(r, \theta)">(r, \theta)</span> a straight rectangular grid becomes a fan-shaped grid in the xy-plane. What does a general map <span class="m" data-tex="(u, v) \mapsto (x, y)">(u, v) \mapsto (x, y)</span> do to a grid?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>transformation</dt><dd>A function that sends two numbers u, v to two numbers x, y: <span class="m" data-tex="T(u, v) = (x(u, v), y(u, v))">T(u, v) = (x(u, v), y(u, v))</span>.</dd>
+    <dt>image</dt><dd>Where a region S of the (u, v)-plane goes as a whole: <span class="m" data-tex="R = T(S)">R = T(S)</span>.</dd>
+    <dt>u-curve, v-curve</dt><dd>The image of a grid line with v fixed and u moving (red), and of one with u fixed (violet).</dd>
+    <dt>one-to-one</dt><dd>Different (u, v) go to different (x, y); needed so that no area is counted twice.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Press 'Play' to watch the straight grid of the (u, v)-plane (t = 0) turn into its image in the xy-plane (t = 1). Stop anywhere with the t slider.</li>
+      <li>Follow the one shaded cell. In polar coordinates outer cells get wider; under the squaring map the cell twists and grows.</li>
+      <li>The 'scale factor' in the box below is the Jacobian of the next section.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i1m"><span>Map</span>
+        <button type="button" data-v="polar" aria-pressed="true">polar</button>
+        <button type="button" data-v="square" aria-pressed="false">squaring</button>
+        <button type="button" data-v="linear" aria-pressed="false">linear</button>
+        <button type="button" data-v="hyper" aria-pressed="false">hyperbola</button>
+      </div>
+      <button type="button" id="b1p">▶ Play</button>
+      <label>t <input type="range" id="i1t" min="0" max="1" step="0.01" value="1"><output id="o1t"></output></label>
+    </div>
+    <canvas id="cv1" aria-label="Animation of the (u, v) grid turning into the (x, y) grid"></canvas>
+    <div class="read" id="r1" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="T(u, v) = \big(\Co{x(u, v)},\ \Cg{y(u, v)}\big): \qquad (r\cos\theta,\ r\sin\theta), \qquad (u^2 - v^2,\ 2uv), \qquad \Big(\tfrac{2u + v}{3},\ \tfrac{u + 2v}{3}\Big)"></div>
+  <p class="say">In words: a transformation stretches and bends a rubber sheet, the (u, v)-plane, and lays it on the xy-plane. The straight grid lines (<span class="m" data-tex="v">v</span> fixed in red, <span class="m" data-tex="u">u</span> fixed in violet) become curves, but one very small cell on its own is almost a parallelogram. That parallelogram's area is the Jacobian of the next section.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p>Polar: <span class="m" data-tex="(r, \theta) = (2, \pi/2)">(r, \theta) = (2, \pi/2)</span> → <span class="m" data-tex="(x, y) = (0, 2)">(x, y) = (0, 2)</span>. Squaring map <span class="m" data-tex="x = u^2 - v^2">x = u^2 - v^2</span>, <span class="m" data-tex="y = 2uv">y = 2uv</span>: <span class="m" data-tex="T(1, 0.5) = (1 - 0.25,\ 2 \cdot 1 \cdot 0.5) = (0.75, 1)">T(1, 0.5) = (1 - 0.25,\ 2 \cdot 1 \cdot 0.5) = (0.75, 1)</span>. Fix <span class="m" data-tex="v = 0.5">v = 0.5</span>: <span class="m" data-tex="x = u^2 - 0.25">x = u^2 - 0.25</span> and <span class="m" data-tex="y = u">y = u</span>, so <span class="m" data-tex="x = y^2 - 0.25">x = y^2 - 0.25</span>: that red grid line is a parabola opening to the right.</p></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §5.7</b> (planar transformations).</p>
+  <p class="key"><b>One line to remember.</b> A transformation bends the grid, but one small cell is almost a parallelogram.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="The Jacobian"><span class="no">2</span>The Jacobian: an area scale factor</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>How large is a small <span class="m" data-tex="\Delta u \times \Delta v">\Delta u \times \Delta v</span> rectangle after the map? Why does a determinant show up?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt><span class="m" data-tex="T_u">T_u</span>, <span class="m" data-tex="T_v">T_v</span></dt><dd>The partial-derivative vectors <span class="m" data-tex="\mathbf T_u = \langle x_u, y_u\rangle">\mathbf T_u = \langle x_u, y_u\rangle</span> (which way and how fast the point moves when only u changes) and <span class="m" data-tex="\mathbf T_v = \langle x_v, y_v\rangle">\mathbf T_v = \langle x_v, y_v\rangle</span>.</dd>
+    <dt>J</dt><dd>The Jacobian <span class="m" data-tex="J = \frac{\partial(x, y)}{\partial(u, v)} = x_u y_v - x_v y_u">J = \frac{\partial(x, y)}{\partial(u, v)} = x_u y_v - x_v y_u</span>, the determinant of the matrix of the two partial-derivative vectors; <span class="m" data-tex="|J|">|J|</span> is the area scale factor.</dd>
+    <dt>linear approximation</dt><dd>On a small scale <span class="m" data-tex="T(u_0 + \Delta u, v_0 + \Delta v) \approx T(u_0, v_0) + \mathbf T_u\Delta u + \mathbf T_v\Delta v">T(u_0 + \Delta u, v_0 + \Delta v) \approx T(u_0, v_0) + \mathbf T_u\Delta u + \mathbf T_v\Delta v</span> (chapter 7).</dd>
+  </dl></div>
+  <div class="derive" aria-label="Jacobian derivation strip: a small rectangle, the bent cell and its two side vectors, the parallelogram's area">
+    <div class="dstep"><span class="dn">1</span><canvas id="d2a" aria-label="A small rectangle in the (u, v)-plane"></canvas>
+      <p class="dt">A small rectangle in the (u, v)-plane, area <span class="m" data-tex="\Delta u\,\Delta v">\Delta u\,\Delta v</span>; its two sides are <span class="m" data-tex="\Delta u">\Delta u</span> along u (red) and <span class="m" data-tex="\Delta v">\Delta v</span> along v (violet). Example: <span class="m" data-tex="(1, 0.5)">(1, 0.5)</span>, <span class="m" data-tex="\Delta = 0.2">\Delta = 0.2</span>.</p>
+      <div class="dm" data-tex="\Delta A_{uv} = \Cr{\Delta u}\,\Cv{\Delta v}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d2b" aria-label="The bent cell after the map and its two side vectors"></canvas>
+      <p class="dt">After T the cell bends, but its two sides are nearly straight: the u-side ≈ <span class="m" data-tex="\mathbf T_u\Delta u">\mathbf T_u\Delta u</span>, the v-side ≈ <span class="m" data-tex="\mathbf T_v\Delta v">\mathbf T_v\Delta v</span> (linear approximation). For the squaring map <span class="m" data-tex="\mathbf T_u = \langle 2, 1\rangle">\mathbf T_u = \langle 2, 1\rangle</span>, <span class="m" data-tex="\mathbf T_v = \langle -1, 2\rangle">\mathbf T_v = \langle -1, 2\rangle</span>.</p>
+      <div class="dm" data-tex="\Cr{\mathbf T_u\Delta u} = \langle \Co{x_u}, \Cg{y_u}\rangle\Delta u, \quad \Cv{\mathbf T_v\Delta v} = \langle \Co{x_v}, \Cg{y_v}\rangle\Delta v"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d2c" aria-label="The parallelogram spanned by the two side vectors"></canvas>
+      <p class="dt">The parallelogram's area = the size of the cross product (chapter 2; only the z component survives) = the absolute determinant. Here it is <span class="m" data-tex="|2 \cdot 2 - (-1) \cdot 1| = 5">|2 \cdot 2 - (-1) \cdot 1| = 5</span> times.</p>
+      <div class="dm" data-tex="\Delta A \approx |\Co{x_u}\Cg{y_v} - \Co{x_v}\Cg{y_u}|\,\Cr{\Delta u}\,\Cv{\Delta v} = |J|\,\Delta u\,\Delta v"></div></div>
+  </div>
+  <p class="derive-cap">The dashed outline in ③ is the true bent cell; the smaller Δ is, the closer it hugs the parallelogram (shrink Δ in the figure below).</p>
+  <div class="eq" data-tex="J = \frac{\partial(x, y)}{\partial(u, v)} = \det\begin{pmatrix} \Co{x_u} &amp; \Co{x_v} \\ \Cg{y_u} &amp; \Cg{y_v} \end{pmatrix} = \Co{x_u}\Cg{y_v} - \Co{x_v}\Cg{y_u}, \qquad \Delta A \approx |J|\,\Cr{\Delta u}\,\Cv{\Delta v}"></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Drag the cell in the left (u, v)-plane; the bent cell and the parallelogram (dashed) on the right follow.</li>
+      <li>Shrink Δ from 0.4 to 0.05 and 'true area ÷ <span class="m" data-tex="|J|\Delta u\Delta v">|J|\Delta u\Delta v</span>' approaches 1.</li>
+      <li>Switch to polar and <span class="m" data-tex="|J| = r">|J| = r</span>: the farther the cell from the origin, the larger the factor.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i2m"><span>Map</span>
+        <button type="button" data-v="square" aria-pressed="true">squaring</button>
+        <button type="button" data-v="polar" aria-pressed="false">polar</button>
+        <button type="button" data-v="linear" aria-pressed="false">linear</button>
+        <button type="button" data-v="hyper" aria-pressed="false">hyperbola</button>
+      </div>
+      <label>Δ <input type="range" id="i2d" min="0.05" max="0.4" step="0.05" value="0.2"><output id="o2d"></output></label>
+    </div>
+    <canvas id="cv2" aria-label="A (u, v) cell, its image, the parallelogram approximation and the area ratio"></canvas>
+    <div class="read" id="r2" aria-live="polite"></div>
+  </div>
+  <p class="say">In words: on a small scale a map acts like a first-order formula, one matrix, and the factor by which a matrix scales area is the absolute value of its determinant. So <span class="m" data-tex="|J|">|J|</span> is 'the area scale factor at that spot'. In polar coordinates <span class="m" data-tex="J = r">J = r</span>: the same <span class="m" data-tex="\Delta r\,\Delta\theta">\Delta r\,\Delta\theta</span> cell is wider farther from the origin (chapter 10).</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p>Squaring map <span class="m" data-tex="x = u^2 - v^2">x = u^2 - v^2</span>, <span class="m" data-tex="y = 2uv">y = 2uv</span>: <span class="m" data-tex="x_u = 2u">x_u = 2u</span>, <span class="m" data-tex="x_v = -2v">x_v = -2v</span>, <span class="m" data-tex="y_u = 2v">y_u = 2v</span>, <span class="m" data-tex="y_v = 2u">y_v = 2u</span> → <span class="m" data-tex="J = 4u^2 + 4v^2">J = 4u^2 + 4v^2</span>. At <span class="m" data-tex="(1, 0.5)">(1, 0.5)</span>, <span class="m" data-tex="J = 5">J = 5</span>: a small cell becomes 5 times larger. Comparing the true image area of <span class="m" data-tex="[1, 1 + \Delta] \times [0.5, 0.5 + \Delta]">[1, 1 + \Delta] \times [0.5, 0.5 + \Delta]</span> with <span class="m" data-tex="5\Delta^2">5\Delta^2</span>, the ratio is 1.565, 1.261, 1.125, 1.061 for Δ = 0.4, 0.2, 0.1, 0.05: halving Δ roughly halves the excess over 1, so the ratio heads to 1.</p></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §5.7</b> (Jacobians).</p>
+  <p class="key"><b>One line to remember.</b> <span class="m" data-tex="|J| = |x_u y_v - x_v y_u|">|J| = |x_u y_v - x_v y_u|</span> = the area scale factor of a small cell (the parallelogram of the two partial-derivative vectors).</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="The formula"><span class="no">3</span>The change-of-variables formula</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>A region that is awkward in the xy-plane can become a rectangle in well-chosen u, v. How does the integral change then?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>S, R</dt><dd>The region S of the (u, v)-plane and its image <span class="m" data-tex="R = T(S)">R = T(S)</span> in the xy-plane.</dd>
+    <dt>|J|</dt><dd>The area scale factor; inside the integral it is the weight that turns one (u, v) cell into true area.</dd>
+    <dt>substitution</dt><dd>The two-variable version of the substitution <span class="m" data-tex="\int f(g(t))\,g'(t)\,dt">\int f(g(t))\,g'(t)\,dt</span>; <span class="m" data-tex="|J|">|J|</span> plays the role of <span class="m" data-tex="g'">g'</span>.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Change-of-variables derivation strip: the xy Riemann sum, |J|ΔuΔv per cell, recounting over (u, v) cells">
+    <div class="dstep"><span class="dn">1</span><canvas id="d3a" aria-label="The bent cells in the xy-plane coloured by f"></canvas>
+      <p class="dt">A Riemann sum in the xy-plane: cut R into bent cells and add <span class="m" data-tex="f \cdot \Delta A">f \cdot \Delta A</span> for each (colour = value of f). Example: the region between hyperbolas, <span class="m" data-tex="f = xy">f = xy</span>.</p>
+      <div class="dm" data-tex="\iint_R f\,dA \approx \sum \Cr{f(x_i, y_i)}\,\Cv{\Delta A_i}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d3b" aria-label="The cells of the (u, v) rectangle coloured by |J|"></canvas>
+      <p class="dt">Each bent cell is the image of one cell of the (u, v) rectangle, so <span class="m" data-tex="\Delta A_i \approx |J|\,\Delta u\,\Delta v">\Delta A_i \approx |J|\,\Delta u\,\Delta v</span> (colour = <span class="m" data-tex="|J| = \frac{1}{2v}">|J| = \frac{1}{2v}</span>).</p>
+      <div class="dm" data-tex="\Cv{\Delta A_i} \approx \Cv{|J(u_i, v_i)|\,\Delta u\,\Delta v}"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d3c" aria-label="The (u, v) cells coloured by f(T)·|J|"></canvas>
+      <p class="dt">Counting the same sum over (u, v) cells gives an integral over a rectangle (colour = <span class="m" data-tex="f(T) \cdot |J| = \frac{u}{2v}">f(T) \cdot |J| = \frac{u}{2v}</span>).</p>
+      <div class="dm" data-tex="\iint_R f\,dA = \iint_S \Cr{f(T(u, v))}\,\Cv{|J|}\,du\,dv"></div></div>
+  </div>
+  <div class="ctl"><label>cells per side n <input type="range" id="i3n" min="2" max="24" step="1" value="6"><output id="o3n"></output></label></div>
+  <div class="read" id="r3" aria-live="polite"></div>
+  <div class="eq" data-tex="\iint_R \Cr{f(x, y)}\,dA = \iint_S \Cr{f\big(x(u, v),\, y(u, v)\big)}\,\Cv{\left|\frac{\partial(x, y)}{\partial(u, v)}\right|}\,du\,dv"></div>
+  <p class="say">In words: the same area counted on a different ruler. One (u, v) cell has area <span class="m" data-tex="|J|\,\Delta u\,\Delta v">|J|\,\Delta u\,\Delta v</span> in the xy-plane, so when integrating in u and v each cell is multiplied by <span class="m" data-tex="|J|">|J|</span> to turn it into true area, the same idea as <span class="m" data-tex="dx = g'(t)\,dt">dx = g'(t)\,dt</span> in one variable.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p>Region R: in the first quadrant between the hyperbolas <span class="m" data-tex="xy = 1">xy = 1</span>, <span class="m" data-tex="xy = 3">xy = 3</span> and the lines <span class="m" data-tex="y = x">y = x</span>, <span class="m" data-tex="y = 4x">y = 4x</span>. With <span class="m" data-tex="u = xy">u = xy</span>, <span class="m" data-tex="v = y/x">v = y/x</span>, R becomes the rectangle <span class="m" data-tex="1 \le u \le 3">1 \le u \le 3</span>, <span class="m" data-tex="1 \le v \le 4">1 \le v \le 4</span>. Solving back, <span class="m" data-tex="x = \sqrt{u/v}">x = \sqrt{u/v}</span>, <span class="m" data-tex="y = \sqrt{uv}">y = \sqrt{uv}</span> and <span class="m" data-tex="J = \frac{1}{2v}">J = \frac{1}{2v}</span>. Then <span class="m" data-tex="\iint_R xy\,dA = \int_1^4\!\int_1^3 u \cdot \frac{1}{2v}\,du\,dv = 4 \cdot \frac{1}{2}\ln 4 = \ln 16 \approx 2.773">\iint_R xy\,dA = \int_1^4\!\int_1^3 u \cdot \frac{1}{2v}\,du\,dv = 4 \cdot \frac{1}{2}\ln 4 = \ln 16 \approx 2.773</span>, and the area is <span class="m" data-tex="\iint_S \frac{1}{2v}\,du\,dv = \ln 4 \approx 1.386">\iint_S \frac{1}{2v}\,du\,dv = \ln 4 \approx 1.386</span>. A direct xy integration gives the same values (tools/ch12_numbers.py).</p></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §5.7</b> (change of variables for double integrals).</p>
+  <p class="key"><b>One line to remember.</b> <span class="m" data-tex="dA = |J|\,du\,dv">dA = |J|\,du\,dv</span>: when switching to (u, v), multiply by the area scale factor.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="Examples"><span class="no">4</span>Examples: parallelogram and ellipse regions</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>How do you choose u, v so that an integral over a slanted parallelogram or an ellipse becomes one over a square or a disk?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>boundary expressions</dt><dd>The two pairs of parallel sides, <span class="m" data-tex="2x - y = 0, 3">2x - y = 0, 3</span> and <span class="m" data-tex="2y - x = 0, 3">2y - x = 0, 3</span>, become the ranges of u and v.</dd>
+    <dt>linear map</dt><dd><span class="m" data-tex="J">J</span> is constant: every cell grows or shrinks by the same factor.</dd>
+    <dt>ellipse map</dt><dd><span class="m" data-tex="x = au">x = au</span>, <span class="m" data-tex="y = bv">y = bv</span> stretches the unit disk a times across and b times up, so <span class="m" data-tex="J = ab">J = ab</span>.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>'Parallelogram': the grid of the square <span class="m" data-tex="[0, 3]^2">[0, 3]^2</span> on the left becomes the parallelogram's grid on the right; the four sides are u = 0, 3 and v = 0, 3.</li>
+      <li>'Ellipse': change a and b; the unit disk stretches and the area becomes <span class="m" data-tex="\pi ab">\pi ab</span>.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i4m"><span>Region</span>
+        <button type="button" data-v="par" aria-pressed="true">parallelogram</button>
+        <button type="button" data-v="ell" aria-pressed="false">ellipse</button>
+      </div>
+      <label>a <input type="range" id="i4a" min="0.5" max="3" step="0.25" value="3"><output id="o4a"></output></label>
+      <label>b <input type="range" id="i4b" min="0.5" max="3" step="0.25" value="2"><output id="o4b"></output></label>
+    </div>
+    <canvas id="cv4" aria-label="A square and a disk turning into a parallelogram and an ellipse"></canvas>
+    <div class="read" id="r4" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="u = \Cr{2x - y},\ v = \Cv{2y - x} \;\Rightarrow\; x = \tfrac{2u + v}{3},\ y = \tfrac{u + 2v}{3},\ J = \tfrac{1}{3}; \qquad x = au,\ y = bv \;\Rightarrow\; J = ab"></div>
+  <p class="say">In words: take the expressions that form the boundary as the new variables and the region becomes a rectangle. For a linear map <span class="m" data-tex="J">J</span> is constant, so 'area = (u, v) area × |J|'; an ellipse is a stretched disk, so its area is <span class="m" data-tex="ab">ab</span> times the disk's, namely <span class="m" data-tex="\pi ab">\pi ab</span>. Careful: if <span class="m" data-tex="u, v">u, v</span> are given as expressions in x, y, solve for x, y before computing J (or use <span class="m" data-tex="\frac{\partial(x,y)}{\partial(u,v)} = 1 / \frac{\partial(u,v)}{\partial(x,y)}">\frac{\partial(x,y)}{\partial(u,v)} = 1 / \frac{\partial(u,v)}{\partial(x,y)}</span>).</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li>Parallelogram R (vertices (0, 0), (2, 1), (3, 3), (1, 2)): with <span class="m" data-tex="u = 2x - y">u = 2x - y</span>, <span class="m" data-tex="v = 2y - x">v = 2y - x</span> we get <span class="m" data-tex="0 \le u \le 3">0 \le u \le 3</span>, <span class="m" data-tex="0 \le v \le 3">0 \le v \le 3</span> and <span class="m" data-tex="J = \frac{1}{3}">J = \frac{1}{3}</span> (the other way round <span class="m" data-tex="\frac{\partial(u,v)}{\partial(x,y)} = 2 \cdot 2 - (-1)(-1) = 3">\frac{\partial(u,v)}{\partial(x,y)} = 2 \cdot 2 - (-1)(-1) = 3</span>). Since <span class="m" data-tex="x + y = u + v">x + y = u + v</span>, <span class="m" data-tex="\iint_R (x + y)\,dA = \int_0^3\!\int_0^3 (u + v) \cdot \frac{1}{3}\,du\,dv = 9">\iint_R (x + y)\,dA = \int_0^3\!\int_0^3 (u + v) \cdot \frac{1}{3}\,du\,dv = 9</span> and the area is <span class="m" data-tex="9 \cdot \frac{1}{3} = 3">9 \cdot \frac{1}{3} = 3</span> (the same as from the vertices).</li>
+      <li>Ellipse <span class="m" data-tex="\frac{x^2}{9} + \frac{y^2}{4} \le 1">\frac{x^2}{9} + \frac{y^2}{4} \le 1</span>: <span class="m" data-tex="x = 3u">x = 3u</span>, <span class="m" data-tex="y = 2v">y = 2v</span> gives the unit disk and <span class="m" data-tex="J = 6">J = 6</span>, so the area is <span class="m" data-tex="6\pi \approx 18.85">6\pi \approx 18.85</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §5.7</b>.</p>
+  <p class="key"><b>One line to remember.</b> Use the boundary expressions as new variables; once the region is a rectangle you are half done. For a linear map <span class="m" data-tex="|J|">|J|</span> is constant.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="3D Jacobians"><span class="no">5</span>3D Jacobians: cylindrical and spherical again</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Can chapter 11's <span class="m" data-tex="dV = \rho^2\sin\phi\,d\rho\,d\phi\,d\theta">dV = \rho^2\sin\phi\,d\rho\,d\phi\,d\theta</span> be recovered as a 3×3 determinant?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>3D Jacobian</dt><dd><span class="m" data-tex="\frac{\partial(x, y, z)}{\partial(u, v, w)}">\frac{\partial(x, y, z)}{\partial(u, v, w)}</span>: the volume scale factor, the parallelepiped spanned by the three partial-derivative vectors (chapter 2's triple product).</dd>
+    <dt>(ρ, φ, θ)</dt><dd>Spherical coordinates: distance to the origin, angle down from the z axis, angle around the floor.</dd>
+    <dt>(r, θ, z)</dt><dd>Cylindrical coordinates: polar coordinates on the floor plus a height; <span class="m" data-tex="J = r">J = r</span>.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Look at the small spherical cell (a bent box) and the three vectors on its edges: <span class="m" data-tex="\mathbf T_\rho\Delta\rho">\mathbf T_\rho\Delta\rho</span> (red), <span class="m" data-tex="\mathbf T_\phi\Delta\phi">\mathbf T_\phi\Delta\phi</span> (violet), <span class="m" data-tex="\mathbf T_\theta\Delta\theta">\mathbf T_\theta\Delta\theta</span> (green). They are mutually perpendicular.</li>
+      <li>Push φ toward 0 or 180° and the green edge shrinks: because of <span class="m" data-tex="\sin\phi">\sin\phi</span>, cells near the poles get thin.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i5m"><span>Coordinates</span>
+        <button type="button" data-v="sph" aria-pressed="true">spherical</button>
+        <button type="button" data-v="cyl" aria-pressed="false">cylindrical</button>
+      </div>
+      <label>ρ or r <input type="range" id="i5r" min="1" max="2.5" step="0.1" value="2"><output id="o5r"></output></label>
+      <label>φ <input type="range" id="i5p" min="10" max="170" step="5" value="60"><output id="o5p"></output></label>
+      <label>θ <input type="range" id="i5t" min="0" max="330" step="15" value="45"><output id="o5t"></output></label>
+      <label>Δ <input type="range" id="i5d" min="0.1" max="0.5" step="0.05" value="0.3"><output id="o5d"></output></label>
+    </div>
+    <canvas id="cv5" aria-label="A small cell in spherical and cylindrical coordinates with its three edge vectors"></canvas>
+    <div class="read" id="r5" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\frac{\partial(x, y, z)}{\partial(\rho, \phi, \theta)} = \det\big[\,\Cr{\mathbf T_\rho}\ \ \Cv{\mathbf T_\phi}\ \ \Cg{\mathbf T_\theta}\,\big] = \rho^2\sin\phi, \qquad |\Cr{\mathbf T_\rho}| = 1,\ \ |\Cv{\mathbf T_\phi}| = \rho,\ \ |\Cg{\mathbf T_\theta}| = \rho\sin\phi"></div>
+  <p class="say">In words: in 3D a small box also becomes the parallelepiped of the three partial-derivative vectors, and its volume is the absolute 3×3 determinant. In spherical coordinates the three vectors are mutually perpendicular, so the volume is the product of the lengths <span class="m" data-tex="1 \cdot \rho \cdot \rho\sin\phi">1 \cdot \rho \cdot \rho\sin\phi</span>, the same answer as chapter 11's wedge picture. In cylindrical coordinates it is <span class="m" data-tex="1 \cdot r \cdot 1 = r">1 \cdot r \cdot 1 = r</span>.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p><span class="m" data-tex="(\rho, \phi, \theta) = (2, \pi/3, \pi/4)">(\rho, \phi, \theta) = (2, \pi/3, \pi/4)</span>, Δ = 0.3: the three edges are 0.3, <span class="m" data-tex="\rho\Delta\phi = 0.6">\rho\Delta\phi = 0.6</span>, <span class="m" data-tex="\rho\sin\phi\,\Delta\theta \approx 0.520">\rho\sin\phi\,\Delta\theta \approx 0.520</span>, so the volume ≈ 0.0935 = <span class="m" data-tex="\rho^2\sin\phi \cdot \Delta^3">\rho^2\sin\phi \cdot \Delta^3</span> = 3.464 × 0.027. Thanks to this factor, over the unit ball B, <span class="m" data-tex="\iiint_B e^{(x^2 + y^2 + z^2)^{3/2}}\,dV = \int_0^{2\pi}\!\int_0^\pi\!\int_0^1 e^{\rho^3}\rho^2\sin\phi\,d\rho\,d\phi\,d\theta = 2\pi \cdot 2 \cdot \frac{e - 1}{3} \approx 7.198">\iiint_B e^{(x^2 + y^2 + z^2)^{3/2}}\,dV = \int_0^{2\pi}\!\int_0^\pi\!\int_0^1 e^{\rho^3}\rho^2\sin\phi\,d\rho\,d\phi\,d\theta = 2\pi \cdot 2 \cdot \frac{e - 1}{3} \approx 7.198</span>: an integral that is hopeless in xyz takes one line.</p></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §5.7</b> (Jacobians in three variables), <b>§5.5</b>.</p>
+  <p class="key"><b>One line to remember.</b> A 3D Jacobian = the volume factor of the parallelepiped of three partial-derivative vectors: <span class="m" data-tex="\rho^2\sin\phi">\rho^2\sin\phi</span> (spherical), <span class="m" data-tex="r">r</span> (cylindrical).</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="Parametric surfaces"><span class="no">6</span>Parametric surfaces</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>How do you write surfaces such as a sphere, a torus or a cone as 'one point for each pair of numbers (u, v)'?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>parametric surface</dt><dd><span class="m" data-tex="\mathbf r(u, v) = \langle x(u, v), y(u, v), z(u, v)\rangle">\mathbf r(u, v) = \langle x(u, v), y(u, v), z(u, v)\rangle</span>: as (u, v) runs over a plane region D it sweeps out a surface.</dd>
+    <dt><span class="m" data-tex="r_u">r_u</span>, <span class="m" data-tex="r_v">r_v</span></dt><dd>The tangent vectors of the curve with v fixed (red) and of the curve with u fixed (violet).</dd>
+    <dt>normal</dt><dd><span class="m" data-tex="\mathbf r_u \times \mathbf r_v">\mathbf r_u \times \mathbf r_v</span> is perpendicular to both tangents: the surface normal, which fixes the tangent plane (chapter 3).</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Choose a surface and move the point with the u, v sliders. Along a red curve only u changes, along a violet curve only v.</li>
+      <li>The black arrow is the normal <span class="m" data-tex="\mathbf r_u \times \mathbf r_v">\mathbf r_u \times \mathbf r_v</span> (scaled to length 1); the pale parallelogram is a piece of the tangent plane there.</li>
+      <li>On the sphere, send u (= φ) to 0 and <span class="m" data-tex="\mathbf r_\theta">\mathbf r_\theta</span> vanishes: the parametrization pinches at the north pole.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i6s"><span>Surface</span>
+        <button type="button" data-v="sphere" aria-pressed="true">sphere</button>
+        <button type="button" data-v="torus" aria-pressed="false">torus</button>
+        <button type="button" data-v="cone" aria-pressed="false">cone</button>
+        <button type="button" data-v="cyl" aria-pressed="false">cylinder</button>
+        <button type="button" data-v="saddle" aria-pressed="false">saddle graph</button>
+      </div>
+      <label>u <input type="range" id="i6u" min="0" max="1" step="0.02" value="0.34"><output id="o6u"></output></label>
+      <label>v <input type="range" id="i6v" min="0" max="1" step="0.02" value="0.12"><output id="o6v"></output></label>
+    </div>
+    <canvas id="cv6" aria-label="A parametric surface with u and v grid lines, a point, the two tangent vectors and the normal"></canvas>
+    <div class="read" id="r6" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\mathbf r(u, v) = \langle \Co{x(u, v)},\ \Cg{y(u, v)},\ \Cb{z(u, v)}\rangle, \qquad \Cr{\mathbf r_u} = \frac{\partial\mathbf r}{\partial u}, \quad \Cv{\mathbf r_v} = \frac{\partial\mathbf r}{\partial v}, \quad \mathbf n = \Cr{\mathbf r_u}\times\Cv{\mathbf r_v}"></div>
+  <p class="say">In words: it is the relation between a map and a globe. (u, v) are two numbers like latitude and longitude on the map, <span class="m" data-tex="\mathbf r(u, v)">\mathbf r(u, v)</span> is the point on the globe. The map's grid lines become curves on the surface, and the tangent vectors of those two curves span the tangent plane.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p>A sphere of radius 2, <span class="m" data-tex="\mathbf r(\phi, \theta) = \langle 2\sin\phi\cos\theta,\ 2\sin\phi\sin\theta,\ 2\cos\phi\rangle">\mathbf r(\phi, \theta) = \langle 2\sin\phi\cos\theta,\ 2\sin\phi\sin\theta,\ 2\cos\phi\rangle</span>, at <span class="m" data-tex="(\phi, \theta) = (\pi/3, \pi/4)">(\phi, \theta) = (\pi/3, \pi/4)</span>: the point ≈ (1.225, 1.225, 1). <span class="m" data-tex="\mathbf r_\phi \approx \langle 0.707, 0.707, -1.732\rangle">\mathbf r_\phi \approx \langle 0.707, 0.707, -1.732\rangle</span>, <span class="m" data-tex="\mathbf r_\theta \approx \langle -1.225, 1.225, 0\rangle">\mathbf r_\theta \approx \langle -1.225, 1.225, 0\rangle</span>, <span class="m" data-tex="\mathbf r_\phi \times \mathbf r_\theta \approx \langle 2.121, 2.121, 1.732\rangle">\mathbf r_\phi \times \mathbf r_\theta \approx \langle 2.121, 2.121, 1.732\rangle</span> with size <span class="m" data-tex="4\sin\phi \approx 3.464">4\sin\phi \approx 3.464</span>. The normal is parallel to the position vector (a sphere's normal points straight out), so the tangent plane is <span class="m" data-tex="1.225x + 1.225y + z = 4">1.225x + 1.225y + z = 4</span> (<span class="m" data-tex="1.225 = \sqrt{6}/2">1.225 = \sqrt{6}/2</span>).</p></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §6.6</b> (parametric surfaces).</p>
+  <p class="key"><b>One line to remember.</b> A surface = a vector function of two parameters <span class="m" data-tex="\mathbf r(u, v)">\mathbf r(u, v)</span>; its normal is <span class="m" data-tex="\mathbf r_u \times \mathbf r_v">\mathbf r_u \times \mathbf r_v</span>.</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="Surface area"><span class="no">7</span>Surface area</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>How do you measure the area of a curved surface? If you cover it with small flat pieces, what do you end up adding?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>dS</dt><dd>The area element <span class="m" data-tex="dS = |\mathbf r_u \times \mathbf r_v|\,du\,dv">dS = |\mathbf r_u \times \mathbf r_v|\,du\,dv</span>, the area of a small surface piece (it returns in chapter 15's surface integrals).</dd>
+    <dt>graph surface</dt><dd>Seeing <span class="m" data-tex="z = f(x, y)">z = f(x, y)</span> as <span class="m" data-tex="\mathbf r = \langle x, y, f(x, y)\rangle">\mathbf r = \langle x, y, f(x, y)\rangle</span> gives <span class="m" data-tex="|\mathbf r_x \times \mathbf r_y| = \sqrt{1 + f_x^2 + f_y^2}">|\mathbf r_x \times \mathbf r_y| = \sqrt{1 + f_x^2 + f_y^2}</span>.</dd>
+    <dt>facet</dt><dd>A flat piece through four neighbouring grid points; with finer grids the facets' total area approaches the surface area.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Surface-area derivation strip: a cell of the floor map, the bent patch on the surface with its two side vectors, the tangent parallelogram">
+    <div class="dstep"><span class="dn">1</span><canvas id="d7a" aria-label="A small cell of the floor (u, v) map"></canvas>
+      <p class="dt">One small cell of the floor (u, v) map, area <span class="m" data-tex="\Delta u\,\Delta v">\Delta u\,\Delta v</span>. Example: (u, v) = (1, 0.5), Δ = 0.4 → 0.16.</p>
+      <div class="dm" data-tex="\Delta A_{uv} = \Cr{\Delta u}\,\Cv{\Delta v}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d7b" aria-label="The bent patch lifted onto the surface and its two side vectors"></canvas>
+      <p class="dt">Lifted onto the surface <span class="m" data-tex="z = (u^2 + v^2)/2">z = (u^2 + v^2)/2</span> it becomes a bent patch whose two sides are almost <span class="m" data-tex="\mathbf r_u\Delta u">\mathbf r_u\Delta u</span> and <span class="m" data-tex="\mathbf r_v\Delta v">\mathbf r_v\Delta v</span> (the idea of §2, now in 3D).</p>
+      <div class="dm" data-tex="\Cr{\mathbf r_u\Delta u} = \langle \Co{1}, \Cg{0}, \Cb{u}\rangle\Delta u, \quad \Cv{\mathbf r_v\Delta v} = \langle \Co{0}, \Cg{1}, \Cb{v}\rangle\Delta v"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d7c" aria-label="The tangent parallelogram of the two sides and the normal"></canvas>
+      <p class="dt">The tangent parallelogram's area = the size of the cross product (chapter 2); here <span class="m" data-tex="\sqrt{1 + 1 + 0.25} = 1.5">\sqrt{1 + 1 + 0.25} = 1.5</span> times, so 0.16 → 0.24.</p>
+      <div class="dm" data-tex="\Delta S \approx |\Cr{\mathbf r_u}\times\Cv{\mathbf r_v}|\,\Delta u\,\Delta v = \sqrt{1 + u^2 + v^2}\,\Delta u\,\Delta v"></div></div>
+  </div>
+  <p class="derive-cap">The three pictures rotate together. The parallelogram in ③ is a piece of the tangent plane touching the surface; the black arrow is the normal <span class="m" data-tex="\mathbf r_u \times \mathbf r_v">\mathbf r_u \times \mathbf r_v</span>.</p>
+  <div class="eq" data-tex="A = \iint_D |\Cr{\mathbf r_u}\times\Cv{\mathbf r_v}|\,du\,dv, \qquad z = f(x, y):\ \ A = \iint_D \sqrt{1 + f_x^2 + f_y^2}\,dA"></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>The paraboloid <span class="m" data-tex="z = x^2 + y^2">z = x^2 + y^2</span> (<span class="m" data-tex="z \le 4">z \le 4</span>) is covered with flat facets. Increase n and their total area approaches the exact 36.18.</li>
+      <li>Facets are like chords of the surface, so their sum always falls a little short (it approaches from below).</li>
+    </ol></div>
+    <div class="ctl"><label>n <input type="range" id="i7n" min="2" max="16" step="1" value="4"><output id="o7n"></output></label>
+      <div class="seg" id="i7v"><span>Show</span><button type="button" data-v="facet" aria-pressed="true">facets</button><button type="button" data-v="smooth" aria-pressed="false">smooth surface</button></div></div>
+    <canvas id="cv7" aria-label="A paraboloid covered with flat facets and their total area"></canvas>
+    <div class="read" id="r7" aria-live="polite"></div>
+  </div>
+  <p class="say">In words: cut the surface into very small pieces and each is nearly a flat parallelogram of area <span class="m" data-tex="|\mathbf r_u \times \mathbf r_v|\,\Delta u\,\Delta v">|\mathbf r_u \times \mathbf r_v|\,\Delta u\,\Delta v</span>; the limit of their sum is the surface area. The more the surface tilts against the floor (the more the normal leans), the larger the piece compared with its floor cell, so the factor <span class="m" data-tex="\sqrt{1 + f_x^2 + f_y^2}">\sqrt{1 + f_x^2 + f_y^2}</span> grows.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li>Paraboloid <span class="m" data-tex="z = x^2 + y^2">z = x^2 + y^2</span>, <span class="m" data-tex="z \le 4">z \le 4</span> (over the disk <span class="m" data-tex="r \le 2">r \le 2</span>): <span class="m" data-tex="f_x = 2x">f_x = 2x</span>, <span class="m" data-tex="f_y = 2y">f_y = 2y</span> give <span class="m" data-tex="\sqrt{1 + 4r^2}">\sqrt{1 + 4r^2}</span>. In polar coordinates <span class="m" data-tex="A = \int_0^{2\pi}\!\int_0^2 \sqrt{1 + 4r^2}\,r\,dr\,d\theta = \frac{\pi}{6}(17\sqrt{17} - 1) \approx 36.18">A = \int_0^{2\pi}\!\int_0^2 \sqrt{1 + 4r^2}\,r\,dr\,d\theta = \frac{\pi}{6}(17\sqrt{17} - 1) \approx 36.18</span>. Flat facets (<span class="m" data-tex="n_r = n">n_r = n</span>, <span class="m" data-tex="n_\theta = 4n">n_\theta = 4n</span>) give 35.39 for n = 4, 35.98 for 8 and 36.13 for 16: they approach from below.</li>
+      <li>The sphere of radius 2: <span class="m" data-tex="|\mathbf r_\phi \times \mathbf r_\theta| = 4\sin\phi">|\mathbf r_\phi \times \mathbf r_\theta| = 4\sin\phi</span>, so <span class="m" data-tex="A = \int_0^{2\pi}\!\int_0^\pi 4\sin\phi\,d\phi\,d\theta = 16\pi \approx 50.27">A = \int_0^{2\pi}\!\int_0^\pi 4\sin\phi\,d\phi\,d\theta = 16\pi \approx 50.27</span> (<span class="m" data-tex="= 4\pi a^2">= 4\pi a^2</span>).</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §6.6</b> (surface area of a parametric surface).</p>
+  <p class="key"><b>One line to remember.</b> Surface area = the sum of small tangent parallelograms = <span class="m" data-tex="\iint_D |\mathbf r_u \times \mathbf r_v|\,du\,dv">\iint_D |\mathbf r_u \times \mathbf r_v|\,du\,dv</span>.</p>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="Problems"><span class="no">8</span>Problems</h2>
+  <div class="prob"><p class="q"><b>P1.</b> Compute the Jacobian of polar coordinates <span class="m" data-tex="x = u\cos v">x = u\cos v</span>, <span class="m" data-tex="y = u\sin v">y = u\sin v</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="x_u = \cos v">x_u = \cos v</span>, <span class="m" data-tex="x_v = -u\sin v">x_v = -u\sin v</span>, <span class="m" data-tex="y_u = \sin v">y_u = \sin v</span>, <span class="m" data-tex="y_v = u\cos v">y_v = u\cos v</span>.</li><li><span class="m" data-tex="J = u\cos^2 v + u\sin^2 v = u">J = u\cos^2 v + u\sin^2 v = u</span>: the r of the polar <span class="m" data-tex="dA = r\,dr\,d\theta">dA = r\,dr\,d\theta</span> (chapter 10).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P2.</b> What shape, and what area, does <span class="m" data-tex="T(u, v) = (2u + v,\ u - v)">T(u, v) = (2u + v,\ u - v)</span> make of the unit square?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>Vertices: T(0, 0) = (0, 0), T(1, 0) = (2, 1), T(1, 1) = (3, 0), T(0, 1) = (1, −1): a parallelogram.</li><li><span class="m" data-tex="J = 2 \cdot (-1) - 1 \cdot 1 = -3">J = 2 \cdot (-1) - 1 \cdot 1 = -3</span>, so the area is <span class="m" data-tex="|J| \cdot 1 = 3">|J| \cdot 1 = 3</span> (the minus sign means the orientation flips).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P3.</b> R is the square with vertices (0, 0), (1, 1), (2, 0), (1, −1). Use <span class="m" data-tex="u = x + y">u = x + y</span>, <span class="m" data-tex="v = x - y">v = x - y</span> to find <span class="m" data-tex="\iint_R (x^2 - y^2)\,dA">\iint_R (x^2 - y^2)\,dA</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>R ↔ <span class="m" data-tex="0 \le u \le 2">0 \le u \le 2</span>, <span class="m" data-tex="0 \le v \le 2">0 \le v \le 2</span>. Solving back, <span class="m" data-tex="x = (u + v)/2">x = (u + v)/2</span>, <span class="m" data-tex="y = (u - v)/2">y = (u - v)/2</span> and <span class="m" data-tex="|J| = \frac{1}{2}">|J| = \frac{1}{2}</span>.</li><li><span class="m" data-tex="x^2 - y^2 = (x + y)(x - y) = uv">x^2 - y^2 = (x + y)(x - y) = uv</span>, so <span class="m" data-tex="\int_0^2\!\int_0^2 uv \cdot \frac{1}{2}\,du\,dv = \frac{1}{2} \cdot 2 \cdot 2 = 2">\int_0^2\!\int_0^2 uv \cdot \frac{1}{2}\,du\,dv = \frac{1}{2} \cdot 2 \cdot 2 = 2</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P4.</b> Find <span class="m" data-tex="\iint x^2\,dA">\iint x^2\,dA</span> over the ellipse <span class="m" data-tex="x^2/9 + y^2/4 \le 1">x^2/9 + y^2/4 \le 1</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="x = 3u">x = 3u</span>, <span class="m" data-tex="y = 2v">y = 2v</span>, <span class="m" data-tex="J = 6">J = 6</span>, giving <span class="m" data-tex="\iint 9u^2 \cdot 6\,du\,dv = 54\iint u^2\,du\,dv">\iint 9u^2 \cdot 6\,du\,dv = 54\iint u^2\,du\,dv</span> over the unit disk.</li><li>On the disk <span class="m" data-tex="\iint u^2 = \int_0^{2\pi}\!\int_0^1 r^2\cos^2\theta \cdot r\,dr\,d\theta = \pi/4">\iint u^2 = \int_0^{2\pi}\!\int_0^1 r^2\cos^2\theta \cdot r\,dr\,d\theta = \pi/4</span>, so the answer is <span class="m" data-tex="54 \cdot \pi/4 = 27\pi/2 \approx 42.41">54 \cdot \pi/4 = 27\pi/2 \approx 42.41</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P5.</b> Using spherical coordinates, find the volume of the shell <span class="m" data-tex="1 \le \rho \le 2">1 \le \rho \le 2</span> in the first octant (x, y, z ≥ 0).</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="\int_0^{\pi/2}\!\int_0^{\pi/2}\!\int_1^2 \rho^2\sin\phi\,d\rho\,d\phi\,d\theta = \frac{8 - 1}{3} \cdot 1 \cdot \frac{\pi}{2}">\int_0^{\pi/2}\!\int_0^{\pi/2}\!\int_1^2 \rho^2\sin\phi\,d\rho\,d\phi\,d\theta = \frac{8 - 1}{3} \cdot 1 \cdot \frac{\pi}{2}</span>.</li><li><span class="m" data-tex="= 7\pi/6 \approx 3.665">= 7\pi/6 \approx 3.665</span> (one eighth of the difference of the two ball volumes).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P6.</b> What is the area of the part of the plane <span class="m" data-tex="z = 2 + 3x + 4y">z = 2 + 3x + 4y</span> above <span class="m" data-tex="[0, 2] \times [0, 1]">[0, 2] \times [0, 1]</span>?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="f_x = 3">f_x = 3</span>, <span class="m" data-tex="f_y = 4">f_y = 4</span> give the factor <span class="m" data-tex="\sqrt{1 + 9 + 16} = \sqrt{26}">\sqrt{1 + 9 + 16} = \sqrt{26}</span> (the same everywhere on a plane).</li><li>Area <span class="m" data-tex="= \sqrt{26} \cdot 2 \approx 10.20">= \sqrt{26} \cdot 2 \approx 10.20</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P7.</b> What is the lateral area of the cone <span class="m" data-tex="z = \sqrt{x^2 + y^2}">z = \sqrt{x^2 + y^2}</span>, <span class="m" data-tex="0 \le z \le 2">0 \le z \le 2</span>?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="f_x = x/r">f_x = x/r</span>, <span class="m" data-tex="f_y = y/r">f_y = y/r</span>, so <span class="m" data-tex="f_x^2 + f_y^2 = 1">f_x^2 + f_y^2 = 1</span> and the factor is <span class="m" data-tex="\sqrt{2}">\sqrt{2}</span>.</li><li>The floor region is the disk <span class="m" data-tex="r \le 2">r \le 2</span> (area <span class="m" data-tex="4\pi">4\pi</span>), so <span class="m" data-tex="A = 4\sqrt{2}\,\pi \approx 17.77">A = 4\sqrt{2}\,\pi \approx 17.77</span>.</li></ol></details></div>
+</section>
+
+<!-- 9 -->
+<section id="sx">
+  <h2 data-short="Exam prep"><span class="no">9</span>Exam-style problems</h2>
+  <div class="tip"><p class="tag">WHAT EXAMS USUALLY ASK FROM THIS CHAPTER</p><ul class="plain">
+    <li>Choosing u, v from the boundary lines so the region becomes a rectangle, then 'set up and evaluate'; check that x, y are solved in terms of u, v before taking J.</li>
+    <li>Computing 2×2 and 3×3 Jacobians (including deriving the polar, cylindrical and spherical ones); stretching ellipses and ellipsoids from disks and balls.</li>
+    <li>The point, normal and tangent plane of a parametric surface.</li>
+    <li>Surface area: the graph formula <span class="m" data-tex="\sqrt{1 + f_x^2 + f_y^2}">\sqrt{1 + f_x^2 + f_y^2}</span> in polar coordinates, parts of spheres with <span class="m" data-tex="a^2\sin\phi">a^2\sin\phi</span>.</li>
+  </ul></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: u, v from the boundary lines + evaluate</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E1.</b> R is the parallelogram bounded by the lines <span class="m" data-tex="x + y = 1">x + y = 1</span>, <span class="m" data-tex="x + y = 3">x + y = 3</span>, <span class="m" data-tex="x - 2y = 0">x - 2y = 0</span> and <span class="m" data-tex="x - 2y = -3">x - 2y = -3</span>.</p>
+    <ol class="parts"><li>With <span class="m" data-tex="u = x + y">u = x + y</span>, <span class="m" data-tex="v = x - 2y">v = x - 2y</span>, which rectangle of the (u, v)-plane is R?</li><li>Find <span class="m" data-tex="\frac{\partial(x, y)}{\partial(u, v)}">\frac{\partial(x, y)}{\partial(u, v)}</span>.</li><li>Evaluate <span class="m" data-tex="\iint_R (x + y)^2\,dA">\iint_R (x + y)^2\,dA</span> and find the area of R.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) <span class="m" data-tex="1 \le u \le 3">1 \le u \le 3</span>, <span class="m" data-tex="-3 \le v \le 0">-3 \le v \le 0</span>; the vertices are (−1/3, 4/3), (1, 2), (2, 1), (2/3, 1/3).</li>
+      <li>(b) Solving back, <span class="m" data-tex="u - v = 3y">u - v = 3y</span>, so <span class="m" data-tex="y = (u - v)/3">y = (u - v)/3</span> and <span class="m" data-tex="x = (2u + v)/3">x = (2u + v)/3</span>. <span class="m" data-tex="J = \frac{2}{3} \cdot \left(-\frac{1}{3}\right) - \frac{1}{3} \cdot \frac{1}{3} = -\frac{1}{3}">J = \frac{2}{3} \cdot \left(-\frac{1}{3}\right) - \frac{1}{3} \cdot \frac{1}{3} = -\frac{1}{3}</span>, <span class="m" data-tex="|J| = \frac{1}{3}">|J| = \frac{1}{3}</span> (check: the reciprocal of <span class="m" data-tex="\frac{\partial(u,v)}{\partial(x,y)} = -3">\frac{\partial(u,v)}{\partial(x,y)} = -3</span>).</li>
+      <li>(c) <span class="m" data-tex="\int_{-3}^{0}\!\int_1^3 u^2 \cdot \frac{1}{3}\,du\,dv = \frac{1}{3} \cdot \frac{26}{3} \cdot 3 = \frac{26}{3} \approx 8.667">\int_{-3}^{0}\!\int_1^3 u^2 \cdot \frac{1}{3}\,du\,dv = \frac{1}{3} \cdot \frac{26}{3} \cdot 3 = \frac{26}{3} \approx 8.667</span>. Area <span class="m" data-tex="= \frac{1}{3} \cdot 2 \cdot 3 = 2">= \frac{1}{3} \cdot 2 \cdot 3 = 2</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Multiplying by <span class="m" data-tex="\frac{\partial(u,v)}{\partial(x,y)} = -3">\frac{\partial(u,v)}{\partial(x,y)} = -3</span> directly. What is needed is <span class="m" data-tex="\frac{\partial(x,y)}{\partial(u,v)}">\frac{\partial(x,y)}{\partial(u,v)}</span>: the absolute value of its reciprocal, <span class="m" data-tex="\frac{1}{3}">\frac{1}{3}</span>.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: a substitution suggested by the integrand</span><span class="chip lvl">★★</span><span class="chip">about 10 min</span></p>
+    <p class="q"><b>E2.</b> T is the triangle with vertices (0, 0), (1, 0), (0, 1). Evaluate <span class="m" data-tex="\iint_T \cos\!\left(\frac{x - y}{x + y}\right) dA">\iint_T \cos\!\left(\frac{x - y}{x + y}\right) dA</span>.</p>
+    <ol class="parts"><li>Set <span class="m" data-tex="u = x - y">u = x - y</span>, <span class="m" data-tex="v = x + y">v = x + y</span> and describe T in (u, v).</li><li>Find <span class="m" data-tex="|J|">|J|</span>.</li><li>Set up and evaluate the integral.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) The sides <span class="m" data-tex="y = 0">y = 0</span>, <span class="m" data-tex="x = 0">x = 0</span>, <span class="m" data-tex="x + y = 1">x + y = 1</span> become <span class="m" data-tex="u = v">u = v</span>, <span class="m" data-tex="u = -v">u = -v</span>, <span class="m" data-tex="v = 1">v = 1</span>. So <span class="m" data-tex="0 \le v \le 1">0 \le v \le 1</span> and <span class="m" data-tex="-v \le u \le v">-v \le u \le v</span> (the triangle with vertices (0, 0), (1, 1), (−1, 1)).</li>
+      <li>(b) <span class="m" data-tex="x = (u + v)/2">x = (u + v)/2</span>, <span class="m" data-tex="y = (v - u)/2">y = (v - u)/2</span> give <span class="m" data-tex="J = \frac{1}{2} \cdot \frac{1}{2} - \frac{1}{2} \cdot \left(-\frac{1}{2}\right) = \frac{1}{2}">J = \frac{1}{2} \cdot \frac{1}{2} - \frac{1}{2} \cdot \left(-\frac{1}{2}\right) = \frac{1}{2}</span>.</li>
+      <li>(c) <span class="m" data-tex="\int_0^1\!\int_{-v}^{v} \cos\frac{u}{v} \cdot \frac{1}{2}\,du\,dv = \frac{1}{2}\int_0^1 \Big[v\sin\frac{u}{v}\Big]_{-v}^{v} dv = \frac{1}{2}\int_0^1 2v\sin 1\,dv = \frac{\sin 1}{2} \approx 0.421">\int_0^1\!\int_{-v}^{v} \cos\frac{u}{v} \cdot \frac{1}{2}\,du\,dv = \frac{1}{2}\int_0^1 \Big[v\sin\frac{u}{v}\Big]_{-v}^{v} dv = \frac{1}{2}\int_0^1 2v\sin 1\,dv = \frac{\sin 1}{2} \approx 0.421</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Trying to integrate in v first. <span class="m" data-tex="\cos(u/v)">\cos(u/v)</span> integrates easily only in u, and the u-limits depend on v.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: an ellipsoid is a stretched ball</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E3.</b> E is the ellipsoid <span class="m" data-tex="\frac{x^2}{4} + \frac{y^2}{9} + \frac{z^2}{16} \le 1">\frac{x^2}{4} + \frac{y^2}{9} + \frac{z^2}{16} \le 1</span>.</p>
+    <ol class="parts"><li>Find the Jacobian of <span class="m" data-tex="x = 2u">x = 2u</span>, <span class="m" data-tex="y = 3v">y = 3v</span>, <span class="m" data-tex="z = 4w">z = 4w</span>.</li><li>Find the volume of E.</li><li>Evaluate <span class="m" data-tex="\iiint_E z^2\,dV">\iiint_E z^2\,dV</span> (use spherical coordinates on the unit ball).</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) The matrix is diagonal, so <span class="m" data-tex="J = 2 \cdot 3 \cdot 4 = 24">J = 2 \cdot 3 \cdot 4 = 24</span>; E is the image of the unit ball B.</li>
+      <li>(b) Volume <span class="m" data-tex="= 24 \cdot \frac{4\pi}{3} = 32\pi \approx 100.5">= 24 \cdot \frac{4\pi}{3} = 32\pi \approx 100.5</span>.</li>
+      <li>(c) <span class="m" data-tex="\iiint_E z^2\,dV = \iiint_B 16w^2 \cdot 24\,dV = 384\iiint_B w^2\,dV">\iiint_E z^2\,dV = \iiint_B 16w^2 \cdot 24\,dV = 384\iiint_B w^2\,dV</span> and <span class="m" data-tex="\iiint_B w^2\,dV = \int_0^{2\pi}\!\int_0^\pi\!\int_0^1 \rho^2\cos^2\phi \cdot \rho^2\sin\phi\,d\rho\,d\phi\,d\theta = \frac{1}{5} \cdot \frac{2}{3} \cdot 2\pi = \frac{4\pi}{15}">\iiint_B w^2\,dV = \int_0^{2\pi}\!\int_0^\pi\!\int_0^1 \rho^2\cos^2\phi \cdot \rho^2\sin\phi\,d\rho\,d\phi\,d\theta = \frac{1}{5} \cdot \frac{2}{3} \cdot 2\pi = \frac{4\pi}{15}</span>, so the answer is <span class="m" data-tex="384 \cdot \frac{4\pi}{15} = \frac{512\pi}{5} \approx 321.7">384 \cdot \frac{4\pi}{15} = \frac{512\pi}{5} \approx 321.7</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Replacing <span class="m" data-tex="z^2">z^2</span> by <span class="m" data-tex="w^2">w^2</span> and dropping the 16: since <span class="m" data-tex="z = 4w">z = 4w</span>, <span class="m" data-tex="z^2 = 16w^2">z^2 = 16w^2</span>.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: normal, tangent plane and area of a parametric surface</span><span class="chip lvl">★★</span><span class="chip">about 10 min</span></p>
+    <p class="q"><b>E4.</b> The helicoid <span class="m" data-tex="\mathbf r(u, v) = \langle u\cos v,\ u\sin v,\ v\rangle">\mathbf r(u, v) = \langle u\cos v,\ u\sin v,\ v\rangle</span>.</p>
+    <ol class="parts"><li>Find the point and the normal <span class="m" data-tex="\mathbf r_u \times \mathbf r_v">\mathbf r_u \times \mathbf r_v</span> at <span class="m" data-tex="(u, v) = (1, \pi/2)">(u, v) = (1, \pi/2)</span>.</li><li>Write the tangent plane there.</li><li>Find the area of the part with <span class="m" data-tex="0 \le u \le 1">0 \le u \le 1</span>, <span class="m" data-tex="0 \le v \le 2\pi">0 \le v \le 2\pi</span>.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) The point is <span class="m" data-tex="(0, 1, \pi/2)">(0, 1, \pi/2)</span>. <span class="m" data-tex="\mathbf r_u = \langle\cos v, \sin v, 0\rangle = \langle 0, 1, 0\rangle">\mathbf r_u = \langle\cos v, \sin v, 0\rangle = \langle 0, 1, 0\rangle</span> and <span class="m" data-tex="\mathbf r_v = \langle -u\sin v, u\cos v, 1\rangle = \langle -1, 0, 1\rangle">\mathbf r_v = \langle -u\sin v, u\cos v, 1\rangle = \langle -1, 0, 1\rangle</span>, so <span class="m" data-tex="\mathbf r_u \times \mathbf r_v = \langle 1, 0, 1\rangle">\mathbf r_u \times \mathbf r_v = \langle 1, 0, 1\rangle</span>.</li>
+      <li>(b) <span class="m" data-tex="1(x - 0) + 0(y - 1) + 1(z - \pi/2) = 0">1(x - 0) + 0(y - 1) + 1(z - \pi/2) = 0</span>, that is <span class="m" data-tex="x + z = \pi/2">x + z = \pi/2</span>.</li>
+      <li>(c) In general <span class="m" data-tex="\mathbf r_u \times \mathbf r_v = \langle \sin v, -\cos v, u\rangle">\mathbf r_u \times \mathbf r_v = \langle \sin v, -\cos v, u\rangle</span> with size <span class="m" data-tex="\sqrt{1 + u^2}">\sqrt{1 + u^2}</span>, so <span class="m" data-tex="A = 2\pi\int_0^1 \sqrt{1 + u^2}\,du = \pi\big(\sqrt2 + \ln(1 + \sqrt2)\big) \approx 7.212">A = 2\pi\int_0^1 \sqrt{1 + u^2}\,du = \pi\big(\sqrt2 + \ln(1 + \sqrt2)\big) \approx 7.212</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Using <span class="m" data-tex="\mathbf r_u">\mathbf r_u</span> or <span class="m" data-tex="\mathbf r_v">\mathbf r_v</span> as the plane's normal. Both lie in the tangent plane; the normal is their cross product.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: area of a graph surface + polar coordinates</span><span class="chip lvl">★★</span><span class="chip">about 7 min</span></p>
+    <p class="q"><b>E5.</b> Find the area of the part of the saddle <span class="m" data-tex="z = xy">z = xy</span> that lies inside the cylinder <span class="m" data-tex="x^2 + y^2 = 3">x^2 + y^2 = 3</span>.</p>
+    <ol class="parts"><li>Set up the area as <span class="m" data-tex="\iint_D \sqrt{1 + f_x^2 + f_y^2}\,dA">\iint_D \sqrt{1 + f_x^2 + f_y^2}\,dA</span>.</li><li>Evaluate it in polar coordinates.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) <span class="m" data-tex="f_x = y">f_x = y</span>, <span class="m" data-tex="f_y = x">f_y = x</span> give <span class="m" data-tex="\iint_D \sqrt{1 + x^2 + y^2}\,dA">\iint_D \sqrt{1 + x^2 + y^2}\,dA</span> with D the disk <span class="m" data-tex="x^2 + y^2 \le 3">x^2 + y^2 \le 3</span>.</li>
+      <li>(b) <span class="m" data-tex="\int_0^{2\pi}\!\int_0^{\sqrt3} \sqrt{1 + r^2}\,r\,dr\,d\theta = 2\pi \cdot \frac{1}{3}\Big[(1 + r^2)^{3/2}\Big]_0^{\sqrt3} = \frac{2\pi}{3}(8 - 1) = \frac{14\pi}{3} \approx 14.66">\int_0^{2\pi}\!\int_0^{\sqrt3} \sqrt{1 + r^2}\,r\,dr\,d\theta = 2\pi \cdot \frac{1}{3}\Big[(1 + r^2)^{3/2}\Big]_0^{\sqrt3} = \frac{2\pi}{3}(8 - 1) = \frac{14\pi}{3} \approx 14.66</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Dropping the polar r or the 1 under the root; then the integral will not even come out, and the answer is wrong.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: show that + area of part of a sphere + check two ways</span><span class="chip lvl">★★★</span><span class="chip">about 12 min</span></p>
+    <p class="q"><b>E6.</b> The sphere of radius a, <span class="m" data-tex="\mathbf r(\phi, \theta) = \langle a\sin\phi\cos\theta,\ a\sin\phi\sin\theta,\ a\cos\phi\rangle">\mathbf r(\phi, \theta) = \langle a\sin\phi\cos\theta,\ a\sin\phi\sin\theta,\ a\cos\phi\rangle</span>.</p>
+    <ol class="parts"><li>Show that <span class="m" data-tex="|\mathbf r_\phi \times \mathbf r_\theta| = a^2\sin\phi">|\mathbf r_\phi \times \mathbf r_\theta| = a^2\sin\phi</span>.</li><li>Find the area of the cap of the sphere of radius 2 that lies above the plane <span class="m" data-tex="z = 1">z = 1</span>.</li><li>Check the same area with the graph formula for <span class="m" data-tex="z = \sqrt{4 - x^2 - y^2}">z = \sqrt{4 - x^2 - y^2}</span>.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) <span class="m" data-tex="\mathbf r_\phi = a\langle\cos\phi\cos\theta, \cos\phi\sin\theta, -\sin\phi\rangle">\mathbf r_\phi = a\langle\cos\phi\cos\theta, \cos\phi\sin\theta, -\sin\phi\rangle</span> and <span class="m" data-tex="\mathbf r_\theta = a\langle -\sin\phi\sin\theta, \sin\phi\cos\theta, 0\rangle">\mathbf r_\theta = a\langle -\sin\phi\sin\theta, \sin\phi\cos\theta, 0\rangle</span>, so <span class="m" data-tex="\mathbf r_\phi \times \mathbf r_\theta = a^2\sin\phi\,\langle \sin\phi\cos\theta, \sin\phi\sin\theta, \cos\phi\rangle">\mathbf r_\phi \times \mathbf r_\theta = a^2\sin\phi\,\langle \sin\phi\cos\theta, \sin\phi\sin\theta, \cos\phi\rangle</span>. The bracket is a unit vector, so the size is <span class="m" data-tex="a^2\sin\phi">a^2\sin\phi</span> (<span class="m" data-tex="\sin\phi \ge 0">\sin\phi \ge 0</span> for <span class="m" data-tex="0 \le \phi \le \pi">0 \le \phi \le \pi</span>).</li>
+      <li>(b) <span class="m" data-tex="z = 2\cos\phi \ge 1">z = 2\cos\phi \ge 1</span> ↔ <span class="m" data-tex="\phi \le \pi/3">\phi \le \pi/3</span>. <span class="m" data-tex="A = \int_0^{2\pi}\!\int_0^{\pi/3} 4\sin\phi\,d\phi\,d\theta = 2\pi \cdot 4 \cdot \left(1 - \frac{1}{2}\right) = 4\pi \approx 12.57">A = \int_0^{2\pi}\!\int_0^{\pi/3} 4\sin\phi\,d\phi\,d\theta = 2\pi \cdot 4 \cdot \left(1 - \frac{1}{2}\right) = 4\pi \approx 12.57</span>.</li>
+      <li>(c) <span class="m" data-tex="f_x^2 + f_y^2 = \frac{r^2}{4 - r^2}">f_x^2 + f_y^2 = \frac{r^2}{4 - r^2}</span>, so <span class="m" data-tex="\sqrt{1 + f_x^2 + f_y^2} = \frac{2}{\sqrt{4 - r^2}}">\sqrt{1 + f_x^2 + f_y^2} = \frac{2}{\sqrt{4 - r^2}}</span>. The cap's shadow is <span class="m" data-tex="r \le \sqrt3">r \le \sqrt3</span>: <span class="m" data-tex="\int_0^{2\pi}\!\int_0^{\sqrt3} \frac{2r}{\sqrt{4 - r^2}}\,dr\,d\theta = 2\pi\Big[-2\sqrt{4 - r^2}\Big]_0^{\sqrt3} = 2\pi(4 - 2) = 4\pi">\int_0^{2\pi}\!\int_0^{\sqrt3} \frac{2r}{\sqrt{4 - r^2}}\,dr\,d\theta = 2\pi\Big[-2\sqrt{4 - r^2}\Big]_0^{\sqrt3} = 2\pi(4 - 2) = 4\pi</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Turning 'z ≥ 1' into a θ-range, or stopping <span class="m" data-tex="\phi">\phi</span> at <span class="m" data-tex="\pi/6">\pi/6</span>. Since <span class="m" data-tex="z = a\cos\phi">z = a\cos\phi</span>, the condition is <span class="m" data-tex="\cos\phi \ge 1/2">\cos\phi \ge 1/2</span>, that is <span class="m" data-tex="\phi \le \pi/3">\phi \le \pi/3</span>.</p></details></div>
+</section>
+
+<!-- 10 -->
+<section id="sm">
+  <h2 data-short="MATLAB practice"><span class="no">10</span>MATLAB practice</h2>
+  <p class="note">Copy the code below into MATLAB. The expected values were checked by doing the same calculation in Python (tools/ch12_numbers.py); MATLAB itself was not available here, so check the plots yourself.</p>
+  <div class="prob"><p class="q"><b>M1.</b> <b class="qt">The Jacobian and a cell's true area</b> Get the squaring map's Jacobian by differences, measure a small cell's image with polyarea and compare with <span class="m" data-tex="|J|\Delta^2">|J|\Delta^2</span>.</p>
+    <div class="codebox"><pre>T  = @(u,v) [u.^2 - v.^2; 2*u.*v];       % squaring map
+h  = 1e-6;  u0 = 1;  v0 = 0.5;
+Tu = (T(u0+h,v0) - T(u0,v0))/h;          % partial in u
+Tv = (T(u0,v0+h) - T(u0,v0))/h;          % partial in v
+J  = det([Tu Tv])                         % area scale factor
+d  = 0.1;  s = (0:99)/100;
+uu = [u0+d*s, (u0+d)*ones(1,100), u0+d*(1-s), u0*ones(1,100)];
+vv = [v0*ones(1,100), v0+d*s, (v0+d)*ones(1,100), v0+d*(1-s)];
+P  = T(uu, vv);                           % image of the cell boundary
+cellArea = polyarea(P(1,:), P(2,:))
+approx   = J*d^2</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">J = 5.0000
+cellArea = 0.0563
+approx = 0.0500</p><p>Set d = 0.05 and the ratio cellArea/approx moves from 1.125 to 1.061, toward 1.</p></details></div>
+  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">The region between hyperbolas</b> Compute the integral of §3 over the (u, v) rectangle with integral2.</p>
+    <div class="codebox"><pre>I = integral2(@(u,v) u./(2*v), 1, 3, 1, 4)   % ∬ xy dA in u, v
+A = integral2(@(u,v) 1./(2*v), 1, 3, 1, 4)   % area of R
+exact = [log(16) log(4)]
+fimplicit(@(x,y) x.*y - 1, [0.4 2 0.8 4]); hold on   % boundaries
+fimplicit(@(x,y) x.*y - 3, [0.4 2 0.8 4]);
+fplot(@(x) x, [0.4 2]); fplot(@(x) 4*x, [0.4 1]); axis equal</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">I = 2.7726
+A = 1.3863
+exact = 2.7726 1.3863</p></details></div>
+  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">Surface area</b> Integrate the area element for a paraboloid and a torus, and draw the parametric surface with fsurf.</p>
+    <div class="codebox"><pre>A = integral2(@(r,t) r.*sqrt(1 + 4*r.^2), 0, 2, 0, 2*pi)        % paraboloid z = x²+y², z ≤ 4
+exact = pi/6*(17*sqrt(17) - 1)
+torus = integral2(@(u,v) 0.8*(2 + 0.8*cos(v)), 0, 2*pi, 0, 2*pi)  % torus with R = 2, r = 0.8
+fsurf(@(r,t) r.*cos(t), @(r,t) r.*sin(t), @(r,t) r.^2, [0 2 0 2*pi]); axis equal</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">A = 36.1769
+exact = 36.1769
+torus = 63.1655   (= 4π²·2·0.8)</p></details></div>
+</section>
+
+<!-- 11 -->
+<section id="s9">
+  <h2 data-short="Summary and dictionary"><span class="no">11</span>Summary and dictionary</h2>
+  <div class="tbl"><table>
+    <caption>At a glance</caption>
+    <thead><tr><th class="num">§</th><th>What to remember</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>A map bends the grid, but one small cell is almost a parallelogram.</td></tr>
+      <tr><td class="num">2</td><td><span class="m" data-tex="|J| = |x_u y_v - x_v y_u|">|J| = |x_u y_v - x_v y_u|</span> = the area factor (the parallelogram of <span class="m" data-tex="\mathbf T_u\Delta u">\mathbf T_u\Delta u</span>, <span class="m" data-tex="\mathbf T_v\Delta v">\mathbf T_v\Delta v</span>).</td></tr>
+      <tr><td class="num">3</td><td><span class="m" data-tex="\iint_R f\,dA = \iint_S f(T)\,|J|\,du\,dv">\iint_R f\,dA = \iint_S f(T)\,|J|\,du\,dv</span>: multiply each cell by its area factor.</td></tr>
+      <tr><td class="num">4</td><td>Boundary expressions as new variables; a linear map has constant <span class="m" data-tex="|J|">|J|</span>; an ellipse has area <span class="m" data-tex="\pi ab">\pi ab</span>.</td></tr>
+      <tr><td class="num">5</td><td>3D: the volume factor of three partial-derivative vectors; spherical <span class="m" data-tex="\rho^2\sin\phi">\rho^2\sin\phi</span>, cylindrical <span class="m" data-tex="r">r</span>.</td></tr>
+      <tr><td class="num">6</td><td>A surface <span class="m" data-tex="\mathbf r(u, v)">\mathbf r(u, v)</span>, tangent vectors <span class="m" data-tex="\mathbf r_u">\mathbf r_u</span>, <span class="m" data-tex="\mathbf r_v">\mathbf r_v</span>, normal <span class="m" data-tex="\mathbf r_u \times \mathbf r_v">\mathbf r_u \times \mathbf r_v</span>.</td></tr>
+      <tr><td class="num">7</td><td>Surface area <span class="m" data-tex="= \iint |\mathbf r_u \times \mathbf r_v|\,du\,dv">= \iint |\mathbf r_u \times \mathbf r_v|\,du\,dv</span>; for a graph <span class="m" data-tex="\sqrt{1 + f_x^2 + f_y^2}">\sqrt{1 + f_x^2 + f_y^2}</span>.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl"><table>
+    <caption>Dictionary</caption>
+    <thead><tr><th>Term</th><th>Full name</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>T(u, v)</td><td>transformation, map</td><td>a function (u, v) → (x, y)</td></tr>
+      <tr><td>R = T(S)</td><td>image</td><td>where region S goes</td></tr>
+      <tr><td><span class="m" data-tex="T_u">T_u</span>, <span class="m" data-tex="T_v">T_v</span></td><td>partial-derivative vectors</td><td>velocity vectors when only u or only v moves</td></tr>
+      <tr><td>J, ∂(x, y)/∂(u, v)</td><td>Jacobian (determinant)</td><td>area (volume) scale factor</td></tr>
+      <tr><td>dA = |J| du dv</td><td>area element</td><td>the true area of a (u, v) cell</td></tr>
+      <tr><td>ρ² sin φ</td><td>spherical Jacobian</td><td>the volume factor of spherical coordinates</td></tr>
+      <tr><td>r(u, v)</td><td>parametric surface</td><td>a vector function of two parameters</td></tr>
+      <tr><td><span class="m" data-tex="r_u">r_u</span> × <span class="m" data-tex="r_v">r_v</span></td><td>normal vector</td><td>the surface normal</td></tr>
+      <tr><td>dS</td><td>surface area element</td><td>the area of a small surface piece</td></tr>
+      <tr><td>facet</td><td>facet (flat piece)</td><td>a flat piece covering the surface</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Next: chapter 13, vector fields and line integrals. So far we added areas and volumes; now we add 'force × displacement' along a curve to get work. In chapter 15 this chapter's <span class="m" data-tex="dS">dS</span> and normal become the ingredients of flux.</p>
+</section>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/plan.js"></script>
+<script src="assets/c3.js"></script>
+<script src="assets/c3d.js"></script>
+<script src="ch12.js"></script>
+</body>
+</html>

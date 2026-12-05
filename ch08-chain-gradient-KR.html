@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MATH241 8장 · Chain rule과 gradient</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/c3.css">
+</head>
+<body data-chapter="8" data-base="ch08-chain-gradient">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">MATH241 CALCULUS III · 8장 · PART III · WEEK 8</p>
+  <h1>Chain rule과 gradient</h1>
+  <p class="topic">chain rule과 tree diagram, 음함수 미분, directional derivative, gradient = 가장 가파른 방향, gradient ⟂ level curve, level surface의 tangent plane</p>
+  <p class="lead">7장에서 곡면을 확대하면 tangent plane이 된다는 것, 곧 선형 근사 <span class="m" data-tex="\Delta z \approx f_x\,\Delta x + f_y\,\Delta y">\Delta z \approx f_x\,\Delta x + f_y\,\Delta y</span>를 보았습니다. 이 장은 그 한 줄에서 모든 것을 끌어냅니다. 점이 <b>곡선을 따라</b> 움직이면 시간으로 나누어 chain rule이 되고, <b>직선을 따라</b> 움직이면 directional derivative <span class="m" data-tex="D_{\mathbf u}f = \nabla f\cdot\mathbf u">D_{\mathbf u}f = \nabla f\cdot\mathbf u</span>가 되고, <b>등고선을 따라</b> 움직이면 높이가 그대로이니 <span class="m" data-tex="\nabla f">\nabla f</span>가 등고선과 수직이 됩니다. 무대는 두 함수입니다: 그릇 <span class="m" data-tex="f = x^2 + xy + y^2">f = x^2 + xy + y^2</span>와, 그것을 뒤집은 산 <span class="m" data-tex="h = 9 - (x^2 + xy + y^2)">h = 9 - (x^2 + xy + y^2)</span>. 색은 x 쪽 (<span class="m" data-tex="f_x">f_x</span>, Δx)이 <span class="c-miss"><span class="ck"></span>주황</span>, y 쪽 (<span class="m" data-tex="f_y">f_y</span>, Δy)이 <span class="c-ok"><span class="ck"></span>초록</span>, 높이 쪽이 <span class="c-sig"><span class="ck"></span>파랑</span>, gradient <span class="m" data-tex="\nabla f">\nabla f</span>가 <span class="c-fa"><span class="ck"></span>빨강</span>, 걷는 방향 <span class="m" data-tex="\mathbf u">\mathbf u</span>가 <span class="c-vio"><span class="ck"></span>보라</span>입니다. 그림에서 '검정'이라 부르는 선과 점은 어두운 화면에서는 흰색으로 보입니다.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 214" role="img" aria-label="8장 지도" style="font-family: var(--sans);">
+      <defs><marker id="m8a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">8장 지도 (상자를 누르면 그 절로 갑니다)</text>
+      <text x="16" y="44" font-size="11.5" font-weight="700" fill="var(--sig)">변화가 전해지는 길</text>
+      <a href="#s1"><rect x="16" y="52" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="101" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">dz/dt = <tspan font-style="italic">f</tspan><tspan dy="3.3" font-size="7.92" font-style="italic">x</tspan><tspan dy="-3.3"> x′ + </tspan><tspan font-style="italic">f</tspan><tspan dy="3.3" font-size="7.92" font-style="italic">y</tspan><tspan dy="-3.3"> y′</tspan></text><text x="101" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① chain rule</text></a>
+      <a href="#s2"><rect x="206" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">dy/dx = −<tspan font-style="italic">F</tspan><tspan dy="3.3" font-size="7.92" font-style="italic">x</tspan><tspan dy="-3.3"> / </tspan><tspan font-style="italic">F</tspan><tspan dy="3.3" font-size="7.92" font-style="italic">y</tspan><tspan dy="-3.3"></tspan></text><text x="291" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② 음함수 미분</text></a>
+      <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--fa)">기울기의 방향</text>
+      <a href="#s3"><rect x="16" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="168" font-size="11" text-anchor="middle" fill="var(--muted)"><tspan font-style="italic">D</tspan><tspan dy="3.3" font-size="7.92" font-style="italic">u</tspan><tspan dy="-3.3"> f = ∇f · u</tspan></text><text x="101" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ 방향 미분</text></a>
+      <a href="#s4"><rect x="206" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">|∇f| cos θ</text><text x="291" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ 가장 가파른 방향</text></a>
+      <a href="#s5"><rect x="396" y="144" width="170" height="58" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="481" y="168" font-size="11" text-anchor="middle" fill="var(--ink)">∇f ⟂ f = c</text><text x="481" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ 등고선과 수직</text></a>
+      <a href="#s6"><rect x="586" y="144" width="178" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="675" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">∇F · (r − P) = 0</text><text x="675" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ level surface의 평면</text></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M186 81H204" marker-end="url(#m8a)"/><path d="M186 173H204" marker-end="url(#m8a)"/><path d="M376 173H394" marker-end="url(#m8a)"/><path d="M566 173H584" marker-end="url(#m8a)"/><path d="M101 110V142" stroke-dasharray="3 3" marker-end="url(#m8a)"/><path d="M376 81H481V142" stroke-dasharray="3 3" marker-end="url(#m8a)"/></g>
+      <text x="108" y="130" font-size="10.5" fill="var(--muted)">직선 위의 chain rule</text>
+      <text x="400" y="74" font-size="10.5" fill="var(--muted)">F = c를 따라가면 변화 0</text>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="chain rule"><span class="no">1</span>chain rule: 변화가 전해지는 길</h2>
+  <div class="ask"><p class="tag">질문</p><p>뜨거운 판의 온도가 <span class="m" data-tex="T = f(x, y) = x^2 + xy + y^2">T = f(x, y) = x^2 + xy + y^2</span> (°C)이고, 개미가 시간 t에 <span class="m" data-tex="(\cos t, \sin t)">(\cos t, \sin t)</span>에 있도록 원을 따라 걷습니다. 개미가 느끼는 온도는 1초에 얼마나 변할까요?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt>∂z/∂x = <span class="m" data-tex="f_x">f_x</span></dt><dd>partial derivative: y를 그대로 두고 x만 바꿀 때의 기울기 (7장).</dd>
+    <dt>dz/dt</dt><dd>길을 따라갈 때 z가 시간당 변하는 빠르기. x와 y가 모두 t에 기대므로 두 갈래로 전해집니다.</dd>
+    <dt>tree diagram</dt><dd>누가 누구에 기대는지 그린 나무 (z → x, y → t). 가지마다 변화율을 곱하고, 길마다 더합니다.</dd>
+    <dt>Δ</dt><dd>작은 변화 (delta). Δt 동안 Δx, Δy만큼 움직이면 높이는 Δz만큼.</dd>
+  </dl></div>
+  <div class="derive" aria-label="chain rule 유도 띠: 바닥의 두 걸음, tangent plane 위의 두 몫, 시간으로 나누기">
+    <div class="dstep"><span class="dn">1</span><canvas id="d1a" aria-label="바닥에서 Δt 동안 움직인 두 걸음"></canvas>
+      <p class="dt">짧은 시간 Δt 동안 점은 x로 Δx, y로 Δy만큼 갑니다 (원 위의 짧은 호 ≈ 두 걸음).</p>
+      <div class="dm" data-tex="\Co{\Delta x} \approx x'(t)\,\Delta t, \quad \Cg{\Delta y} \approx y'(t)\,\Delta t"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d1b" aria-label="tangent plane 위에서 x 걸음과 y 걸음이 만드는 높이 변화"></canvas>
+      <p class="dt">곡면 대신 tangent plane 위를 걸으면 높이 변화는 x 걸음의 몫 + y 걸음의 몫 (7장 선형 근사). 검은 점이 실제 곡면, 빈 점이 평면.</p>
+      <div class="dm" data-tex="\Delta z \approx \Co{f_x\,\Delta x} + \Cg{f_y\,\Delta y}"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d1c" aria-label="할선 기울기가 접선 기울기로 줄어드는 그래프"></canvas>
+      <p class="dt">Δt로 나누고 Δt → 0: 할선 기울기 Δz/Δt (Δt = 0.5, 0.25, 0.1 → 0.02, 0.27, 0.41)가 접선 기울기 0.5로.</p>
+      <div class="dm" data-tex="\dfrac{dz}{dt} = \Co{f_x \dfrac{dx}{dt}} + \Cg{f_y \dfrac{dy}{dt}}"></div></div>
+  </div>
+  <p class="derive-cap">①의 두 걸음이 ②에서 두 높이 몫이 되고, ③에서 시간당 빠르기가 됩니다. ②의 그림은 끌어서 돌릴 수 있습니다.</p>
+  <div class="eq" data-tex="z = f(x(t), y(t)) \;\Longrightarrow\; \frac{dz}{dt} = \Co{\frac{\partial f}{\partial x}\,\frac{dx}{dt}} + \Cg{\frac{\partial f}{\partial y}\,\frac{dy}{dt}}"></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>t를 움직이거나 ▶를 누르세요. 왼쪽: 개미 (바닥의 점)와 그 위 곡면의 점. 오른쪽: tree diagram의 두 길과 수직선 위의 덧셈.</li>
+      <li>주황 몫 (<span class="m" data-tex="f_x\,x'">f_x\,x'</span>)과 초록 몫 (<span class="m" data-tex="f_y\,y'">f_y\,y'</span>)이 서로 반대 부호일 때 dz/dt가 작아지고, t = π/4 근처에서 0이 됩니다 (온도가 가장 높은 곳).</li>
+      <li>곡면 위 점에서 나온 검은 화살표는 3D 속도 <span class="m" data-tex="(x', y', z')">(x', y', z')</span>, 그중 파란 부분이 높이의 빠르기 dz/dt입니다.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>t <input type="range" id="i1t" min="0" max="6.28" step="0.01" value="0.52"><output id="o1t"></output></label>
+      <button type="button" id="b1p">▶ 걷기</button>
+    </div>
+    <div class="row2">
+      <canvas id="cv1" aria-label="그릇 곡면 위를 원을 따라 걷는 점과 그 속도"></canvas>
+      <canvas id="cv1t" aria-label="tree diagram과 두 몫의 합"></canvas>
+    </div>
+    <div class="read" id="r1" aria-live="polite"></div>
+  </div>
+  <p class="say">말로 하면: 시간이 온도를 바꾸는 길은 두 갈래입니다. t가 x를 바꾸고 x가 온도를 바꾸는 길 (주황), t가 y를 바꾸고 y가 온도를 바꾸는 길 (초록). 길마다 두 변화율을 곱하고 (가지의 곱), 두 길을 더합니다 (길의 합). tree diagram은 이 규칙을 그림으로 적은 것입니다.</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <ol>
+      <li>t = π/6: 개미는 <span class="m" data-tex="(x, y) = (\sqrt3/2, 1/2) \approx (0.866, 0.5)">(x, y) = (\sqrt3/2, 1/2) \approx (0.866, 0.5)</span>. <span class="m" data-tex="f_x = 2x + y = \sqrt3 + 1/2 \approx 2.232">f_x = 2x + y = \sqrt3 + 1/2 \approx 2.232</span>, <span class="m" data-tex="f_y = x + 2y = \sqrt3/2 + 1 \approx 1.866">f_y = x + 2y = \sqrt3/2 + 1 \approx 1.866</span>.</li>
+      <li><span class="m" data-tex="x' = -\sin t = -0.5">x' = -\sin t = -0.5</span>, <span class="m" data-tex="y' = \cos t \approx 0.866">y' = \cos t \approx 0.866</span>. 주황 몫 <span class="m" data-tex="2.232 \times (-0.5) = -1.116">2.232 \times (-0.5) = -1.116</span>, 초록 몫 <span class="m" data-tex="1.866 \times 0.866 = 1.616">1.866 \times 0.866 = 1.616</span>.</li>
+      <li><span class="m" data-tex="dz/dt = -1.116 + 1.616 = 0.5">dz/dt = -1.116 + 1.616 = 0.5</span> °C/s. 확인: 먼저 대입하면 <span class="m" data-tex="z(t) = 1 + \tfrac12\sin 2t">z(t) = 1 + \tfrac12\sin 2t</span>, <span class="m" data-tex="dz/dt = \cos 2t = \cos(\pi/3) = 0.5">dz/dt = \cos 2t = \cos(\pi/3) = 0.5</span>. 원 위의 온도는 0.5에서 1.5 사이를 오갑니다.</li>
+    </ol></div>
+  <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §4.5</b> (The Chain Rule).</p>
+  <p class="key"><b>기억할 한 줄.</b> 변화는 길을 따라 전해진다: 가지마다 곱하고, 길마다 더한다.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="두 매개변수, 음함수"><span class="no">2</span>매개변수 두 개와 음함수 미분</h2>
+  <div class="ask"><p class="tag">질문</p><p>z가 x, y를 거쳐 두 변수 s, t에 기대면 ∂z/∂s는? 또 y가 따로 풀려 있지 않고 <span class="m" data-tex="F(x, y) = 0">F(x, y) = 0</span>이라는 식 안에 숨어 있으면 dy/dx는 어떻게 구할까요?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt>∂z/∂s</dt><dd>s만 바꾸고 t는 그대로 둘 때의 변화율. tree diagram의 바닥에 s와 t가 둘 다 있습니다.</dd>
+    <dt>극좌표</dt><dd><span class="m" data-tex="x = r\cos\theta,\ y = r\sin\theta">x = r\cos\theta,\ y = r\sin\theta</span>: 두 매개변수 (r, θ)의 대표적인 예.</dd>
+    <dt>implicit function</dt><dd>음함수: 식 <span class="m" data-tex="F(x, y) = 0">F(x, y) = 0</span> 안에 숨어 있는 함수 <span class="m" data-tex="y(x)">y(x)</span>. 곡선은 level curve <span class="m" data-tex="F = 0">F = 0</span>.</dd>
+    <dt><span class="m" data-tex="F_x">F_x</span>, <span class="m" data-tex="F_y">F_y</span></dt><dd>F의 편미분. <span class="m" data-tex="F_y = 0">F_y = 0</span>인 점에서는 접선이 수직이라 dy/dx가 없습니다.</dd>
+  </dl></div>
+  <div class="eq" data-tex="\frac{\partial z}{\partial s} = \Co{f_x\,\frac{\partial x}{\partial s}} + \Cg{f_y\,\frac{\partial y}{\partial s}} \qquad F(x, y(x)) = 0 \;\Rightarrow\; \Co{F_x} + \Cg{F_y}\,\frac{dy}{dx} = 0 \;\Rightarrow\; \frac{dy}{dx} = -\frac{\Co{F_x}}{\Cg{F_y}}"></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>검은 곡선은 <span class="m" data-tex="x^2 + xy + y^2 = c">x^2 + xy + y^2 = c</span> (y를 x로 풀지 않은 곡선). 점 P를 곡선 위에서 끌어 보세요. 보라 점선이 접선이고, 주황 한 칸 (run)에 초록 (rise)이 기울기 <span class="m" data-tex="-F_x/F_y">-F_x/F_y</span>입니다.</li>
+      <li>곡선의 맨 위 (−1, 2) 근처에서는 기울기 0, 맨 오른쪽에서는 <span class="m" data-tex="F_y = 0">F_y = 0</span>이라 접선이 수직입니다.</li>
+      <li>빨간 화살표 <span class="m" data-tex="\nabla F = (F_x, F_y)">\nabla F = (F_x, F_y)</span>는 늘 접선과 직각입니다 (§5에서 이유를 봅니다).</li>
+    </ol></div>
+    <div class="ctl"><label>c <input type="range" id="i2c" min="1" max="7" step="0.5" value="3"><output id="o2c"></output></label></div>
+    <canvas id="cv2" aria-label="등고선 x² + xy + y² = c 위의 점과 접선, 기울기"></canvas>
+    <div class="read" id="r2" aria-live="polite"></div>
+  </div>
+  <p class="say">말로 하면: 곡선 <span class="m" data-tex="F(x, y) = 0">F(x, y) = 0</span> 위를 따라가면 F는 늘 0이라 변화도 0입니다. 그 변화를 §1의 chain rule로 적으면 'x 길의 몫 <span class="m" data-tex="F_x">F_x</span> + y 길의 몫 <span class="m" data-tex="F_y\,dy/dx">F_y\,dy/dx</span> = 0'. 여기서 dy/dx를 풀면 끝입니다. 식을 y = … 꼴로 풀 필요가 없습니다. 매개변수가 둘이어도 같은 규칙: tree diagram에서 s로 내려가는 길만 모아 더합니다.</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <ol>
+      <li>극좌표: <span class="m" data-tex="z = x^2 + xy + y^2">z = x^2 + xy + y^2</span>, <span class="m" data-tex="r = 2">r = 2</span>, <span class="m" data-tex="\theta = \pi/6">\theta = \pi/6</span> → <span class="m" data-tex="(x, y) = (\sqrt3, 1)">(x, y) = (\sqrt3, 1)</span>, <span class="m" data-tex="f_x = 2\sqrt3 + 1 \approx 4.464">f_x = 2\sqrt3 + 1 \approx 4.464</span>, <span class="m" data-tex="f_y = \sqrt3 + 2 \approx 3.732">f_y = \sqrt3 + 2 \approx 3.732</span>. <span class="m" data-tex="\partial z/\partial r = f_x\cos\theta + f_y\sin\theta = 3.866 + 1.866 = 5.732">\partial z/\partial r = f_x\cos\theta + f_y\sin\theta = 3.866 + 1.866 = 5.732</span>, <span class="m" data-tex="\partial z/\partial\theta = -f_x r\sin\theta + f_y r\cos\theta = -4.464 + 6.464 = 2">\partial z/\partial\theta = -f_x r\sin\theta + f_y r\cos\theta = -4.464 + 6.464 = 2</span>. 확인: <span class="m" data-tex="z = r^2(1 + \tfrac12\sin 2\theta)">z = r^2(1 + \tfrac12\sin 2\theta)</span> → <span class="m" data-tex="2r(1 + \tfrac12\sin 2\theta) = 4 + \sqrt3 \approx 5.732">2r(1 + \tfrac12\sin 2\theta) = 4 + \sqrt3 \approx 5.732</span>, <span class="m" data-tex="r^2\cos 2\theta = 2">r^2\cos 2\theta = 2</span>.</li>
+      <li>음함수: <span class="m" data-tex="x^2 + xy + y^2 = 3">x^2 + xy + y^2 = 3</span>, 점 (1, 1): <span class="m" data-tex="F_x = 2x + y = 3">F_x = 2x + y = 3</span>, <span class="m" data-tex="F_y = x + 2y = 3">F_y = x + 2y = 3</span> → <span class="m" data-tex="dy/dx = -1">dy/dx = -1</span>. 점 (−1, 2): <span class="m" data-tex="F_x = 0">F_x = 0</span> → 기울기 0 (곡선의 맨 위). 점 <span class="m" data-tex="(\sqrt3, 0)">(\sqrt3, 0)</span>: <span class="m" data-tex="F_x = 2\sqrt3">F_x = 2\sqrt3</span>, <span class="m" data-tex="F_y = \sqrt3">F_y = \sqrt3</span> → <span class="m" data-tex="-2">-2</span>.</li>
+      <li>변수 셋: 구 <span class="m" data-tex="x^2 + y^2 + z^2 = 9">x^2 + y^2 + z^2 = 9</span>의 점 (1, 2, 2): <span class="m" data-tex="\partial z/\partial x = -F_x/F_z = -x/z = -0.5">\partial z/\partial x = -F_x/F_z = -x/z = -0.5</span>, <span class="m" data-tex="\partial z/\partial y = -y/z = -1">\partial z/\partial y = -y/z = -1</span>.</li>
+    </ol></div>
+  <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §4.5</b> (The Chain Rule).</p>
+  <p class="key"><b>기억할 한 줄.</b> F = 0을 따라가면 변화가 0 → <span class="m" data-tex="dy/dx = -F_x/F_y">dy/dx = -F_x/F_y</span>. 식을 풀지 않고 기울기를 얻는다.</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="방향 미분"><span class="no">3</span>directional derivative: 아무 방향의 기울기</h2>
+  <div class="ask"><p class="tag">질문</p><p>산 <span class="m" data-tex="h(x, y)">h(x, y)</span>의 한 점에서 동쪽으로 가면 기울기 <span class="m" data-tex="h_x">h_x</span>, 북쪽으로 가면 <span class="m" data-tex="h_y">h_y</span>입니다. 남동쪽처럼 아무 방향으로 갈 때의 기울기는?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt>u = (<span class="m" data-tex="u_1">u₁</span>, <span class="m" data-tex="u_2">u₂</span>)</dt><dd>걷는 방향의 unit vector (길이 1). 한 걸음 = 바닥에서 길이 1만큼.</dd>
+    <dt><span class="m" data-tex="D_u">D_u</span> f</dt><dd>directional derivative: u 방향으로 한 걸음 갈 때 높이 변화 (그 방향 단면의 기울기).</dd>
+    <dt>∇f</dt><dd>gradient (nabla f): 두 편미분을 묶은 vector <span class="m" data-tex="(f_x, f_y)">(f_x, f_y)</span>.</dd>
+    <dt>θ</dt><dd>∇f와 u 사이의 각.</dd>
+  </dl></div>
+  <div class="derive" aria-label="방향 미분 유도 띠: 세운 평면의 단면, 직선 위의 chain rule, dot product">
+    <div class="dstep"><span class="dn">1</span><canvas id="d3a" aria-label="u 방향 세운 평면이 산을 자른 단면"></canvas>
+      <p class="dt">P를 지나 u 방향으로 세운 평면이 산을 자르면 단면 곡선 g(s)가 생깁니다. 그 기울기가 <span class="m" data-tex="D_{\mathbf u}h">D_{\mathbf u}h</span>.</p>
+      <div class="dm" data-tex="g(s) = h(a + s\,\Cv{u_1},\ b + s\,\Cv{u_2})"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d3b" aria-label="바닥의 직선과 u의 두 성분"></canvas>
+      <p class="dt">바닥에서 보면 직선: s가 1 늘 때 x는 <span class="m" data-tex="u_1">u₁</span>, y는 <span class="m" data-tex="u_2">u₂</span>만큼. §1의 chain rule을 그대로 씁니다.</p>
+      <div class="dm" data-tex="g'(0) = \Co{h_x\,u_1} + \Cg{h_y\,u_2}"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d3c" aria-label="∇h를 u 방향으로 비춘 그림자"></canvas>
+      <p class="dt">두 곱의 합은 dot product. 2장의 정의로 <span class="m" data-tex="|\nabla h||\mathbf u|\cos\theta">|\nabla h||\mathbf u|\cos\theta</span>이고 <span class="m" data-tex="|\mathbf u| = 1">|\mathbf u| = 1</span>: ∇h의 u 방향 그림자.</p>
+      <div class="dm" data-tex="D_{\mathbf u}h = \Cr{\nabla h}\cdot\Cv{\mathbf u} = |\Cr{\nabla h}|\cos\theta"></div></div>
+  </div>
+  <div class="eq" data-tex="D_{\mathbf u} f(a,b) = \lim_{s\to 0}\frac{f(a + s\Cv{u_1},\, b + s\Cv{u_2}) - f(a,b)}{s} = \Co{f_x u_1} + \Cg{f_y u_2} = \Cr{\nabla f}\cdot\Cv{\mathbf u} = |\Cr{\nabla f}|\cos\theta"></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>방향 φ를 돌리면 보라 평면이 P를 축으로 돌고, 검은 단면 곡선과 그 접선 (점선)의 기울기 <span class="m" data-tex="D_{\mathbf u}h">D_{\mathbf u}h</span>가 바뀝니다.</li>
+      <li>바닥의 빈 점 (P의 그림자)을 끌어 P를 옮겨 보세요. 빨간 화살표 ∇h는 바닥에 그렸습니다.</li>
+      <li>높이는 0.3배로 줄여 그렸습니다 (숫자는 실제 값).</li>
+    </ol></div>
+    <div class="ctl"><label>φ <input type="range" id="i3p" min="0" max="360" step="0.01" value="306.87"><output id="o3p"></output></label></div>
+    <canvas id="cv3" aria-label="산을 u 방향 평면으로 자른 단면과 그 접선"></canvas>
+    <div class="read" id="r3" aria-live="polite"></div>
+  </div>
+  <p class="say">말로 하면: 방향 u로 한 걸음 가면 x가 <span class="m" data-tex="u_1">u₁</span>만큼, y가 <span class="m" data-tex="u_2">u₂</span>만큼 변하니 높이는 <span class="m" data-tex="h_x u_1 + h_y u_2">h_x u_1 + h_y u_2</span>만큼 변합니다. 동쪽 (u = (1, 0))이면 <span class="m" data-tex="h_x">h_x</span>, 북쪽이면 <span class="m" data-tex="h_y">h_y</span>: 편미분은 directional derivative의 두 특별한 경우입니다.</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <ol>
+      <li>산 <span class="m" data-tex="h = 9 - x^2 - xy - y^2">h = 9 - x^2 - xy - y^2</span>, P(1, 2): <span class="m" data-tex="h(P) = 2">h(P) = 2</span>, <span class="m" data-tex="\nabla h = (-2x - y,\ -x - 2y) = (-4, -5)">\nabla h = (-2x - y,\ -x - 2y) = (-4, -5)</span>.</li>
+      <li><span class="m" data-tex="\mathbf u = (3/5, -4/5)">\mathbf u = (3/5, -4/5)</span> (남동쪽, φ ≈ 307°): <span class="m" data-tex="D_{\mathbf u}h = (-4)(0.6) + (-5)(-0.8) = -2.4 + 4 = 1.6">D_{\mathbf u}h = (-4)(0.6) + (-5)(-0.8) = -2.4 + 4 = 1.6</span>. 한 걸음당 1.6씩 오릅니다.</li>
+      <li>확인 (단면을 직접): <span class="m" data-tex="g(s) = h(1 + 0.6s,\ 2 - 0.8s) = 2 + 1.6s - 0.52s^2">g(s) = h(1 + 0.6s,\ 2 - 0.8s) = 2 + 1.6s - 0.52s^2</span> → <span class="m" data-tex="g'(0) = 1.6">g'(0) = 1.6</span>. 동쪽은 <span class="m" data-tex="-4">-4</span>, 북쪽은 <span class="m" data-tex="-5">-5</span>, 남쪽은 <span class="m" data-tex="+5">+5</span> (P가 꼭대기의 북쪽이라 남쪽으로 가면 오름).</li>
+    </ol></div>
+  <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §4.6</b> (Directional Derivatives and the Gradient).</p>
+  <p class="key"><b>기억할 한 줄.</b> <span class="m" data-tex="D_{\mathbf u}f = \nabla f\cdot\mathbf u">D_{\mathbf u}f = \nabla f\cdot\mathbf u</span>: 두 편미분에 u의 성분을 곱해 더한 것.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="가장 가파른 방향"><span class="no">4</span>gradient: 가장 가파른 방향</h2>
+  <div class="ask"><p class="tag">질문</p><p>한 점에서 360° 모든 방향 가운데 가장 가파르게 오르는 방향은 어디이고, 그 기울기는 얼마일까요? 꼭대기를 곧장 향하는 방향일까요?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt>|∇f|</dt><dd>gradient의 길이 = 그 점에서 가장 큰 기울기.</dd>
+    <dt>steepest ascent</dt><dd>가장 가파른 오르막 방향 = ∇f 방향. 반대쪽 (−∇f)은 가장 가파른 내리막.</dd>
+    <dt>수평 방향</dt><dd><span class="m" data-tex="D_{\mathbf u}f = 0">D_{\mathbf u}f = 0</span>인 두 방향 (∇f와 수직): 높이가 그대로.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>왼쪽 지도에서 보라 화살표 u의 머리를 원을 따라 돌려 보세요 (오른쪽 그래프를 눌러도 됩니다). 오른쪽에 <span class="m" data-tex="D_{\mathbf u}h">D_{\mathbf u}h</span>가 cosine을 그립니다.</li>
+      <li>검은 굵은 선은 ∇h를 u 방향으로 비춘 그림자 = <span class="m" data-tex="|\nabla h|\cos\theta">|\nabla h|\cos\theta</span>. u가 ∇h와 겹칠 때 가장 길고 (6.40), 수직이면 0.</li>
+      <li>회색 점선은 꼭대기 (0, 0)를 곧장 향하는 방향입니다. 그 기울기 6.26은 최댓값보다 작습니다.</li>
+    </ol></div>
+    <canvas id="cv4" aria-label="등고선 지도 위 방향 바퀴와 방향 미분의 cosine 그래프"></canvas>
+    <div class="read" id="r4" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="D_{\mathbf u} f = |\Cr{\nabla f}|\cos\theta \quad\Longrightarrow\quad \max D_{\mathbf u}f = |\Cr{\nabla f}|\ (\theta = 0), \qquad \min D_{\mathbf u}f = -|\Cr{\nabla f}|\ (\theta = \pi), \qquad D_{\mathbf u}f = 0\ (\theta = \pm\tfrac{\pi}{2})"></div>
+  <p class="say">말로 하면: 방향을 한 바퀴 돌리면 <span class="m" data-tex="D_{\mathbf u}f">D_{\mathbf u}f</span>는 cos θ 곡선을 그립니다. 꼭대기 (θ = 0)는 u가 ∇f와 같은 방향일 때이고 그 값은 |∇f|. 반대 방향은 가장 가파른 내리막, 수직인 두 방향은 높이가 그대로인 길입니다. 그래서 ∇f 하나에 '어느 쪽으로, 얼마나 가파른가'가 다 들어 있습니다.</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <ol>
+      <li>P(1, 2)에서 <span class="m" data-tex="|\nabla h| = \sqrt{16 + 25} = \sqrt{41} \approx 6.403">|\nabla h| = \sqrt{16 + 25} = \sqrt{41} \approx 6.403</span>, 가장 가파른 방향 <span class="m" data-tex="(-4, -5)/\sqrt{41} \approx (-0.625, -0.781)">(-4, -5)/\sqrt{41} \approx (-0.625, -0.781)</span> (φ ≈ 231.3°).</li>
+      <li>꼭대기 쪽 <span class="m" data-tex="\mathbf u = (-1, -2)/\sqrt5">\mathbf u = (-1, -2)/\sqrt5</span>: <span class="m" data-tex="D_{\mathbf u}h = 14/\sqrt5 \approx 6.261">D_{\mathbf u}h = 14/\sqrt5 \approx 6.261</span>. ∇h와 12.1° 어긋나 최댓값이 아닙니다.</li>
+      <li>수평 방향: <span class="m" data-tex="\pm(5, -4)/\sqrt{41} \approx \pm(0.781, -0.625)">\pm(5, -4)/\sqrt{41} \approx \pm(0.781, -0.625)</span> → <span class="m" data-tex="D = 0">D = 0</span> (φ ≈ 321.3°, 141.3°). 가장 가파른 내리막은 φ ≈ 51.3°, 기울기 −6.403.</li>
+    </ol></div>
+  <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §4.6</b> (Directional Derivatives and the Gradient).</p>
+  <p class="key"><b>기억할 한 줄.</b> ∇f는 가장 가파른 오르막을 가리키고, 그 길이가 최대 기울기다.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="등고선과 수직"><span class="no">5</span>gradient ⟂ level curve</h2>
+  <div class="ask"><p class="tag">질문</p><p>등산 지도에서 gradient 화살표는 왜 늘 등고선과 직각으로 만날까요? 가장 가파른 길로만 오르면 어떤 모양의 길이 될까요?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt>level curve</dt><dd>등고선 <span class="m" data-tex="f(x, y) = c">f(x, y) = c</span>: 높이가 c인 점을 이은 곡선. 이 곡선들을 모은 그림이 contour map.</dd>
+    <dt>r(t), r′(t)</dt><dd>곡선을 따라 걷는 점과 그 속도 (접선 방향, 4장).</dd>
+    <dt>steepest-ascent path</dt><dd>늘 ∇f 방향으로만 걷는 길. 등고선을 늘 직각으로 가로지릅니다.</dd>
+  </dl></div>
+  <div class="derive" aria-label="∇f가 등고선과 수직인 이유 유도 띠">
+    <div class="dstep"><span class="dn">1</span><canvas id="d5a" aria-label="등고선 위를 걷는 점과 접선 방향"></canvas>
+      <p class="dt">등고선 <span class="m" data-tex="h = 2">h = 2</span> 위를 걷는 길 r(t). r′(t)는 등고선의 접선 방향입니다.</p>
+      <div class="dm" data-tex="h(\mathbf r(t)) = 2"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d5b" aria-label="걷는 동안 높이가 평평한 그래프"></canvas>
+      <p class="dt">걷는 내내 높이가 2 그대로라 높이 그래프가 평평합니다: 변화율 0. (점선은 등고선을 벗어난 길.)</p>
+      <div class="dm" data-tex="\dfrac{d}{dt}\,h(\mathbf r(t)) = 0"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d5c" aria-label="∇h와 접선이 직각"></canvas>
+      <p class="dt">그 변화율을 §1의 chain rule로 쓰면 <span class="m" data-tex="\nabla h\cdot\mathbf r' = 0">\nabla h\cdot\mathbf r' = 0</span>: ∇h는 접선과 직각. 예: (−4, −5) · (5, −4) = 0.</p>
+      <div class="dm" data-tex="\Cr{\nabla h}\cdot\Cv{\mathbf r'} = \Co{h_x x'} + \Cg{h_y y'} = 0"></div></div>
+  </div>
+  <div class="eq" data-tex="f(\mathbf r(t)) = c \;\Longrightarrow\; \frac{d}{dt}f(\mathbf r(t)) = \Co{f_x\,x'} + \Cg{f_y\,y'} = \Cr{\nabla f}\cdot\Cv{\mathbf r'(t)} = 0 \;\Longrightarrow\; \Cr{\nabla f}\perp\Cv{\mathbf r'(t)}"></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>빨간 화살표는 곳곳의 ∇h (길이는 줄여 그림). 모든 화살표가 등고선과 직각입니다.</li>
+      <li>출발점 S (빈 점)를 끌어 보세요. 검은 길이 가장 가파른 오르막 길이고, 회색 점선은 꼭대기로 곧장 가는 직선입니다. 가파른 길은 휘어서 등고선을 직각으로 가로지릅니다.</li>
+    </ol></div>
+    <canvas id="cv5" aria-label="등고선 지도 위 gradient field와 가장 가파른 등산로"></canvas>
+    <div class="read" id="r5" aria-live="polite"></div>
+  </div>
+  <p class="say">말로 하면: 등고선을 따라가면 높이가 변하지 않으니 그 방향의 기울기는 0이고, §4에서 기울기가 0인 방향은 ∇f와 수직인 방향이었습니다. 그래서 ∇f ⟂ 등고선. 가장 가파른 길 (빗물이 흘러내리는 길을 거꾸로)은 등고선을 늘 직각으로 가로지르니, 꼭대기로 가는 직선과 다르게 휩니다.</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <p>P(1, 2)를 지나는 등고선은 <span class="m" data-tex="h = 2">h = 2</span>, 곧 <span class="m" data-tex="x^2 + xy + y^2 = 7">x^2 + xy + y^2 = 7</span>. §2의 방법으로 접선 기울기 <span class="m" data-tex="-F_x/F_y = -4/5 = -0.8">-F_x/F_y = -4/5 = -0.8</span>, 접선 방향 (5, −4). <span class="m" data-tex="\nabla h\cdot(5, -4) = -20 + 20 = 0">\nabla h\cdot(5, -4) = -20 + 20 = 0</span> ✓. P에서 출발한 가장 가파른 길은 꼭대기까지 약 2.373, 직선 거리 <span class="m" data-tex="\sqrt5 \approx 2.236">\sqrt5 \approx 2.236</span>보다 6% 길지만 한 걸음도 덜 가파르지 않습니다. 오르는 높이는 9 − 2 = 7.</p></div>
+  <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §4.6</b> (Directional Derivatives and the Gradient).</p>
+  <p class="key"><b>기억할 한 줄.</b> ∇f ⟂ 등고선: 높이가 그대로인 방향과 가장 가파른 방향은 직각이다.</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="level surface의 평면"><span class="no">6</span>level surface와 tangent plane</h2>
+  <div class="ask"><p class="tag">질문</p><p>타원체 <span class="m" data-tex="x^2 + 2y^2 + 3z^2 = 6">x^2 + 2y^2 + 3z^2 = 6</span>처럼 z = f(x, y) 꼴로 쓰기 어려운 곡면의 한 점에서 tangent plane은 어떻게 구할까요?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt>level surface</dt><dd><span class="m" data-tex="F(x, y, z) = k">F(x, y, z) = k</span>인 점 전체 (변수 셋의 등고선).</dd>
+    <dt>∇F</dt><dd><span class="m" data-tex="(F_x, F_y, F_z)">(F_x, F_y, F_z)</span>: 변수 셋의 gradient.</dd>
+    <dt>normal vector</dt><dd>법선 vector: 평면 위 모든 방향과 수직인 vector (3장).</dd>
+    <dt>normal line</dt><dd>법선 직선: P를 지나 ∇F 방향으로 뻗은 직선.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>θ (경도)와 φ (위도)로 점 P를 타원체 위에서 옮겨 보세요. 주황 곡선 (위선)과 초록 곡선 (경선)이 P를 지나고, 두 접선 화살표가 보라 tangent plane 안에 놓입니다.</li>
+      <li>빨간 ∇F는 두 접선 모두와 직각: 그래서 평면의 법선입니다 (아래 칸의 두 dot product가 0).</li>
+    </ol></div>
+    <div class="ctl">
+      <label>θ <input type="range" id="i6t" min="0" max="360" step="0.01" value="54.74"><output id="o6t"></output></label>
+      <label>φ <input type="range" id="i6p" min="-80" max="80" step="1" value="45"><output id="o6p"></output></label>
+    </div>
+    <canvas id="cv6" aria-label="타원체 위의 점, 그 점을 지나는 두 곡선, tangent plane과 ∇F"></canvas>
+    <div class="read" id="r6" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\Cr{\nabla F}(P)\cdot(\mathbf r - P) = 0 \iff \Co{F_x}(x - x_0) + \Cg{F_y}(y - y_0) + \Cb{F_z}(z - z_0) = 0 \qquad z = f(x,y):\ F = f - z,\ \Cr{\nabla F} = (\Co{f_x}, \Cg{f_y}, \Cb{-1})"></div>
+  <p class="say">말로 하면: 곡면 위의 어떤 곡선을 따라가도 F는 k 그대로라 (§5와 같은 논리) <span class="m" data-tex="\nabla F\cdot\mathbf r' = 0">\nabla F\cdot\mathbf r' = 0</span>. 그러니 ∇F는 P를 지나는 모든 곡선의 접선과 수직, 곧 tangent plane의 법선입니다. z = f(x, y)도 <span class="m" data-tex="F = f(x, y) - z = 0">F = f(x, y) - z = 0</span>으로 보면 같은 공식에서 7장의 tangent plane이 나옵니다.</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <ol>
+      <li><span class="m" data-tex="x^2 + 2y^2 + 3z^2 = 6">x^2 + 2y^2 + 3z^2 = 6</span>, P(1, 1, 1): <span class="m" data-tex="\nabla F = (2x, 4y, 6z) = (2, 4, 6)">\nabla F = (2x, 4y, 6z) = (2, 4, 6)</span> → <span class="m" data-tex="2(x - 1) + 4(y - 1) + 6(z - 1) = 0">2(x - 1) + 4(y - 1) + 6(z - 1) = 0</span>, 곧 <span class="m" data-tex="x + 2y + 3z = 6">x + 2y + 3z = 6</span>. 법선 직선 <span class="m" data-tex="(1 + t,\ 1 + 2t,\ 1 + 3t)">(1 + t,\ 1 + 2t,\ 1 + 3t)</span>.</li>
+      <li>P를 지나는 위선과 경선의 접선 (−1.414, 0.707, 0), (−1, −1, 1): 둘 다 ∇F와의 dot product가 0.</li>
+      <li>그래프 꼴: 산 <span class="m" data-tex="z = h(x, y)">z = h(x, y)</span>의 점 (1, 2, 2)에서 <span class="m" data-tex="F = h - z">F = h - z</span>, <span class="m" data-tex="\nabla F = (-4, -5, -1)">\nabla F = (-4, -5, -1)</span> → <span class="m" data-tex="z = 2 - 4(x - 1) - 5(y - 2) = 16 - 4x - 5y">z = 2 - 4(x - 1) - 5(y - 2) = 16 - 4x - 5y</span>.</li>
+    </ol></div>
+  <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §4.6</b> (Directional Derivatives and the Gradient).</p>
+  <p class="key"><b>기억할 한 줄.</b> level surface의 법선 = ∇F, tangent plane은 <span class="m" data-tex="\nabla F\cdot(\mathbf r - P) = 0">\nabla F\cdot(\mathbf r - P) = 0</span>.</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="연습 문제"><span class="no">7</span>연습 문제</h2>
+  <div class="prob"><p class="q"><b>P1.</b> <span class="m" data-tex="z = x^2 y">z = x^2 y</span>, <span class="m" data-tex="x = 1 + t">x = 1 + t</span>, <span class="m" data-tex="y = t^2">y = t^2</span>일 때 t = 1에서 dz/dt를 chain rule로 구하고, 대입해서 확인하세요.</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li>t = 1: (x, y) = (2, 1), <span class="m" data-tex="f_x = 2xy = 4">f_x = 2xy = 4</span>, <span class="m" data-tex="f_y = x^2 = 4">f_y = x^2 = 4</span>, <span class="m" data-tex="x' = 1">x' = 1</span>, <span class="m" data-tex="y' = 2t = 2">y' = 2t = 2</span>.</li><li><span class="m" data-tex="dz/dt = 4 \cdot 1 + 4 \cdot 2 = 12">dz/dt = 4 \cdot 1 + 4 \cdot 2 = 12</span>.</li><li>확인: <span class="m" data-tex="z = (1 + t)^2 t^2">z = (1 + t)^2 t^2</span> → <span class="m" data-tex="2(1 + t)t^2 + (1 + t)^2\,2t = 4 + 8 = 12">2(1 + t)t^2 + (1 + t)^2\,2t = 4 + 8 = 12</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P2.</b> <span class="m" data-tex="z = x^2 - y^2">z = x^2 - y^2</span>, <span class="m" data-tex="x = s + t">x = s + t</span>, <span class="m" data-tex="y = s - t">y = s - t</span>: (s, t) = (1, 2)에서 ∂z/∂s와 ∂z/∂t는?</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="\partial z/\partial s = 2x \cdot 1 + (-2y) \cdot 1 = 2(x - y) = 4t = 8">\partial z/\partial s = 2x \cdot 1 + (-2y) \cdot 1 = 2(x - y) = 4t = 8</span>.</li><li><span class="m" data-tex="\partial z/\partial t = 2x \cdot 1 + (-2y)(-1) = 2(x + y) = 4s = 4">\partial z/\partial t = 2x \cdot 1 + (-2y)(-1) = 2(x + y) = 4s = 4</span>.</li><li>확인: <span class="m" data-tex="z = (s + t)^2 - (s - t)^2 = 4st">z = (s + t)^2 - (s - t)^2 = 4st</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P3.</b> 곡선 <span class="m" data-tex="x^2 y + y^3 = 10">x^2 y + y^3 = 10</span> 위의 점 (1, 2)에서 dy/dx는?</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="F = x^2y + y^3 - 10">F = x^2y + y^3 - 10</span>: (1, 2)에서 F = 0 ✓, <span class="m" data-tex="F_x = 2xy = 4">F_x = 2xy = 4</span>, <span class="m" data-tex="F_y = x^2 + 3y^2 = 13">F_y = x^2 + 3y^2 = 13</span>.</li><li><span class="m" data-tex="dy/dx = -4/13 \approx -0.308">dy/dx = -4/13 \approx -0.308</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P4.</b> <span class="m" data-tex="f = x^2 y - y^2">f = x^2 y - y^2</span>의 점 (2, 1)에서 v = (3, 4) 방향의 directional derivative와, 가장 큰 기울기와 그 방향은?</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="\nabla f = (2xy,\ x^2 - 2y) = (4, 2)">\nabla f = (2xy,\ x^2 - 2y) = (4, 2)</span>, <span class="m" data-tex="\mathbf u = (0.6, 0.8)">\mathbf u = (0.6, 0.8)</span>.</li><li><span class="m" data-tex="D_{\mathbf u}f = 2.4 + 1.6 = 4.0">D_{\mathbf u}f = 2.4 + 1.6 = 4.0</span>.</li><li>최대 <span class="m" data-tex="|\nabla f| = \sqrt{20} \approx 4.472">|\nabla f| = \sqrt{20} \approx 4.472</span>, 방향 <span class="m" data-tex="(2, 1)/\sqrt5 \approx (0.894, 0.447)">(2, 1)/\sqrt5 \approx (0.894, 0.447)</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P5.</b> 방의 온도 <span class="m" data-tex="T = 100 - x^2 - 2y^2 - 3z^2">T = 100 - x^2 - 2y^2 - 3z^2</span>. 점 (1, 1, 1)에서 가장 빨리 따뜻해지는 방향과 그 빠르기, 원점 쪽으로 갈 때의 변화율은?</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="\nabla T = (-2x, -4y, -6z) = (-2, -4, -6)">\nabla T = (-2x, -4y, -6z) = (-2, -4, -6)</span>: 이 방향, 빠르기 <span class="m" data-tex="\sqrt{56} \approx 7.483">\sqrt{56} \approx 7.483</span>.</li><li>원점 쪽 <span class="m" data-tex="\mathbf u = -(1, 1, 1)/\sqrt3">\mathbf u = -(1, 1, 1)/\sqrt3</span>: <span class="m" data-tex="D = 12/\sqrt3 \approx 6.928">D = 12/\sqrt3 \approx 6.928</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P6.</b> 쌍곡면 <span class="m" data-tex="x^2 + y^2 - z^2 = 1">x^2 + y^2 - z^2 = 1</span>의 점 (1, 1, 1)에서 tangent plane과 법선 직선은?</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="\nabla F = (2x, 2y, -2z) = (2, 2, -2)">\nabla F = (2x, 2y, -2z) = (2, 2, -2)</span>.</li><li>평면 <span class="m" data-tex="2(x - 1) + 2(y - 1) - 2(z - 1) = 0">2(x - 1) + 2(y - 1) - 2(z - 1) = 0</span> → <span class="m" data-tex="x + y - z = 1">x + y - z = 1</span>. 법선 직선 <span class="m" data-tex="(1 + t,\ 1 + t,\ 1 - t)">(1 + t,\ 1 + t,\ 1 - t)</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P7.</b> 어느 점에서 <span class="m" data-tex="\nabla f = (3, 4)">\nabla f = (3, 4)</span>입니다. 기울기가 0인 방향은? 기울기가 2.5인 방향은 ∇f와 몇 도?</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li>∇f와 수직: <span class="m" data-tex="\mathbf u = \pm(4, -3)/5">\mathbf u = \pm(4, -3)/5</span>.</li><li><span class="m" data-tex="|\nabla f| = 5">|\nabla f| = 5</span>, <span class="m" data-tex="5\cos\theta = 2.5">5\cos\theta = 2.5</span> → <span class="m" data-tex="\cos\theta = 0.5">\cos\theta = 0.5</span> → θ = 60° (양쪽 두 방향).</li></ol></details></div>
+</section>
+
+<!-- 8 -->
+<section id="sx">
+  <h2 data-short="시험 대비"><span class="no">8</span>시험 대비 문제</h2>
+  <div class="tip"><p class="tag">이 장에서 시험에 잘 나오는 것</p><ul class="plain">
+    <li>tree diagram을 그리고 chain rule로 ∂z/∂s, ∂z/∂t 구하기; 원기둥·원뿔의 부피처럼 여러 양이 함께 변하는 문장제 (related rates).</li>
+    <li>음함수 미분: <span class="m" data-tex="dy/dx = -F_x/F_y">dy/dx = -F_x/F_y</span>, <span class="m" data-tex="\partial z/\partial x = -F_x/F_z">\partial z/\partial x = -F_x/F_z</span>, 그리고 그것으로 값을 어림하기.</li>
+    <li>주어진 점 쪽으로의 directional derivative (u를 unit vector로 만드는 것 잊지 않기), 가장 큰 변화율 |∇f|와 그 방향, 변화가 0인 방향.</li>
+    <li>level surface의 tangent plane과 법선 직선, 그 직선이 좌표평면과 만나는 점.</li>
+    <li>'보이시오' 문제: ∇f ⟂ 등고선을 써서 두 곡선족이 직각으로 만남을 보이기.</li>
+  </ul></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 두 매개변수 chain rule</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
+    <p class="q"><b>E1.</b> <span class="m" data-tex="z = x^2 y + y^3">z = x^2 y + y^3</span>, <span class="m" data-tex="x = st">x = st</span>, <span class="m" data-tex="y = s + t">y = s + t</span>입니다.</p>
+    <ol class="parts"><li>tree diagram을 그리고 ∂z/∂s, ∂z/∂t의 식을 chain rule로 쓰세요.</li><li>(s, t) = (1, 2)에서 두 값을 구하세요.</li><li>z를 s, t로 먼저 바꿔 쓴 뒤 미분해서 (b)를 확인하세요.</li></ol>
+    <details><summary>풀이 보기</summary><ol class="stepsol">
+      <li>(a) <span class="m" data-tex="\partial z/\partial s = f_x\,\partial x/\partial s + f_y\,\partial y/\partial s = (2xy)(t) + (x^2 + 3y^2)(1)">\partial z/\partial s = f_x\,\partial x/\partial s + f_y\,\partial y/\partial s = (2xy)(t) + (x^2 + 3y^2)(1)</span>, <span class="m" data-tex="\partial z/\partial t = (2xy)(s) + (x^2 + 3y^2)(1)">\partial z/\partial t = (2xy)(s) + (x^2 + 3y^2)(1)</span>.</li>
+      <li>(b) (s, t) = (1, 2) → (x, y) = (2, 3), <span class="m" data-tex="f_x = 12">f_x = 12</span>, <span class="m" data-tex="f_y = 4 + 27 = 31">f_y = 4 + 27 = 31</span>. <span class="m" data-tex="\partial z/\partial s = 12 \cdot 2 + 31 = 55">\partial z/\partial s = 12 \cdot 2 + 31 = 55</span>, <span class="m" data-tex="\partial z/\partial t = 12 \cdot 1 + 31 = 43">\partial z/\partial t = 12 \cdot 1 + 31 = 43</span>.</li>
+      <li>(c) <span class="m" data-tex="z = s^2t^2(s + t) + (s + t)^3">z = s^2t^2(s + t) + (s + t)^3</span> → <span class="m" data-tex="\partial z/\partial s = 2st^2(s + t) + s^2t^2 + 3(s + t)^2 = 24 + 4 + 27 = 55">\partial z/\partial s = 2st^2(s + t) + s^2t^2 + 3(s + t)^2 = 24 + 4 + 27 = 55</span> ✓, <span class="m" data-tex="\partial z/\partial t = 2s^2t(s + t) + s^2t^2 + 3(s + t)^2 = 12 + 4 + 27 = 43">\partial z/\partial t = 2s^2t(s + t) + s^2t^2 + 3(s + t)^2 = 12 + 4 + 27 = 43</span> ✓.</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> <span class="m" data-tex="f_x">f_x</span>, <span class="m" data-tex="f_y">f_y</span>를 x, y의 값 (2, 3)이 아니라 s, t의 값 (1, 2)에서 계산하는 것. 먼저 x, y로 바꾸세요.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 문장제 (함께 변하는 양)</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
+    <p class="q"><b>E2.</b> 원기둥의 반지름이 0.2 cm/s로 늘고 높이는 0.5 cm/s로 줄고 있습니다. r = 5 cm, h = 12 cm인 순간</p>
+    <ol class="parts"><li>부피는 얼마나 빨리 변하나요? 늘어나나요, 줄어드나요?</li><li>겉넓이 (위아래 뚜껑 포함)는 얼마나 빨리 변하나요?</li></ol>
+    <details><summary>풀이 보기</summary><ol class="stepsol">
+      <li>(a) <span class="m" data-tex="V = \pi r^2 h">V = \pi r^2 h</span>: <span class="m" data-tex="dV/dt = 2\pi rh\,\dfrac{dr}{dt} + \pi r^2\dfrac{dh}{dt} = 2\pi(5)(12)(0.2) + \pi(25)(-0.5) = 24\pi - 12.5\pi = 11.5\pi \approx 36.13">dV/dt = 2\pi rh\,\dfrac{dr}{dt} + \pi r^2\dfrac{dh}{dt} = 2\pi(5)(12)(0.2) + \pi(25)(-0.5) = 24\pi - 12.5\pi = 11.5\pi \approx 36.13</span> cm³/s: 늘어남.</li>
+      <li>(b) <span class="m" data-tex="A = 2\pi r^2 + 2\pi rh">A = 2\pi r^2 + 2\pi rh</span>: <span class="m" data-tex="dA/dt = (4\pi r + 2\pi h)\dfrac{dr}{dt} + 2\pi r\dfrac{dh}{dt} = 44\pi(0.2) + 10\pi(-0.5) = 3.8\pi \approx 11.94">dA/dt = (4\pi r + 2\pi h)\dfrac{dr}{dt} + 2\pi r\dfrac{dh}{dt} = 44\pi(0.2) + 10\pi(-0.5) = 3.8\pi \approx 11.94</span> cm²/s.</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> 줄어드는 높이에 dh/dt = +0.5를 넣는 것. 줄어들면 음수입니다.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: gradient와 방향 미분 (변수 셋)</span><span class="chip lvl">★★</span><span class="chip">약 10분</span></p>
+    <p class="q"><b>E3.</b> <span class="m" data-tex="f(x, y, z) = x^2y + yz^2">f(x, y, z) = x^2y + yz^2</span>, P(1, −1, 2).</p>
+    <ol class="parts"><li>∇f(P)를 구하세요.</li><li>P에서 Q(3, 0, 4) 쪽으로의 변화율을 구하세요.</li><li>P에서 f가 가장 빨리 커지는 방향과 그 변화율, 가장 빨리 작아지는 변화율은?</li></ol>
+    <details><summary>풀이 보기</summary><ol class="stepsol">
+      <li>(a) <span class="m" data-tex="\nabla f = (2xy,\ x^2 + z^2,\ 2yz) = (-2, 5, -4)">\nabla f = (2xy,\ x^2 + z^2,\ 2yz) = (-2, 5, -4)</span>.</li>
+      <li>(b) <span class="m" data-tex="\overrightarrow{PQ} = (2, 1, 2)">\overrightarrow{PQ} = (2, 1, 2)</span>, 길이 3 → <span class="m" data-tex="\mathbf u = (2, 1, 2)/3">\mathbf u = (2, 1, 2)/3</span>. <span class="m" data-tex="D_{\mathbf u}f = (-4 + 5 - 8)/3 = -7/3 \approx -2.333">D_{\mathbf u}f = (-4 + 5 - 8)/3 = -7/3 \approx -2.333</span>.</li>
+      <li>(c) ∇f 방향 <span class="m" data-tex="(-2, 5, -4)/\sqrt{45}">(-2, 5, -4)/\sqrt{45}</span>, 변화율 <span class="m" data-tex="|\nabla f| = \sqrt{45} = 3\sqrt5 \approx 6.708">|\nabla f| = \sqrt{45} = 3\sqrt5 \approx 6.708</span>. 가장 빨리 작아지는 변화율은 <span class="m" data-tex="-3\sqrt5 \approx -6.708">-3\sqrt5 \approx -6.708</span> (방향 −∇f).</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> (b)에서 <span class="m" data-tex="\overrightarrow{PQ} = (2, 1, 2)">\overrightarrow{PQ} = (2, 1, 2)</span>를 그대로 써서 −7을 답하는 것. 방향은 반드시 unit vector로.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: tangent plane과 법선 직선</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
+    <p class="q"><b>E4.</b> 곡면 <span class="m" data-tex="xy + yz + zx = 11">xy + yz + zx = 11</span>과 그 위의 점 P(1, 2, 3).</p>
+    <ol class="parts"><li>P에서 tangent plane의 식을 구하세요.</li><li>P에서 법선 직선의 매개 방정식을 쓰세요.</li><li>법선 직선이 xy-평면과 만나는 점은?</li></ol>
+    <details><summary>풀이 보기</summary><ol class="stepsol">
+      <li>P가 곡면 위인지 확인: 2 + 6 + 3 = 11 ✓. <span class="m" data-tex="\nabla F = (y + z,\ x + z,\ x + y) = (5, 4, 3)">\nabla F = (y + z,\ x + z,\ x + y) = (5, 4, 3)</span>.</li>
+      <li>(a) <span class="m" data-tex="5(x - 1) + 4(y - 2) + 3(z - 3) = 0">5(x - 1) + 4(y - 2) + 3(z - 3) = 0</span> → <span class="m" data-tex="5x + 4y + 3z = 22">5x + 4y + 3z = 22</span>.</li>
+      <li>(b) <span class="m" data-tex="(x, y, z) = (1 + 5t,\ 2 + 4t,\ 3 + 3t)">(x, y, z) = (1 + 5t,\ 2 + 4t,\ 3 + 3t)</span>.</li>
+      <li>(c) <span class="m" data-tex="z = 0">z = 0</span> → <span class="m" data-tex="t = -1">t = -1</span> → (−4, −2, 0).</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> 곡면을 억지로 z = … 꼴로 풀려는 것. level surface는 ∇F가 바로 법선입니다.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 보이시오 (직각으로 만나는 곡선족)</span><span class="chip lvl">★★</span><span class="chip">약 6분</span></p>
+    <p class="q"><b>E5.</b> 등고선 <span class="m" data-tex="x^2 - y^2 = c">x^2 - y^2 = c</span>와 <span class="m" data-tex="xy = k">xy = k</span>를 생각합니다.</p>
+    <ol class="parts"><li>두 곡선족이 만나는 곳 (원점 제외)에서 늘 직각으로 만남을 보이세요.</li><li>점 (2, 1)을 지나는 두 곡선을 쓰고, 거기서 두 gradient를 구해 확인하세요.</li></ol>
+    <details><summary>풀이 보기</summary><ol class="stepsol">
+      <li>(a) 각 곡선의 법선은 그 함수의 gradient: <span class="m" data-tex="\nabla(x^2 - y^2) = (2x, -2y)">\nabla(x^2 - y^2) = (2x, -2y)</span>, <span class="m" data-tex="\nabla(xy) = (y, x)">\nabla(xy) = (y, x)</span>. dot product <span class="m" data-tex="= 2xy - 2xy = 0">= 2xy - 2xy = 0</span> → 두 법선이 수직이니 두 접선도 수직.</li>
+      <li>(b) <span class="m" data-tex="x^2 - y^2 = 3">x^2 - y^2 = 3</span>, <span class="m" data-tex="xy = 2">xy = 2</span>. gradient (4, −2)와 (1, 2): <span class="m" data-tex="4 - 4 = 0">4 - 4 = 0</span> ✓.</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> 두 곡선의 기울기 dy/dx를 곱해 −1을 보이려다 수직 접선 (기울기 없음)에서 막히는 것. gradient의 dot product가 더 깔끔합니다.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 음함수 편미분 + 선형 근사</span><span class="chip lvl">★★★</span><span class="chip">약 10분</span></p>
+    <p class="q"><b>E6.</b> 식 <span class="m" data-tex="x^2 + y^2 + z^2 + xyz = 4">x^2 + y^2 + z^2 + xyz = 4</span>가 점 (1, 1, 1) 근처에서 z를 x, y의 함수로 정합니다.</p>
+    <ol class="parts"><li>(1, 1)에서 ∂z/∂x, ∂z/∂y를 구하세요.</li><li>(a)로 (x, y) = (1.1, 0.95)에서 z를 어림하세요.</li><li>x = y = 1일 때 식을 만족하는 z를 모두 구하고, 왜 (a)가 'z = 1인 가지'의 값인지 설명하세요.</li></ol>
+    <details><summary>풀이 보기</summary><ol class="stepsol">
+      <li>(a) <span class="m" data-tex="F_x = 2x + yz = 3">F_x = 2x + yz = 3</span>, <span class="m" data-tex="F_y = 2y + xz = 3">F_y = 2y + xz = 3</span>, <span class="m" data-tex="F_z = 2z + xy = 3">F_z = 2z + xy = 3</span> → <span class="m" data-tex="\partial z/\partial x = -F_x/F_z = -1">\partial z/\partial x = -F_x/F_z = -1</span>, <span class="m" data-tex="\partial z/\partial y = -1">\partial z/\partial y = -1</span>.</li>
+      <li>(b) <span class="m" data-tex="\Delta z \approx (-1)(0.1) + (-1)(-0.05) = -0.05">\Delta z \approx (-1)(0.1) + (-1)(-0.05) = -0.05</span> → <span class="m" data-tex="z \approx 0.95">z \approx 0.95</span>. (식을 직접 풀면 0.9474.)</li>
+      <li>(c) <span class="m" data-tex="2 + z^2 + z = 4">2 + z^2 + z = 4</span> → <span class="m" data-tex="z^2 + z - 2 = 0">z^2 + z - 2 = 0</span> → z = 1 또는 −2. 같은 (x, y) 위에 곡면이 두 장 있고, (a)의 기울기는 P(1, 1, 1)을 지나는 장의 것입니다 (z = −2 쪽은 <span class="m" data-tex="F_z = -3">F_z = -3</span>이라 기울기가 +1).</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> <span class="m" data-tex="\partial z/\partial x = -F_x/F_z">\partial z/\partial x = -F_x/F_z</span>에서 빼기 부호를 빠뜨리는 것.</p></details></div>
+</section>
+
+<!-- 9 -->
+<section id="sm">
+  <h2 data-short="MATLAB 실습"><span class="no">9</span>MATLAB 실습</h2>
+  <p class="note">아래 code를 MATLAB에 붙여 넣으세요. 기대값은 같은 계산을 Python (tools/ch08_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
+  <div class="prob"><p class="q"><b>M1.</b> <b class="qt">chain rule을 수치로 확인</b> 원 위의 온도를 시간으로 수치 미분해 chain rule 값과 비교합니다.</p>
+    <div class="codebox"><pre>f  = @(x,y) x.^2 + x.*y + y.^2;
+z  = @(t) f(cos(t), sin(t));             % 원 위의 온도 / temperature on the circle
+t0 = pi/6;  h = 1e-5;
+num = (z(t0+h) - z(t0-h)) / (2*h)        % 중심 차분 / central difference
+fx = 2*cos(t0) + sin(t0);  fy = cos(t0) + 2*sin(t0);
+chain = fx*(-sin(t0)) + fy*cos(t0)       % 두 길의 합 / sum of the two paths</pre></div>
+    <details><summary>기대값</summary><p class="mlout">num = 0.5000
+chain = 0.5000</p></details></div>
+  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">gradient field와 등고선</b> 산 h의 등고선 위에 gradient 화살표를 그리고, 점 (1, 2)의 값을 읽습니다.</p>
+    <div class="codebox"><pre>[X, Y] = meshgrid(-3:0.25:3);
+H = 9 - X.^2 - X.*Y - Y.^2;
+[Hx, Hy] = gradient(H, 0.25);            % 중심 차분 / central differences
+contour(X, Y, H, 0:9); hold on
+quiver(X, Y, Hx, Hy); axis equal
+g = [Hx(21,17), Hy(21,17)]               % 행 21 = y 2, 열 17 = x 1 / row 21 = y 2, column 17 = x 1</pre></div>
+    <details><summary>기대값</summary><p class="mlout">g = -4  -5</p><p>2차식이라 중심 차분이 정확한 값과 같습니다. 화살표가 모두 등고선과 직각인지 보세요.</p></details></div>
+  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">방향을 한 바퀴 돌리기</b> P(1, 2)에서 <span class="m" data-tex="D_{\mathbf u}h">D_{\mathbf u}h</span>를 1° 간격으로 계산해 가장 큰 값과 그 방향을 찾습니다.</p>
+    <div class="codebox"><pre>phi = linspace(0, 2*pi, 361);            % 1° 간격 / 1° steps
+D = -4*cos(phi) - 5*sin(phi);            % 방향 미분 / directional derivative: grad h · u, grad h = (-4, -5)
+[Dmax, k] = max(D);
+angle = rad2deg(phi(k))
+Dmax
+gnorm = norm([-4 -5])                    % 최대 기울기 = |grad h| / largest slope = |grad h|
+plot(rad2deg(phi), D); grid on; xlabel('\phi (deg)'); ylabel('D_u h')</pre></div>
+    <details><summary>기대값</summary><p class="mlout">angle = 231
+Dmax = 6.4030
+gnorm = 6.4031</p><p>1° 간격이라 정확한 231.34°, √41 = 6.4031에 아주 가깝게 나옵니다.</p></details></div>
+</section>
+
+<!-- 10 -->
+<section id="s8">
+  <h2 data-short="정리와 기호 사전"><span class="no">10</span>정리와 기호 사전</h2>
+  <div class="tbl"><table>
+    <caption>한눈에</caption>
+    <thead><tr><th class="num">§</th><th>기억할 것</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td><span class="m" data-tex="dz/dt = f_x\,x' + f_y\,y'">dz/dt = f_x\,x' + f_y\,y'</span>: 가지마다 곱하고 길마다 더한다.</td></tr>
+      <tr><td class="num">2</td><td>두 매개변수도 같은 규칙; <span class="m" data-tex="F(x, y) = 0">F(x, y) = 0</span> → <span class="m" data-tex="dy/dx = -F_x/F_y">dy/dx = -F_x/F_y</span>.</td></tr>
+      <tr><td class="num">3</td><td><span class="m" data-tex="D_{\mathbf u}f = f_x u_1 + f_y u_2 = \nabla f\cdot\mathbf u">D_{\mathbf u}f = f_x u_1 + f_y u_2 = \nabla f\cdot\mathbf u</span> (직선 위의 chain rule).</td></tr>
+      <tr><td class="num">4</td><td><span class="m" data-tex="D_{\mathbf u}f = |\nabla f|\cos\theta">D_{\mathbf u}f = |\nabla f|\cos\theta</span>: 가장 가파른 방향 = ∇f, 최대 기울기 = |∇f|.</td></tr>
+      <tr><td class="num">5</td><td>∇f ⟂ 등고선; 가장 가파른 길은 등고선을 직각으로 가로지른다.</td></tr>
+      <tr><td class="num">6</td><td>level surface의 법선 = ∇F; tangent plane <span class="m" data-tex="\nabla F\cdot(\mathbf r - P) = 0">\nabla F\cdot(\mathbf r - P) = 0</span>.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl"><table>
+    <caption>기호 사전</caption>
+    <thead><tr><th>기호·용어</th><th>영어 이름</th><th>뜻</th></tr></thead>
+    <tbody>
+      <tr><td>dz/dt</td><td>chain rule</td><td>길을 따라 전해지는 변화율</td></tr>
+      <tr><td>z → x, y → t</td><td>tree diagram</td><td>기대는 관계의 나무</td></tr>
+      <tr><td>dy/dx = −<span class="m" data-tex="F_x">F_x</span>/<span class="m" data-tex="F_y">F_y</span></td><td>implicit differentiation</td><td>식을 풀지 않고 구한 기울기</td></tr>
+      <tr><td><span class="m" data-tex="D_u">D_u</span> f</td><td>directional derivative</td><td>u 방향 한 걸음의 높이 변화</td></tr>
+      <tr><td>∇f</td><td>gradient (nabla f)</td><td>(<span class="m" data-tex="f_x">f_x</span>, <span class="m" data-tex="f_y">f_y</span>): 가장 가파른 방향과 기울기</td></tr>
+      <tr><td>u</td><td>unit vector</td><td>길이 1인 방향</td></tr>
+      <tr><td>steepest ascent</td><td>steepest ascent</td><td>가장 가파른 오르막 (∇f 방향)</td></tr>
+      <tr><td>f = c</td><td>level curve, contour</td><td>높이가 같은 점의 곡선</td></tr>
+      <tr><td>F(x, y, z) = k</td><td>level surface</td><td>변수 셋의 등고면</td></tr>
+      <tr><td>∇F</td><td>normal vector</td><td>tangent plane의 법선</td></tr>
+      <tr><td>P + t∇F</td><td>normal line</td><td>법선 방향의 직선</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">다음 장: 9장 극값과 Lagrange multiplier. ∇f = 0인 곳에서 꼭대기와 골짜기를 찾고, 제약 곡선이 등고선에 닿는 순간 ∇f = λ∇g가 되는 것을 이 장의 '∇f ⟂ 등고선'에서 끌어냅니다.</p>
+</section>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/plan.js"></script>
+<script src="assets/c3.js"></script>
+<script src="assets/c3d.js"></script>
+<script src="ch08.js"></script>
+</body>
+</html>

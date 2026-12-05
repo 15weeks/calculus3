@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MATH241 Ch 11 · Triple Integrals and Mass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/c3.css">
+</head>
+<body data-chapter="11" data-base="ch11-triple-integrals">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">MATH241 CALCULUS III · CHAPTER 11 · PART IV · WEEK 11</p>
+  <h1>Triple Integrals and Mass</h1>
+  <p class="topic">Triple integrals from small boxes, order and limits (tetrahedra), cylindrical coordinates, spherical coordinates dV = ρ² sin φ dρ dφ dθ, mass, moments and centres of mass, moments of inertia</p>
+  <p class="lead">Instead of chapter 10's columns we now stack <b>small boxes</b>. Each box carries 'density × volume = mass', so a triple integral is above all <b>the mass of a solid</b>. In cylindrical and spherical coordinates the small pieces are bent boxes, and <b>measuring their three edges in a picture and multiplying</b> gives <span class="m" data-tex="dV = r\,dz\,dr\,d\theta">dV = r\,dz\,dr\,d\theta</span> and <span class="m" data-tex="dV = \rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta">dV = \rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta</span>. The centre of mass is 'the point where one pin balances the body'; the moment of inertia writes 'mass far from the axis is harder to spin' as an integral. The three edges of a small piece are <span class="c-miss"><span class="ck"></span>orange</span> (along x, <span class="m" data-tex="\Delta r">\Delta r</span>, <span class="m" data-tex="\Delta\rho">\Delta\rho</span>), <span class="c-ok"><span class="ck"></span>green</span> (y, <span class="m" data-tex="r\Delta\theta">r\Delta\theta</span>, <span class="m" data-tex="\rho\Delta\varphi">\rho\Delta\varphi</span>) and <span class="c-sig"><span class="ck"></span>blue</span> (z, <span class="m" data-tex="\Delta z">\Delta z</span>, <span class="m" data-tex="\rho\sin\varphi\,\Delta\theta">\rho\sin\varphi\,\Delta\theta</span>); the scale factors that multiply (<span class="m" data-tex="r">r</span>, <span class="m" data-tex="\rho^2\sin\varphi">\rho^2\sin\varphi</span>) are <span class="c-fa"><span class="ck"></span>red</span>, and mass is <span class="c-vio"><span class="ck"></span>violet</span>.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 214" role="img" aria-label="Chapter 11 map" style="font-family: var(--sans);">
+      <defs><marker id="m11a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">Chapter map (click a box to jump to its section)</text>
+      <text x="16" y="44" font-size="11.5" font-weight="700" fill="var(--sig)">Integrals: stacking small pieces</text>
+      <a href="#s1"><rect x="16" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">Σ δ ΔV</text><text x="101" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① Small boxes</text></a>
+      <a href="#s2"><rect x="206" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">line → slice → solid</text><text x="291" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② Order and limits</text></a>
+      <a href="#s3"><rect x="396" y="52" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="481" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">r dz dr dθ</text><text x="481" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ Cylindrical</text></a>
+      <a href="#s4"><rect x="586" y="52" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="671" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">ρ² sin φ dρ dφ dθ</text><text x="671" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ Spherical</text></a>
+      <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--vio)">Using mass</text>
+      <a href="#s5"><rect x="16" y="144" width="170" height="58" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="101" y="168" font-size="11" text-anchor="middle" fill="var(--ink)">x̄ = <tspan font-style="italic">M</tspan><tspan dy="3.3" font-size="7.92" font-style="italic">y</tspan><tspan dy="-3.3"> / m</tspan></text><text x="101" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ Centre of mass</text></a>
+      <a href="#s6"><rect x="206" y="144" width="170" height="58" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="291" y="168" font-size="11" text-anchor="middle" fill="var(--ink)">Σ r² Δm</text><text x="291" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ Moment of inertia</text></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M186 81H204" marker-end="url(#m11a)"/><path d="M376 81H394" marker-end="url(#m11a)"/><path d="M566 81H584" marker-end="url(#m11a)"/><path d="M186 173H204" marker-end="url(#m11a)"/><path d="M101 110V142" stroke-dasharray="3 3" marker-end="url(#m11a)"/></g>
+      <text x="404" y="170" font-size="11" fill="var(--muted)">One piece = the product of three edges (bent boxes too)</text>
+      <text x="404" y="190" font-size="11" fill="var(--muted)">mass × position → balance point, mass × distance² → resistance to spin</text>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="Small boxes"><span class="no">1</span>Triple integrals: adding the mass of small boxes</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>How do you find the mass of a lump whose density varies from place to place? What replaces the columns of the double integral?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>E</dt><dd>The solid region we integrate over.</dd>
+    <dt>δ(x, y, z)</dt><dd>Mass per unit volume (kg/m³); a small box's mass ≈ δ × ΔV.</dd>
+    <dt>ΔV = Δx Δy Δz</dt><dd>The volume of one small box.</dd>
+    <dt>∭_E f dV</dt><dd>The limit of <span class="m" data-tex="\sum f\,\Delta V">\sum f\,\Delta V</span> as the boxes shrink; with <span class="m" data-tex="f = 1">f = 1</span> it is the volume, with <span class="m" data-tex="f = \delta">f = \delta</span> the mass.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Increase k: the hemisphere of radius 2 is filled with smaller boxes and the sum of their volumes approaches the true <span class="m" data-tex="16\pi/3 \approx 16.755">16\pi/3 \approx 16.755</span>. The red lines outline the true hemisphere.</li>
+      <li>Press 'δ = 3 − z' for a lump that is heavier at the bottom (darker = heavier); the sum <span class="m" data-tex="\sum \delta\,\Delta V">\sum \delta\,\Delta V</span> approaches the mass <span class="m" data-tex="12\pi \approx 37.70">12\pi \approx 37.70</span>.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>cells per radius k <input type="range" id="i1k" min="2" max="8" step="1" value="4"><output id="o1k"></output></label>
+      <div class="seg" id="i1d"><span>Density</span>
+        <button type="button" data-v="one" aria-pressed="true">δ = 1</button>
+        <button type="button" data-v="lin" aria-pressed="false">δ = 3 − z</button>
+      </div>
+    </div>
+    <canvas id="cv1" aria-label="3D figure filling a hemisphere with small cubes, density shown by colour depth"></canvas>
+    <div class="read" id="r1" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="m = \iiint_E \delta\,dV = \lim \sum_{i,j,k} \Cv{\delta(x_i, y_j, z_k)}\,\Co{\Delta x}\,\Cg{\Delta y}\,\Cb{\Delta z}, \qquad \iiint_B f\,dV = \int_a^b \int_c^d \int_r^s f\,\Cb{dz}\,\Cg{dy}\,\Co{dx}"></div>
+  <p class="say">In words: cut the solid into small boxes and add 'density there × volume' for each. As the boxes shrink the sum settles on the mass. The computation goes one direction at a time, as in chapter 10: first in z (one thin column), then in y (one slab), then in x (stacking slabs). For continuous <span class="m" data-tex="f">f</span> on a box B all six orders agree (Fubini).</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p>The box B = [0, 2] × [0, 1] × [0, 3] (m) with density <span class="m" data-tex="\delta = x + y + z">\delta = x + y + z</span> (kg/m³): <span class="m" data-tex="\iiint_B x\,dV = \left(\int_0^2 x\,dx\right)(1)(3) = 6">\iiint_B x\,dV = \left(\int_0^2 x\,dx\right)(1)(3) = 6</span>, <span class="m" data-tex="\iiint_B y\,dV = (2)\left(\tfrac12\right)(3) = 3">\iiint_B y\,dV = (2)\left(\tfrac12\right)(3) = 3</span>, <span class="m" data-tex="\iiint_B z\,dV = (2)(1)\left(\tfrac92\right) = 9">\iiint_B z\,dV = (2)(1)\left(\tfrac92\right) = 9</span> → mass 18 kg. The volume is 6 m³, so the average density is 3 kg/m³. The pictured hemisphere has volume <span class="m" data-tex="16\pi/3 \approx 16.755">16\pi/3 \approx 16.755</span> and, with density <span class="m" data-tex="3 - z">3 - z</span>, mass <span class="m" data-tex="12\pi \approx 37.70">12\pi \approx 37.70</span> (computed in spherical coordinates in §4).</p></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §5.4</b> (Triple Integrals: rectangular boxes, Fubini's theorem).</p>
+  <p class="key"><b>One line to remember.</b> Triple integral = the limit of summed (density × volume) over small boxes = mass; with <span class="m" data-tex="f = 1">f = 1</span>, volume.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="Order and limits"><span class="no">2</span>Order of integration and limits</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>How are the three limits set for a solid that is not a box? One tetrahedron can be written in six orders; what changes?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>innermost</dt><dd>One segment piercing the solid, from the surface where it enters to the surface where it leaves (functions of the two outer variables).</dd>
+    <dt>middle</dt><dd>The strip of segments forming a slab: one line across the shadow region D (a function of the outer variable).</dd>
+    <dt>outer</dt><dd>The range the slab sweeps (numbers).</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>The tetrahedron <span class="m" data-tex="2x + y + z \le 2">2x + y + z \le 2</span> (first octant). Choose an order and move the slab (red) and the segment with the two sliders: the innermost variable's segment is thick, the middle variable's line lies on the slab.</li>
+      <li>The limits in the box below change with the order, but the volume is always 2/3.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i2o"><span>Order</span>
+        <button type="button" data-v="zyx" aria-pressed="true">dz dy dx</button>
+        <button type="button" data-v="xyz" aria-pressed="false">dx dy dz</button>
+        <button type="button" data-v="yzx" aria-pressed="false">dy dz dx</button>
+      </div>
+      <label>outer <input type="range" id="i2u" min="0.05" max="0.9" step="0.01" value="0.35"><output id="o2u"></output></label>
+      <label>middle <input type="range" id="i2v" min="0.05" max="0.9" step="0.01" value="0.4"><output id="o2v"></output></label>
+    </div>
+    <canvas id="cv2" aria-label="A tetrahedron with one slab, a line across the slab and the innermost segment"></canvas>
+    <div class="read" id="r2" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\iiint_E f\,dV = \int_{\Co{0}}^{\Co{1}} \int_{\Cg{0}}^{\Cg{2-2x}} \int_{\Cb{0}}^{\Cb{2-2x-y}} f\,\Cb{dz}\,\Cg{dy}\,\Co{dx} = \int_{\Cb{0}}^{\Cb{2}} \int_{\Cg{0}}^{\Cg{2-z}} \int_{\Co{0}}^{\Co{(2-y-z)/2}} f\,\Co{dx}\,\Cg{dy}\,\Cb{dz}"></div>
+  <p class="say">In words: the innermost limits are the surfaces where a segment along that direction enters and leaves the solid. Those segments make up a slab, whose range is read from the shadow D of the solid pressed flat along that direction (chapter 10's type I and II). The outermost limits are numbers. A limit may contain only variables further out than its own.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <ol>
+      <li>All three orders give <span class="m" data-tex="V = \frac{2}{3}">V = \frac{2}{3}</span> (corners (0, 0, 0), (1, 0, 0), (0, 2, 0), (0, 0, 2): base area 1 × height 2 ÷ 3).</li>
+      <li><span class="m" data-tex="\iiint_E x\,dV">\iiint_E x\,dV</span>: inner <span class="m" data-tex="\int_0^{2-2x-y} x\,dz = x(2 - 2x - y)">\int_0^{2-2x-y} x\,dz = x(2 - 2x - y)</span>, middle <span class="m" data-tex="\int_0^{2-2x} x(2 - 2x - y)\,dy = 2x(1 - x)^2">\int_0^{2-2x} x(2 - 2x - y)\,dy = 2x(1 - x)^2</span>, outer <span class="m" data-tex="\int_0^1 2x(1 - x)^2\,dx = \frac16">\int_0^1 2x(1 - x)^2\,dx = \frac16</span>.</li>
+      <li>The average x coordinate <span class="m" data-tex="\bar x = \frac{1/6}{2/3} = \frac14">\bar x = \frac{1/6}{2/3} = \frac14</span> equals the average of the corners' x coordinates (0 + 1 + 0 + 0)/4; likewise <span class="m" data-tex="\bar y = \bar z = \frac12">\bar y = \bar z = \frac12</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §5.4</b> (triple integrals over general regions, changing the order).</p>
+  <p class="key"><b>One line to remember.</b> Inner = the surfaces at the ends of a piercing segment, middle = a strip of the shadow region, outer = numbers.</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="Cylindrical"><span class="no">3</span>Cylindrical coordinates</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Solids that wrap around the z axis (cylinders, cones, paraboloids): which coordinates cut them easily, and what is the volume of one small piece?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>(r, θ, z)</dt><dd>Polar coordinates on the floor, the height unchanged: <span class="m" data-tex="x = r\cos\theta">x = r\cos\theta</span>, <span class="m" data-tex="y = r\sin\theta">y = r\sin\theta</span>, <span class="m" data-tex="z = z">z = z</span>.</dd>
+    <dt>cylindrical piece</dt><dd>A bent box made by nudging <span class="m" data-tex="r">r</span>, θ and <span class="m" data-tex="z">z</span>: edges <span class="m" data-tex="\Delta r">\Delta r</span>, <span class="m" data-tex="r\,\Delta\theta">r\,\Delta\theta</span>, <span class="m" data-tex="\Delta z">\Delta z</span>.</dd>
+    <dt>dV = r dz dr dθ</dt><dd>Chapter 10's <span class="m" data-tex="dA = r\,dr\,d\theta">dA = r\,dr\,d\theta</span> times a height <span class="m" data-tex="dz">dz</span>.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Increase r: for the same Δθ the green arc <span class="m" data-tex="r\,\Delta\theta">r\,\Delta\theta</span> grows and so does the piece, while the orange <span class="m" data-tex="\Delta r">\Delta r</span> and blue <span class="m" data-tex="\Delta z">\Delta z</span> stay the same.</li>
+      <li>Shrink the 'size': the piece looks more and more like a box and <span class="m" data-tex="r\,\Delta r\,\Delta\theta\,\Delta z">r\,\Delta r\,\Delta\theta\,\Delta z</span> approaches its exact volume.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>r <input type="range" id="i3r" min="0.3" max="2" step="0.05" value="1.5"><output id="o3r"></output></label>
+      <label>θ <input type="range" id="i3t" min="0" max="5.6" step="0.05" value="0.6"><output id="o3t"></output></label>
+      <label>z <input type="range" id="i3z" min="0" max="1.6" step="0.05" value="0.8"><output id="o3z"></output></label>
+      <label>size <input type="range" id="i3s" min="0.3" max="1.5" step="0.05" value="1"><output id="o3s"></output></label>
+    </div>
+    <canvas id="cv3" aria-label="A small cylindrical piece with its three edges Δr, r Δθ, Δz"></canvas>
+    <div class="read" id="r3" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="dV = \Co{dr}\cdot \Cr{r}\,\Cg{d\theta}\cdot \Cb{dz}, \qquad \iiint_E f\,dV = \int_{\alpha}^{\beta}\int_{r_1(\theta)}^{r_2(\theta)}\int_{z_1(r,\theta)}^{z_2(r,\theta)} f(r\cos\theta,\, r\sin\theta,\, z)\;\Cr{r}\,dz\,dr\,d\theta"></div>
+  <p class="say">In words: a small cylindrical piece is chapter 10's polar piece (<span class="m" data-tex="\Cr{r}\,\Delta r\,\Delta\theta">\Cr{r}\,\Delta r\,\Delta\theta</span>) raised to a height <span class="m" data-tex="\Delta z">\Delta z</span>, so one factor <span class="m" data-tex="\Cr{r}">\Cr{r}</span> appears. A solid around the z axis reads neatly as 'over a disk on the floor, from a lower surface to an upper surface'.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <ol>
+      <li>A bowl: above the paraboloid <span class="m" data-tex="z = x^2 + y^2">z = x^2 + y^2</span>, below the plane <span class="m" data-tex="z = 4">z = 4</span>; they meet at <span class="m" data-tex="r = 2">r = 2</span>. <span class="m" data-tex="V = \int_0^{2\pi}\int_0^2\int_{r^2}^{4} \Cr{r}\,dz\,dr\,d\theta = 2\pi\int_0^2 (4 - r^2)\,r\,dr = 8\pi \approx 25.13">V = \int_0^{2\pi}\int_0^2\int_{r^2}^{4} \Cr{r}\,dz\,dr\,d\theta = 2\pi\int_0^2 (4 - r^2)\,r\,dr = 8\pi \approx 25.13</span> (the same number as chapter 10's polar volume).</li>
+      <li><span class="m" data-tex="\iiint z\,dV = 64\pi/3">\iiint z\,dV = 64\pi/3</span>, so the average height is <span class="m" data-tex="\bar z = \frac{64\pi/3}{8\pi} = \frac83 \approx 2.667">\bar z = \frac{64\pi/3}{8\pi} = \frac83 \approx 2.667</span>, above the middle (2) because the bowl is wider at the top (§5).</li>
+      <li>The pictured piece (<span class="m" data-tex="1.5 \le r \le 1.9">1.5 \le r \le 1.9</span>, Δθ = 0.5, Δz = 0.6): exact volume <span class="m" data-tex="\bar r\,\Delta r\,\Delta\theta\,\Delta z = 1.7 \times 0.4 \times 0.5 \times 0.6 = 0.204">\bar r\,\Delta r\,\Delta\theta\,\Delta z = 1.7 \times 0.4 \times 0.5 \times 0.6 = 0.204</span>; with the inner radius, 0.18.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §5.5</b> (triple integrals in cylindrical coordinates), <b>§2.7</b> (cylindrical coordinates).</p>
+  <p class="key"><b>One line to remember.</b> Cylindrical = polar + height; <span class="m" data-tex="dV = r\,dz\,dr\,d\theta">dV = r\,dz\,dr\,d\theta</span>, the r comes from polar coordinates.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="Spherical"><span class="no">4</span>Spherical coordinates</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>And solids that are round about the origin, like a ball or an ice-cream cone? Why does a small spherical piece carry <span class="m" data-tex="\rho^2\sin\varphi">\rho^2\sin\varphi</span>?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>ρ</dt><dd>Rho: the distance to the origin (<span class="m" data-tex="\rho \ge 0">\rho \ge 0</span>).</dd>
+    <dt>φ</dt><dd>Phi: the angle measured down from the +z axis (<span class="m" data-tex="0 \le \varphi \le \pi">0 \le \varphi \le \pi</span>): 0 at the north pole, π/2 at the equator, π at the south pole.</dd>
+    <dt>θ</dt><dd>Theta: the same angle as in polar coordinates (around the z axis).</dd>
+    <dt>ρ sin φ</dt><dd>The distance to the z axis, the cylindrical r; the radius of a line of latitude (a horizontal circle).</dd>
+  </dl></div>
+  <div class="derive" aria-label="Spherical-piece derivation strip: the point's coordinates, the radial edge, the arc along a meridian, the arc along a line of latitude">
+    <div class="dstep"><span class="dn">1</span><canvas id="d4a" aria-label="The point P's ρ, φ, θ and its distance ρ sin φ to the z axis"></canvas>
+      <p class="dt">The point P: ρ to the origin, φ from the +z axis, θ on the floor. Red line = the distance to the z axis = <span class="m" data-tex="\Cr{\rho\sin\varphi}">\Cr{\rho\sin\varphi}</span>.</p>
+      <div class="dm" data-tex="x = \Cr{\rho\sin\varphi}\cos\theta,\ \ y = \Cr{\rho\sin\varphi}\sin\theta,\ \ z = \rho\cos\varphi"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d4b" aria-label="The radial edge from increasing ρ by Δρ"></canvas>
+      <p class="dt">Increase only ρ: an edge straight away from the origin, of length Δρ itself.</p>
+      <div class="dm" data-tex="\Co{\Delta\rho}"></div></div>
+    <div class="dstep"><span class="dn">3</span><canvas id="d4c" aria-label="The arc along a meridian from increasing φ by Δφ"></canvas>
+      <p class="dt">Increase only φ: you move along a meridian (a circle of radius ρ through the z axis); arc = radius × angle.</p>
+      <div class="dm" data-tex="\Cg{\rho\,\Delta\varphi}"></div></div>
+    <div class="dstep last"><span class="dn">4</span><canvas id="d4d" aria-label="The arc along a line of latitude from increasing θ by Δθ, and the finished piece"></canvas>
+      <p class="dt">Increase only θ: you move along a line of latitude, whose radius is <span class="m" data-tex="\Cr{\rho\sin\varphi}">\Cr{\rho\sin\varphi}</span> (dashed red circle), not ρ. Multiply the three edges:</p>
+      <div class="dm" data-tex="\Delta V \approx \Co{\Delta\rho}\,\Cg{\rho\Delta\varphi}\,\Cb{\rho\sin\varphi\,\Delta\theta}"></div></div>
+  </div>
+  <p class="derive-cap">The four pictures rotate together. Near the pole (φ → 0) the latitude circle shrinks and the piece gets thin: hence sin φ.</p>
+  <div class="eq" data-tex="dV = \Co{d\rho}\cdot\Cg{\rho\,d\varphi}\cdot\Cb{\rho\sin\varphi\,d\theta} = \Cr{\rho^2\sin\varphi}\;d\rho\,d\varphi\,d\theta"></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>The ice-cream cone: inside the cone φ = <span class="m" data-tex="\varphi_0">φ₀</span> (orange), under the sphere ρ = a (blue). Set <span class="m" data-tex="\varphi_0">φ₀</span> to 90° for a hemisphere, 180° for the whole ball.</li>
+      <li>In spherical coordinates all three limits are numbers: <span class="m" data-tex="0 \le \rho \le a">0 \le \rho \le a</span>, <span class="m" data-tex="0 \le \varphi \le \varphi_0">0 \le \varphi \le \varphi_0</span>, <span class="m" data-tex="0 \le \theta \le 2\pi">0 \le \theta \le 2\pi</span>.</li>
+    </ol></div>
+    <div class="ctl">
+      <label><span class="m" data-tex="\varphi_0">φ₀</span> <input type="range" id="i4p" min="10" max="180" step="1" value="45"><output id="o4p"></output></label>
+      <label>a <input type="range" id="i4a" min="1" max="3" step="0.1" value="2"><output id="o4a"></output></label>
+    </div>
+    <canvas id="cv4" aria-label="The ice-cream-cone solid bounded by the cone φ = φ₀ and the sphere ρ = a"></canvas>
+    <div class="read" id="r4" aria-live="polite"></div>
+  </div>
+  <p class="say">In words: a spherical piece is also the product of three edges. Along ρ it is just <span class="m" data-tex="\Co{\Delta\rho}">\Co{\Delta\rho}</span>, along φ an arc <span class="m" data-tex="\Cg{\rho\Delta\varphi}">\Cg{\rho\Delta\varphi}</span> on a circle of radius ρ, and along θ an arc <span class="m" data-tex="\Cb{\rho\sin\varphi\,\Delta\theta}">\Cb{\rho\sin\varphi\,\Delta\theta}</span> on a circle whose radius is the distance <span class="m" data-tex="\rho\sin\varphi">\rho\sin\varphi</span> to the z axis. The product leaves <span class="m" data-tex="\Cr{\rho^2\sin\varphi}">\Cr{\rho^2\sin\varphi}</span>: ρ² because pieces grow farther out, sin φ because they shrink near the poles.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li>The ball of radius 2: <span class="m" data-tex="\int_0^{2\pi}\int_0^{\pi}\int_0^2 \rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta = 2\pi \cdot 2 \cdot \frac83 = \frac{32\pi}{3} \approx 33.51">\int_0^{2\pi}\int_0^{\pi}\int_0^2 \rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta = 2\pi \cdot 2 \cdot \frac83 = \frac{32\pi}{3} \approx 33.51</span> (= <span class="m" data-tex="\frac43\pi \cdot 2^3">\frac43\pi \cdot 2^3</span>).</li>
+      <li>The cone (<span class="m" data-tex="\varphi_0 = \pi/4">\varphi_0 = \pi/4</span>, <span class="m" data-tex="a = 2">a = 2</span>): <span class="m" data-tex="V = \frac{2\pi}{3}a^3(1 - \cos\varphi_0) = \frac{16\pi}{3}\left(1 - \frac{\sqrt2}{2}\right) \approx 4.907">V = \frac{2\pi}{3}a^3(1 - \cos\varphi_0) = \frac{16\pi}{3}\left(1 - \frac{\sqrt2}{2}\right) \approx 4.907</span>.</li>
+      <li>The hemisphere of §1 (<span class="m" data-tex="a = 2">a = 2</span>, <span class="m" data-tex="z \ge 0">z \ge 0</span>): <span class="m" data-tex="\iiint z\,dV = \int_0^{2\pi}\int_0^{\pi/2}\int_0^2 \rho\cos\varphi\cdot\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta = 2\pi \cdot \frac12 \cdot 4 = 4\pi">\iiint z\,dV = \int_0^{2\pi}\int_0^{\pi/2}\int_0^2 \rho\cos\varphi\cdot\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta = 2\pi \cdot \frac12 \cdot 4 = 4\pi</span>, so the mass with density <span class="m" data-tex="3 - z">3 - z</span> is <span class="m" data-tex="3 \cdot \frac{16\pi}{3} - 4\pi = 12\pi \approx 37.70">3 \cdot \frac{16\pi}{3} - 4\pi = 12\pi \approx 37.70</span>.</li>
+      <li>A small wedge <span class="m" data-tex="2 \le \rho \le 2.1">2 \le \rho \le 2.1</span>, φ from 60° by 0.05, θ from 0 by 0.05: exact volume 0.0009228 against <span class="m" data-tex="\rho^2\sin\varphi\,\Delta\rho\,\Delta\varphi\,\Delta\theta = 0.0008660">\rho^2\sin\varphi\,\Delta\rho\,\Delta\varphi\,\Delta\theta = 0.0008660</span> (ratio 1.066, tending to 1 as the pieces shrink).</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §5.5</b> (triple integrals in spherical coordinates), <b>§2.7</b> (spherical coordinates).</p>
+  <p class="key"><b>One line to remember.</b> The product of the edges Δρ, ρΔφ, ρ sin φ Δθ → <span class="m" data-tex="dV = \rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta">dV = \rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta</span>.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="Centre of mass"><span class="no">5</span>Mass, moments, centre of mass</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Where must a plate rest on a single pin to balance? If its density is uneven, which way does that point move?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>m</dt><dd>Mass: <span class="m" data-tex="\iint \delta\,dA">\iint \delta\,dA</span> (a plate), <span class="m" data-tex="\iiint \delta\,dV">\iiint \delta\,dV</span> (a solid).</dd>
+    <dt><span class="m" data-tex="M_y">M_y</span>, <span class="m" data-tex="M_x">M_x</span></dt><dd>Moments: <span class="m" data-tex="M_y = \iint x\,\delta\,dA">M_y = \iint x\,\delta\,dA</span> (about the y axis, so it contains x) and <span class="m" data-tex="M_x = \iint y\,\delta\,dA">M_x = \iint y\,\delta\,dA</span>: sums of 'mass × distance to the pivot'.</dd>
+    <dt>(x̄, ȳ)</dt><dd>The centre of mass <span class="m" data-tex="(M_y/m,\ M_x/m)">(M_y/m,\ M_x/m)</span>, the mass-weighted average position; with uniform density it is the centroid.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Centre-of-mass derivation strip: a balanced seesaw, the mass of small pieces, the balance point of a plate">
+    <div class="dstep"><span class="dn">1</span><canvas id="d5a" aria-label="A seesaw with 3 kg and 1 kg and its pivot"></canvas>
+      <p class="dt">A seesaw balances when 'mass × distance' is the same on both sides of the pivot (3 × 1 = 1 × 3).</p>
+      <div class="dm" data-tex="\bar x = \frac{\sum \Cv{m_i}\,\Co{x_i}}{\sum \Cv{m_i}} = \frac{3\cdot 1 + 1\cdot 5}{4} = 2"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d5b" aria-label="The plate cut into small pieces, with the mass of one piece"></canvas>
+      <p class="dt">Cut the plate into small pieces: each is a small weight of mass <span class="m" data-tex="\Cv{\Delta m} = \delta\,\Delta A">\Cv{\Delta m} = \delta\,\Delta A</span> (darker = heavier).</p>
+      <div class="dm" data-tex="\Cv{\Delta m} = \delta(\Co{x}, \Cg{y})\,\Delta A"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d5c" aria-label="The plate balanced on one pin at its centre of mass"></canvas>
+      <p class="dt">A seesaw with countless weights: the sums become integrals. Pin the plate where both directions balance and it stays level.</p>
+      <div class="dm" data-tex="(\bar x, \bar y) = \left(\frac{\iint \Co{x}\,\Cv{\delta}\,dA}{\iint \Cv{\delta}\,dA},\ \frac{\iint \Cg{y}\,\Cv{\delta}\,dA}{\iint \Cv{\delta}\,dA}\right)"></div></div>
+  </div>
+  <div class="eq" data-tex="\bar x = \frac{M_y}{m} = \frac{\iint_D \Co{x}\,\Cv{\delta}\,dA}{\iint_D \Cv{\delta}\,dA}, \qquad \bar y = \frac{M_x}{m} = \frac{\iint_D \Cg{y}\,\Cv{\delta}\,dA}{\iint_D \Cv{\delta}\,dA}, \qquad \bar z = \frac{1}{m}\iiint_E \Cb{z}\,\Cv{\delta}\,dV"></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Choose a shape and a density. The red pin is the centre of mass; the hollow circle is the centroid (uniform density).</li>
+      <li>With 'δ = 1 + y' the top is heavier and the pin moves up; with 'δ = 3 + x' it moves right. A coordinate along a direction of symmetry stays put.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i5s"><span>Shape</span>
+        <button type="button" data-v="half" aria-pressed="true">half disk</button>
+        <button type="button" data-v="tri" aria-pressed="false">triangle</button>
+        <button type="button" data-v="para" aria-pressed="false">under a parabola</button>
+      </div>
+      <div class="seg" id="i5d"><span>Density</span>
+        <button type="button" data-v="one" aria-pressed="true">δ = 1</button>
+        <button type="button" data-v="y" aria-pressed="false">δ = 1 + y</button>
+        <button type="button" data-v="x" aria-pressed="false">δ = 3 + x</button>
+      </div>
+    </div>
+    <canvas id="cv5" aria-label="A plate shaded by density with the pin at its centre of mass"></canvas>
+    <div class="read" id="r5" aria-live="polite"></div>
+  </div>
+  <p class="say">In words: the centre of mass is the mass-weighted average position: add position × mass over the small pieces and divide by the total mass. It is pulled toward the heavy side, and if the shape and its density are both symmetric about a line, it lies on that line. For a solid the same formula gains a z.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li>The half disk of radius 2 with <span class="m" data-tex="\delta = 1">\delta = 1</span>: <span class="m" data-tex="m = 2\pi \approx 6.283">m = 2\pi \approx 6.283</span>, <span class="m" data-tex="M_x = \int_0^{\pi}\int_0^2 r\sin\theta \cdot r\,dr\,d\theta = \frac{16}{3}">M_x = \int_0^{\pi}\int_0^2 r\sin\theta \cdot r\,dr\,d\theta = \frac{16}{3}</span>, so <span class="m" data-tex="\bar y = \frac{16/3}{2\pi} = \frac{8}{3\pi} \approx 0.849">\bar y = \frac{16/3}{2\pi} = \frac{8}{3\pi} \approx 0.849</span>; by symmetry <span class="m" data-tex="\bar x = 0">\bar x = 0</span>.</li>
+      <li>The same plate with <span class="m" data-tex="\delta = 1 + y">\delta = 1 + y</span>: <span class="m" data-tex="m = M_x = 2\pi + \frac{16}{3} \approx 11.62">m = M_x = 2\pi + \frac{16}{3} \approx 11.62</span>, so <span class="m" data-tex="\bar y = 1">\bar y = 1</span> (pulled up toward the heavy side, 0.849 → 1).</li>
+      <li>Solids: the hemisphere of §1 has <span class="m" data-tex="\bar z = \frac{4\pi}{16\pi/3} = \frac34 = 0.75">\bar z = \frac{4\pi}{16\pi/3} = \frac34 = 0.75</span> (3/8 of the radius); the bowl of §3 has <span class="m" data-tex="\bar z = \frac83 \approx 2.667">\bar z = \frac83 \approx 2.667</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §5.6</b> (Calculating Centers of Mass and Moments of Inertia).</p>
+  <p class="key"><b>One line to remember.</b> Centre of mass = sum of (position × mass) ÷ mass: toward the heavy side, on any line of symmetry.</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="Moment of inertia"><span class="no">6</span>Moments of inertia</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>A ball, a cylinder, a hollow ball and a hoop with the same mass and radius roll down a ramp. Which arrives first?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt><span class="m" data-tex="I_z">I_z</span></dt><dd>Moment of inertia about the z axis: the sum of mass × (distance to the axis)²; how hard the body is to spin.</dd>
+    <dt>k = I / (mR²)</dt><dd>Shape factor: 1 if all the mass sits at the rim (distance R), smaller as mass gathers toward the axis.</dd>
+    <dt><span class="m" data-tex="a_{roll}">a_roll</span></dt><dd>The acceleration of a body rolling without slipping down a ramp, <span class="m" data-tex="g\sin\alpha/(1 + k)">g\sin\alpha/(1 + k)</span>.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Press 'Go'. The ball, with mass gathered near the axis (<span class="m" data-tex="k = 0.4">k = 0.4</span>), is fastest; the hoop, with all its mass at the rim (<span class="m" data-tex="k = 1">k = 1</span>), is slowest. Mass and radius do not matter.</li>
+      <li>Changing the slope keeps the order: only the ratio <span class="m" data-tex="1/(1 + k)">1/(1 + k)</span> decides.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>slope α <input type="range" id="i6a" min="10" max="40" step="1" value="20"><output id="o6a"></output></label>
+      <button type="button" id="b6go">Go</button> <button type="button" id="b6re">Reset</button>
+    </div>
+    <canvas id="cv6" aria-label="A race of a ball, a cylinder, a hollow ball and a hoop rolling down a ramp"></canvas>
+    <div class="read" id="r6" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="I_z = \iiint_E \Cr{(x^2 + y^2)}\,\Cv{\delta}\,dV = \iiint_E \Cr{r^2}\,\Cv{\delta}\,dV, \qquad k = \frac{I_z}{mR^2}, \qquad a_{\text{roll}} = \frac{g\sin\alpha}{1 + k}"></div>
+  <p class="say">In words: where the centre of mass uses 'mass × distance', the moment of inertia uses 'mass × distance²'. Mass far from the axis counts quadratically, so the same mass at the rim is harder to spin. Rolling down a ramp, part of the potential energy goes into rotation, in proportion <span class="m" data-tex="k">k</span>, so a smaller <span class="m" data-tex="k">k</span> comes down faster.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li>A solid cylinder (<span class="m" data-tex="R = 1">R = 1</span>, height 2, <span class="m" data-tex="\delta = 1">\delta = 1</span>): <span class="m" data-tex="I_z = \int_0^{2\pi}\int_0^1\int_0^2 r^2 \cdot r\,dz\,dr\,d\theta = \pi \approx 3.142">I_z = \int_0^{2\pi}\int_0^1\int_0^2 r^2 \cdot r\,dz\,dr\,d\theta = \pi \approx 3.142</span>, <span class="m" data-tex="m = 2\pi">m = 2\pi</span> → <span class="m" data-tex="k = \frac12">k = \frac12</span>.</li>
+      <li>A solid ball: in spherical coordinates <span class="m" data-tex="x^2 + y^2 = \rho^2\sin^2\varphi">x^2 + y^2 = \rho^2\sin^2\varphi</span>, <span class="m" data-tex="I_z = \int_0^{2\pi}\int_0^{\pi}\int_0^R \rho^2\sin^2\varphi\cdot\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta = \frac{8\pi}{15}R^5">I_z = \int_0^{2\pi}\int_0^{\pi}\int_0^R \rho^2\sin^2\varphi\cdot\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta = \frac{8\pi}{15}R^5</span>, <span class="m" data-tex="m = \frac{4\pi}{3}R^3">m = \frac{4\pi}{3}R^3</span> → <span class="m" data-tex="k = \frac25">k = \frac25</span>.</li>
+      <li>A thin hollow ball = the difference of balls of radius R and R + dR: <span class="m" data-tex="\frac{dI}{dm} = \frac{(8\pi/3)R^4}{4\pi R^2} = \frac23 R^2">\frac{dI}{dm} = \frac{(8\pi/3)R^4}{4\pi R^2} = \frac23 R^2</span> → <span class="m" data-tex="k = \frac23">k = \frac23</span>. A hoop has all its mass at distance R, so <span class="m" data-tex="k = 1">k = 1</span>.</li>
+      <li>α = 20°, length 2 m: accelerations 2.394, 2.235, 2.011, 1.676 m/s² → arrivals 1.293, 1.338, 1.410, 1.545 s (ball, cylinder, hollow ball, hoop).</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §5.6</b> (moments of inertia).</p>
+  <p class="key"><b>One line to remember.</b> Moment of inertia = sum of (distance to the axis)² × mass: larger for mass far out, and slower rolling.</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="Problems"><span class="no">7</span>Problems</h2>
+  <div class="prob"><p class="q"><b>P1.</b> Find <span class="m" data-tex="\iiint_B (x + 2z)\,dV">\iiint_B (x + 2z)\,dV</span> on <span class="m" data-tex="B = [0, 1] \times [0, 2] \times [0, 3]">B = [0, 1] \times [0, 2] \times [0, 3]</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="\iiint_B x\,dV = \tfrac12 \cdot 2 \cdot 3 = 3">\iiint_B x\,dV = \tfrac12 \cdot 2 \cdot 3 = 3</span>.</li><li><span class="m" data-tex="\iiint_B 2z\,dV = 2 \cdot 1 \cdot 2 \cdot \tfrac92 = 18">\iiint_B 2z\,dV = 2 \cdot 1 \cdot 2 \cdot \tfrac92 = 18</span>; the total is 21.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P2.</b> Set up a triple integral (dz dy dx) for the volume of the tetrahedron bounded by the coordinate planes and <span class="m" data-tex="x + 2y + 3z = 6">x + 2y + 3z = 6</span>, and evaluate it.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>Corners (6, 0, 0), (0, 3, 0), (0, 0, 2). z: 0 → <span class="m" data-tex="(6 - x - 2y)/3">(6 - x - 2y)/3</span>, y: 0 → <span class="m" data-tex="(6 - x)/2">(6 - x)/2</span>, x: 0 → 6.</li><li><span class="m" data-tex="V = \int_0^6\int_0^{(6-x)/2}\int_0^{(6-x-2y)/3} dz\,dy\,dx = 6">V = \int_0^6\int_0^{(6-x)/2}\int_0^{(6-x-2y)/3} dz\,dy\,dx = 6</span> (= 6 · 3 · 2 / 6).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P3.</b> Find the volume inside the cylinder <span class="m" data-tex="x^2 + y^2 \le 4">x^2 + y^2 \le 4</span> between <span class="m" data-tex="z = 0">z = 0</span> and the plane <span class="m" data-tex="z = 6 - x - y">z = 6 - x - y</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>Even the lowest height over the disk is <span class="m" data-tex="6 - 2\sqrt2 \approx 3.17 &gt; 0">6 - 2\sqrt2 \approx 3.17 &gt; 0</span>, so the plane stays on top.</li><li><span class="m" data-tex="V = \int_0^{2\pi}\int_0^2 (6 - r\cos\theta - r\sin\theta)\,r\,dr\,d\theta = 6 \cdot 4\pi = 24\pi \approx 75.40">V = \int_0^{2\pi}\int_0^2 (6 - r\cos\theta - r\sin\theta)\,r\,dr\,d\theta = 6 \cdot 4\pi = 24\pi \approx 75.40</span>: the cos and sin terms vanish over a full turn.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P4.</b> Find the volume of the spherical shell <span class="m" data-tex="1 \le \rho \le 2">1 \le \rho \le 2</span> in spherical coordinates.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="\int_0^{2\pi}\int_0^{\pi}\int_1^2 \rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta = 2\pi \cdot 2 \cdot \frac{8 - 1}{3} = \frac{28\pi}{3} \approx 29.32">\int_0^{2\pi}\int_0^{\pi}\int_1^2 \rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta = 2\pi \cdot 2 \cdot \frac{8 - 1}{3} = \frac{28\pi}{3} \approx 29.32</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P5.</b> Find the centre of mass of the triangular plate with corners (0, 0), (2, 0), (0, 2) and density <span class="m" data-tex="\delta = x">\delta = x</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="m = \int_0^2 x(2 - x)\,dx = \frac43">m = \int_0^2 x(2 - x)\,dx = \frac43</span>, <span class="m" data-tex="M_y = \int_0^2 x^2(2 - x)\,dx = \frac43">M_y = \int_0^2 x^2(2 - x)\,dx = \frac43</span> → <span class="m" data-tex="\bar x = 1">\bar x = 1</span>.</li><li><span class="m" data-tex="M_x = \int_0^2 x\frac{(2 - x)^2}{2}\,dx = \frac23">M_x = \int_0^2 x\frac{(2 - x)^2}{2}\,dx = \frac23</span> → <span class="m" data-tex="\bar y = \frac12">\bar y = \frac12</span>; from the uniform plate's (2/3, 2/3) it moves toward the heavy right side.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P6.</b> Find <span class="m" data-tex="I_z">I_z</span> and <span class="m" data-tex="k = I_z/(mR^2)">k = I_z/(mR^2)</span> for the ball of radius 1 with density 1.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="I_z = \frac{8\pi}{15} \approx 1.676">I_z = \frac{8\pi}{15} \approx 1.676</span>, <span class="m" data-tex="m = \frac{4\pi}{3} \approx 4.189">m = \frac{4\pi}{3} \approx 4.189</span>.</li><li><span class="m" data-tex="k = \frac{8\pi/15}{4\pi/3} = \frac25 = 0.4">k = \frac{8\pi/15}{4\pi/3} = \frac25 = 0.4</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P7.</b> Find the volume above the cone <span class="m" data-tex="z = \sqrt{x^2 + y^2}">z = \sqrt{x^2 + y^2}</span> and inside the sphere <span class="m" data-tex="x^2 + y^2 + z^2 = 9">x^2 + y^2 + z^2 = 9</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>The cone <span class="m" data-tex="z = r">z = r</span> is <span class="m" data-tex="\varphi = \pi/4">\varphi = \pi/4</span>; the sphere is <span class="m" data-tex="\rho = 3">\rho = 3</span>.</li><li><span class="m" data-tex="V = \frac{2\pi}{3}\cdot 27\left(1 - \frac{\sqrt2}{2}\right) = 9\pi(2 - \sqrt2) \approx 16.56">V = \frac{2\pi}{3}\cdot 27\left(1 - \frac{\sqrt2}{2}\right) = 9\pi(2 - \sqrt2) \approx 16.56</span>.</li></ol></details></div>
+</section>
+
+<!-- 8 -->
+<section id="sx">
+  <h2 data-short="Exam prep"><span class="no">8</span>Exam-style problems</h2>
+  <div class="tip"><p class="tag">WHAT EXAMS USUALLY ASK FROM THIS CHAPTER</p><ul class="plain">
+    <li>Setting up a triple integral over a solid bounded by planes and cylinders in a given order, and changing the order (two of the six).</li>
+    <li>Choosing between cylindrical and spherical coordinates, describing the solid in them, and keeping <span class="m" data-tex="r">r</span> and <span class="m" data-tex="\rho^2\sin\varphi">\rho^2\sin\varphi</span>.</li>
+    <li>The volume between two surfaces: finding where they meet and the shadow region.</li>
+    <li>Mass, centre of mass and moment of inertia with variable density; using symmetry ('<span class="m" data-tex="\bar x = 0">\bar x = 0</span> by symmetry').</li>
+  </ul></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: volume between two surfaces</span><span class="chip lvl">★★</span><span class="chip">about 10 min</span></p>
+    <p class="q"><b>E1.</b> A solid is enclosed by the surfaces <span class="m" data-tex="z = 2x^2 + y^2">z = 2x^2 + y^2</span> and <span class="m" data-tex="z = 12 - x^2 - 2y^2">z = 12 - x^2 - 2y^2</span>.</p>
+    <ol class="parts"><li>Find the shadow (in the xy-plane) of the curve where they meet.</li><li>Set up the volume as a triple integral.</li><li>Find the volume.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) <span class="m" data-tex="2x^2 + y^2 = 12 - x^2 - 2y^2">2x^2 + y^2 = 12 - x^2 - 2y^2</span> → <span class="m" data-tex="3x^2 + 3y^2 = 12">3x^2 + 3y^2 = 12</span> → <span class="m" data-tex="x^2 + y^2 = 4">x^2 + y^2 = 4</span>: the surfaces are elliptic paraboloids, yet the shadow is the disk of radius 2.</li>
+      <li>(b) Inside the disk <span class="m" data-tex="12 - x^2 - 2y^2">12 - x^2 - 2y^2</span> is on top: <span class="m" data-tex="V = \iint_{r \le 2}\int_{2x^2 + y^2}^{12 - x^2 - 2y^2} dz\,dA">V = \iint_{r \le 2}\int_{2x^2 + y^2}^{12 - x^2 - 2y^2} dz\,dA</span>.</li>
+      <li>(c) The height difference is <span class="m" data-tex="12 - 3x^2 - 3y^2 = 12 - 3r^2">12 - 3x^2 - 3y^2 = 12 - 3r^2</span>: <span class="m" data-tex="V = \int_0^{2\pi}\int_0^2 (12 - 3r^2)\,r\,dr\,d\theta = 2\pi\left[6r^2 - \frac34 r^4\right]_0^2 = 24\pi \approx 75.40">V = \int_0^{2\pi}\int_0^2 (12 - 3r^2)\,r\,dr\,d\theta = 2\pi\left[6r^2 - \frac34 r^4\right]_0^2 = 24\pi \approx 75.40</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Taking the shadow as an ellipse, or swapping top and bottom and getting a negative volume. Solve for the intersection first, then test a point inside the disk (the origin) to see which surface is on top.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: convert to cylindrical</span><span class="chip lvl">★★</span><span class="chip">about 10 min</span></p>
+    <p class="q"><b>E2.</b> E is the solid inside the cylinder <span class="m" data-tex="x^2 + y^2 \le 4">x^2 + y^2 \le 4</span>, above the plane <span class="m" data-tex="z = 0">z = 0</span> and below the plane <span class="m" data-tex="z = 4 - y">z = 4 - y</span>.</p>
+    <ol class="parts"><li>Describe E in cylindrical coordinates.</li><li>Set up <span class="m" data-tex="\iiint_E \sqrt{x^2 + y^2}\,dV">\iiint_E \sqrt{x^2 + y^2}\,dV</span> in cylindrical coordinates.</li><li>Evaluate it.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) <span class="m" data-tex="0 \le \theta \le 2\pi">0 \le \theta \le 2\pi</span>, <span class="m" data-tex="0 \le r \le 2">0 \le r \le 2</span>, <span class="m" data-tex="0 \le z \le 4 - r\sin\theta">0 \le z \le 4 - r\sin\theta</span> (<span class="m" data-tex="4 - y \ge 2 &gt; 0">4 - y \ge 2 &gt; 0</span> over the disk).</li>
+      <li>(b) <span class="m" data-tex="\sqrt{x^2 + y^2} = r">\sqrt{x^2 + y^2} = r</span> and <span class="m" data-tex="dV = r\,dz\,dr\,d\theta">dV = r\,dz\,dr\,d\theta</span>: <span class="m" data-tex="\int_0^{2\pi}\int_0^2\int_0^{4 - r\sin\theta} r \cdot r\,dz\,dr\,d\theta">\int_0^{2\pi}\int_0^2\int_0^{4 - r\sin\theta} r \cdot r\,dz\,dr\,d\theta</span>.</li>
+      <li>(c) <span class="m" data-tex="\int_0^{2\pi}\int_0^2 r^2(4 - r\sin\theta)\,dr\,d\theta">\int_0^{2\pi}\int_0^2 r^2(4 - r\sin\theta)\,dr\,d\theta</span>: the sin θ term vanishes over a full turn, leaving <span class="m" data-tex="2\pi \cdot 4 \cdot \frac83 = \frac{64\pi}{3} \approx 67.02">2\pi \cdot 4 \cdot \frac83 = \frac{64\pi}{3} \approx 67.02</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Writing only the integrand's <span class="m" data-tex="r">r</span> and dropping the <span class="m" data-tex="r">r</span> of <span class="m" data-tex="dV">dV</span> (there are two r's: one from the function, one from the volume element).</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: spherical region + evaluation</span><span class="chip lvl">★★★</span><span class="chip">about 12 min</span></p>
+    <p class="q"><b>E3.</b> E lies between the spheres <span class="m" data-tex="\rho = 1">\rho = 1</span> and <span class="m" data-tex="\rho = 2">\rho = 2</span> and above the cone <span class="m" data-tex="\varphi = \pi/3">\varphi = \pi/3</span> (on the side of the z axis).</p>
+    <ol class="parts"><li>Describe E by inequalities in spherical coordinates.</li><li>Set up <span class="m" data-tex="\iiint_E z\,dV">\iiint_E z\,dV</span>.</li><li>Evaluate it.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) <span class="m" data-tex="1 \le \rho \le 2">1 \le \rho \le 2</span>, <span class="m" data-tex="0 \le \varphi \le \pi/3">0 \le \varphi \le \pi/3</span>, <span class="m" data-tex="0 \le \theta \le 2\pi">0 \le \theta \le 2\pi</span>.</li>
+      <li>(b) <span class="m" data-tex="z = \rho\cos\varphi">z = \rho\cos\varphi</span>: <span class="m" data-tex="\int_0^{2\pi}\int_0^{\pi/3}\int_1^2 \rho\cos\varphi\cdot\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta">\int_0^{2\pi}\int_0^{\pi/3}\int_1^2 \rho\cos\varphi\cdot\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta</span>.</li>
+      <li>(c) It splits into three integrals: <span class="m" data-tex="2\pi \cdot \left[\frac{\sin^2\varphi}{2}\right]_0^{\pi/3} \cdot \left[\frac{\rho^4}{4}\right]_1^2 = 2\pi \cdot \frac38 \cdot \frac{15}{4} = \frac{45\pi}{16} \approx 8.836">2\pi \cdot \left[\frac{\sin^2\varphi}{2}\right]_0^{\pi/3} \cdot \left[\frac{\rho^4}{4}\right]_1^2 = 2\pi \cdot \frac38 \cdot \frac{15}{4} = \frac{45\pi}{16} \approx 8.836</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Writing 'above the cone' (toward the z axis) as <span class="m" data-tex="\pi/3 \le \varphi \le \pi/2">\pi/3 \le \varphi \le \pi/2</span>. φ is measured from the +z axis, so the side toward the z axis has the small φ.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: centre of mass with variable density</span><span class="chip lvl">★★</span><span class="chip">about 10 min</span></p>
+    <p class="q"><b>E4.</b> The quarter disk <span class="m" data-tex="x^2 + y^2 \le 9">x^2 + y^2 \le 9</span>, <span class="m" data-tex="x, y \ge 0">x, y \ge 0</span> has density <span class="m" data-tex="\delta = x^2 + y^2">\delta = x^2 + y^2</span> (heavier away from the origin).</p>
+    <ol class="parts"><li>Find the mass.</li><li>Find the centre of mass.</li><li>Compare with the uniform plate's centroid <span class="m" data-tex="(4/\pi, 4/\pi)">(4/\pi, 4/\pi)</span> and explain in words.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) <span class="m" data-tex="m = \int_0^{\pi/2}\int_0^3 r^2 \cdot r\,dr\,d\theta = \frac{\pi}{2}\cdot\frac{81}{4} = \frac{81\pi}{8} \approx 31.81">m = \int_0^{\pi/2}\int_0^3 r^2 \cdot r\,dr\,d\theta = \frac{\pi}{2}\cdot\frac{81}{4} = \frac{81\pi}{8} \approx 31.81</span>.</li>
+      <li>(b) <span class="m" data-tex="M_y = \int_0^{\pi/2}\int_0^3 r\cos\theta \cdot r^2 \cdot r\,dr\,d\theta = 1 \cdot \frac{3^5}{5} = \frac{243}{5}">M_y = \int_0^{\pi/2}\int_0^3 r\cos\theta \cdot r^2 \cdot r\,dr\,d\theta = 1 \cdot \frac{3^5}{5} = \frac{243}{5}</span>, <span class="m" data-tex="\bar x = \frac{243/5}{81\pi/8} = \frac{24}{5\pi} \approx 1.528">\bar x = \frac{243/5}{81\pi/8} = \frac{24}{5\pi} \approx 1.528</span>; symmetry about <span class="m" data-tex="y = x">y = x</span> gives <span class="m" data-tex="\bar y = \bar x">\bar y = \bar x</span>.</li>
+      <li>(c) The uniform plate gives <span class="m" data-tex="4/\pi \approx 1.273">4/\pi \approx 1.273</span>. The heavy outer part pulls the balance point away from the origin, along the same diagonal.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Using <span class="m" data-tex="M_x/m">M_x/m</span> for <span class="m" data-tex="\bar x">\bar x</span>. <span class="m" data-tex="M_x = \iint y\,\delta\,dA">M_x = \iint y\,\delta\,dA</span> contains y and gives <span class="m" data-tex="\bar y">\bar y</span>.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: show that (moment of inertia)</span><span class="chip lvl">★★★</span><span class="chip">about 12 min</span></p>
+    <p class="q"><b>E5.</b> A solid cone with base radius R and height h stands on its base with the apex up (density 1).</p>
+    <ol class="parts"><li>Describe it in cylindrical coordinates.</li><li>Show that <span class="m" data-tex="I_z = \frac{3}{10}mR^2">I_z = \frac{3}{10}mR^2</span>.</li><li>Explain in words why this is smaller than a cylinder's <span class="m" data-tex="\frac12 mR^2">\frac12 mR^2</span> with the same mass and radius.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) <span class="m" data-tex="0 \le \theta \le 2\pi">0 \le \theta \le 2\pi</span>, <span class="m" data-tex="0 \le r \le R">0 \le r \le R</span>, <span class="m" data-tex="0 \le z \le h(1 - r/R)">0 \le z \le h(1 - r/R)</span>.</li>
+      <li>(b) <span class="m" data-tex="I_z = \int_0^{2\pi}\int_0^R\int_0^{h(1 - r/R)} r^2\cdot r\,dz\,dr\,d\theta = 2\pi h\left(\frac{R^4}{4} - \frac{R^4}{5}\right) = \frac{\pi h R^4}{10}">I_z = \int_0^{2\pi}\int_0^R\int_0^{h(1 - r/R)} r^2\cdot r\,dz\,dr\,d\theta = 2\pi h\left(\frac{R^4}{4} - \frac{R^4}{5}\right) = \frac{\pi h R^4}{10}</span>, <span class="m" data-tex="m = \frac13\pi R^2 h">m = \frac13\pi R^2 h</span> → <span class="m" data-tex="\frac{I_z}{mR^2} = \frac{3}{10}">\frac{I_z}{mR^2} = \frac{3}{10}</span>.</li>
+      <li>(c) The cone is short where r is large, so its mass crowds toward the axis; since distance counts squared, the same mass gives a smaller I.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Not squaring the distance to the axis (<span class="m" data-tex="r">r</span> instead of <span class="m" data-tex="r^2">r^2</span>), or dropping the r of <span class="m" data-tex="dV">dV</span> and integrating <span class="m" data-tex="r^2">r^2</span> instead of <span class="m" data-tex="r^3">r^3</span>.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: change the order (triple)</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E6.</b> <span class="m" data-tex="L = \int_0^1\int_0^{1-x}\int_0^{1-x-y} x\,dz\,dy\,dx">L = \int_0^1\int_0^{1-x}\int_0^{1-x-y} x\,dz\,dy\,dx</span></p>
+    <ol class="parts"><li>Describe the region of integration in words.</li><li>Rewrite it in the order dx dy dz.</li><li>Evaluate <span class="m" data-tex="L">L</span> and find <span class="m" data-tex="\bar x">\bar x</span> for this solid.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) The tetrahedron bounded by the coordinate planes and <span class="m" data-tex="x + y + z = 1">x + y + z = 1</span> (corners (0, 0, 0), (1, 0, 0), (0, 1, 0), (0, 0, 1)).</li>
+      <li>(b) <span class="m" data-tex="\int_0^1\int_0^{1-z}\int_0^{1-y-z} x\,dx\,dy\,dz">\int_0^1\int_0^{1-z}\int_0^{1-y-z} x\,dx\,dy\,dz</span>.</li>
+      <li>(c) <span class="m" data-tex="L = \frac{1}{24}">L = \frac{1}{24}</span> and the volume is <span class="m" data-tex="\frac16">\frac16</span> → <span class="m" data-tex="\bar x = \frac{1/24}{1/6} = \frac14">\bar x = \frac{1/24}{1/6} = \frac14</span> (the average of the corners' x coordinates).</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Putting a non-outer variable into an inner limit after the change (e.g. x in the limits of the dx integral). Inner limits may contain only outer variables.</p></details></div>
+</section>
+
+<!-- 9 -->
+<section id="sm">
+  <h2 data-short="MATLAB practice"><span class="no">9</span>MATLAB practice</h2>
+  <p class="note">UMD MATH 241 uses MATLAB in every section. Copy the code below into MATLAB. The expected values were checked by doing the same calculation in Python (tools/ch11_numbers.py); MATLAB itself was not available here, so check the plots yourself.</p>
+  <div class="prob"><p class="q"><b>M1.</b> <b class="qt">The mass of a box</b> Use integral3 for the mass and average density of a box with density <span class="m" data-tex="x + y + z">x + y + z</span>.</p>
+    <div class="codebox"><pre>delta = @(x,y,z) x + y + z;                 % density
+m = integral3(delta, 0, 2, 0, 1, 0, 3)      % mass
+V = integral3(@(x,y,z) ones(size(x)), 0, 2, 0, 1, 0, 3)
+avg = m / V                                  % average density</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">m = 18.0000
+V = 6
+avg = 3.0000</p></details></div>
+  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">A tetrahedron: variable limits</b> Give the y limits as functions of x and the z limits as functions of (x, y).</p>
+    <div class="codebox"><pre>ymax = @(x) 2 - 2*x;                         % y: 0 → 2 − 2x
+zmax = @(x,y) 2 - 2*x - y;                   % z: 0 → 2 − 2x − y
+V  = integral3(@(x,y,z) ones(size(x)), 0, 1, 0, ymax, 0, zmax)
+Mx = integral3(@(x,y,z) x, 0, 1, 0, ymax, 0, zmax);
+xbar = Mx / V</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">V = 0.6667
+xbar = 0.2500</p></details></div>
+  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">Spherical coordinates: a cone and a hemisphere</b> A spherical integral is <span class="m" data-tex="f \cdot \rho^2\sin\varphi">f \cdot \rho^2\sin\varphi</span> integrated over a (ρ, φ, θ) box.</p>
+    <div class="codebox"><pre>J = @(r,p,t) r.^2 .* sin(p);                 % ρ² sin φ (r = ρ, p = φ, t = θ)
+Vcone = integral3(J, 0, 2, 0, pi/4, 0, 2*pi)                       % ice-cream cone
+Vhemi = integral3(J, 0, 2, 0, pi/2, 0, 2*pi);
+Mz    = integral3(@(r,p,t) r.*cos(p) .* J(r,p,t), 0, 2, 0, pi/2, 0, 2*pi);
+zbar  = Mz / Vhemi                                                   % hemisphere centroid</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">Vcone = 4.9075
+zbar  = 0.7500</p><p>Mz = 12.5664 (4π), Vhemi = 16.7552 (16π/3).</p></details></div>
+</section>
+
+<!-- 10 -->
+<section id="s8">
+  <h2 data-short="Summary and dictionary"><span class="no">10</span>Summary and dictionary</h2>
+  <div class="tbl"><table>
+    <caption>At a glance</caption>
+    <thead><tr><th class="num">§</th><th>What to remember</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>Triple integral = limit of summed (density × volume) over small boxes = mass; <span class="m" data-tex="f = 1">f = 1</span> gives volume.</td></tr>
+      <tr><td class="num">2</td><td>Inner = surfaces at a piercing segment's ends, middle = a strip of the shadow, outer = numbers.</td></tr>
+      <tr><td class="num">3</td><td>Cylindrical = polar + height, <span class="m" data-tex="dV = r\,dz\,dr\,d\theta">dV = r\,dz\,dr\,d\theta</span>.</td></tr>
+      <tr><td class="num">4</td><td>Edges Δρ, ρΔφ, ρ sin φ Δθ → <span class="m" data-tex="dV = \rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta">dV = \rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta</span>.</td></tr>
+      <tr><td class="num">5</td><td>Centre of mass = sum of (position × mass) ÷ mass; toward the heavy side, on lines of symmetry.</td></tr>
+      <tr><td class="num">6</td><td>Moment of inertia = sum of (distance² × mass); large for mass far out, slower rolling.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl"><table>
+    <caption>Dictionary</caption>
+    <thead><tr><th>Term</th><th>Full name</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>∭_E f dV</td><td>triple integral</td><td>the limit of f × volume over small boxes</td></tr>
+      <tr><td>δ</td><td>density</td><td>mass per unit volume (area)</td></tr>
+      <tr><td>(r, θ, z)</td><td>cylindrical coordinates</td><td>polar coordinates + height</td></tr>
+      <tr><td>(ρ, φ, θ)</td><td>spherical coordinates</td><td>distance, angle from the pole, angle around</td></tr>
+      <tr><td>r dz dr dθ</td><td>cylindrical volume element</td><td>the volume of a cylindrical piece</td></tr>
+      <tr><td>ρ² sin φ dρ dφ dθ</td><td>spherical volume element</td><td>the volume of a spherical piece</td></tr>
+      <tr><td><span class="m" data-tex="M_x">M_x</span>, <span class="m" data-tex="M_y">M_y</span></td><td>moments</td><td>sums of mass × distance</td></tr>
+      <tr><td>(x̄, ȳ, z̄)</td><td>centre of mass</td><td>the balance point (mass-weighted average)</td></tr>
+      <tr><td>centroid</td><td>centroid</td><td>the centre of mass for uniform density</td></tr>
+      <tr><td><span class="m" data-tex="I_z">I_z</span></td><td>moment of inertia</td><td>sum of distance² × mass</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Next: chapter 12, change of variables and surface area. The r and ρ² sin φ of this chapter turn out to be examples of one idea, the scale factor of small pieces (the Jacobian), and the same picture gives the surface area <span class="m" data-tex="|\mathbf r_u \times \mathbf r_v|">|\mathbf r_u \times \mathbf r_v|</span>.</p>
+</section>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/plan.js"></script>
+<script src="assets/c3.js"></script>
+<script src="assets/c3d.js"></script>
+<script src="ch11.js"></script>
+</body>
+</html>

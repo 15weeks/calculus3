@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MATH241 Ch 4 · Vector Functions and Motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/c3.css">
+</head>
+<body data-chapter="4" data-base="ch04-vector-functions">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">MATH241 CALCULUS III · CHAPTER 4 · PART II · WEEK 4</p>
+  <h1>Vector Functions and Motion</h1>
+  <p class="topic">Space curves and vector-valued functions, limits and continuity, the derivative as a tangent vector, differentiation rules, integrals, velocity, speed and acceleration, projectile motion</p>
+  <p class="lead">In chapter 1 a vector was a single move. A vector function here is <b>a rule that gives one position for each time t</b>: the path of a moving point. The derivative is nothing new: it is chapter 1's 'end − start' taken over a very short time h (the secant vector), divided by h, in the limit; the result is the tangent vector that touches the curve, the velocity. The integral goes the other way, joining small moves v Δt tip to tail. At the end, two integrations show how gravity alone produces a parabola. Colours: the x, y, z components are <span class="c-miss"><span class="ck"></span>orange</span>, <span class="c-ok"><span class="ck"></span>green</span> and <span class="c-sig"><span class="ck"></span>blue</span> as in chapter 1, the position r is black, the velocity r′ = v is <span class="c-fa"><span class="ck"></span>red</span> and the acceleration a is <span class="c-vio"><span class="ck"></span>violet</span>. Lines and dots called 'black' in the figures appear white in dark mode.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 214" role="img" aria-label="Chapter 4 map" style="font-family: var(--sans);">
+      <defs><marker id="m4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">Chapter map (click a box to jump to its section)</text>
+      <text x="16" y="44" font-size="11.5" font-weight="700" fill="var(--sig)">Curves and derivatives</text>
+      <a href="#s1"><rect x="16" y="52" width="174" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="103" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">r(t) = ⟨x(t), y(t), z(t)⟩</text><text x="103" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① Path of a point</text></a>
+      <a href="#s2"><rect x="206" y="52" width="174" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="293" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">per component</text><text x="293" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② Limits, continuity</text></a>
+      <a href="#s3"><rect x="396" y="52" width="174" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="483" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">Δr / h → r′(t)</text><text x="483" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ Derivative = tangent</text></a>
+      <a href="#s4"><rect x="586" y="52" width="174" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="673" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">|r| = c ⇒ r ⟂ r′</text><text x="673" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ Rules</text></a>
+      <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--fa)">Integrals and motion</text>
+      <a href="#s5"><rect x="16" y="144" width="174" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="103" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">Σ v Δt → ∫ v dt</text><text x="103" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ Integrals</text></a>
+      <a href="#s6"><rect x="206" y="144" width="174" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="293" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">v = r′, a = r″</text><text x="293" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ Velocity, acceleration</text></a>
+      <a href="#s7"><rect x="396" y="144" width="174" height="58" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="483" y="168" font-size="11" text-anchor="middle" fill="var(--ink)">a = ⟨0, −g⟩</text><text x="483" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑦ Projectiles</text></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M190 81H204" marker-end="url(#m4a)"/><path d="M380 81H394" marker-end="url(#m4a)"/><path d="M570 81H584" marker-end="url(#m4a)"/><path d="M190 173H204" marker-end="url(#m4a)"/><path d="M380 173H394" marker-end="url(#m4a)"/><path d="M483 110V126H175V142" stroke-dasharray="3 3" marker-end="url(#m4a)"/></g>
+      <text x="250" y="122" font-size="10.5" fill="var(--muted)">reverse: derivative ↔ integral</text>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="Path of a moving point"><span class="no">1</span>Vector functions: the path of a moving point</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>A single equation like <span class="m" data-tex="y = f(x)">y = f(x)</span> cannot describe a space curve such as a helix or a knot. What does it take to write one down?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>vector function</dt><dd>A vector-valued function <span class="m" data-tex="\mathbf r(t)">\mathbf r(t)</span>: put in one number t, get out one vector (a position).</dd>
+    <dt>component functions</dt><dd>The ordinary functions <span class="m" data-tex="x(t), y(t), z(t)">x(t), y(t), z(t)</span> giving the three coordinates of the position.</dd>
+    <dt>parameter t</dt><dd>The parameter, read like time. One curve can have many parametrizations (the same path at different speeds).</dd>
+    <dt>space curve, helix</dt><dd>A space curve is the trace of the point <span class="m" data-tex="\mathbf r(t)">\mathbf r(t)</span>; a helix circles around while rising steadily.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Move the t slider or press ▶. The point on the left and the dots on the three graphs on the right mark the same instant.</li>
+      <li>On the helix, x(t) and y(t) are cosine and sine waves and z(t) is a straight line: 'circles while rising steadily', read off three graphs.</li>
+      <li>'Ellipse (cylinder ∩ plane)' is chapter 1 §3's 'two equations = a curve'. Rotate to see the tilted ellipse.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i1c"><span>Curve</span>
+        <button type="button" data-v="helix" aria-pressed="true">helix</button>
+        <button type="button" data-v="ellipse" aria-pressed="false">ellipse (cylinder ∩ plane)</button>
+        <button type="button" data-v="cubic" aria-pressed="false">twisted cubic</button>
+        <button type="button" data-v="trefoil" aria-pressed="false">trefoil knot</button>
+      </div>
+      <label>t <input type="range" id="i1t" min="0" max="1000" step="1" value="120"><output id="o1t"></output></label>
+      <button type="button" id="b1p">▶</button>
+    </div>
+    <div class="row2">
+      <canvas id="cv1" aria-label="A point moving along a space curve with its position vector"></canvas>
+      <canvas id="cv1g" aria-label="Graphs of the three component functions x(t), y(t), z(t) at the current time"></canvas>
+    </div>
+    <div class="read" id="r1" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\mathbf r(t) = \langle \Co{x(t)},\ \Cg{y(t)},\ \Cb{z(t)} \rangle = \Co{x(t)}\,\mathbf i + \Cg{y(t)}\,\mathbf j + \Cb{z(t)}\,\mathbf k \qquad \text{e.g.}\ \ \mathbf r(t) = \langle \Co{2\cos t},\ \Cg{2\sin t},\ \Cb{0.5\,t} \rangle"></div>
+  <p class="say">In words: put in one t and three numbers (a position) come out. The three graphs on the right watch the motion 'x only', 'y only', 'z only'; reading the three values together gives the point moving along the curve on the left. The curve is just the trace the point leaves, so the same path has many parametrizations at different speeds (putting 2t in place of t runs the same path twice as fast).</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li>The curve where the cylinder <span class="m" data-tex="x^2 + y^2 = 1">x^2 + y^2 = 1</span> meets the plane <span class="m" data-tex="y + z = 2">y + z = 2</span>: <span class="m" data-tex="x = \cos t">x = \cos t</span>, <span class="m" data-tex="y = \sin t">y = \sin t</span> satisfy the cylinder automatically, and the plane gives <span class="m" data-tex="z = 2 - y = 2 - \sin t">z = 2 - y = 2 - \sin t</span>. So <span class="m" data-tex="\mathbf r(t) = \langle \cos t, \sin t, 2 - \sin t\rangle">\mathbf r(t) = \langle \cos t, \sin t, 2 - \sin t\rangle</span>, a tilted ellipse, lowest at (0, 1, 1) when <span class="m" data-tex="t = \pi/2">t = \pi/2</span> and highest at (0, −1, 3) when <span class="m" data-tex="t = 3\pi/2">t = 3\pi/2</span>.</li>
+      <li>The helix <span class="m" data-tex="\mathbf r(t) = \langle 2\cos t, 2\sin t, 0.5t\rangle">\mathbf r(t) = \langle 2\cos t, 2\sin t, 0.5t\rangle</span>: (2, 0, 0) at <span class="m" data-tex="t = 0">t = 0</span>, (0, 2, 0.785) at <span class="m" data-tex="t = \pi/2">t = \pi/2</span>, (−2, 0, 1.571) at <span class="m" data-tex="t = \pi">t = \pi</span>. Each turn (<span class="m" data-tex="2\pi">2\pi</span>) climbs <span class="m" data-tex="0.5 \cdot 2\pi = \pi \approx 3.142">0.5 \cdot 2\pi = \pi \approx 3.142</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §3.1</b> (Vector-Valued Functions and Space Curves).</p>
+  <p class="key"><b>One line to remember.</b> A vector function = one position per time, <span class="m" data-tex="\langle x(t), y(t), z(t)\rangle">\langle x(t), y(t), z(t)\rangle</span>; the curve is the trace the point leaves.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="Limits, continuity"><span class="no">2</span>Limits and continuity, component by component</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>How do you measure that <span class="m" data-tex="\mathbf r(t)">\mathbf r(t)</span> 'gets close' to a point <span class="m" data-tex="\mathbf L">\mathbf L</span>? Is it enough to watch each component separately?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>limit</dt><dd><span class="m" data-tex="\lim_{t\to a}\mathbf r(t) = \mathbf L">\lim_{t\to a}\mathbf r(t) = \mathbf L</span>: as t approaches a, the distance <span class="m" data-tex="|\mathbf r(t) - \mathbf L|">|\mathbf r(t) - \mathbf L|</span> goes to 0.</dd>
+    <dt>continuous</dt><dd>Continuous: <span class="m" data-tex="\mathbf r(a)">\mathbf r(a)</span> exists and equals the limit (no break).</dd>
+    <dt>Δx, Δy, Δz</dt><dd>The three walks from <span class="m" data-tex="\mathbf L">\mathbf L</span> to <span class="m" data-tex="\mathbf r(t)">\mathbf r(t)</span> (chapter 1's components).</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Press 'approach 0'. The red point <span class="m" data-tex="\mathbf r(t)">\mathbf r(t)</span> closes in on the hole (open circle) <span class="m" data-tex="\mathbf L = (1, 0, 1)">\mathbf L = (1, 0, 1)</span> and the three coloured walks all shrink.</li>
+      <li>Negative t approaches from the other side. At <span class="m" data-tex="t = 0">t = 0</span> all three components are 0/0 and undefined, yet the limit exists.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>t <input type="range" id="i2t" min="-1.5" max="1.5" step="0.01" value="0.5"><output id="o2t"></output></label>
+      <button type="button" id="b2a">approach 0</button>
+    </div>
+    <canvas id="cv2" aria-label="r(t) approaching the limit point L as t goes to 0, with the three component walks"></canvas>
+    <div class="read" id="r2" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\begin{aligned} \lim_{t\to a}\mathbf r(t) &amp;= \Big\langle \lim_{t\to a}\Co{x(t)},\ \lim_{t\to a}\Cg{y(t)},\ \lim_{t\to a}\Cb{z(t)} \Big\rangle \\ \max(\Co{|\Delta x|}, \Cg{|\Delta y|}, \Cb{|\Delta z|}) \;&amp;\le\; |\mathbf r(t) - \mathbf L| \;\le\; \Co{|\Delta x|} + \Cg{|\Delta y|} + \Cb{|\Delta z|} \end{aligned}"></div>
+  <p class="say">In words: the distance between <span class="m" data-tex="\mathbf r(t)">\mathbf r(t)</span> and <span class="m" data-tex="\mathbf L">\mathbf L</span> is chapter 1's distance formula, built from three walks. Bottom line, right: if all three walks go to 0, so does the distance. Left: if the distance goes to 0, no walk can be longer than it, so all three go to 0. Hence 'the limit of the vector' and 'the limits of the components' say the same thing, and continuity means 'all three components are continuous'.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p><span class="m" data-tex="\mathbf r(t) = \left\langle \frac{\sin t}{t}, \frac{1 - \cos t}{t}, \frac{e^t - 1}{t}\right\rangle">\mathbf r(t) = \left\langle \frac{\sin t}{t}, \frac{1 - \cos t}{t}, \frac{e^t - 1}{t}\right\rangle</span> is 0/0 in every component at <span class="m" data-tex="t = 0">t = 0</span>, but the component limits 1, 0, 1 exist, so <span class="m" data-tex="\lim_{t\to 0}\mathbf r(t) = \langle 1, 0, 1\rangle">\lim_{t\to 0}\mathbf r(t) = \langle 1, 0, 1\rangle</span>. At <span class="m" data-tex="t = 0.1">t = 0.1</span>, <span class="m" data-tex="\mathbf r \approx \langle 0.9983, 0.0500, 1.0517\rangle">\mathbf r \approx \langle 0.9983, 0.0500, 1.0517\rangle</span> at distance 0.0719; at <span class="m" data-tex="t = 0.01">t = 0.01</span> the distance is 0.0071. Defining <span class="m" data-tex="\mathbf r(0) = \langle 1, 0, 1\rangle">\mathbf r(0) = \langle 1, 0, 1\rangle</span> makes it continuous.</p></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §3.1</b> (limits and continuity of a vector-valued function).</p>
+  <p class="key"><b>One line to remember.</b> Limits and continuity of a vector = those of its three components; the distance is tied to the three walks.</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="Derivative = tangent"><span class="no">3</span>The derivative is a tangent vector</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Can a single vector say which way, and how fast, the point on a curve is moving right now?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>secant vector</dt><dd><span class="m" data-tex="\Delta\mathbf r = \mathbf r(t + h) - \mathbf r(t)">\Delta\mathbf r = \mathbf r(t + h) - \mathbf r(t)</span>: the move during a short time h (chapter 1's 'end − start').</dd>
+    <dt>r′(t)</dt><dd>The derivative: the limit of <span class="m" data-tex="\Delta\mathbf r / h">\Delta\mathbf r / h</span> as <span class="m" data-tex="h \to 0">h \to 0</span>, the tangent vector that touches the curve.</dd>
+    <dt>tangent line</dt><dd>The line through <span class="m" data-tex="\mathbf r(t_0)">\mathbf r(t_0)</span> in the direction <span class="m" data-tex="\mathbf r'(t_0)">\mathbf r'(t_0)</span> (chapter 3's 'point plus direction').</dd>
+    <dt>smooth</dt><dd><span class="m" data-tex="\mathbf r'">\mathbf r'</span> is continuous and never 0: the motion has no corners.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Derivative derivation strip: secant vector, divide by h, let h go to 0">
+    <div class="dstep"><span class="dn">1</span><canvas id="d3a" aria-label="Positions at two times and the secant vector between them"></canvas>
+      <p class="dt">The move during time h = end − start, split into three walks <span class="m" data-tex="\Co{\Delta x}, \Cg{\Delta y}, \Cb{\Delta z}">\Co{\Delta x}, \Cg{\Delta y}, \Cb{\Delta z}</span> as in chapter 1 (pictured: h = 1).</p>
+      <div class="dm" data-tex="\Cr{\Delta\mathbf r} = \mathbf r(t + h) - \mathbf r(t) = \langle \Co{\Delta x}, \Cg{\Delta y}, \Cb{\Delta z} \rangle"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d3b" aria-label="The average-velocity vectors for h = 1 and h = 0.5"></canvas>
+      <p class="dt">Dividing by h gives 'move per unit time', the average velocity: same direction as the secant, each walk divided by h. As h shrinks the arrow leans toward the curve.</p>
+      <div class="dm" data-tex="\frac{\Cr{\Delta\mathbf r}}{h} = \Big\langle \Co{\tfrac{\Delta x}{h}}, \Cg{\tfrac{\Delta y}{h}}, \Cb{\tfrac{\Delta z}{h}} \Big\rangle"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d3c" aria-label="The limit h → 0: the tangent vector and the tangent line"></canvas>
+      <p class="dt">As <span class="m" data-tex="h \to 0">h \to 0</span> the secant direction settles on the direction that touches the curve. Each walk was divided separately, so the limit is taken per component: three ordinary derivatives.</p>
+      <div class="dm" data-tex="\Cr{\mathbf r'(t)} = \lim_{h\to 0}\frac{\Delta\mathbf r}{h} = \langle \Co{x'(t)}, \Cg{y'(t)}, \Cb{z'(t)} \rangle"></div></div>
+  </div>
+  <p class="derive-cap">The three pictures rotate together (helix at <span class="m" data-tex="t = \pi/3">t = \pi/3</span>). In ② the pale arrow is h = 1 and the dark one h = 0.5; in ③ the dashed line is the tangent line.</p>
+  <div class="eq" data-tex="\Cr{\mathbf r'(t)} = \lim_{h\to 0}\frac{\mathbf r(t + h) - \mathbf r(t)}{h} = \langle \Co{x'(t)},\ \Cg{y'(t)},\ \Cb{z'(t)} \rangle, \qquad \mathbf L(s) = \mathbf r(t_0) + s\,\Cr{\mathbf r'(t_0)}"></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Shrink h. The dashed red arrow <span class="m" data-tex="\Delta\mathbf r / h">\Delta\mathbf r / h</span> slides onto the solid red <span class="m" data-tex="\mathbf r'(t)">\mathbf r'(t)</span>, and the difference in the box below shrinks in proportion to h.</li>
+      <li>Move t: the tangent vector turns with the curve and always touches it.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i3c"><span>Curve</span>
+        <button type="button" data-v="helix" aria-pressed="true">helix</button>
+        <button type="button" data-v="cubic" aria-pressed="false">twisted cubic</button>
+      </div>
+      <label>t <input type="range" id="i3t" min="0" max="1000" step="1" value="200"><output id="o3t"></output></label>
+      <label>h <input type="range" id="i3h" min="-2" max="0.3" step="0.01" value="0"><output id="o3h"></output></label>
+    </div>
+    <canvas id="cv3" aria-label="The secant vector divided by h approaching the tangent vector as h shrinks"></canvas>
+    <div class="read" id="r3" aria-live="polite"></div>
+  </div>
+  <p class="say">In words: chapter 1's vector 'end − start' taken over a tiny time h is the secant vector; dividing by h says 'how far and which way per unit time'. As h shrinks, the direction approaches the one touching the curve and the length approaches the instantaneous speed. Each walk is divided and taken to the limit separately, so the derivative is three ordinary derivatives, one per component.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p>The helix <span class="m" data-tex="\mathbf r(t) = \langle 2\cos t, 2\sin t, 0.5t\rangle">\mathbf r(t) = \langle 2\cos t, 2\sin t, 0.5t\rangle</span> has <span class="m" data-tex="\mathbf r'(t) = \langle -2\sin t, 2\cos t, 0.5\rangle">\mathbf r'(t) = \langle -2\sin t, 2\cos t, 0.5\rangle</span>. At <span class="m" data-tex="t_0 = \pi/3">t_0 = \pi/3</span>: <span class="m" data-tex="\mathbf r = (1, 1.732, 0.524)">\mathbf r = (1, 1.732, 0.524)</span>, <span class="m" data-tex="\mathbf r' = \langle -1.732, 1, 0.5\rangle">\mathbf r' = \langle -1.732, 1, 0.5\rangle</span> with length <span class="m" data-tex="\sqrt{3 + 1 + 0.25} = \sqrt{4.25} \approx 2.062">\sqrt{3 + 1 + 0.25} = \sqrt{4.25} \approx 2.062</span>. Closing in with secants: <span class="m" data-tex="h = 0.5">h = 0.5</span> gives <span class="m" data-tex="\Delta\mathbf r/h = \langle -1.906, 0.535, 0.5\rangle">\Delta\mathbf r/h = \langle -1.906, 0.535, 0.5\rangle</span> (0.497 away from <span class="m" data-tex="\mathbf r'">\mathbf r'</span>), <span class="m" data-tex="h = 0.1">h = 0.1</span> gives <span class="m" data-tex="\langle -1.779, 0.912, 0.5\rangle">\langle -1.779, 0.912, 0.5\rangle</span> (0.100 away): the gap shrinks in proportion to h. Tangent line: <span class="m" data-tex="(1 - 1.732s,\ 1.732 + s,\ 0.524 + 0.5s)">(1 - 1.732s,\ 1.732 + s,\ 0.524 + 0.5s)</span>.</p></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §3.2</b> (derivatives of vector-valued functions, tangent vectors).</p>
+  <p class="key"><b>One line to remember.</b> <span class="m" data-tex="\mathbf r'(t)">\mathbf r'(t)</span> = the limit of secant ÷ h = the vector touching the curve; compute it by differentiating each component.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="Rules"><span class="no">4</span>Differentiation rules</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>How do you differentiate dot and cross products? Why is the derivative of a constant-length vector always perpendicular to it?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>product rules</dt><dd>Differentiate the first, then the second, and add; for cross products keep the order (<span class="m" data-tex="\mathbf u \times \mathbf v = -\mathbf v \times \mathbf u">\mathbf u \times \mathbf v = -\mathbf v \times \mathbf u</span>).</dd>
+    <dt>chain rule</dt><dd><span class="m" data-tex="\mathbf r(f(t))">\mathbf r(f(t))</span> runs the same path on another clock; the velocity is scaled by <span class="m" data-tex="f'(t)">f'(t)</span>.</dd>
+    <dt>⟂</dt><dd>Perpendicular (dot product 0, chapter 2).</dd>
+  </dl></div>
+  <div class="eq" data-tex="(\mathbf u\cdot\mathbf v)' = \mathbf u'\cdot\mathbf v + \mathbf u\cdot\mathbf v', \qquad (\mathbf u\times\mathbf v)' = \mathbf u'\times\mathbf v + \mathbf u\times\mathbf v', \qquad \frac{d}{dt}\,\mathbf r(f(t)) = f'(t)\,\mathbf r'(f(t))"></div>
+  <div class="derive" aria-label="Derivation strip: constant length makes r and r′ perpendicular">
+    <div class="dstep"><span class="dn">1</span><canvas id="d4a" aria-label="A curve on a sphere of radius 2 and position vectors of equal length"></canvas>
+      <p class="dt">A curve on a sphere of radius 2 keeps every position vector at length 2: its dot product with itself is constant.</p>
+      <div class="dm" data-tex="\mathbf r\cdot\mathbf r = |\mathbf r|^2 = 4"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d4b" aria-label="The position vector r and the velocity r′ at one point"></canvas>
+      <p class="dt">Differentiate both sides in t: the product rule on the left, and a constant's derivative, 0, on the right.</p>
+      <div class="dm" data-tex="\Cr{\mathbf r'}\cdot\mathbf r + \mathbf r\cdot\Cr{\mathbf r'} = 0"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d4c" aria-label="The right angle between r and r′ and the tangent plane at the point"></canvas>
+      <p class="dt">The two terms are equal (dot products commute), so <span class="m" data-tex="2\,\mathbf r\cdot\mathbf r' = 0">2\,\mathbf r\cdot\mathbf r' = 0</span>: perpendicular. The point can only move in directions that touch the sphere.</p>
+      <div class="dm" data-tex="2\,\mathbf r\cdot\Cr{\mathbf r'} = 0 \;\Rightarrow\; \mathbf r \perp \Cr{\mathbf r'}"></div></div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Press ▶: the point travels the wavy curve on the sphere, and the angle between the black <span class="m" data-tex="\mathbf r">\mathbf r</span> and the red <span class="m" data-tex="\mathbf r'">\mathbf r'</span> stays 90°.</li>
+      <li>Switch to 'helix': <span class="m" data-tex="|\mathbf r|">|\mathbf r|</span> grows, so perpendicularity fails (<span class="m" data-tex="\mathbf r\cdot\mathbf r' = t/4">\mathbf r\cdot\mathbf r' = t/4</span>).</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i4c"><span>Curve</span>
+        <button type="button" data-v="sphere" aria-pressed="true">curve on a sphere</button>
+        <button type="button" data-v="helix" aria-pressed="false">helix</button>
+      </div>
+      <label>t <input type="range" id="i4t" min="0" max="628" step="1" value="60"><output id="o4t"></output></label>
+      <button type="button" id="b4p">▶</button>
+    </div>
+    <canvas id="cv4" aria-label="Position and velocity of a point moving on a sphere, and their dot product"></canvas>
+    <div class="read" id="r4" aria-live="polite"></div>
+  </div>
+  <p class="say">In words: <span class="m" data-tex="\mathbf u\cdot\mathbf v = u_1v_1 + u_2v_2 + u_3v_3">\mathbf u\cdot\mathbf v = u_1v_1 + u_2v_2 + u_3v_3</span> is a sum of three ordinary products, so the one-variable product rule on each term gives the dot-product rule; the cross product works the same way as long as the order is kept. Apply the rule to the single fact 'the length is constant' and out comes 'the velocity is perpendicular to the position vector'. The same argument applied to the velocity gives §6's 'constant speed means the acceleration is perpendicular to the velocity'.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p><span class="m" data-tex="\mathbf u = \langle 1, t, t^2\rangle">\mathbf u = \langle 1, t, t^2\rangle</span>, <span class="m" data-tex="\mathbf v = \langle t, 2, -1\rangle">\mathbf v = \langle t, 2, -1\rangle</span>: directly, <span class="m" data-tex="\mathbf u\cdot\mathbf v = t + 2t - t^2 = 3t - t^2">\mathbf u\cdot\mathbf v = t + 2t - t^2 = 3t - t^2</span> with derivative <span class="m" data-tex="3 - 2t">3 - 2t</span>. By the rule, <span class="m" data-tex="\mathbf u'\cdot\mathbf v + \mathbf u\cdot\mathbf v' = \langle 0, 1, 2t\rangle\cdot\langle t, 2, -1\rangle + \langle 1, t, t^2\rangle\cdot\langle 1, 0, 0\rangle = (2 - 2t) + 1 = 3 - 2t">\mathbf u'\cdot\mathbf v + \mathbf u\cdot\mathbf v' = \langle 0, 1, 2t\rangle\cdot\langle t, 2, -1\rangle + \langle 1, t, t^2\rangle\cdot\langle 1, 0, 0\rangle = (2 - 2t) + 1 = 3 - 2t</span>. The same (1 at <span class="m" data-tex="t = 1">t = 1</span>). For the helix <span class="m" data-tex="\mathbf r\cdot\mathbf r' = t/4 \ne 0">\mathbf r\cdot\mathbf r' = t/4 \ne 0</span>: it moves away from the origin, so the two are not perpendicular.</p></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §3.2</b> (properties of the derivative of vector-valued functions).</p>
+  <p class="key"><b>One line to remember.</b> Product rules come straight from the component products; <span class="m" data-tex="|\mathbf r|">|\mathbf r|</span> constant ⇒ <span class="m" data-tex="\mathbf r \perp \mathbf r'">\mathbf r \perp \mathbf r'</span>.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="Integrals"><span class="no">5</span>Integrals: from velocity to position</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Knowing only the velocity <span class="m" data-tex="\mathbf v(t)">\mathbf v(t)</span> and the starting point, can you recover the position? How do the small moves add up?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>∫ v dt</dt><dd>The integral of a vector function: integrate each component.</dd>
+    <dt>Σ v(tᵢ) Δt</dt><dd>A Riemann sum: the small moves v Δt of short time steps joined tip to tail (chapter 1 §5's addition).</dd>
+    <dt>initial condition</dt><dd><span class="m" data-tex="\mathbf r(0)">\mathbf r(0)</span>: the starting point that fixes the constant of integration.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Change n (the number of steps). Each small red arrow = the velocity at the start of its step × Δt. The joined path hugs the true black path more and more closely.</li>
+      <li>The end-point error roughly halves every time n doubles (error ∝ 1/n).</li>
+    </ol></div>
+    <div class="ctl"><label>n <input type="range" id="i5n" min="2" max="48" step="1" value="6"><output id="o5n"></output></label></div>
+    <canvas id="cv5" aria-label="Recovering the position by joining velocity × Δt arrows tip to tail"></canvas>
+    <div class="read" id="r5" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\int_a^b \mathbf v(t)\,dt = \Big\langle \int_a^b \Co{v_1}\,dt,\ \int_a^b \Cg{v_2}\,dt,\ \int_a^b \Cb{v_3}\,dt \Big\rangle, \qquad \mathbf r(t) = \mathbf r(0) + \int_0^t \Cr{\mathbf v(u)}\,du \;\approx\; \mathbf r(0) + \sum_{i} \Cr{\mathbf v(t_i)}\,\Delta t"></div>
+  <p class="say">In words: over a short time Δt the velocity barely changes, so the move is about <span class="m" data-tex="\mathbf v\,\Delta t">\mathbf v\,\Delta t</span>. Joining those small arrows tip to tail (chapter 1's vector addition) gives the whole move; as Δt → 0 the polygon becomes the true path and the sum becomes the integral. If differentiation went 'position → velocity', integration goes 'velocity → position'. The arrows add component by component, so the integral is taken per component too.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="\int_0^\pi \langle \cos t, \sin t, 1\rangle\,dt = \langle \sin t, -\cos t, t\rangle\Big|_0^\pi = \langle 0, 2, \pi\rangle">\int_0^\pi \langle \cos t, \sin t, 1\rangle\,dt = \langle \sin t, -\cos t, t\rangle\Big|_0^\pi = \langle 0, 2, \pi\rangle</span>.</li>
+      <li><span class="m" data-tex="\mathbf v(t) = \langle 1, 2t, 3t^2\rangle">\mathbf v(t) = \langle 1, 2t, 3t^2\rangle</span>, <span class="m" data-tex="\mathbf r(0) = \langle 1, -1, 2\rangle">\mathbf r(0) = \langle 1, -1, 2\rangle</span>: <span class="m" data-tex="\mathbf r(t) = \langle 1 + t, t^2 - 1, t^3 + 2\rangle">\mathbf r(t) = \langle 1 + t, t^2 - 1, t^3 + 2\rangle</span>, so <span class="m" data-tex="\mathbf r(2) = (3, 3, 10)">\mathbf r(2) = (3, 3, 10)</span>. Check: differentiating gives <span class="m" data-tex="\mathbf v">\mathbf v</span> back.</li>
+      <li>The pictured three quarters of a helix (velocity <span class="m" data-tex="\langle -2\sin t, 2\cos t, 0.5\rangle">\langle -2\sin t, 2\cos t, 0.5\rangle</span>, start (2, 0, 0), end (0, −2, 2.356)): the tip-to-tail end point is off by 1.120 for n = 6, 0.557 for 12 and 0.278 for 24.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §3.2</b> (integrals of vector-valued functions).</p>
+  <p class="key"><b>One line to remember.</b> Position = start + the limit of the tip-to-tail sum of small moves v Δt = <span class="m" data-tex="\mathbf r(0) + \int_0^t \mathbf v\,du">\mathbf r(0) + \int_0^t \mathbf v\,du</span>.</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="Velocity, acceleration"><span class="no">6</span>Velocity, speed, acceleration</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Can there be acceleration when the speed is constant? If so, which way does it point?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>v = r′</dt><dd>Velocity: a vector carrying both direction and pace.</dd>
+    <dt>|v|</dt><dd>Speed: the length of the velocity, no direction.</dd>
+    <dt>a = v′ = r″</dt><dd>Acceleration: the rate at which the velocity changes, whether in size or in direction.</dd>
+    <dt>F = m a</dt><dd>Newton's second law: the force needed for the acceleration (mass m in kg).</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Press ▶ at 'constant speed': the red <span class="m" data-tex="\mathbf v">\mathbf v</span> and violet <span class="m" data-tex="\mathbf a">\mathbf a</span> stay at 90°, and <span class="m" data-tex="\mathbf a">\mathbf a</span> points horizontally at the helix's axis.</li>
+      <li>Switch to 'speeding up': <span class="m" data-tex="\mathbf a">\mathbf a</span> leans forward and <span class="m" data-tex="\mathbf v\cdot\mathbf a &gt; 0">\mathbf v\cdot\mathbf a &gt; 0</span>; the forward share raises the speed (split apart in chapter 5 §6).</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i6m"><span>Motion</span>
+        <button type="button" data-v="uni" aria-pressed="true">constant speed</button>
+        <button type="button" data-v="acc" aria-pressed="false">speeding up</button>
+      </div>
+      <label>t <input type="range" id="i6t" min="0" max="8" step="0.01" value="2.5"><output id="o6t"></output></label>
+      <button type="button" id="b6p">▶</button>
+    </div>
+    <canvas id="cv6" aria-label="Velocity and acceleration vectors of a point moving on a helix"></canvas>
+    <div class="read" id="r6" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\Cr{\mathbf v} = \mathbf r', \qquad \text{speed} = |\Cr{\mathbf v}|, \qquad \Cv{\mathbf a} = \Cr{\mathbf v}' = \mathbf r'', \qquad |\Cr{\mathbf v}| = c \;\Rightarrow\; \Cr{\mathbf v}\cdot\Cv{\mathbf a} = 0, \qquad \mathbf F = m\,\Cv{\mathbf a}"></div>
+  <p class="say">In words: the velocity is the derivative of the position, the speed is its length, and the acceleration is the derivative of the velocity. With constant speed, §4's rule ('constant length ⇒ perpendicular') applied to <span class="m" data-tex="\mathbf v">\mathbf v</span> gives <span class="m" data-tex="\mathbf v\perp\mathbf a">\mathbf v\perp\mathbf a</span>: the acceleration only turns the direction (the centripetal acceleration of circular motion). Speeding up or slowing down adds a share of <span class="m" data-tex="\mathbf a">\mathbf a</span> along <span class="m" data-tex="\mathbf v">\mathbf v</span>.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <ol>
+      <li>The helix <span class="m" data-tex="\mathbf r = \langle 2\cos t, 2\sin t, 0.5t\rangle">\mathbf r = \langle 2\cos t, 2\sin t, 0.5t\rangle</span>: <span class="m" data-tex="\mathbf v = \langle -2\sin t, 2\cos t, 0.5\rangle">\mathbf v = \langle -2\sin t, 2\cos t, 0.5\rangle</span>, speed <span class="m" data-tex="\sqrt{4.25} \approx 2.062">\sqrt{4.25} \approx 2.062</span> (always), <span class="m" data-tex="\mathbf a = \langle -2\cos t, -2\sin t, 0\rangle">\mathbf a = \langle -2\cos t, -2\sin t, 0\rangle</span>, <span class="m" data-tex="|\mathbf a| = 2">|\mathbf a| = 2</span>, <span class="m" data-tex="\mathbf v\cdot\mathbf a = 0">\mathbf v\cdot\mathbf a = 0</span>. <span class="m" data-tex="\mathbf a">\mathbf a</span> points along <span class="m" data-tex="-(x, y, 0)">-(x, y, 0)</span>: horizontally at the z axis. For a 0.5 kg mass the force needed is <span class="m" data-tex="|\mathbf F| = 0.5 \times 2 = 1">|\mathbf F| = 0.5 \times 2 = 1</span> N, toward the axis.</li>
+      <li>The same helix run with <span class="m" data-tex="u = 0.12t^2">u = 0.12t^2</span>, speeding up: at <span class="m" data-tex="t = 2">t = 2</span> the speed is 0.990, <span class="m" data-tex="|\mathbf a| = 0.676">|\mathbf a| = 0.676</span> and the angle between <span class="m" data-tex="\mathbf v">\mathbf v</span> and <span class="m" data-tex="\mathbf a">\mathbf a</span> is 43.0°; at <span class="m" data-tex="t = 4">t = 4</span>: 1.979, 1.909 and 75.0°. Less than 90°, so it is speeding up.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §3.4</b> (Motion in Space: velocity, acceleration, Newton's second law).</p>
+  <p class="key"><b>One line to remember.</b> <span class="m" data-tex="\mathbf v = \mathbf r'">\mathbf v = \mathbf r'</span>, <span class="m" data-tex="\mathbf a = \mathbf r''">\mathbf a = \mathbf r''</span>; at constant speed <span class="m" data-tex="\mathbf a \perp \mathbf v">\mathbf a \perp \mathbf v</span> and the acceleration only turns the direction.</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="Projectiles"><span class="no">7</span>Projectile motion</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Why does a ball under gravity alone trace a parabola? At what angle does it go farthest?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>g</dt><dd>Gravitational acceleration 9.8 m/s², downward (air resistance ignored).</dd>
+    <dt><span class="m" data-tex="v_0">v₀</span>, α</dt><dd>Initial speed and launch angle (from the horizontal).</dd>
+    <dt>T, R, H</dt><dd>Time of flight, range (horizontal distance) and maximum height.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Projectile derivation strip: constant acceleration, integrate once for velocity, again for position">
+    <div class="dstep"><span class="dn">1</span><canvas id="d7a" aria-label="The same downward acceleration everywhere along the path"></canvas>
+      <p class="dt">The acceleration is the same everywhere: g, downward.</p>
+      <div class="dm" data-tex="\Cv{\mathbf a} = \langle 0, -g \rangle"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d7b" aria-label="Velocity vectors with their horizontal and vertical components"></canvas>
+      <p class="dt">Integrate once (§5) and add the initial velocity: the horizontal part stays fixed, the vertical part drops by g each second, reaching 0 at the top and going negative after.</p>
+      <div class="dm" data-tex="\Cr{\mathbf v}(t) = \langle \Co{v_0\cos\alpha},\ \Cg{v_0\sin\alpha - g t} \rangle"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d7c" aria-label="Positions at equal time steps: equal horizontal spacing, a parabola vertically"></canvas>
+      <p class="dt">Integrate again: horizontal ∝ t (equal time steps, equal horizontal steps) and vertical a parabola in <span class="m" data-tex="t^2">t^2</span>.</p>
+      <div class="dm" data-tex="\mathbf r(t) = \langle \Co{v_0 t\cos\alpha},\ \Cg{v_0 t\sin\alpha - \tfrac12 g t^2} \rangle"></div></div>
+  </div>
+  <p class="derive-cap">Pictured: <span class="m" data-tex="v_0 = 20">v_0 = 20</span> m/s, <span class="m" data-tex="\alpha = 60°">\alpha = 60°</span>, equal horizontal and vertical scales (dots 0.5 s apart).</p>
+  <div class="eq" data-tex="T = \frac{2\,\Cg{v_0\sin\alpha}}{g}, \qquad R = \Co{v_0\cos\alpha}\; T = \frac{v_0^2\,\sin 2\alpha}{g}, \qquad H = \frac{(\Cg{v_0\sin\alpha})^2}{2g}"></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Change the angle. The dashed path is 45°: with launch height <span class="m" data-tex="h_0 = 0">h_0 = 0</span>, 45° goes farthest. Check that 30° and 60° land at the same distance.</li>
+      <li>Press ▶: the orange (horizontal) component stays the same, only the green (vertical) one shrinks and flips. The violet acceleration never changes.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>α <input type="range" id="i7a" min="5" max="85" step="1" value="30"><output id="o7a"></output></label>
+      <label><span class="m" data-tex="v_0">v₀</span> <input type="range" id="i7v" min="5" max="30" step="0.5" value="20"><output id="o7v"></output></label>
+      <label><span class="m" data-tex="h_0">h₀</span> <input type="range" id="i7h" min="0" max="10" step="0.5" value="0"><output id="o7h"></output></label>
+      <button type="button" id="b7p">▶</button>
+    </div>
+    <canvas id="cv7" aria-label="Projectile path with adjustable angle, speed and height, with its velocity components"></canvas>
+    <div class="read" id="r7" aria-live="polite"></div>
+  </div>
+  <p class="say">In words: the acceleration is constant, so integrating is easy. Once: velocity = initial velocity + (−g)t, so only the vertical share shrinks. Twice: the position, horizontal ∝ t, vertical a parabola holding <span class="m" data-tex="t^2">t^2</span>. The ball lands at the <span class="m" data-tex="T">T</span> where the height returns to 0, having gone <span class="m" data-tex="v_0\cos\alpha \cdot T">v_0\cos\alpha \cdot T</span> sideways. <span class="m" data-tex="\sin 2\alpha">\sin 2\alpha</span> is largest at <span class="m" data-tex="2\alpha = 90°">2\alpha = 90°</span>, so 45° goes farthest, and <span class="m" data-tex="\sin 60° = \sin 120°">\sin 60° = \sin 120°</span> makes 30° and 60° land at the same spot.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p><span class="m" data-tex="v_0 = 20">v_0 = 20</span> m/s, <span class="m" data-tex="\alpha = 30°">\alpha = 30°</span>: <span class="m" data-tex="\mathbf v(t) = \langle 17.32, 10 - 9.8t\rangle">\mathbf v(t) = \langle 17.32, 10 - 9.8t\rangle</span>. Time of flight <span class="m" data-tex="T = 2 \cdot 10 / 9.8 \approx 2.041">T = 2 \cdot 10 / 9.8 \approx 2.041</span> s, range <span class="m" data-tex="R = 400 \sin 60° / 9.8 \approx 35.35">R = 400 \sin 60° / 9.8 \approx 35.35</span> m, maximum height <span class="m" data-tex="H = 10^2 / 19.6 \approx 5.10">H = 10^2 / 19.6 \approx 5.10</span> m (at t ≈ 1.02 s). At <span class="m" data-tex="t = 1">t = 1</span> s the ball is at (17.32, 5.10) with velocity ⟨17.32, 0.20⟩, almost at the top. Thrown at 60° it lands at the same 35.35 m, rising to 15.31 m over 3.535 s; at 45° it reaches the maximum, 40.82 m.</p></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §3.4</b> (projectile motion).</p>
+  <p class="key"><b>One line to remember.</b> Integrate the constant ⟨0, −g⟩ twice and you get a parabola; <span class="m" data-tex="R = v_0^2 \sin 2\alpha / g">R = v_0^2 \sin 2\alpha / g</span>, largest at 45°.</p>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="Problems"><span class="no">8</span>Problems</h2>
+  <div class="prob"><p class="q"><b>P1.</b> Find <span class="m" data-tex="\mathbf r'(t)">\mathbf r'(t)</span> for the twisted cubic <span class="m" data-tex="\mathbf r(t) = \langle t, t^2, t^3\rangle">\mathbf r(t) = \langle t, t^2, t^3\rangle</span> and its tangent line at <span class="m" data-tex="t = 1">t = 1</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="\mathbf r'(t) = \langle 1, 2t, 3t^2\rangle">\mathbf r'(t) = \langle 1, 2t, 3t^2\rangle</span>.</li><li><span class="m" data-tex="\mathbf r(1) = (1, 1, 1)">\mathbf r(1) = (1, 1, 1)</span>, <span class="m" data-tex="\mathbf r'(1) = \langle 1, 2, 3\rangle">\mathbf r'(1) = \langle 1, 2, 3\rangle</span>.</li><li>Tangent line: <span class="m" data-tex="(1 + s,\ 1 + 2s,\ 1 + 3s)">(1 + s,\ 1 + 2s,\ 1 + 3s)</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P2.</b> Find <span class="m" data-tex="\lim_{t\to 0}\left\langle \frac{e^t - 1}{t},\ \frac{\sqrt{1 + t} - 1}{t},\ \frac{\sin 2t}{t}\right\rangle">\lim_{t\to 0}\left\langle \frac{e^t - 1}{t},\ \frac{\sqrt{1 + t} - 1}{t},\ \frac{\sin 2t}{t}\right\rangle</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>Per component: the first is the derivative of <span class="m" data-tex="e^t">e^t</span> at 0, which is 1.</li><li>The second: multiply top and bottom by <span class="m" data-tex="\sqrt{1 + t} + 1">\sqrt{1 + t} + 1</span> to get <span class="m" data-tex="\frac{1}{\sqrt{1 + t} + 1} \to \tfrac12">\frac{1}{\sqrt{1 + t} + 1} \to \tfrac12</span>.</li><li>The third is <span class="m" data-tex="2 \cdot \frac{\sin 2t}{2t} \to 2">2 \cdot \frac{\sin 2t}{2t} \to 2</span>. Answer <span class="m" data-tex="\langle 1, \tfrac12, 2\rangle">\langle 1, \tfrac12, 2\rangle</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P3.</b> Write the curve where the cylinder <span class="m" data-tex="x^2 + y^2 = 4">x^2 + y^2 = 4</span> meets the plane <span class="m" data-tex="z = x + 1">z = x + 1</span> as a vector function, and find its highest and lowest points.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="x = 2\cos t">x = 2\cos t</span>, <span class="m" data-tex="y = 2\sin t">y = 2\sin t</span> (cylinder) and <span class="m" data-tex="z = x + 1 = 1 + 2\cos t">z = x + 1 = 1 + 2\cos t</span> (plane): <span class="m" data-tex="\mathbf r(t) = \langle 2\cos t, 2\sin t, 1 + 2\cos t\rangle">\mathbf r(t) = \langle 2\cos t, 2\sin t, 1 + 2\cos t\rangle</span>.</li><li>z is largest at <span class="m" data-tex="t = 0">t = 0</span>: (2, 0, 3); smallest at <span class="m" data-tex="t = \pi">t = \pi</span>: (−2, 0, −1).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P4.</b> For <span class="m" data-tex="\mathbf r(t) = \langle \cos t, \sin t, t\rangle">\mathbf r(t) = \langle \cos t, \sin t, t\rangle</span> show that <span class="m" data-tex="\frac{d}{dt}[\mathbf r \times \mathbf r'] = \mathbf r \times \mathbf r''">\frac{d}{dt}[\mathbf r \times \mathbf r'] = \mathbf r \times \mathbf r''</span> and evaluate it at <span class="m" data-tex="t = \pi/2">t = \pi/2</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>By the cross-product rule: <span class="m" data-tex="\mathbf r' \times \mathbf r' + \mathbf r \times \mathbf r''">\mathbf r' \times \mathbf r' + \mathbf r \times \mathbf r''</span>; the first term is a vector crossed with itself, <span class="m" data-tex="\mathbf 0">\mathbf 0</span>.</li><li>At <span class="m" data-tex="t = \pi/2">t = \pi/2</span>: <span class="m" data-tex="\mathbf r = \langle 0, 1, \pi/2\rangle">\mathbf r = \langle 0, 1, \pi/2\rangle</span>, <span class="m" data-tex="\mathbf r'' = \langle -\cos t, -\sin t, 0\rangle = \langle 0, -1, 0\rangle">\mathbf r'' = \langle -\cos t, -\sin t, 0\rangle = \langle 0, -1, 0\rangle</span>.</li><li><span class="m" data-tex="\mathbf r \times \mathbf r'' = \langle 1\cdot 0 - \tfrac{\pi}{2}(-1),\ \tfrac{\pi}{2}\cdot 0 - 0\cdot 0,\ 0\cdot(-1) - 1\cdot 0\rangle = \langle \pi/2, 0, 0\rangle \approx \langle 1.571, 0, 0\rangle">\mathbf r \times \mathbf r'' = \langle 1\cdot 0 - \tfrac{\pi}{2}(-1),\ \tfrac{\pi}{2}\cdot 0 - 0\cdot 0,\ 0\cdot(-1) - 1\cdot 0\rangle = \langle \pi/2, 0, 0\rangle \approx \langle 1.571, 0, 0\rangle</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P5.</b> Given <span class="m" data-tex="\mathbf v(t) = \langle 2t, \cos t, e^{-t}\rangle">\mathbf v(t) = \langle 2t, \cos t, e^{-t}\rangle</span> and <span class="m" data-tex="\mathbf r(0) = \langle 0, 1, 1\rangle">\mathbf r(0) = \langle 0, 1, 1\rangle</span>, find <span class="m" data-tex="\mathbf r(t)">\mathbf r(t)</span> and <span class="m" data-tex="\mathbf r(\pi)">\mathbf r(\pi)</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>Integrate each component: <span class="m" data-tex="\langle t^2, \sin t, -e^{-t}\rangle + \mathbf C">\langle t^2, \sin t, -e^{-t}\rangle + \mathbf C</span>.</li><li>At <span class="m" data-tex="t = 0">t = 0</span>: <span class="m" data-tex="\langle 0, 0, -1\rangle + \mathbf C = \langle 0, 1, 1\rangle">\langle 0, 0, -1\rangle + \mathbf C = \langle 0, 1, 1\rangle</span> → <span class="m" data-tex="\mathbf C = \langle 0, 1, 2\rangle">\mathbf C = \langle 0, 1, 2\rangle</span>, so <span class="m" data-tex="\mathbf r(t) = \langle t^2, 1 + \sin t, 2 - e^{-t}\rangle">\mathbf r(t) = \langle t^2, 1 + \sin t, 2 - e^{-t}\rangle</span>.</li><li><span class="m" data-tex="\mathbf r(\pi) = (\pi^2, 1, 2 - e^{-\pi}) \approx (9.870, 1, 1.957)">\mathbf r(\pi) = (\pi^2, 1, 2 - e^{-\pi}) \approx (9.870, 1, 1.957)</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P6.</b> Show that <span class="m" data-tex="\mathbf r(t) = \langle t, t^2, \tfrac23 t^3\rangle">\mathbf r(t) = \langle t, t^2, \tfrac23 t^3\rangle</span> has speed <span class="m" data-tex="1 + 2t^2">1 + 2t^2</span>, and at <span class="m" data-tex="t = 1">t = 1</span> find the velocity and acceleration and decide whether it is speeding up.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="\mathbf v = \langle 1, 2t, 2t^2\rangle">\mathbf v = \langle 1, 2t, 2t^2\rangle</span>, <span class="m" data-tex="|\mathbf v|^2 = 1 + 4t^2 + 4t^4 = (1 + 2t^2)^2">|\mathbf v|^2 = 1 + 4t^2 + 4t^4 = (1 + 2t^2)^2</span>, so the speed is <span class="m" data-tex="1 + 2t^2">1 + 2t^2</span>.</li><li>At <span class="m" data-tex="t = 1">t = 1</span>: <span class="m" data-tex="\mathbf v = \langle 1, 2, 2\rangle">\mathbf v = \langle 1, 2, 2\rangle</span> (speed 3), <span class="m" data-tex="\mathbf a = \langle 0, 2, 4t\rangle = \langle 0, 2, 4\rangle">\mathbf a = \langle 0, 2, 4t\rangle = \langle 0, 2, 4\rangle</span>, <span class="m" data-tex="|\mathbf a| = \sqrt{20} \approx 4.472">|\mathbf a| = \sqrt{20} \approx 4.472</span>.</li><li><span class="m" data-tex="\mathbf v\cdot\mathbf a = 0 + 4 + 8 = 12 &gt; 0">\mathbf v\cdot\mathbf a = 0 + 4 + 8 = 12 &gt; 0</span>: speeding up (the speed's derivative is <span class="m" data-tex="4t = 4 = 12/3">4t = 4 = 12/3</span>).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P7.</b> A ball is thrown from 1.5 m high at 15 m/s and 40°. When and how far away does it land, and how high does it rise? (g = 9.8 m/s²)</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="v_x = 15\cos 40° \approx 11.49">v_x = 15\cos 40° \approx 11.49</span>, <span class="m" data-tex="v_{y0} = 15\sin 40° \approx 9.642">v_{y0} = 15\sin 40° \approx 9.642</span> m/s.</li><li>The positive root of <span class="m" data-tex="1.5 + 9.642t - 4.9t^2 = 0">1.5 + 9.642t - 4.9t^2 = 0</span>: <span class="m" data-tex="t \approx 2.113">t \approx 2.113</span> s. Distance <span class="m" data-tex="11.49 \times 2.113 \approx 24.28">11.49 \times 2.113 \approx 24.28</span> m.</li><li>Maximum height <span class="m" data-tex="1.5 + 9.642^2/19.6 \approx 6.24">1.5 + 9.642^2/19.6 \approx 6.24</span> m.</li></ol></details></div>
+</section>
+
+<!-- 9 -->
+<section id="sx">
+  <h2 data-short="Exam prep"><span class="no">9</span>Exam-style problems</h2>
+  <div class="tip"><p class="tag">WHAT EXAMS USUALLY ASK</p><ul class="plain">
+    <li>Parametrize the curve where two surfaces meet, then find its tangent line at a point.</li>
+    <li>From an acceleration (or velocity) and initial conditions, integrate twice to find the position.</li>
+    <li>Velocity, speed and acceleration, plus 'show that …' (a constant angle, <span class="m" data-tex="\mathbf v \perp \mathbf a">\mathbf v \perp \mathbf a</span>, and so on).</li>
+    <li>Projectiles: time of flight, range and height, or the initial speed or angle that hits a target.</li>
+    <li>The angle between two curves where they meet (dot product of the tangent vectors).</li>
+  </ul></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: parametrize a curve + tangent line</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E1.</b> Let C be the curve where the paraboloid <span class="m" data-tex="z = x^2 + y^2">z = x^2 + y^2</span> meets the plane <span class="m" data-tex="z = 2x + 3">z = 2x + 3</span>.</p>
+    <ol class="parts"><li>Write C as a vector function.</li><li>Find the tangent line at the point with <span class="m" data-tex="t = \pi/2">t = \pi/2</span>.</li><li>Find the highest and lowest points of C.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>Eliminate z: <span class="m" data-tex="x^2 + y^2 = 2x + 3">x^2 + y^2 = 2x + 3</span> → complete the square, <span class="m" data-tex="(x - 1)^2 + y^2 = 4">(x - 1)^2 + y^2 = 4</span>: the floor shadow is the circle of radius 2 centred at (1, 0).</li>
+      <li>(a) <span class="m" data-tex="x = 1 + 2\cos t">x = 1 + 2\cos t</span>, <span class="m" data-tex="y = 2\sin t">y = 2\sin t</span> and from the plane <span class="m" data-tex="z = 2x + 3 = 5 + 4\cos t">z = 2x + 3 = 5 + 4\cos t</span>: <span class="m" data-tex="\mathbf r(t) = \langle 1 + 2\cos t, 2\sin t, 5 + 4\cos t\rangle">\mathbf r(t) = \langle 1 + 2\cos t, 2\sin t, 5 + 4\cos t\rangle</span>, <span class="m" data-tex="0 \le t \le 2\pi">0 \le t \le 2\pi</span>.</li>
+      <li>(b) <span class="m" data-tex="\mathbf r(\pi/2) = (1, 2, 5)">\mathbf r(\pi/2) = (1, 2, 5)</span>, <span class="m" data-tex="\mathbf r'(t) = \langle -2\sin t, 2\cos t, -4\sin t\rangle">\mathbf r'(t) = \langle -2\sin t, 2\cos t, -4\sin t\rangle</span> → <span class="m" data-tex="\mathbf r'(\pi/2) = \langle -2, 0, -4\rangle">\mathbf r'(\pi/2) = \langle -2, 0, -4\rangle</span>. Tangent line <span class="m" data-tex="(1 - 2s,\ 2,\ 5 - 4s)">(1 - 2s,\ 2,\ 5 - 4s)</span>. Check: <span class="m" data-tex="1 + 4 = 5">1 + 4 = 5</span> satisfies both surfaces.</li>
+      <li>(c) <span class="m" data-tex="z = 5 + 4\cos t">z = 5 + 4\cos t</span>: highest at <span class="m" data-tex="t = 0">t = 0</span>, (3, 0, 9); lowest at <span class="m" data-tex="t = \pi">t = \pi</span>, (−1, 0, 1).</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Skipping the completed square and writing <span class="m" data-tex="x = 2\cos t">x = 2\cos t</span>: the circle is centred at (1, 0), so <span class="m" data-tex="x = 1 + 2\cos t">x = 1 + 2\cos t</span>.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: acceleration → position</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E2.</b> A particle has acceleration <span class="m" data-tex="\mathbf a(t) = \langle 6t, 2, 12t^2\rangle">\mathbf a(t) = \langle 6t, 2, 12t^2\rangle</span>, with <span class="m" data-tex="\mathbf v(0) = \langle 1, 0, -1\rangle">\mathbf v(0) = \langle 1, 0, -1\rangle</span> and <span class="m" data-tex="\mathbf r(0) = \langle 0, 1, 0\rangle">\mathbf r(0) = \langle 0, 1, 0\rangle</span>.</p>
+    <ol class="parts"><li>Find <span class="m" data-tex="\mathbf v(t)">\mathbf v(t)</span>.</li><li>Find <span class="m" data-tex="\mathbf r(t)">\mathbf r(t)</span>.</li><li>Where is it at <span class="m" data-tex="t = 1">t = 1</span>, and how fast is it moving?</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) Integrate each component and add <span class="m" data-tex="\mathbf v(0)">\mathbf v(0)</span>: <span class="m" data-tex="\mathbf v(t) = \langle 3t^2 + 1, 2t, 4t^3 - 1\rangle">\mathbf v(t) = \langle 3t^2 + 1, 2t, 4t^3 - 1\rangle</span>.</li>
+      <li>(b) Integrate again and add <span class="m" data-tex="\mathbf r(0)">\mathbf r(0)</span>: <span class="m" data-tex="\mathbf r(t) = \langle t^3 + t, 1 + t^2, t^4 - t\rangle">\mathbf r(t) = \langle t^3 + t, 1 + t^2, t^4 - t\rangle</span>.</li>
+      <li>(c) <span class="m" data-tex="\mathbf r(1) = (2, 2, 0)">\mathbf r(1) = (2, 2, 0)</span>, <span class="m" data-tex="\mathbf v(1) = \langle 4, 2, 3\rangle">\mathbf v(1) = \langle 4, 2, 3\rangle</span>, speed <span class="m" data-tex="\sqrt{16 + 4 + 9} = \sqrt{29} \approx 5.385">\sqrt{16 + 4 + 9} = \sqrt{29} \approx 5.385</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Adding a constant only once, or using <span class="m" data-tex="\mathbf v(0)">\mathbf v(0)</span> in the position step. Each integration uses its own initial condition.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: show that + compute</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E3.</b> The conical spiral <span class="m" data-tex="\mathbf r(t) = \langle e^t\cos t, e^t\sin t, e^t\rangle">\mathbf r(t) = \langle e^t\cos t, e^t\sin t, e^t\rangle</span>.</p>
+    <ol class="parts"><li>Show that the speed is <span class="m" data-tex="\sqrt3\,e^t">\sqrt3\,e^t</span>.</li><li>Show that the angle between <span class="m" data-tex="\mathbf r(t)">\mathbf r(t)</span> and <span class="m" data-tex="\mathbf v(t)">\mathbf v(t)</span> does not depend on t, and find it.</li><li>Find <span class="m" data-tex="\mathbf a(0)">\mathbf a(0)</span>.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>Product rule: <span class="m" data-tex="\mathbf v = e^t\langle \cos t - \sin t, \sin t + \cos t, 1\rangle">\mathbf v = e^t\langle \cos t - \sin t, \sin t + \cos t, 1\rangle</span>.</li>
+      <li>(a) <span class="m" data-tex="(\cos t - \sin t)^2 + (\sin t + \cos t)^2 = 2">(\cos t - \sin t)^2 + (\sin t + \cos t)^2 = 2</span>, so <span class="m" data-tex="|\mathbf v|^2 = 3e^{2t}">|\mathbf v|^2 = 3e^{2t}</span> and the speed is <span class="m" data-tex="\sqrt3\,e^t">\sqrt3\,e^t</span>.</li>
+      <li>(b) <span class="m" data-tex="\mathbf r\cdot\mathbf v = e^{2t}(1 + 1) = 2e^{2t}">\mathbf r\cdot\mathbf v = e^{2t}(1 + 1) = 2e^{2t}</span> and <span class="m" data-tex="|\mathbf r| = \sqrt2\,e^t">|\mathbf r| = \sqrt2\,e^t</span>, so <span class="m" data-tex="\cos\theta = \frac{2e^{2t}}{\sqrt2\,e^t\cdot\sqrt3\,e^t} = \frac{2}{\sqrt6}">\cos\theta = \frac{2e^{2t}}{\sqrt2\,e^t\cdot\sqrt3\,e^t} = \frac{2}{\sqrt6}</span>: t cancels, so it is constant, <span class="m" data-tex="\theta \approx 35.26°">\theta \approx 35.26°</span>.</li>
+      <li>(c) <span class="m" data-tex="\mathbf a = e^t\langle -2\sin t, 2\cos t, 1\rangle">\mathbf a = e^t\langle -2\sin t, 2\cos t, 1\rangle</span> → <span class="m" data-tex="\mathbf a(0) = \langle 0, 2, 1\rangle">\mathbf a(0) = \langle 0, 2, 1\rangle</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Forgetting the product rule on <span class="m" data-tex="e^t\cos t">e^t\cos t</span> and writing only <span class="m" data-tex="-e^t\sin t">-e^t\sin t</span>.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: projectile to a target</span><span class="chip lvl">★★★</span><span class="chip">about 12 min</span></p>
+    <p class="q"><b>E4.</b> A ball kicked from the ground at 35° hits a wall 30 m away at a height of 4 m (g = 9.8 m/s², no air resistance).</p>
+    <ol class="parts"><li>What is the initial speed <span class="m" data-tex="v_0">v_0</span>?</li><li>How long does it take to reach the wall?</li><li>Is the ball rising or falling when it hits?</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>Horizontal: <span class="m" data-tex="30 = v_0\cos 35° \cdot t">30 = v_0\cos 35° \cdot t</span>, so <span class="m" data-tex="t = \frac{30}{v_0\cos 35°}">t = \frac{30}{v_0\cos 35°}</span>. Put it into the vertical equation: <span class="m" data-tex="4 = 30\tan 35° - \frac{4.9 \cdot 900}{v_0^2\cos^2 35°}">4 = 30\tan 35° - \frac{4.9 \cdot 900}{v_0^2\cos^2 35°}</span>.</li>
+      <li>(a) <span class="m" data-tex="30\tan 35° \approx 21.006">30\tan 35° \approx 21.006</span> → <span class="m" data-tex="\frac{4410}{v_0^2\cos^2 35°} = 17.006">\frac{4410}{v_0^2\cos^2 35°} = 17.006</span> → <span class="m" data-tex="v_0 \approx 19.66">v_0 \approx 19.66</span> m/s.</li>
+      <li>(b) <span class="m" data-tex="t = 30/(19.66\cos 35°) \approx 1.863">t = 30/(19.66\cos 35°) \approx 1.863</span> s.</li>
+      <li>(c) Vertical velocity <span class="m" data-tex="v_0\sin 35° - 9.8t \approx -6.98">v_0\sin 35° - 9.8t \approx -6.98</span> m/s &lt; 0: falling (the top was at 1.151 s, 18.53 m out, 6.49 m high).</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Using the range formula <span class="m" data-tex="R = v_0^2\sin 2\alpha/g">R = v_0^2\sin 2\alpha/g</span>: it only holds when the ball lands at its launch height. For a target at another height, solve the x and y equations directly.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: angle between curves</span><span class="chip lvl">★</span><span class="chip">about 5 min</span></p>
+    <p class="q"><b>E5.</b> <span class="m" data-tex="\mathbf r_1(t) = \langle t, t^2, t^3\rangle">\mathbf r_1(t) = \langle t, t^2, t^3\rangle</span> and <span class="m" data-tex="\mathbf r_2(s) = \langle \sin s, \sin 2s, s\rangle">\mathbf r_2(s) = \langle \sin s, \sin 2s, s\rangle</span> meet at the origin. What is the angle between the curves there?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>The origin is <span class="m" data-tex="t = 0">t = 0</span>, <span class="m" data-tex="s = 0">s = 0</span>. Tangent vectors: <span class="m" data-tex="\mathbf r_1'(0) = \langle 1, 0, 0\rangle">\mathbf r_1'(0) = \langle 1, 0, 0\rangle</span>, <span class="m" data-tex="\mathbf r_2'(0) = \langle \cos 0, 2\cos 0, 1\rangle = \langle 1, 2, 1\rangle">\mathbf r_2'(0) = \langle \cos 0, 2\cos 0, 1\rangle = \langle 1, 2, 1\rangle</span>.</li>
+      <li><span class="m" data-tex="\cos\theta = \frac{1}{1\cdot\sqrt6}">\cos\theta = \frac{1}{1\cdot\sqrt6}</span> → <span class="m" data-tex="\theta \approx 65.91°">\theta \approx 65.91°</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Thinking both curves must use the same parameter value: find, on each curve separately, the value that gives the point.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: circular motion, show + apply</span><span class="chip lvl">★★</span><span class="chip">about 6 min</span></p>
+    <p class="q"><b>E6.</b> <span class="m" data-tex="\mathbf r(t) = \langle R\cos\omega t, R\sin\omega t, 0\rangle">\mathbf r(t) = \langle R\cos\omega t, R\sin\omega t, 0\rangle</span> (radius R, constant angular speed ω).</p>
+    <ol class="parts"><li>Show that <span class="m" data-tex="\mathbf a = -\omega^2\mathbf r">\mathbf a = -\omega^2\mathbf r</span> (the acceleration points at the centre).</li><li>Show that <span class="m" data-tex="|\mathbf a| = |\mathbf v|^2/R">|\mathbf a| = |\mathbf v|^2/R</span>.</li><li>How large is the acceleration of a car going around a 45 m roundabout at 15 m/s?</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) <span class="m" data-tex="\mathbf v = R\omega\langle -\sin\omega t, \cos\omega t, 0\rangle">\mathbf v = R\omega\langle -\sin\omega t, \cos\omega t, 0\rangle</span>, <span class="m" data-tex="\mathbf a = -R\omega^2\langle \cos\omega t, \sin\omega t, 0\rangle = -\omega^2\mathbf r">\mathbf a = -R\omega^2\langle \cos\omega t, \sin\omega t, 0\rangle = -\omega^2\mathbf r</span>.</li>
+      <li>(b) <span class="m" data-tex="|\mathbf v| = R\omega">|\mathbf v| = R\omega</span> and <span class="m" data-tex="|\mathbf a| = R\omega^2 = (R\omega)^2/R = |\mathbf v|^2/R">|\mathbf a| = R\omega^2 = (R\omega)^2/R = |\mathbf v|^2/R</span>.</li>
+      <li>(c) <span class="m" data-tex="15^2/45 = 5.0">15^2/45 = 5.0</span> m/s² (about 0.51 g).</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Saying 'constant speed, so zero acceleration': a changing direction is an acceleration (§6).</p></details></div>
+</section>
+
+<!-- 10 -->
+<section id="sm">
+  <h2 data-short="MATLAB practice"><span class="no">10</span>MATLAB practice</h2>
+  <p class="note">UMD MATH 241 uses MATLAB in every section. Copy the code below into MATLAB. The expected values were checked by doing the same calculation in Python (tools/ch04_numbers.py); MATLAB itself was not available here, so check the plots yourself.</p>
+  <div class="prob"><p class="q"><b>M1.</b> <b class="qt">A curve and its tangent vector</b> Plot the helix with fplot3, estimate <span class="m" data-tex="\mathbf r'(\pi/3)">\mathbf r'(\pi/3)</span> with a central difference and draw the tangent vector.</p>
+    <div class="codebox"><pre>r  = @(t) [2*cos(t), 2*sin(t), 0.5*t];          % helix (row vector)
+fplot3(@(t) 2*cos(t), @(t) 2*sin(t), @(t) 0.5*t, [0 4*pi], 'LineWidth', 2); hold on
+t0 = pi/3;  h = 1e-5;
+dr = (r(t0+h) - r(t0-h)) / (2*h)                 % central difference
+speed = norm(dr)
+p = r(t0);
+quiver3(p(1),p(2),p(3), dr(1),dr(2),dr(3), 0, 'r', 'LineWidth', 2)   % tangent vector
+axis equal; grid on; xlabel x; ylabel y; zlabel z; view(-30, 25)</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">dr = -1.7321  1.0000  0.5000
+speed = 2.0616</p></details></div>
+  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">Recovering the position tip to tail</b> Follow §5's three quarters of a helix with an n-step sum and look at the end-point error.</p>
+    <div class="codebox"><pre>v = @(t) [-2*sin(t), 2*cos(t), 0.5];
+for n = [10 100 1000]
+  t = linspace(0, 1.5*pi, n+1);  dt = t(2) - t(1);
+  p = [2 0 0];
+  for k = 1:n
+    p = p + v(t(k))*dt;                           % tip to tail
+  end
+  err = norm(p - [0 -2 3*pi/4]);
+  fprintf('n = %4d   end = (%7.4f, %7.4f, %7.4f)   error = %.4f\n', n, p, err);
+end</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">n =   10   end = (-0.4341, -1.4916,  2.3562)   error = 0.6685
+n =  100   end = (-0.0468, -1.9525,  2.3562)   error = 0.0666
+n = 1000   end = (-0.0047, -1.9953,  2.3562)   error = 0.0067</p><p>The error is inversely proportional to n (10× the steps, 1/10 the error).</p></details></div>
+  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">Projectile and the farthest angle</b> Compute T, R, H for 20 m/s at 30°, plot the path, then find the farthest angle among 1°–89°.</p>
+    <div class="codebox"><pre>v0 = 20;  al = 30;  g = 9.8;
+T = 2*v0*sind(al)/g
+R = v0^2*sind(2*al)/g
+H = (v0*sind(al))^2/(2*g)
+t = linspace(0, T, 200);
+plot(v0*cosd(al)*t, v0*sind(al)*t - g*t.^2/2, 'LineWidth', 2); axis equal; grid on
+A  = 1:89;  RA = v0^2*sind(2*A)/g;                % range for each angle
+[Rmax, k] = max(RA);  best = A(k)</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">T = 2.0408
+R = 35.3480
+H = 5.1020
+Rmax = 40.8163, best = 45</p></details></div>
+</section>
+
+<!-- 11 -->
+<section id="s9">
+  <h2 data-short="Summary and dictionary"><span class="no">11</span>Summary and dictionary</h2>
+  <div class="tbl"><table>
+    <caption>At a glance</caption>
+    <thead><tr><th class="num">§</th><th>What to remember</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>A vector function = one position per time; the curve is its trace, with many parametrizations.</td></tr>
+      <tr><td class="num">2</td><td>Limits and continuity work per component (the distance is tied to the three walks).</td></tr>
+      <tr><td class="num">3</td><td><span class="m" data-tex="\mathbf r'(t)">\mathbf r'(t)</span> = limit of secant ÷ h = the tangent vector; differentiate each component.</td></tr>
+      <tr><td class="num">4</td><td>Product rules come from the components, keep the order for cross; <span class="m" data-tex="|\mathbf r|">|\mathbf r|</span> constant ⇒ <span class="m" data-tex="\mathbf r \perp \mathbf r'">\mathbf r \perp \mathbf r'</span>.</td></tr>
+      <tr><td class="num">5</td><td>Position = start + <span class="m" data-tex="\int \mathbf v\,dt">\int \mathbf v\,dt</span> (the tip-to-tail sum of small moves).</td></tr>
+      <tr><td class="num">6</td><td><span class="m" data-tex="\mathbf v = \mathbf r'">\mathbf v = \mathbf r'</span>, <span class="m" data-tex="\mathbf a = \mathbf r''">\mathbf a = \mathbf r''</span>; constant speed ⇒ <span class="m" data-tex="\mathbf a \perp \mathbf v">\mathbf a \perp \mathbf v</span>.</td></tr>
+      <tr><td class="num">7</td><td>Integrate ⟨0, −g⟩ twice → a parabola; <span class="m" data-tex="R = v_0^2\sin 2\alpha / g">R = v_0^2\sin 2\alpha / g</span>, largest at 45°.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl"><table>
+    <caption>Dictionary</caption>
+    <thead><tr><th>Term</th><th>Full name</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>r(t)</td><td>vector-valued function</td><td>a position for each time</td></tr>
+      <tr><td>x(t), y(t), z(t)</td><td>component functions</td><td>the three coordinates of the position</td></tr>
+      <tr><td>t</td><td>parameter</td><td>the variable read as time</td></tr>
+      <tr><td>Δr</td><td>secant vector</td><td>the move over a short time</td></tr>
+      <tr><td>r′(t)</td><td>derivative, tangent vector</td><td>the velocity vector touching the curve</td></tr>
+      <tr><td>L(s)</td><td>tangent line</td><td>a point plus the direction r′</td></tr>
+      <tr><td>∫ v dt</td><td>integral of a vector function</td><td>integrate each component</td></tr>
+      <tr><td>v, |v|</td><td>velocity, speed</td><td>pace with direction, and its size</td></tr>
+      <tr><td>a</td><td>acceleration</td><td>the rate of change of velocity</td></tr>
+      <tr><td>F = ma</td><td>Newton's second law</td><td>force = mass × acceleration</td></tr>
+      <tr><td>g</td><td>gravitational acceleration</td><td>9.8 m/s², downward</td></tr>
+      <tr><td>T, R, H</td><td>time of flight, range, maximum height</td><td>the three numbers of a projectile</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Next: chapter 5, arc length and curvature. This chapter's 'adding small moves' measures the length of a curve, and the turning rate of the tangent vector defines how sharply the curve bends (curvature).</p>
+</section>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/plan.js"></script>
+<script src="assets/c3.js"></script>
+<script src="assets/c3d.js"></script>
+<script src="ch04.js"></script>
+</body>
+</html>

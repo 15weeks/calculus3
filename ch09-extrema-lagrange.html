@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MATH241 Ch 9 · Extrema and Lagrange Multipliers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/c3.css">
+</head>
+<body data-chapter="9" data-base="ch09-extrema-lagrange">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">MATH241 CALCULUS III · CHAPTER 9 · PART III · WEEK 9</p>
+  <h1>Extrema and Lagrange Multipliers</h1>
+  <p class="topic">Critical points, the second-derivative test (Hessian, D), absolute extrema on closed regions, the least-squares line, Lagrange multipliers (∇f ∥ ∇g), two constraints</p>
+  <p class="lead">In one variable, extrema sit where <span class="m" data-tex="f' = 0">f' = 0</span> and the sign of <span class="m" data-tex="f''">f''</span> decides. In two variables they sit where every directional slope is 0, i.e. <span class="m" data-tex="\nabla f = \mathbf 0">\nabla f = \mathbf 0</span>, but deciding has a new difficulty: the <b>saddle</b>, which rises in some directions and falls in others. This chapter derives the test <span class="m" data-tex="D = f_{xx}f_{yy} - f_{xy}^2">D = f_{xx}f_{yy} - f_{xy}^2</span> from 'do all slices through the critical point bend the same way?', walks the boundary of a closed region, and, under a constraint, gets the Lagrange equation <span class="m" data-tex="\nabla f = \lambda\nabla g">\nabla f = \lambda\nabla g</span> at the moment the constraint curve touches a contour. Chapter 8's '∇f ⟂ contour' is the key. Colours: <span class="m" data-tex="f_{xx}">f_{xx}</span> <span class="c-miss"><span class="ck"></span>orange</span>, <span class="m" data-tex="f_{yy}">f_{yy}</span> <span class="c-ok"><span class="ck"></span>green</span>, <span class="m" data-tex="f_{xy}">f_{xy}</span> <span class="c-sig"><span class="ck"></span>blue</span>, <span class="m" data-tex="\nabla f">\nabla f</span> <span class="c-fa"><span class="ck"></span>red</span>, the constraint's <span class="m" data-tex="\nabla g">\nabla g</span> <span class="c-vio"><span class="ck"></span>violet</span>. Lines and dots called 'black' in the figures appear white in dark mode.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 214" role="img" aria-label="Chapter 9 map" style="font-family: var(--sans);">
+      <defs><marker id="m9a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">Chapter map (click a box to jump to its section)</text>
+      <text x="16" y="44" font-size="11.5" font-weight="700" fill="var(--sig)">Free extrema</text>
+      <a href="#s1"><rect x="16" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">∇f = 0</text><text x="101" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① Critical points</text></a>
+      <a href="#s2"><rect x="206" y="52" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="291" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">D = <tspan font-style="italic">f</tspan><tspan dy="3.3" font-size="7.92">xx</tspan><tspan dy="-3.3"> </tspan><tspan font-style="italic">f</tspan><tspan dy="3.3" font-size="7.92">yy</tspan><tspan dy="-3.3"> − </tspan><tspan font-style="italic">f</tspan><tspan dy="3.3" font-size="7.92">xy</tspan><tspan dy="-3.3">²</tspan></text><text x="291" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② 2nd-derivative test</text></a>
+      <a href="#s3"><rect x="396" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">compare the boundary too</text><text x="481" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ Closed regions</text></a>
+      <a href="#s4"><rect x="586" y="52" width="178" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="675" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">min Σ (y − mx − b)²</text><text x="675" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ Least squares</text></a>
+      <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--fa)">Constrained extrema</text>
+      <a href="#s5"><rect x="206" y="144" width="170" height="58" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="291" y="168" font-size="11" text-anchor="middle" fill="var(--ink)">∇f = λ∇g</text><text x="291" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ Lagrange multipliers</text></a>
+      <a href="#s6"><rect x="396" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">∇f = λ∇g + μ∇h</text><text x="481" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ Two constraints</text></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M186 81H204" marker-end="url(#m9a)"/><path d="M376 81H394" marker-end="url(#m9a)"/><path d="M566 81H584" marker-end="url(#m9a)"/><path d="M376 173H394" marker-end="url(#m9a)"/><path d="M101 110V173H204" stroke-dasharray="3 3" marker-end="url(#m9a)"/></g>
+      <text x="108" y="160" font-size="10.5" fill="var(--muted)">with a constraint</text>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="Critical points"><span class="no">1</span>Critical points: a horizontal tangent plane</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>What do a mountain top, a valley floor and a mountain pass (the low point between two peaks) have in common? And how do they differ?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>local max / min</dt><dd>A point higher (lower) than every point around it.</dd>
+    <dt>critical point</dt><dd>A point where <span class="m" data-tex="\nabla f = \mathbf 0">\nabla f = \mathbf 0</span> (or a partial derivative fails to exist): a candidate for an extremum.</dd>
+    <dt>saddle point</dt><dd>A point with a horizontal tangent plane that rises in some directions and falls in others (a mountain pass).</dd>
+    <dt>quadratic approximation</dt><dd>The approximation that keeps the terms after the tangent plane; at a critical point it decides the shape (§2).</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Pick the four critical points one by one. The grey square is the tangent plane there (always horizontal); the mesh is the quadratic approximation.</li>
+      <li>A bowl-shaped mesh means a minimum, an upside-down bowl a maximum, a saddle shape a saddle point. Rotate to a side view to see it clearly.</li>
+    </ol></div>
+    <div class="ctl"><div class="seg" id="i1s"><span>Point</span>
+      <button type="button" data-v="0" aria-pressed="true">(1, 1)</button>
+      <button type="button" data-v="1" aria-pressed="false">(−1, −1)</button>
+      <button type="button" data-v="2" aria-pressed="false">(1, −1)</button>
+      <button type="button" data-v="3" aria-pressed="false">(−1, 1)</button>
+    </div></div>
+    <canvas id="cv1" aria-label="The four critical points of x³ − 3x + y³ − 3y with quadratic approximations"></canvas>
+    <div class="read" id="r1" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\Cr{\nabla f}(a,b) = \mathbf 0 \iff \Co{f_x}(a,b) = 0 \ \text{and}\ \Cg{f_y}(a,b) = 0 \;\Longrightarrow\; z = f(a,b) + \Co{f_x}(x - a) + \Cg{f_y}(y - b) = f(a,b)"></div>
+  <p class="say">In words: at a maximum or minimum, a first step in any direction does not change the height at first. Chapter 8's <span class="m" data-tex="D_{\mathbf u}f = \nabla f\cdot\mathbf u">D_{\mathbf u}f = \nabla f\cdot\mathbf u</span> vanishes for every u, so <span class="m" data-tex="\nabla f = \mathbf 0">\nabla f = \mathbf 0</span> and the tangent plane is horizontal. The converse fails: a pass also has a horizontal tangent plane without being an extremum. So ∇f = 0 gives candidates, and deciding is §2's job.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p><span class="m" data-tex="f = x^3 - 3x + y^3 - 3y">f = x^3 - 3x + y^3 - 3y</span>: <span class="m" data-tex="f_x = 3x^2 - 3 = 0">f_x = 3x^2 - 3 = 0</span> → <span class="m" data-tex="x = \pm1">x = \pm1</span>, <span class="m" data-tex="f_y = 3y^2 - 3 = 0">f_y = 3y^2 - 3 = 0</span> → <span class="m" data-tex="y = \pm1">y = \pm1</span>. Four critical points: f = −4 at (1, 1) (minimum), 4 at (−1, −1) (maximum), 0 at (1, −1) and (−1, 1) (saddles). The types come from §2's test.</p></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §4.7</b> (Maxima/Minima Problems).</p>
+  <p class="key"><b>One line to remember.</b> Candidates for extrema = points with ∇f = 0 (a horizontal tangent plane); saddle points are mixed in among them.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="Second-derivative test"><span class="no">2</span>The second-derivative test: bowls and saddles</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Can a single number tell whether the surface near a critical point is a bowl (minimum), an upside-down bowl (maximum) or a saddle? And why that number?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>A, B, C</dt><dd>The second partials <span class="m" data-tex="f_{xx}">f_{xx}</span>, <span class="m" data-tex="f_{xy}">f_{xy}</span>, <span class="m" data-tex="f_{yy}">f_{yy}</span> at the critical point.</dd>
+    <dt>Hessian</dt><dd>The matrix of second partials <span class="m" data-tex="\begin{pmatrix} A &amp; B \\ B &amp; C\end{pmatrix}">\begin{pmatrix} A &amp; B \\ B &amp; C\end{pmatrix}</span>.</dd>
+    <dt>D</dt><dd>The discriminant <span class="m" data-tex="AC - B^2">AC - B^2</span>, the determinant of the Hessian.</dd>
+    <dt>slice curvature</dt><dd>The second derivative <span class="m" data-tex="g''(0)">g''(0)</span> of the slice g(s) in direction θ: positive means it bends up (bowl), negative means it bends down.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Second-derivative-test derivation strip: quadratic approximation, curvature in each direction, completing the square and the sign of D">
+    <div class="dstep"><span class="dn">1</span><canvas id="d2a" aria-label="The surface near the saddle (1, −1) and its quadratic approximation"></canvas>
+      <p class="dt">At a critical point the tangent plane is flat, so close up the quadratic terms set the shape. Pictured: the surface (colour) at the saddle (1, −1) and its quadratic approximation <span class="m" data-tex="3h^2 - 3k^2">3h^2 - 3k^2</span> (mesh).</p>
+      <div class="dm" data-tex="\Delta f \approx \tfrac12\big(\Co{A}h^2 + 2\Cb{B}hk + \Cg{C}k^2\big)"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d2b" aria-label="Graph of the slice curvature against the direction θ"></canvas>
+      <p class="dt">The slice in direction θ, <span class="m" data-tex="g(s) = f(a + s\cos\theta,\ b + s\sin\theta)">g(s) = f(a + s\cos\theta,\ b + s\sin\theta)</span>, has <span class="m" data-tex="g'(0) = 0">g'(0) = 0</span>; the chain rule twice gives its curvature <span class="m" data-tex="g''(0)">g''(0)</span>. At the saddle (1, −1) it is <span class="m" data-tex="6\cos 2\theta">6\cos 2\theta</span>: up along x, down along y.</p>
+      <div class="dm" data-tex="g''(0) = \Co{A}\cos^2\theta + 2\Cb{B}\cos\theta\sin\theta + \Cg{C}\sin^2\theta"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d2c" aria-label="The three shapes by the sign of D: bowl, upside-down bowl, saddle"></canvas>
+      <p class="dt">Complete the square: <span class="m" data-tex="A\,g'' = (A\cos\theta + B\sin\theta)^2 + (AC - B^2)\sin^2\theta">A\,g'' = (A\cos\theta + B\sin\theta)^2 + (AC - B^2)\sin^2\theta</span>. If D &gt; 0 every direction has the sign of A; if D &lt; 0 the sign depends on the direction.</p>
+      <div class="dm" data-tex="D = \Co{A}\Cg{C} - \Cb{B}^2"></div></div>
+  </div>
+  <div class="eq" data-tex="D = \Co{f_{xx}}\,\Cg{f_{yy}} - \Cb{f_{xy}^2}: \qquad D > 0,\ \Co{f_{xx}} > 0 \Rightarrow \text{min}; \qquad D > 0,\ \Co{f_{xx}} < 0 \Rightarrow \text{max}; \qquad D < 0 \Rightarrow \text{saddle}; \qquad D = 0 \Rightarrow \text{?}"></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Change A, B, C and watch the surface <span class="m" data-tex="z = \tfrac12(Ax^2 + 2Bxy + Cy^2)">z = \tfrac12(Ax^2 + 2Bxy + Cy^2)</span> on the left with the 'curvature in each direction' graph on the right. If the graph crosses 0, it is a saddle.</li>
+      <li>Press 'hidden saddle': A = C = 1, so the x and y directions both bend up, but B = 2 is large and a diagonal direction bends down (D = −3).</li>
+      <li>Turn the black slice with the θ slider.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i2p"><span>Preset</span>
+        <button type="button" data-v="bowl" aria-pressed="false">bowl</button>
+        <button type="button" data-v="dome" aria-pressed="false">dome</button>
+        <button type="button" data-v="saddle" aria-pressed="true">saddle</button>
+        <button type="button" data-v="hidden" aria-pressed="false">hidden saddle</button>
+        <button type="button" data-v="trough" aria-pressed="false">trough (D = 0)</button>
+      </div>
+    </div>
+    <div class="ctl">
+      <label>A <input type="range" id="i2a" min="-3" max="3" step="0.5" value="2"><output id="o2a"></output></label>
+      <label>B <input type="range" id="i2b" min="-3" max="3" step="0.5" value="0"><output id="o2b"></output></label>
+      <label>C <input type="range" id="i2c" min="-3" max="3" step="0.5" value="-2"><output id="o2c"></output></label>
+      <label>θ <input type="range" id="i2t" min="0" max="180" step="1" value="30"><output id="o2t"></output></label>
+    </div>
+    <div class="row2">
+      <canvas id="cv2" aria-label="The quadratic surface and its slice in direction θ"></canvas>
+      <canvas id="cv2b" aria-label="Graph of slice curvature against direction"></canvas>
+    </div>
+    <div class="read" id="r2" aria-live="polite"></div>
+  </div>
+  <p class="say">In words: look at the slice through the critical point in every direction as a one-variable function. Each slice obeys the one-variable test (<span class="m" data-tex="g'' &gt; 0">g'' &gt; 0</span> means it bends up), and an extremum needs every direction to bend the same way. Completing the square shows the condition is exactly D &gt; 0, and the sign of <span class="m" data-tex="f_{xx}">f_{xx}</span> says which way. Even with <span class="m" data-tex="f_{xx}">f_{xx}</span> and <span class="m" data-tex="f_{yy}">f_{yy}</span> both positive, a large <span class="m" data-tex="f_{xy}">f_{xy}</span> bends a diagonal direction down and makes a saddle. When D = 0 the test says nothing.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="f = x^3 - 3x + y^3 - 3y">f = x^3 - 3x + y^3 - 3y</span>: <span class="m" data-tex="f_{xx} = 6x">f_{xx} = 6x</span>, <span class="m" data-tex="f_{yy} = 6y">f_{yy} = 6y</span>, <span class="m" data-tex="f_{xy} = 0">f_{xy} = 0</span> → <span class="m" data-tex="D = 36xy">D = 36xy</span>. (1, 1): D = 36 &gt; 0, <span class="m" data-tex="f_{xx} = 6 &gt; 0">f_{xx} = 6 &gt; 0</span> → minimum −4. (−1, −1): D = 36, <span class="m" data-tex="f_{xx} = -6">f_{xx} = -6</span> → maximum 4. (1, −1), (−1, 1): D = −36 → saddles (f = 0). At (1, −1), <span class="m" data-tex="g''(0) = 6\cos 2\theta">g''(0) = 6\cos 2\theta</span>, zero at θ = 45° and 135°.</li>
+      <li>Hidden saddle: <span class="m" data-tex="f = x^2 + 4xy + y^2">f = x^2 + 4xy + y^2</span> at the origin has A = C = 2, B = 4 → D = 4 − 16 = −12 &lt; 0 → a saddle. Along y = x it is <span class="m" data-tex="6x^2">6x^2</span> (up), along y = −x it is <span class="m" data-tex="-2x^2">-2x^2</span> (down); the slice curvature runs from −2 at θ = 135° to 6 at θ = 45°.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §4.7</b> (Maxima/Minima Problems).</p>
+  <p class="key"><b>One line to remember.</b> D = <span class="m" data-tex="f_{xx}">f_xx</span> <span class="m" data-tex="f_{yy}">f_yy</span> − <span class="m" data-tex="f_{xy}^2">f_xy²</span> &gt; 0: every direction bends the same way (the sign of <span class="m" data-tex="f_{xx}">f_{xx}</span> says minimum or maximum); D &lt; 0: a saddle.</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="Closed regions"><span class="no">3</span>Absolute extrema on a closed region</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Where are the highest and lowest points of a triangular field? What if the summit lies outside the field?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>closed, bounded region</dt><dd>A region that includes its boundary and is finite; a continuous function always has an absolute maximum and minimum there (the extreme value theorem).</dd>
+    <dt>absolute max / min</dt><dd>The largest/smallest value over the whole region (not the same as a local extremum).</dd>
+    <dt>candidates</dt><dd>Interior critical points + one-variable critical points on the edges + corners.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Change the summit position a. For a &lt; 2 the summit (a, a) is inside and the maximum is there; for a > 2 it is outside and the maximum moves onto the hypotenuse.</li>
+      <li>Walk once around the boundary with the s slider. The graph on the right is the height along the boundary: a one-variable function on each edge.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>summit a <input type="range" id="i3a" min="0.5" max="3.5" step="0.5" value="3"><output id="o3a"></output></label>
+      <label>boundary s <input type="range" id="i3s" min="0" max="13.65" step="0.05" value="6.8"><output id="o3s"></output></label>
+    </div>
+    <div class="row2">
+      <canvas id="cv3" aria-label="The surface over the triangle, its boundary curve and the candidate points"></canvas>
+      <canvas id="cv3b" aria-label="Graph of the height while walking the boundary"></canvas>
+    </div>
+    <div class="read" id="r3" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="x + y = 4:\quad f(x,\,4 - x) = -2x^2 + 8x,\quad \frac{d}{dx}f(x,\,4 - x) = -4x + 8 = 0 \;\Rightarrow\; (2, 2),\ f = 8"></div>
+  <p class="say">In words: a closed region always has a maximum, but not necessarily where ∇f = 0; on the boundary you cannot step outside, so you may stop there even with ∇f ≠ 0. So collect (1) the interior critical points, (2) the critical points of the one-variable function on each edge and (3) the corners, and compare their values. No second-derivative test is needed: the candidate with the largest value is the maximum.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <ol>
+      <li><span class="m" data-tex="f = 10 - (x - 3)^2 - (y - 3)^2">f = 10 - (x - 3)^2 - (y - 3)^2</span> on the triangle (0, 0), (4, 0), (0, 4). Interior: ∇f = 0 only at (3, 3), but 3 + 3 &gt; 4, so it is outside: no candidate.</li>
+      <li>Edge y = 0: <span class="m" data-tex="f = -x^2 + 6x - 8">f = -x^2 + 6x - 8</span> → x = 3: (3, 0), f = 1. Edge x = 0: (0, 3), f = 1. Hypotenuse: (2, 2), f = 8. Corners: (0, 0) −8, (4, 0) 0, (0, 4) 0.</li>
+      <li>Maximum 8 at the middle of the hypotenuse (2, 2), minimum −8 at the corner (0, 0). With the summit inside (a = 1) the maximum is 10 at (1, 1).</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §4.7</b> (Maxima/Minima Problems).</p>
+  <p class="key"><b>One line to remember.</b> On a closed region compare all the candidates: interior critical points, edge candidates and corners.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="Least squares"><span class="no">4</span>Application: the least-squares line</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>What is the line y = mx + b that fits scattered measurements 'best', and where does its formula come from?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>residual</dt><dd>The point's height minus the line's height, <span class="m" data-tex="y_i - (mx_i + b)">y_i - (mx_i + b)</span>.</dd>
+    <dt>S(m, b)</dt><dd>The sum of squared residuals; one line = one point (m, b), so S is a function of two variables.</dd>
+    <dt>normal equations</dt><dd>The two linear equations from <span class="m" data-tex="\partial S/\partial m = \partial S/\partial b = 0">\partial S/\partial m = \partial S/\partial b = 0</span>.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Move m and b. The red squares on the left are the squared residuals; their total area is S.</li>
+      <li>On the right is the surface S(m, b), a bowl shaped like a long valley; the red dot is the current line and the black dot the bottom (the best line). 'Go to the minimum' jumps there.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>m <input type="range" id="i4m" min="0.3" max="1.9" step="0.05" value="0.6"><output id="o4m"></output></label>
+      <label>b <input type="range" id="i4b" min="-0.2" max="2.4" step="0.05" value="2.2"><output id="o4b"></output></label>
+      <button type="button" id="b4m">Go to the minimum</button>
+    </div>
+    <div class="row2">
+      <canvas id="cv4" aria-label="Data points, the line and the squared residuals"></canvas>
+      <canvas id="cv4b" aria-label="The surface of the sum of squared residuals S(m, b)"></canvas>
+    </div>
+    <div class="read" id="r4" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="S(m,b) = \sum_i (y_i - m x_i - b)^2, \qquad \frac{\partial S}{\partial m} = 0,\ \frac{\partial S}{\partial b} = 0 \;\Longleftrightarrow\; \begin{cases} m\sum x_i^2 + b\sum x_i = \sum x_i y_i \\ m\sum x_i + n\,b = \sum y_i \end{cases}"></div>
+  <p class="say">In words: one line is one point of the (m, b) plane, so 'the sum of squared residuals' is a surface over that plane, and the best line is the bottom of that bowl (∇S = 0). Setting the two partial derivatives to 0 gives the two normal equations, and §2's test confirms the bottom is a minimum.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <ol>
+      <li>Points (0, 1), (1, 3), (2, 2), (3, 5): n = 4, Σx = 6, Σy = 11, Σx² = 14, Σxy = 22.</li>
+      <li><span class="m" data-tex="14m + 6b = 22">14m + 6b = 22</span>, <span class="m" data-tex="6m + 4b = 11">6m + 4b = 11</span> → m = 1.1, b = 1.1: <span class="m" data-tex="y = 1.1x + 1.1">y = 1.1x + 1.1</span>. Residuals −0.1, 0.8, −1.3, 0.6 → S = 2.7 (for comparison, m = b = 1 gives S = 3).</li>
+      <li>Test: <span class="m" data-tex="S_{mm} = 2\sum x_i^2 = 28">S_{mm} = 2\sum x_i^2 = 28</span>, <span class="m" data-tex="S_{bb} = 2n = 8">S_{bb} = 2n = 8</span>, <span class="m" data-tex="S_{mb} = 2\sum x_i = 12">S_{mb} = 2\sum x_i = 12</span> → D = 224 − 144 = 80 &gt; 0 with <span class="m" data-tex="S_{mm} &gt; 0">S_{mm} &gt; 0</span> → a minimum ✓.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §4.7</b> (Maxima/Minima Problems): the same method, applied here to data.</p>
+  <p class="key"><b>One line to remember.</b> The best-fitting line = the bottom of the bowl S(m, b), the sum of squared residuals (∇S = 0).</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="Lagrange multipliers"><span class="no">5</span>Lagrange multipliers: when a contour touches</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>If you may move only on the ellipse <span class="m" data-tex="x^2 + 4y^2 = 8">x^2 + 4y^2 = 8</span>, where is <span class="m" data-tex="f = xy">f = xy</span> largest? How do you find the top of the constraint curve rather than the top of the surface?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>constraint g = c</dt><dd>The condition that you may move only on this curve.</dd>
+    <dt>λ</dt><dd>The Lagrange multiplier: how many times ∇g fits into ∇f at the optimum; it is also how much the optimal value grows per unit increase of c.</dd>
+    <dt>tangency</dt><dd>Two curves touching at a point with a common tangent, without crossing.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Lagrange derivation strip: crossing contours, touching a contour, the two gradients parallel">
+    <div class="dstep"><span class="dn">1</span><canvas id="d5a" aria-label="A point where the constraint curve crosses a contour"></canvas>
+      <p class="dt">Walking along the constraint (violet), f changes at the rate <span class="m" data-tex="\nabla f\cdot\mathbf r'">\nabla f\cdot\mathbf r'</span>. While the path crosses contours this is not 0, so we are not at the top yet.</p>
+      <div class="dm" data-tex="\frac{d}{dt}f(\mathbf r(t)) = \Cr{\nabla f}\cdot\mathbf r' \neq 0"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d5b" aria-label="The point where the constraint just touches the highest contour"></canvas>
+      <p class="dt">At the maximum the rate is 0: the constraint only touches the highest contour it can reach, xy = 2.</p>
+      <div class="dm" data-tex="\Cr{\nabla f}\cdot\mathbf r' = 0"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d5c" aria-label="The two parallel gradients at the touching point"></canvas>
+      <p class="dt">g stays c along the curve, so <span class="m" data-tex="\nabla g\cdot\mathbf r' = 0">\nabla g\cdot\mathbf r' = 0</span> (chapter 8). ∇f and ∇g are perpendicular to the same tangent, so in the plane they are parallel. At (2, 1): (1, 2) = ¼ (4, 8).</p>
+      <div class="dm" data-tex="\Cr{\nabla f} = \lambda\,\Cv{\nabla g}"></div></div>
+  </div>
+  <div class="eq" data-tex="\Cr{\nabla f} = \lambda\,\Cv{\nabla g},\quad g(x,y) = c \;\Longleftrightarrow\; \begin{cases} \Cr{f_x} = \lambda\,\Cv{g_x} \\ \Cr{f_y} = \lambda\,\Cv{g_y} \\ g(x,y) = c \end{cases}"></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Drag P along the violet ellipse. Where the angle between the red ∇f and the violet ∇g becomes 0° (or 180°), the graph below is at its top (or bottom).</li>
+      <li>The contours xy = c are hyperbolas (red family c > 0, blue family c &lt; 0). At the maximum the ellipse just touches the hyperbola xy = 2.</li>
+    </ol></div>
+    <canvas id="cv5" aria-label="Contours of f = xy, the constraint ellipse, the two gradients and the graph of f along the ellipse"></canvas>
+    <div class="read" id="r5" aria-live="polite"></div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Lifting the ellipse onto the surface z = xy (a saddle) gives the black closed curve. The constrained maximum is the highest point of this curve, not a top of the surface (the surface has none).</li>
+    </ol></div>
+    <canvas id="cv6" aria-label="The constraint curve lifted onto the saddle surface with its highest and lowest points"></canvas>
+  </div>
+  <p class="say">In words: someone walking along the constraint can still climb while crossing contours. The moment they cannot climb any further is when the path runs alongside a contour, and then the two curves' normals ∇f and ∇g point the same (or opposite) way. That gives three equations (<span class="m" data-tex="f_x = \lambda g_x">f_x = \lambda g_x</span>, <span class="m" data-tex="f_y = \lambda g_y">f_y = \lambda g_y</span>, <span class="m" data-tex="g = c">g = c</span>) for three unknowns (x, y, λ).</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <ol>
+      <li><span class="m" data-tex="f = xy">f = xy</span>, <span class="m" data-tex="g = x^2 + 4y^2 = 8">g = x^2 + 4y^2 = 8</span>: <span class="m" data-tex="\nabla f = (y, x)">\nabla f = (y, x)</span>, <span class="m" data-tex="\nabla g = (2x, 8y)">\nabla g = (2x, 8y)</span> → <span class="m" data-tex="y = 2\lambda x">y = 2\lambda x</span>, <span class="m" data-tex="x = 8\lambda y">x = 8\lambda y</span> → <span class="m" data-tex="y = 16\lambda^2 y">y = 16\lambda^2 y</span> → <span class="m" data-tex="\lambda = \pm\tfrac14">\lambda = \pm\tfrac14</span> (y = 0 would force x = 0, which breaks the constraint).</li>
+      <li>λ = ¼: x = 2y → <span class="m" data-tex="8y^2 = 8">8y^2 = 8</span> → (2, 1), (−2, −1), f = 2 (maximum). λ = −¼: (2, −1), (−2, 1), f = −2 (minimum).</li>
+      <li>At (2, 1): ∇f = (1, 2), ∇g = (4, 8) = 4∇f → λ = ¼. Raising the constraint from 8 to 9 raises the maximum from 2 to 2.25 (= c/4): the gain is λ × 1.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §4.8</b> (Lagrange Multipliers).</p>
+  <p class="key"><b>One line to remember.</b> Extrema under a constraint: where a contour touches the constraint curve → <span class="m" data-tex="\nabla f = \lambda\nabla g">\nabla f = \lambda\nabla g</span>.</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="Two constraints"><span class="no">6</span>Two constraints</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Cutting the cylinder <span class="m" data-tex="x^2 + y^2 = 1">x^2 + y^2 = 1</span> with the tilted plane <span class="m" data-tex="z = x + 2y">z = x + 2y</span> gives an ellipse. What is its highest point? With two constraints, how does the Lagrange equation change?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>g = c, h = k</dt><dd>Two constraints: you may move only on the curve where two surfaces meet.</dd>
+    <dt>λ, μ</dt><dd>The two multipliers (lambda, mu).</dd>
+    <dt>span</dt><dd>All combinations <span class="m" data-tex="\lambda\nabla g + \mu\nabla h">\lambda\nabla g + \mu\nabla h</span>: the plane perpendicular to the curve's tangent.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Move the point around the ellipse with t. The black arrow is the ellipse's tangent T, the red arrow ∇f = (0, 0, 1) (straight up).</li>
+      <li>At the highest point (t ≈ 63.4°) T is horizontal and ∇f · T = 0; there the violet λ∇g and the orange μ∇h placed tip to tail add up exactly to ∇f.</li>
+    </ol></div>
+    <div class="ctl"><label>t <input type="range" id="i7t" min="0" max="360" step="0.1" value="63.4"><output id="o7t"></output></label></div>
+    <canvas id="cv7" aria-label="The ellipse cut from a cylinder by a tilted plane, its highest point and the three gradients"></canvas>
+    <div class="read" id="r7" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\Cr{\nabla f} = \lambda\,\Cv{\nabla g} + \mu\,\Co{\nabla h}, \qquad g(x,y,z) = c,\quad h(x,y,z) = k"></div>
+  <p class="say">In words: the tangent T of a path on the intersection curve lies in both surfaces, so it is perpendicular to both ∇g and ∇h. At the maximum ∇f must also be perpendicular to T (as in §5), and every vector perpendicular to T lies in the plane spanned by ∇g and ∇h. Hence <span class="m" data-tex="\nabla f = \lambda\nabla g + \mu\nabla h">\nabla f = \lambda\nabla g + \mu\nabla h</span>: five equations for five unknowns (x, y, z, λ, μ).</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <ol>
+      <li>f = z, <span class="m" data-tex="g = x^2 + y^2 = 1">g = x^2 + y^2 = 1</span>, <span class="m" data-tex="h = x + 2y - z = 0">h = x + 2y - z = 0</span>: <span class="m" data-tex="\nabla f = (0, 0, 1)">\nabla f = (0, 0, 1)</span>, <span class="m" data-tex="\nabla g = (2x, 2y, 0)">\nabla g = (2x, 2y, 0)</span>, <span class="m" data-tex="\nabla h = (1, 2, -1)">\nabla h = (1, 2, -1)</span>.</li>
+      <li>z component: 1 = −μ → μ = −1. x: <span class="m" data-tex="0 = 2\lambda x - 1">0 = 2\lambda x - 1</span>, y: <span class="m" data-tex="0 = 2\lambda y - 2">0 = 2\lambda y - 2</span> → y = 2x → <span class="m" data-tex="5x^2 = 1">5x^2 = 1</span> → <span class="m" data-tex="x = \pm1/\sqrt5">x = \pm1/\sqrt5</span>.</li>
+      <li>Highest point <span class="m" data-tex="(1/\sqrt5,\ 2/\sqrt5,\ \sqrt5) \approx (0.447, 0.894, 2.236)">(1/\sqrt5,\ 2/\sqrt5,\ \sqrt5) \approx (0.447, 0.894, 2.236)</span> with <span class="m" data-tex="\lambda = \sqrt5/2 \approx 1.118">\lambda = \sqrt5/2 \approx 1.118</span>; lowest point (−0.447, −0.894, −2.236). Check: <span class="m" data-tex="\lambda\nabla g + \mu\nabla h = (1, 2, 0) + (-1, -2, 1) = (0, 0, 1)">\lambda\nabla g + \mu\nabla h = (1, 2, 0) + (-1, -2, 1) = (0, 0, 1)</span> ✓.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §4.8</b> (Lagrange Multipliers).</p>
+  <p class="key"><b>One line to remember.</b> Two constraints: <span class="m" data-tex="\nabla f = \lambda\nabla g + \mu\nabla h">\nabla f = \lambda\nabla g + \mu\nabla h</span> (∇f lies in the plane of the two normals).</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="Problems"><span class="no">7</span>Problems</h2>
+  <div class="prob"><p class="q"><b>P1.</b> Find and classify the critical points of <span class="m" data-tex="f = x^2 + xy + y^2 - 3x">f = x^2 + xy + y^2 - 3x</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="f_x = 2x + y - 3 = 0">f_x = 2x + y - 3 = 0</span>, <span class="m" data-tex="f_y = x + 2y = 0">f_y = x + 2y = 0</span> → x = −2y → −3y = 3 → (2, −1).</li><li>A = 2, B = 1, C = 2 → D = 3 > 0, A > 0 → minimum f(2, −1) = −3.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P2.</b> Find and classify the critical points of <span class="m" data-tex="f = x^3 - 3xy + y^3">f = x^3 - 3xy + y^3</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="3x^2 - 3y = 0">3x^2 - 3y = 0</span>, <span class="m" data-tex="3y^2 - 3x = 0">3y^2 - 3x = 0</span> → <span class="m" data-tex="y = x^2">y = x^2</span>, <span class="m" data-tex="x = y^2">x = y^2</span> → <span class="m" data-tex="x = x^4">x = x^4</span> → (0, 0), (1, 1).</li><li><span class="m" data-tex="D = (6x)(6y) - 9">D = (6x)(6y) - 9</span>: at (0, 0) it is −9 → saddle; at (1, 1) it is 27 &gt; 0 with A = 6 &gt; 0 → minimum f = −1.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P3.</b> Explain why the origin is not a minimum of <span class="m" data-tex="f = x^2 + 4xy + y^2">f = x^2 + 4xy + y^2</span> although <span class="m" data-tex="f_{xx}">f_{xx}</span> and <span class="m" data-tex="f_{yy}">f_{yy}</span> are both positive, naming a rising and a falling direction.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>D = 2 · 2 − 4² = −12 &lt; 0 → a saddle.</li><li>Along y = x: <span class="m" data-tex="6x^2">6x^2</span> (rising). Along y = −x: <span class="m" data-tex="-2x^2">-2x^2</span> (falling).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P4.</b> Find the absolute maximum and minimum of <span class="m" data-tex="f = x^2 + y^2 - 2x">f = x^2 + y^2 - 2x</span> on the disk <span class="m" data-tex="x^2 + y^2 \le 4">x^2 + y^2 \le 4</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>Interior: (1, 0), f = −1.</li><li>Boundary: <span class="m" data-tex="x^2 + y^2 = 4">x^2 + y^2 = 4</span> → f = 4 − 2x with x ∈ [−2, 2]: 8 at (−2, 0), 0 at (2, 0).</li><li>Maximum 8 at (−2, 0), minimum −1 at (1, 0).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P5.</b> Use a Lagrange multiplier to find the point of the line x + 2y = 5 closest to the origin.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="f = x^2 + y^2">f = x^2 + y^2</span>: <span class="m" data-tex="(2x, 2y) = \lambda(1, 2)">(2x, 2y) = \lambda(1, 2)</span> → y = 2x → 5x = 5 → (1, 2), λ = 2.</li><li>Minimum f = 5, distance <span class="m" data-tex="\sqrt5 \approx 2.236">\sqrt5 \approx 2.236</span> (the same as chapter 3's point–line distance).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P6.</b> An open-top box has surface area 27 m². Which box has the largest volume?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>V = xyz, g = xy + 2xz + 2yz = 27: <span class="m" data-tex="yz = \lambda(y + 2z)">yz = \lambda(y + 2z)</span>, <span class="m" data-tex="xz = \lambda(x + 2z)">xz = \lambda(x + 2z)</span>, <span class="m" data-tex="xy = \lambda(2x + 2y)">xy = \lambda(2x + 2y)</span>.</li><li>The first two give x = y, the third gives x = 2z → <span class="m" data-tex="12z^2 = 27">12z^2 = 27</span> → z = 1.5, x = y = 3.</li><li>V = 13.5 m³, λ = 0.75.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P7.</b> Find the point on the intersection line of the planes x + y + z = 3 and x − y = 1 closest to the origin.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="(2x, 2y, 2z) = \lambda(1, 1, 1) + \mu(1, -1, 0)">(2x, 2y, 2z) = \lambda(1, 1, 1) + \mu(1, -1, 0)</span> → 2z = λ, x − y = μ = 1, x + y = λ.</li><li>x + y + z = 1.5λ = 3 → λ = 2 → (1.5, 0.5, 1), distance <span class="m" data-tex="\sqrt{3.5} \approx 1.871">\sqrt{3.5} \approx 1.871</span>.</li><li>Check: it is perpendicular to the line's direction (1, 1, −2): 1.5 + 0.5 − 2 = 0.</li></ol></details></div>
+</section>
+
+<!-- 8 -->
+<section id="sx">
+  <h2 data-short="Exam prep"><span class="no">8</span>Exam-style problems</h2>
+  <div class="tip"><p class="tag">WHAT EXAMS USUALLY ASK FROM THIS CHAPTER</p><ul class="plain">
+    <li>'Find and classify all critical points' (solve ∇f = 0 as a system, classify with D, saddles included).</li>
+    <li>Absolute extrema on a closed region (a disk, triangle or rectangle): interior + edges + corners.</li>
+    <li>Lagrange word problems: boxes, fences, nearest and farthest points.</li>
+    <li>Two constraints (<span class="m" data-tex="\nabla f = \lambda\nabla g + \mu\nabla h">\nabla f = \lambda\nabla g + \mu\nabla h</span>), and re-deriving a known formula (the point–plane distance) with Lagrange.</li>
+    <li>When D = 0 the test says nothing: check with slices or the definition.</li>
+  </ul></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: find and classify critical points</span><span class="chip lvl">★★</span><span class="chip">about 10 min</span></p>
+    <p class="q"><b>E1.</b> Let <span class="m" data-tex="f(x, y) = x^2 - 3xy + y^3">f(x, y) = x^2 - 3xy + y^3</span>.</p>
+    <ol class="parts"><li>Find all critical points.</li><li>Classify each with the second-derivative test.</li><li>Explain why f has no absolute maximum or minimum on the whole plane.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) <span class="m" data-tex="f_x = 2x - 3y = 0">f_x = 2x - 3y = 0</span> → x = 1.5y. <span class="m" data-tex="f_y = -3x + 3y^2 = 0">f_y = -3x + 3y^2 = 0</span> → <span class="m" data-tex="y^2 = x = 1.5y">y^2 = x = 1.5y</span> → y = 0 or 1.5 → (0, 0) and (2.25, 1.5).</li>
+      <li>(b) A = 2, B = −3, C = 6y → D = 12y − 9. (0, 0): D = −9 → saddle. (2.25, 1.5): D = 9 > 0 with A > 0 → local minimum, f = −27/16 = −1.6875.</li>
+      <li>(c) With x = 0, <span class="m" data-tex="f = y^3">f = y^3</span>, which goes to +∞ and −∞; so there is no absolute maximum or minimum, and the local minimum in (b) is lowest only nearby.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Dividing <span class="m" data-tex="y^2 = 1.5y">y^2 = 1.5y</span> by y and losing the solution y = 0.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: absolute extrema on a disk</span><span class="chip lvl">★★</span><span class="chip">about 12 min</span></p>
+    <p class="q"><b>E2.</b> Find the absolute maximum and minimum of <span class="m" data-tex="f = x^2 + 2y^2 - 2x + 3">f = x^2 + 2y^2 - 2x + 3</span> on the disk <span class="m" data-tex="x^2 + y^2 \le 4">x^2 + y^2 \le 4</span>.</p>
+    <ol class="parts"><li>Find the interior critical points.</li><li>On the boundary substitute <span class="m" data-tex="y^2 = 4 - x^2">y^2 = 4 - x^2</span> and solve the one-variable problem.</li><li>Confirm the boundary maximum with a Lagrange multiplier.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) <span class="m" data-tex="(2x - 2, 4y) = \mathbf 0">(2x - 2, 4y) = \mathbf 0</span> → (1, 0), f = 2.</li>
+      <li>(b) <span class="m" data-tex="f = x^2 + 2(4 - x^2) - 2x + 3 = -x^2 - 2x + 11">f = x^2 + 2(4 - x^2) - 2x + 3 = -x^2 - 2x + 11</span> for x ∈ [−2, 2]. Vertex x = −1: f = 12 at <span class="m" data-tex="(-1, \pm\sqrt3)">(-1, \pm\sqrt3)</span>. Ends: 3 at (2, 0) and 11 at (−2, 0).</li>
+      <li>Compare: maximum 12 at <span class="m" data-tex="(-1, \pm\sqrt3) \approx (-1, \pm1.732)">(-1, \pm\sqrt3) \approx (-1, \pm1.732)</span>, minimum 2 at (1, 0).</li>
+      <li>(c) <span class="m" data-tex="(2x - 2, 4y) = \lambda(2x, 2y)">(2x - 2, 4y) = \lambda(2x, 2y)</span>: if y ≠ 0 then λ = 2 → 2x − 2 = 4x → x = −1 ✓.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Forgetting the ends x = ±2 of the boundary's one-variable function; endpoints are candidates too.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: Lagrange word problem (a box)</span><span class="chip lvl">★★</span><span class="chip">about 10 min</span></p>
+    <p class="q"><b>E3.</b> An open-top rectangular box must hold 108 cm³ using as little material as possible.</p>
+    <ol class="parts"><li>Write the function to minimize and the constraint.</li><li>Find the dimensions with a Lagrange multiplier.</li><li>Find the minimum area and λ.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) Base x × y, height z: A = xy + 2xz + 2yz with xyz = 108.</li>
+      <li>(b) <span class="m" data-tex="y + 2z = \lambda yz">y + 2z = \lambda yz</span>, <span class="m" data-tex="x + 2z = \lambda xz">x + 2z = \lambda xz</span>, <span class="m" data-tex="2x + 2y = \lambda xy">2x + 2y = \lambda xy</span>. x × (first) − y × (second) → <span class="m" data-tex="2z(x - y) = 0">2z(x - y) = 0</span> → x = y; likewise x = 2z. <span class="m" data-tex="4z^3 = 108">4z^3 = 108</span> → z = 3, x = y = 6.</li>
+      <li>(c) A = 36 + 36 + 36 = 108 cm², λ = (6 + 6)/(6 · 3) = 2/3.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Adding a lid to an open-top box (the base counts once: xy, not 2xy).</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: nearest and farthest points on a curve</span><span class="chip lvl">★★★</span><span class="chip">about 12 min</span></p>
+    <p class="q"><b>E4.</b> Find the points of the ellipse <span class="m" data-tex="x^2 + 2y^2 = 6">x^2 + 2y^2 = 6</span> nearest to and farthest from the point (1, 0).</p>
+    <ol class="parts"><li>Say why the squared distance may be used instead of the distance, and set up the Lagrange equations.</li><li>Find all candidates.</li><li>State the nearest and farthest points and their distances.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) The distance and its square peak and dip at the same places, and the square is easier to differentiate. <span class="m" data-tex="f = (x - 1)^2 + y^2">f = (x - 1)^2 + y^2</span>: <span class="m" data-tex="(2(x - 1), 2y) = \lambda(2x, 4y)">(2(x - 1), 2y) = \lambda(2x, 4y)</span>.</li>
+      <li>(b) The y equation: <span class="m" data-tex="y(1 - 2\lambda) = 0">y(1 - 2\lambda) = 0</span>. If y = 0, <span class="m" data-tex="x = \pm\sqrt6">x = \pm\sqrt6</span>; if λ = ½, x − 1 = x/2 → x = 2 → <span class="m" data-tex="2y^2 = 2">2y^2 = 2</span> → y = ±1. Candidates <span class="m" data-tex="(\pm\sqrt6, 0)">(\pm\sqrt6, 0)</span> and (2, ±1).</li>
+      <li>(c) Distances: (2, ±1) → <span class="m" data-tex="\sqrt2 \approx 1.414">\sqrt2 \approx 1.414</span> (nearest), <span class="m" data-tex="(\sqrt6, 0)">(\sqrt6, 0)</span> → <span class="m" data-tex="\sqrt6 - 1 \approx 1.449">\sqrt6 - 1 \approx 1.449</span>, <span class="m" data-tex="(-\sqrt6, 0)">(-\sqrt6, 0)</span> → <span class="m" data-tex="1 + \sqrt6 \approx 3.449">1 + \sqrt6 \approx 3.449</span> (farthest).</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Guessing that the vertex <span class="m" data-tex="(\sqrt6, 0)">(\sqrt6, 0)</span> on the x axis must be nearest; compare every candidate the equations give.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: two constraints</span><span class="chip lvl">★★★</span><span class="chip">about 12 min</span></p>
+    <p class="q"><b>E5.</b> Find the maximum and minimum of f = x + y + z on the curve where the cylinder <span class="m" data-tex="x^2 + y^2 = 2">x^2 + y^2 = 2</span> meets the plane x + z = 1.</p>
+    <ol class="parts"><li>Write <span class="m" data-tex="\nabla f = \lambda\nabla g + \mu\nabla h">\nabla f = \lambda\nabla g + \mu\nabla h</span> by components.</li><li>Solve for the extreme values and the points.</li><li>Check by substituting z = 1 − x and reducing to one variable.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) <span class="m" data-tex="(1, 1, 1) = \lambda(2x, 2y, 0) + \mu(1, 0, 1)">(1, 1, 1) = \lambda(2x, 2y, 0) + \mu(1, 0, 1)</span>.</li>
+      <li>(b) z component: μ = 1. x: <span class="m" data-tex="1 = 2\lambda x + 1">1 = 2\lambda x + 1</span> → λx = 0. y: <span class="m" data-tex="1 = 2\lambda y">1 = 2\lambda y</span> → λ ≠ 0 → x = 0, <span class="m" data-tex="y = \pm\sqrt2">y = \pm\sqrt2</span>, z = 1. Maximum <span class="m" data-tex="1 + \sqrt2 \approx 2.414">1 + \sqrt2 \approx 2.414</span> at <span class="m" data-tex="(0, \sqrt2, 1)">(0, \sqrt2, 1)</span>, minimum <span class="m" data-tex="1 - \sqrt2 \approx -0.414">1 - \sqrt2 \approx -0.414</span> at <span class="m" data-tex="(0, -\sqrt2, 1)">(0, -\sqrt2, 1)</span>.</li>
+      <li>(c) f = x + y + (1 − x) = 1 + y, and on the circle <span class="m" data-tex="x^2 + y^2 = 2">x^2 + y^2 = 2</span> y ranges over <span class="m" data-tex="[-\sqrt2, \sqrt2]">[-\sqrt2, \sqrt2]</span> ✓.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Using only one multiplier with two constraints, leaving too few equations.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: show that (the point–plane distance formula)</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E6.</b> Use a Lagrange multiplier to find the point of the plane ax + by + cz = d (d ≠ 0) closest to the origin, and the distance.</p>
+    <ol class="parts"><li>Show that the nearest point is <span class="m" data-tex="\dfrac{d}{a^2 + b^2 + c^2}(a, b, c)">\dfrac{d}{a^2 + b^2 + c^2}(a, b, c)</span>.</li><li>Show that the distance is <span class="m" data-tex="\dfrac{|d|}{\sqrt{a^2 + b^2 + c^2}}">\dfrac{|d|}{\sqrt{a^2 + b^2 + c^2}}</span> and apply it to 2x + y − 2z = 9.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) <span class="m" data-tex="f = x^2 + y^2 + z^2">f = x^2 + y^2 + z^2</span>: <span class="m" data-tex="(2x, 2y, 2z) = \lambda(a, b, c)">(2x, 2y, 2z) = \lambda(a, b, c)</span> → the point is <span class="m" data-tex="\tfrac{\lambda}{2}(a, b, c)">\tfrac{\lambda}{2}(a, b, c)</span>, along the normal! Substituting into the plane gives <span class="m" data-tex="\tfrac{\lambda}{2}(a^2 + b^2 + c^2) = d">\tfrac{\lambda}{2}(a^2 + b^2 + c^2) = d</span> → <span class="m" data-tex="\tfrac{\lambda}{2} = d/(a^2 + b^2 + c^2)">\tfrac{\lambda}{2} = d/(a^2 + b^2 + c^2)</span>.</li>
+      <li>(b) Distance = <span class="m" data-tex="\tfrac{|d|}{a^2 + b^2 + c^2}\sqrt{a^2 + b^2 + c^2} = \tfrac{|d|}{\sqrt{a^2 + b^2 + c^2}}">\tfrac{|d|}{a^2 + b^2 + c^2}\sqrt{a^2 + b^2 + c^2} = \tfrac{|d|}{\sqrt{a^2 + b^2 + c^2}}</span>. For 2x + y − 2z = 9: the point (2, 1, −2), distance 9/3 = 3.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Writing the distance as <span class="m" data-tex="|d|/(a^2 + b^2 + c^2)">|d|/(a^2 + b^2 + c^2)</span> and dropping the square root.</p></details></div>
+</section>
+
+<!-- 9 -->
+<section id="sm">
+  <h2 data-short="MATLAB practice"><span class="no">9</span>MATLAB practice</h2>
+  <p class="note">Paste the code below into MATLAB. The expected values were checked by doing the same calculation in Python (tools/ch09_numbers.py); MATLAB itself was not available here, so check the plots yourself.</p>
+  <div class="prob"><p class="q"><b>M1.</b> <b class="qt">Classifying the four critical points</b> Plot §1's surface and print D and <span class="m" data-tex="f_{xx}">f_{xx}</span> at the four critical points.</p>
+    <div class="codebox"><pre>f = @(x,y) x.^3 - 3*x + y.^3 - 3*y;
+P = [1 1; -1 -1; 1 -1; -1 1];
+for k = 1:4
+  x = P(k,1);  y = P(k,2);
+  fxx = 6*x;  fyy = 6*y;  fxy = 0;
+  D = fxx*fyy - fxy^2;                   % discriminant
+  fprintf('(%2d,%2d) f = %3d  D = %4d  fxx = %3d\n', x, y, f(x,y), D, fxx)
+end
+fsurf(f, [-2 2 -2 2]); hold on
+plot3(P(:,1), P(:,2), f(P(:,1),P(:,2)), 'ko', 'MarkerFaceColor', 'k')</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">( 1, 1) f =  -4  D =   36  fxx =   6
+(-1,-1) f =   4  D =   36  fxx =  -6
+( 1,-1) f =   0  D =  -36  fxx =   6
+(-1, 1) f =   0  D =  -36  fxx =  -6</p><p>From the top: minimum, maximum, saddle, saddle.</p></details></div>
+  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">The least-squares line</b> Solve the normal equations as a matrix problem and compare with polyfit.</p>
+    <div class="codebox"><pre>x = [0 1 2 3];  y = [1 3 2 5];
+A = [x' ones(4,1)];
+c = A \ y'                               % [m; b] (least-squares solution)
+p = polyfit(x, y, 1)                     % the same line
+S = sum((y - polyval(p, x)).^2)          % sum of squared residuals
+plot(x, y, 'ko', 'MarkerFaceColor', 'k'); hold on
+fplot(@(t) p(1)*t + p(2), [-0.5 3.5])</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">c = 1.1000
+    1.1000
+p = 1.1000    1.1000
+S = 2.7000</p></details></div>
+  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">The constrained maximum numerically</b> Walk around the ellipse <span class="m" data-tex="x^2 + 4y^2 = 8">x^2 + 4y^2 = 8</span> with a parameter, find the largest xy and check λ.</p>
+    <div class="codebox"><pre>t = linspace(0, 2*pi, 3601);             % 0.1° steps
+x = sqrt(8)*cos(t);  y = sqrt(2)*sin(t); % points on the ellipse
+[fmax, k] = max(x.*y);
+fmax, xy = [x(k) y(k)]
+lambda = y(k) / (2*x(k))                 % f_x = lambda g_x: y = lambda (2x)</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">fmax = 2.0000
+xy = 2.0000    1.0000
+lambda = 0.2500</p></details></div>
+</section>
+
+<!-- 10 -->
+<section id="s8">
+  <h2 data-short="Summary and dictionary"><span class="no">10</span>Summary and dictionary</h2>
+  <div class="tbl"><table>
+    <caption>At a glance</caption>
+    <thead><tr><th class="num">§</th><th>What to remember</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>Extremum candidates = ∇f = 0 (horizontal tangent plane); saddle points are among them.</td></tr>
+      <tr><td class="num">2</td><td><span class="m" data-tex="D = f_{xx}f_{yy} - f_{xy}^2">D = f_{xx}f_{yy} - f_{xy}^2</span>: D &gt; 0 → minimum (<span class="m" data-tex="f_{xx}">f_{xx}</span> &gt; 0) or maximum (<span class="m" data-tex="f_{xx}">f_{xx}</span> &lt; 0), D &lt; 0 → saddle, D = 0 → no conclusion.</td></tr>
+      <tr><td class="num">3</td><td>Closed region: compare interior critical points, edge candidates and corners.</td></tr>
+      <tr><td class="num">4</td><td>Least-squares line = the bottom of S(m, b): the normal equations.</td></tr>
+      <tr><td class="num">5</td><td>One constraint: ∇f = λ∇g (a contour touches the constraint curve).</td></tr>
+      <tr><td class="num">6</td><td>Two constraints: ∇f = λ∇g + μ∇h.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl"><table>
+    <caption>Dictionary</caption>
+    <thead><tr><th>Term</th><th>Full name</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>∇f = 0</td><td>critical point</td><td>a candidate for an extremum</td></tr>
+      <tr><td>saddle</td><td>saddle point</td><td>rises in some directions, falls in others</td></tr>
+      <tr><td>H</td><td>Hessian matrix</td><td>the matrix of second partials</td></tr>
+      <tr><td>D = AC − B²</td><td>discriminant</td><td>the test number</td></tr>
+      <tr><td>g″(0)</td><td>slice curvature</td><td>how the slice in direction θ bends</td></tr>
+      <tr><td>abs. max/min</td><td>absolute extremum</td><td>largest/smallest value on the region</td></tr>
+      <tr><td>EVT</td><td>extreme value theorem</td><td>closed bounded regions have both extremes</td></tr>
+      <tr><td>y − (mx + b)</td><td>residual</td><td>the vertical miss</td></tr>
+      <tr><td>S(m, b)</td><td>least squares</td><td>minimize the sum of squared residuals</td></tr>
+      <tr><td>g = c</td><td>constraint</td><td>the curve or surface you must stay on</td></tr>
+      <tr><td>λ, μ</td><td>Lagrange multipliers</td><td>gradient ratios; rate of the optimum per unit of constraint</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Next: chapter 10, double integrals. Volumes under a surface are stacked from columns, and regrouping that sum into an integral of slice areas gives Fubini's theorem.</p>
+</section>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/plan.js"></script>
+<script src="assets/c3.js"></script>
+<script src="assets/c3d.js"></script>
+<script src="ch09.js"></script>
+</body>
+</html>

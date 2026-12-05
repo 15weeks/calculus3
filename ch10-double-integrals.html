@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MATH241 Ch 10 · Double Integrals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/c3.css">
+</head>
+<body data-chapter="10" data-base="ch10-double-integrals">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">MATH241 CALCULUS III · CHAPTER 10 · PART IV · WEEK 10</p>
+  <h1>Double Integrals</h1>
+  <p class="topic">Volume from columns (Riemann sums), iterated integrals and Fubini, general regions (type I and II), reversing the order, polar coordinates dA = r dr dθ, area, average value and volume</p>
+  <p class="lead">A single integral stacks thin rectangles to get the area under a curve. A double integral stacks <b>thin columns to get the volume</b> under a surface. The chapter rests on one idea: the sum of all the columns does not depend on the order of adding, so <b>adding one row first gives the area of a slice</b>, and stacking the slices gives the volume (Fubini). In polar coordinates the small pieces are bent rectangles cut by circles and rays, so their area <b>picks up one factor r</b>. Throughout the chapter widths in x (<span class="m" data-tex="\Delta x">\Delta x</span>, <span class="m" data-tex="dx">dx</span>) are <span class="c-miss"><span class="ck"></span>orange</span>, widths in y <span class="c-ok"><span class="ck"></span>green</span>, the height <span class="m" data-tex="f">f</span> <span class="c-sig"><span class="ck"></span>blue</span>, and slice areas and the polar <span class="m" data-tex="r">r</span> <span class="c-fa"><span class="ck"></span>red</span>. Lines and dots called 'black' in the figures appear white in dark mode.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 214" role="img" aria-label="Chapter 10 map" style="font-family: var(--sans);">
+      <defs><marker id="m10a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">Chapter map (click a box to jump to its section)</text>
+      <text x="16" y="44" font-size="11.5" font-weight="700" fill="var(--sig)">Cartesian: columns and slices</text>
+      <a href="#s1"><rect x="16" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">Σ f ΔA</text><text x="101" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① Columns (Riemann)</text></a>
+      <a href="#s2"><rect x="206" y="52" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="291" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">∫ A(x) dx</text><text x="291" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② Slices (Fubini)</text></a>
+      <a href="#s3"><rect x="396" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="76" font-size="11" text-anchor="middle" fill="var(--muted)"><tspan font-style="italic">g</tspan><tspan dy="3.3" font-size="7.92">1</tspan><tspan dy="-3.3">(x) ≤ y ≤ </tspan><tspan font-style="italic">g</tspan><tspan dy="3.3" font-size="7.92">2</tspan><tspan dy="-3.3">(x)</tspan></text><text x="481" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ General regions</text></a>
+      <a href="#s4"><rect x="586" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="671" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">dy dx ↔ dx dy</text><text x="671" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ Reverse the order</text></a>
+      <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--fa)">Polar coordinates and uses</text>
+      <a href="#s5"><rect x="16" y="144" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="101" y="168" font-size="11" text-anchor="middle" fill="var(--ink)">dA = r dr dθ</text><text x="101" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ Polar coordinates</text></a>
+      <a href="#s6"><rect x="206" y="144" width="170" height="58" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="291" y="168" font-size="11" text-anchor="middle" fill="var(--ink)">area · average · volume</text><text x="291" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ Applications</text></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M186 81H204" marker-end="url(#m10a)"/><path d="M376 81H394" marker-end="url(#m10a)"/><path d="M566 81H584" marker-end="url(#m10a)"/><path d="M186 173H204" marker-end="url(#m10a)"/><path d="M101 110V142" stroke-dasharray="3 3" marker-end="url(#m10a)"/></g>
+      <text x="404" y="170" font-size="11" fill="var(--muted)">Add one row of columns first = the area of a slice</text>
+      <text x="404" y="190" font-size="11" fill="var(--muted)">A small polar piece = r × width × angle</text>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="Columns, Riemann sums"><span class="no">1</span>Volume from columns: Riemann sums</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Areas under curves were built from thin rectangles. What builds the volume under a surface, and how much does it matter where each column's height is measured?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>R = [a, b] × [c, d]</dt><dd>The base rectangle <span class="m" data-tex="a \le x \le b">a \le x \le b</span>, <span class="m" data-tex="c \le y \le d">c \le y \le d</span>; the example here is [0, 2] × [0, 2].</dd>
+    <dt>ΔA = Δx Δy</dt><dd>The base area of one column; cutting x into m and y into n strips gives <span class="m" data-tex="\Delta x = (b - a)/m">\Delta x = (b - a)/m</span>, <span class="m" data-tex="\Delta y = (d - c)/n">\Delta y = (d - c)/n</span>.</dd>
+    <dt>sample point</dt><dd>The point <span class="m" data-tex="(x_{ij}^*, y_{ij}^*)">(x_{ij}^*, y_{ij}^*)</span> in each cell where the height <span class="m" data-tex="f">f</span> is read (midpoint, a corner …).</dd>
+    <dt>Riemann sum</dt><dd>The sum of column volumes <span class="m" data-tex="\sum\sum f\,\Delta A">\sum\sum f\,\Delta A</span>; finer grids approach the true volume.</dd>
+    <dt>∬_R f dA</dt><dd>The double integral: the limit of the Riemann sums as the cells shrink to nothing.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Increase m and n: the blue columns hug the surface (grey mesh) and the sum approaches 12.</li>
+      <li>Switch the sample point to 'lower-left' and the sum is too big; 'upper-right' and it is too small, because this surface gets lower as x and y grow. The midpoint is closest.</li>
+      <li>Drag an empty spot to rotate. One column's volume = height × base area.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>m (x) <input type="range" id="i1m" min="1" max="12" step="1" value="4"><output id="o1m"></output></label>
+      <label>n (y) <input type="range" id="i1n" min="1" max="12" step="1" value="4"><output id="o1n"></output></label>
+      <div class="seg" id="i1s"><span>Sample</span>
+        <button type="button" data-v="mid" aria-pressed="true">midpoint</button>
+        <button type="button" data-v="ll" aria-pressed="false">lower-left</button>
+        <button type="button" data-v="ur" aria-pressed="false">upper-right</button>
+      </div>
+    </div>
+    <canvas id="cv1" aria-label="3D figure filling the volume under z = 4 − x²/4 − y²/2 with m × n columns"></canvas>
+    <div class="read" id="r1" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="V = \iint_R f(x,y)\,dA = \lim_{m,n\to\infty} \sum_{i=1}^{m}\sum_{j=1}^{n} \Cb{f(x_{ij}^*, y_{ij}^*)}\,\Co{\Delta x}\,\Cg{\Delta y}"></div>
+  <p class="say">In words: cut the base like a checkerboard, raise a column in each cell up to the surface height <span class="m" data-tex="\Cb{f}">\Cb{f}</span>, and add the volumes (height × <span class="m" data-tex="\Co{\Delta x}\,\Cg{\Delta y}">\Co{\Delta x}\,\Cg{\Delta y}</span>). As the cells shrink, the jagged tops of the columns hug the surface and it stops mattering where in the cell the height was read. That limit is the double integral. Where <span class="m" data-tex="f">f</span> is negative the columns hang downward and subtract (a signed volume).</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p><span class="m" data-tex="f(x, y) = 4 - x^2/4 - y^2/2">f(x, y) = 4 - x^2/4 - y^2/2</span>, <span class="m" data-tex="R = [0, 2] \times [0, 2]">R = [0, 2] \times [0, 2]</span>. The four corner heights are 4, 3, 2, 1. With <span class="m" data-tex="m = n = 2">m = n = 2</span> (4 cells, <span class="m" data-tex="\Delta A = 1">\Delta A = 1</span>): the midpoint sum is 12.25, the lower-left sum 14.5, the upper-right sum 8.5. The true volume is 12 (computed in §2). The midpoint error for <span class="m" data-tex="m = n = 2, 4, 8">m = n = 2, 4, 8</span> is 0.25, 0.0625, 0.015625 = <span class="m" data-tex="1/n^2">1/n^2</span>: halving the cells cuts the error to a quarter.</p></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §5.1</b> (Double Integrals over Rectangular Regions: Riemann sums, volume).</p>
+  <p class="key"><b>One line to remember.</b> Volume = the limit of the sum of columns (height × base area); with fine cells it no longer matters where the height is read.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="Slices, Fubini"><span class="no">2</span>Iterated integrals and Fubini: slicing</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Instead of adding all m·n columns one by one, what if you add one row first? What area is 'the sum of one row'?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>A(x)</dt><dd>The area of the slice cut at a fixed x, <span class="m" data-tex="A(x) = \int_c^d f(x, y)\,dy">A(x) = \int_c^d f(x, y)\,dy</span>.</dd>
+    <dt>iterated integral</dt><dd>Integrate the inner integral first (holding the other variable constant), then integrate the result in the outer variable.</dd>
+    <dt>Fubini</dt><dd>Fubini's theorem: if <span class="m" data-tex="f">f</span> is continuous on R, the double integral equals the iterated integral in either order.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Fubini derivation strip: all columns, one row of columns, a slice, stacking slices">
+    <div class="dstep"><span class="dn">1</span><canvas id="d2a" aria-label="A 4 × 4 grid of columns"></canvas>
+      <p class="dt">The sum of all 16 column volumes (height <span class="m" data-tex="f_{ij} = f(x_i, y_j)">f_{ij} = f(x_i, y_j)</span> × base); any order of adding gives the same total.</p>
+      <div class="dm" data-tex="V \approx \sum_i \sum_j \Cb{f_{ij}}\,\Co{\Delta x}\,\Cg{\Delta y}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d2b" aria-label="One row of columns with the same x"></canvas>
+      <p class="dt">Add only the row with one x (fixed i) first: the sum of height × <span class="m" data-tex="\Cg{\Delta y}">\Cg{\Delta y}</span> is close to the area of the slice there.</p>
+      <div class="dm" data-tex="\sum_j \Cb{f_{ij}}\,\Cg{\Delta y} \approx \Cr{A(x_i)}"></div></div>
+    <div class="dstep"><span class="dn">3</span><canvas id="d2c" aria-label="The slice at x = x_i with thickness Δx"></canvas>
+      <p class="dt">That row's volume = slice area × thickness <span class="m" data-tex="\Co{\Delta x}">\Co{\Delta x}</span>. Now only the rows (slices) need adding.</p>
+      <div class="dm" data-tex="V \approx \sum_i \Cr{A(x_i)}\,\Co{\Delta x}"></div></div>
+    <div class="dstep last"><span class="dn">4</span><canvas id="d2d" aria-label="Slices lined up along x"></canvas>
+      <p class="dt">With finer cells both sums become integrals: the inner one is the slice area, the outer one stacks the slices.</p>
+      <div class="dm" data-tex="V = \int_0^2 \Cr{\int_0^2 \Cb{f}\,\Cg{dy}}\,\Co{dx}"></div></div>
+  </div>
+  <p class="derive-cap">The four pictures rotate together. The dark row of ② becomes the single red slice of ③.</p>
+  <div class="eq" data-tex="\iint_R f\,dA = \int_a^b \Cr{\left[\int_c^d \Cb{f(x,y)}\,\Cg{dy}\right]} \Co{dx} = \int_c^d \left[\int_a^b f(x,y)\,dx\right] dy"></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Push the red slice from x = 0 to 2 with the slider. The part it has passed darkens as volume builds up, and the area under <span class="m" data-tex="A(x)">A(x)</span> in the graph below grows by the same amount.</li>
+      <li>Press 'slice in y' for slices <span class="m" data-tex="B(y)">B(y)</span> the other way. The slices look different, yet both stack up to 12.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i2d"><span>Slice</span>
+        <button type="button" data-v="x" aria-pressed="true">slice in x (A(x))</button>
+        <button type="button" data-v="y" aria-pressed="false">slice in y (B(y))</button>
+      </div>
+      <label>position <input type="range" id="i2t" min="0" max="2" step="0.02" value="0.8"><output id="o2t"></output></label>
+    </div>
+    <canvas id="cv2" aria-label="3D figure of a slice sweeping under the surface and building up the volume"></canvas>
+    <canvas id="cv2b" aria-label="The slice-area function and the area under it (= the volume so far)"></canvas>
+    <div class="read" id="r2" aria-live="polite"></div>
+  </div>
+  <p class="say">In words: a finite sum stays the same when the order of adding changes. Bundle the columns row by row and each row's sum becomes a slice area <span class="m" data-tex="\Cr{A(x)}">\Cr{A(x)}</span>; what is left is the single-variable task of stacking slice areas into a volume. Inside the inner integral the outer variable is a constant. Fubini's theorem says that, for continuous <span class="m" data-tex="f">f</span>, the order still does not matter after taking the limit.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <ol>
+      <li>Fix x: <span class="m" data-tex="A(x) = \int_0^2 \left(4 - \frac{x^2}{4} - \frac{y^2}{2}\right) dy = \left[4y - \frac{x^2 y}{4} - \frac{y^3}{6}\right]_0^2 = \frac{20}{3} - \frac{x^2}{2}">A(x) = \int_0^2 \left(4 - \frac{x^2}{4} - \frac{y^2}{2}\right) dy = \left[4y - \frac{x^2 y}{4} - \frac{y^3}{6}\right]_0^2 = \frac{20}{3} - \frac{x^2}{2}</span>. The slice area is 6.667 at <span class="m" data-tex="x = 0">x = 0</span> and 4.667 at <span class="m" data-tex="x = 2">x = 2</span>.</li>
+      <li>Stack: <span class="m" data-tex="V = \int_0^2 \left(\frac{20}{3} - \frac{x^2}{2}\right) dx = \frac{40}{3} - \frac{4}{3} = 12">V = \int_0^2 \left(\frac{20}{3} - \frac{x^2}{2}\right) dx = \frac{40}{3} - \frac{4}{3} = 12</span>.</li>
+      <li>The other order: <span class="m" data-tex="B(y) = \int_0^2 f\,dx = \frac{22}{3} - y^2">B(y) = \int_0^2 f\,dx = \frac{22}{3} - y^2</span> (7.333 → 3.333, steeper in y), <span class="m" data-tex="\int_0^2 B(y)\,dy = \frac{44}{3} - \frac{8}{3} = 12">\int_0^2 B(y)\,dy = \frac{44}{3} - \frac{8}{3} = 12</span>. Different slices, the same volume.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §5.1</b> (iterated integrals, Fubini's theorem).</p>
+  <p class="key"><b>One line to remember.</b> Add one row of columns first and you get a slice area; a double integral = the integral of slice areas, the same whichever way you slice.</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="General regions"><span class="no">3</span>General regions: type I and type II</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>What if the base is not a rectangle? How do the region's edges become limits of integration?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>type I</dt><dd>A region read with vertical strips: <span class="m" data-tex="a \le x \le b">a \le x \le b</span>, <span class="m" data-tex="g_1(x) \le y \le g_2(x)">g_1(x) \le y \le g_2(x)</span>; the inner (y) limits are functions of x.</dd>
+    <dt>type II</dt><dd>A region read with horizontal strips: <span class="m" data-tex="c \le y \le d">c \le y \le d</span>, <span class="m" data-tex="h_1(y) \le x \le h_2(y)">h_1(y) \le x \le h_2(y)</span>.</dd>
+    <dt>extend by zero</dt><dd>Inside a rectangle containing D, set <span class="m" data-tex="f = 0">f = 0</span> outside D and the Riemann sums of §1 still work; columns outside D have height 0.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Move the strip with the slider. A vertical strip (orange width <span class="m" data-tex="dx">dx</span>) runs from the lower edge to the upper edge; those two curves are the inner limits.</li>
+      <li>Switch to 'horizontal strip': a strip of green width <span class="m" data-tex="dy">dy</span> runs from the left edge to the right edge.</li>
+      <li>In the third region (<span class="m" data-tex="x = y^2">x = y^2</span> and <span class="m" data-tex="x = y + 2">x = y + 2</span>) the lower edge of a vertical strip changes at <span class="m" data-tex="x = 1">x = 1</span>: two integrals as type I, one as type II.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i3r"><span>Region</span>
+        <button type="button" data-v="0" aria-pressed="true">y = x² ~ y = 2x</button>
+        <button type="button" data-v="1" aria-pressed="false">quarter disk</button>
+        <button type="button" data-v="2" aria-pressed="false">x = y² ~ x = y + 2</button>
+      </div>
+      <div class="seg" id="i3s"><span>Strip</span>
+        <button type="button" data-v="v" aria-pressed="true">vertical (type I)</button>
+        <button type="button" data-v="h" aria-pressed="false">horizontal (type II)</button>
+      </div>
+      <label>strip position <input type="range" id="i3t" min="0.02" max="0.98" step="0.01" value="0.6"><output id="o3t"></output></label>
+    </div>
+    <canvas id="cv3" aria-label="A plane region with a vertical or horizontal strip and the edges at its two ends"></canvas>
+    <div class="read" id="r3" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\iint_D f\,dA = \int_a^b \int_{\Cg{g_1(x)}}^{\Cg{g_2(x)}} f(x,y)\,\Cg{dy}\,\Co{dx} = \int_c^d \int_{\Co{h_1(y)}}^{\Co{h_2(y)}} f(x,y)\,\Co{dx}\,\Cg{dy}"></div>
+  <p class="say">In words: the inner integral runs along one strip. A vertical strip goes from the lower edge <span class="m" data-tex="\Cg{g_1(x)}">\Cg{g_1(x)}</span> to the upper edge <span class="m" data-tex="\Cg{g_2(x)}">\Cg{g_2(x)}</span>, so the inner limits are functions of x, while the outer limits are the range the strip sweeps, plain numbers. Draw the region before choosing the order. If an end of the strip switches to another curve partway, split the region there.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <ol>
+      <li>D between <span class="m" data-tex="y = x^2">y = x^2</span> and <span class="m" data-tex="y = 2x">y = 2x</span> (they meet at <span class="m" data-tex="x = 0, 2">x = 0, 2</span>). Type I: <span class="m" data-tex="\int_0^2\int_{x^2}^{2x} xy\,dy\,dx = \int_0^2 \left(2x^3 - \frac{x^5}{2}\right) dx = 8 - \frac{16}{3} = \frac{8}{3} \approx 2.667">\int_0^2\int_{x^2}^{2x} xy\,dy\,dx = \int_0^2 \left(2x^3 - \frac{x^5}{2}\right) dx = 8 - \frac{16}{3} = \frac{8}{3} \approx 2.667</span>.</li>
+      <li>Type II: <span class="m" data-tex="0 \le y \le 4">0 \le y \le 4</span>, <span class="m" data-tex="y/2 \le x \le \sqrt{y}">y/2 \le x \le \sqrt{y}</span>: <span class="m" data-tex="\int_0^4 \left(\frac{y^2}{2} - \frac{y^3}{8}\right) dy = \frac{32}{3} - 8 = \frac{8}{3}">\int_0^4 \left(\frac{y^2}{2} - \frac{y^3}{8}\right) dy = \frac{32}{3} - 8 = \frac{8}{3}</span>, the same. The area (<span class="m" data-tex="f = 1">f = 1</span>) is <span class="m" data-tex="\int_0^2 (2x - x^2)\,dx = 4/3">\int_0^2 (2x - x^2)\,dx = 4/3</span>.</li>
+      <li>Between <span class="m" data-tex="x = y^2">x = y^2</span> and <span class="m" data-tex="x = y + 2">x = y + 2</span> (meeting at (1, −1) and (4, 2)): one type II integral gives the area <span class="m" data-tex="\int_{-1}^{2} (y + 2 - y^2)\,dy = 9/2 = 4.5">\int_{-1}^{2} (y + 2 - y^2)\,dy = 9/2 = 4.5</span>; type I must split at <span class="m" data-tex="x = 1">x = 1</span> into two integrals (the same 4.5).</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §5.2</b> (Double Integrals over General Regions: type I and type II).</p>
+  <p class="key"><b>One line to remember.</b> Draw the region first. Inner limits = the curves at the strip's two ends (functions of the outer variable); outer limits = the range the strip sweeps (numbers).</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="Reversing the order"><span class="no">4</span>Reversing the order of integration</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p><span class="m" data-tex="\int_0^1\int_x^1 e^{y^2}\,dy\,dx">\int_0^1\int_x^1 e^{y^2}\,dy\,dx</span>: the inner <span class="m" data-tex="\int e^{y^2}\,dy">\int e^{y^2}\,dy</span> cannot be done by hand (no elementary antiderivative). Yet this double integral can be computed exactly by hand. How?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>reversing the order</dt><dd>Not rewriting the formula but reading the same region again with strips in the other direction.</dd>
+    <dt>e^{y²}</dt><dd>A function that does not depend on x: integrating it in x just multiplies by the strip's length.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Move both strips with the slider. Left (the given order): vertical strips, y from x to 1. Right (reversed): horizontal strips, x from 0 to y.</li>
+      <li>The depth of blue = the size of <span class="m" data-tex="e^{y^2}">e^{y^2}</span>. Along a horizontal strip the colour does not change: that is why the inner integral becomes a single multiplication.</li>
+    </ol></div>
+    <div class="ctl"><label>strip position <input type="range" id="i4t" min="0.02" max="0.98" step="0.01" value="0.55"><output id="o4t"></output></label></div>
+    <canvas id="cv4" aria-label="The same triangular region read with vertical strips and with horizontal strips"></canvas>
+    <div class="read" id="r4" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\int_0^1 \int_{\Cg{x}}^{\Cg{1}} e^{y^2}\,\Cg{dy}\,\Co{dx} = \int_0^1 \int_{\Co{0}}^{\Co{y}} e^{y^2}\,\Co{dx}\,\Cg{dy} = \int_0^1 \Co{y}\,e^{y^2}\,dy = \left[\frac{e^{y^2}}{2}\right]_0^1 = \frac{e - 1}{2}"></div>
+  <p class="say">In words: first draw the region: <span class="m" data-tex="0 \le x \le 1">0 \le x \le 1</span>, <span class="m" data-tex="x \le y \le 1">x \le y \le 1</span> is the triangle with corners (0, 0), (0, 1), (1, 1). Read with horizontal strips it is <span class="m" data-tex="0 \le y \le 1">0 \le y \le 1</span>, <span class="m" data-tex="0 \le x \le y">0 \le x \le y</span>. Now the inner integral is in x, so <span class="m" data-tex="e^{y^2}">e^{y^2}</span> acts as a constant and integrating just multiplies by the strip's length <span class="m" data-tex="\Co{y}">\Co{y}</span>. The remaining <span class="m" data-tex="y\,e^{y^2}">y\,e^{y^2}</span> falls to the substitution <span class="m" data-tex="u = y^2">u = y^2</span>.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p><span class="m" data-tex="\int_0^1 y\,e^{y^2}\,dy = \frac{1}{2}(e - 1) \approx 0.8591">\int_0^1 y\,e^{y^2}\,dy = \frac{1}{2}(e - 1) \approx 0.8591</span>. Numerical integration in the original order also gives 0.8591. Problem P4 treats <span class="m" data-tex="e^{x^2}">e^{x^2}</span> the same way.</p></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §5.2</b> (changing the order of integration).</p>
+  <p class="key"><b>One line to remember.</b> Reversing the order = reading the same region with strips the other way; pick the direction that makes the inner integral easy.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="Polar r dr dθ"><span class="no">5</span>Polar coordinates: dA = r dr dθ</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>A disk or a ring cut by a square grid has jagged edges. Cut it with circles and rays instead: what is the area of one small piece?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>(r, θ)</dt><dd>Polar coordinates: distance r to the origin and angle θ from the x axis; <span class="m" data-tex="x = r\cos\theta">x = r\cos\theta</span>, <span class="m" data-tex="y = r\sin\theta">y = r\sin\theta</span>.</dd>
+    <dt>polar rectangle</dt><dd>The piece from <span class="m" data-tex="r">r</span> to <span class="m" data-tex="r + \Delta r">r + \Delta r</span> and from θ to θ + Δθ: a bent rectangle cut by two circles and two rays.</dd>
+    <dt>r̄</dt><dd>The piece's middle radius <span class="m" data-tex="r + \Delta r/2">r + \Delta r/2</span>.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Polar-area derivation strip: the grid of circles and rays, the piece's two edges, the piece's area, the sum and the integral">
+    <div class="dstep"><span class="dn">1</span><canvas id="d5a" aria-label="A disk cut by circles and rays"></canvas>
+      <p class="dt">Cut with circles (<span class="m" data-tex="r">r</span> constant) and rays (θ constant) instead of a square grid.</p>
+      <div class="dm" data-tex="x = r\cos\theta,\quad y = r\sin\theta"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d5b" aria-label="One piece enlarged, with the lengths of its two edges"></canvas>
+      <p class="dt">The piece's radial edge is <span class="m" data-tex="\Co{\Delta r}">\Co{\Delta r}</span>; its edge along the circle is an arc, length = radius × angle.</p>
+      <div class="dm" data-tex="\Co{\Delta r}, \qquad \Cr{r}\,\Cg{\Delta\theta}"></div></div>
+    <div class="dstep"><span class="dn">3</span><canvas id="d5c" aria-label="The piece's area as the difference of two sectors"></canvas>
+      <p class="dt">Area = big sector − small sector = <span class="m" data-tex="\tfrac12 (r + \Delta r)^2 \Delta\theta - \tfrac12 r^2 \Delta\theta">\tfrac12 (r + \Delta r)^2 \Delta\theta - \tfrac12 r^2 \Delta\theta</span>, which simplifies to middle radius × both widths (exactly).</p>
+      <div class="dm" data-tex="\Delta A = \Cr{\bar r}\,\Co{\Delta r}\,\Cg{\Delta\theta}"></div></div>
+    <div class="dstep last"><span class="dn">4</span><canvas id="d5d" aria-label="Outer pieces are bigger: area ∝ r"></canvas>
+      <p class="dt">With the same Δr and Δθ, outer pieces are bigger in proportion to r. Adding all pieces, in the limit:</p>
+      <div class="dm" data-tex="dA = \Cr{r}\,\Co{dr}\,\Cg{d\theta}"></div></div>
+  </div>
+  <div class="eq" data-tex="\iint_D f\,dA = \int_{\alpha}^{\beta} \int_{r_1}^{r_2} f(r\cos\theta,\, r\sin\theta)\;\Cr{r}\,\Co{dr}\,\Cg{d\theta}"></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Choose a solid and change the number of rings n. The sum of ring-shaped columns (height at the middle radius) approaches the true volume. The front half is cut away to show the staircase cross-section against the true profile (red curve).</li>
+      <li>One ring's base area = <span class="m" data-tex="\pi(r_2^2 - r_1^2) = 2\pi\,\bar r\,\Delta r">\pi(r_2^2 - r_1^2) = 2\pi\,\bar r\,\Delta r</span>: circumference × width. Again an r multiplies.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i5s"><span>Solid</span>
+        <button type="button" data-v="para" aria-pressed="true">z = 4 − r²</button>
+        <button type="button" data-v="cone" aria-pressed="false">z = 2 − r</button>
+        <button type="button" data-v="hemi" aria-pressed="false">z = √(4 − r²)</button>
+        <button type="button" data-v="gauss" aria-pressed="false">z = e^(−r²)</button>
+      </div>
+      <label>rings n <input type="range" id="i5n" min="1" max="12" step="1" value="4"><output id="o5n"></output></label>
+    </div>
+    <canvas id="cv5" aria-label="3D figure building a solid of revolution from ring-shaped columns"></canvas>
+    <div class="read" id="r5" aria-live="polite"></div>
+  </div>
+  <p class="say">In words: for the same angle <span class="m" data-tex="\Delta\theta">\Delta\theta</span> the outer arc is longer (arc = <span class="m" data-tex="r\,\Delta\theta">r\,\Delta\theta</span>). So a small polar piece is <span class="m" data-tex="\Cr{r}">\Cr{r}</span> times larger and the integral picks up a factor <span class="m" data-tex="\Cr{r}">\Cr{r}</span>. Dropping that <span class="m" data-tex="r">r</span> counts an outer piece as if it were as small as an inner one. This is the first example of chapter 12's Jacobian.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li>One piece: <span class="m" data-tex="1 \le r \le 1.5">1 \le r \le 1.5</span>, <span class="m" data-tex="\Delta\theta = 30° = \pi/6">\Delta\theta = 30° = \pi/6</span>. The difference of sectors <span class="m" data-tex="\frac12(1.5^2 - 1^2)\frac{\pi}{6} = 0.3272">\frac12(1.5^2 - 1^2)\frac{\pi}{6} = 0.3272</span> equals <span class="m" data-tex="\bar r\,\Delta r\,\Delta\theta = 1.25 \times 0.5 \times 0.5236 = 0.3272">\bar r\,\Delta r\,\Delta\theta = 1.25 \times 0.5 \times 0.5236 = 0.3272</span>; using the inner radius gives 0.2618 (too small).</li>
+      <li>Under the paraboloid <span class="m" data-tex="z = 4 - x^2 - y^2">z = 4 - x^2 - y^2</span>, <span class="m" data-tex="z \ge 0">z \ge 0</span>: the base is the disk <span class="m" data-tex="r \le 2">r \le 2</span>. <span class="m" data-tex="V = \int_0^{2\pi}\int_0^2 (4 - r^2)\,\Cr{r}\,dr\,d\theta = 2\pi\left[2r^2 - \frac{r^4}{4}\right]_0^2 = 8\pi \approx 25.13">V = \int_0^{2\pi}\int_0^2 (4 - r^2)\,\Cr{r}\,dr\,d\theta = 2\pi\left[2r^2 - \frac{r^4}{4}\right]_0^2 = 8\pi \approx 25.13</span>. Without the <span class="m" data-tex="r">r</span> you get <span class="m" data-tex="32\pi/3 \approx 33.51">32\pi/3 \approx 33.51</span> (wrong).</li>
+      <li>The Gaussian integral: <span class="m" data-tex="I = \int_{-\infty}^{\infty} e^{-x^2} dx">I = \int_{-\infty}^{\infty} e^{-x^2} dx</span>. <span class="m" data-tex="I^2 = \iint e^{-(x^2 + y^2)}\,dA = \int_0^{2\pi}\int_0^{\infty} e^{-r^2}\,\Cr{r}\,dr\,d\theta = 2\pi \cdot \frac12 = \pi">I^2 = \iint e^{-(x^2 + y^2)}\,dA = \int_0^{2\pi}\int_0^{\infty} e^{-r^2}\,\Cr{r}\,dr\,d\theta = 2\pi \cdot \frac12 = \pi</span>, so <span class="m" data-tex="I = \sqrt{\pi} \approx 1.7725">I = \sqrt{\pi} \approx 1.7725</span>. The polar <span class="m" data-tex="r">r</span> cracks an integral that single-variable methods cannot.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §5.3</b> (Double Integrals in Polar Coordinates).</p>
+  <p class="key"><b>One line to remember.</b> A small polar piece = <span class="m" data-tex="r\,\Delta r\,\Delta\theta">r\,\Delta r\,\Delta\theta</span> (arc = radius × angle); <span class="m" data-tex="dA = r\,dr\,d\theta">dA = r\,dr\,d\theta</span>, never forget the r.</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="Area, average, volume"><span class="no">6</span>Applications: area, average value, volume</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Can one double integral give an area, an average height and the volume between two surfaces?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>A(D)</dt><dd>The area of D = the volume of a slab of height 1, <span class="m" data-tex="\iint_D 1\,dA">\iint_D 1\,dA</span>.</dd>
+    <dt><span class="m" data-tex="f_{avg}">f_avg</span></dt><dd>The average value: volume divided by base area, the water level you get by levelling the water under the surface.</dd>
+    <dt><span class="m" data-tex="z_{top}">z_top</span> − <span class="m" data-tex="z_{bot}">z_bot</span></dt><dd>Volume between two surfaces: each column's height is 'top − bottom'.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>In 'average', move the levelling slider from 0 to 1: the water under the surface flattens out. The volume stays 12 and the level is 3 = the average value.</li>
+      <li>'Between surfaces': between the blue bowl <span class="m" data-tex="z = x^2 + y^2">z = x^2 + y^2</span> below and the red lid <span class="m" data-tex="z = 2 - x^2 - y^2">z = 2 - x^2 - y^2</span> above. The black column's height = top − bottom.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i6m"><span>Show</span>
+        <button type="button" data-v="avg" aria-pressed="true">average</button>
+        <button type="button" data-v="btw" aria-pressed="false">between surfaces</button>
+        <button type="button" data-v="area" aria-pressed="false">area = slab of height 1</button>
+      </div>
+      <label>level <input type="range" id="i6t" min="0" max="1" step="0.02" value="0"><output id="o6t"></output></label>
+    </div>
+    <canvas id="cv6" aria-label="3D figure of the average value (levelling water), the volume between surfaces and the area"></canvas>
+    <div class="read" id="r6" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="A(D) = \iint_D 1\,dA, \qquad f_{\text{avg}} = \frac{1}{A(D)} \iint_D f\,dA, \qquad V = \iint_D \left(\Cr{z_{\text{top}}} - \Cb{z_{\text{bot}}}\right) dA"></div>
+  <p class="say">In words: if every height is 1, the volume's number is the base area. The average value is the height of the same volume spread flat over the same base. For the volume between two surfaces just make each column's height top surface − bottom surface.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li>The <span class="m" data-tex="f">f</span> of §1: volume 12, base area 4 → <span class="m" data-tex="f_{\text{avg}} = 12/4 = 3">f_{\text{avg}} = 12/4 = 3</span>.</li>
+      <li><span class="m" data-tex="z = x^2 + y^2">z = x^2 + y^2</span> (below) and <span class="m" data-tex="z = 2 - x^2 - y^2">z = 2 - x^2 - y^2</span> (above) meet at <span class="m" data-tex="r = 1">r = 1</span>, <span class="m" data-tex="z = 1">z = 1</span>. <span class="m" data-tex="V = \int_0^{2\pi}\int_0^1 (2 - 2r^2)\,r\,dr\,d\theta = 2\pi \cdot \frac12 = \pi \approx 3.1416">V = \int_0^{2\pi}\int_0^1 (2 - 2r^2)\,r\,dr\,d\theta = 2\pi \cdot \frac12 = \pi \approx 3.1416</span>.</li>
+      <li>The slab of height 1 over the D of §3 (between <span class="m" data-tex="y = x^2">y = x^2</span> and <span class="m" data-tex="y = 2x">y = 2x</span>) has volume = area 4/3 ≈ 1.333.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §5.1–5.3</b> (average value, area of a region, volume between surfaces).</p>
+  <p class="key"><b>One line to remember.</b> Area = <span class="m" data-tex="\iint 1">\iint 1</span>, average = volume ÷ area (levelled water), between two surfaces = <span class="m" data-tex="\iint">\iint</span>(top − bottom).</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="Problems"><span class="no">7</span>Problems</h2>
+  <div class="prob"><p class="q"><b>P1.</b> Estimate <span class="m" data-tex="\iint_R (x^2 + y^2)\,dA">\iint_R (x^2 + y^2)\,dA</span> on <span class="m" data-tex="R = [0, 2] \times [0, 2]">R = [0, 2] \times [0, 2]</span> with the midpoint Riemann sum for <span class="m" data-tex="m = n = 2">m = n = 2</span> and compare with the exact value.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>Heights at the midpoints (0.5, 0.5), (0.5, 1.5), (1.5, 0.5), (1.5, 1.5) are 0.5, 2.5, 2.5, 4.5; <span class="m" data-tex="\Delta A = 1">\Delta A = 1</span> → sum 10.</li><li>Exact: <span class="m" data-tex="\int_0^2\int_0^2 (x^2 + y^2)\,dy\,dx = 32/3 \approx 10.667">\int_0^2\int_0^2 (x^2 + y^2)\,dy\,dx = 32/3 \approx 10.667</span>; the surface curves upward, so the midpoint sum is low.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P2.</b> Compute <span class="m" data-tex="\iint_R (x + 3y^2)\,dA">\iint_R (x + 3y^2)\,dA</span>, <span class="m" data-tex="R = [0, 2] \times [0, 1]">R = [0, 2] \times [0, 1]</span>, in both orders.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="\int_0^2\left[xy + y^3\right]_0^1 dx = \int_0^2 (x + 1)\,dx = 2 + 2 = 4">\int_0^2\left[xy + y^3\right]_0^1 dx = \int_0^2 (x + 1)\,dx = 2 + 2 = 4</span>.</li><li><span class="m" data-tex="\int_0^1\left[\frac{x^2}{2} + 3xy^2\right]_0^2 dy = \int_0^1 (2 + 6y^2)\,dy = 2 + 2 = 4">\int_0^1\left[\frac{x^2}{2} + 3xy^2\right]_0^2 dy = \int_0^1 (2 + 6y^2)\,dy = 2 + 2 = 4</span>: the same value (Fubini).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P3.</b> Find the area of the region D between <span class="m" data-tex="y = \sqrt{x}">y = \sqrt{x}</span> and <span class="m" data-tex="y = x^2">y = x^2</span>, and <span class="m" data-tex="\iint_D x\,dA">\iint_D x\,dA</span>; then compute their ratio <span class="m" data-tex="\bar x">\bar x</span> (chapter 11's centre of mass).</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>The curves meet at <span class="m" data-tex="x = 0, 1">x = 0, 1</span>, with <span class="m" data-tex="\sqrt{x}">\sqrt{x}</span> on top between them.</li><li>Area <span class="m" data-tex="\int_0^1 (\sqrt{x} - x^2)\,dx = \frac23 - \frac13 = \frac13">\int_0^1 (\sqrt{x} - x^2)\,dx = \frac23 - \frac13 = \frac13</span>.</li><li><span class="m" data-tex="\iint_D x\,dA = \int_0^1 x(\sqrt{x} - x^2)\,dx = \frac25 - \frac14 = \frac{3}{20} = 0.15">\iint_D x\,dA = \int_0^1 x(\sqrt{x} - x^2)\,dx = \frac25 - \frac14 = \frac{3}{20} = 0.15</span>, <span class="m" data-tex="\bar x = 0.15/(1/3) = 0.45">\bar x = 0.15/(1/3) = 0.45</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P4.</b> Evaluate <span class="m" data-tex="\int_0^2\int_{y/2}^{1} e^{x^2}\,dx\,dy">\int_0^2\int_{y/2}^{1} e^{x^2}\,dx\,dy</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>Region: <span class="m" data-tex="0 \le y \le 2">0 \le y \le 2</span>, <span class="m" data-tex="y/2 \le x \le 1">y/2 \le x \le 1</span> = the triangle with corners (0, 0), (1, 0), (1, 2) = <span class="m" data-tex="0 \le x \le 1">0 \le x \le 1</span>, <span class="m" data-tex="0 \le y \le 2x">0 \le y \le 2x</span>.</li><li><span class="m" data-tex="\int_0^1\int_0^{2x} e^{x^2}\,dy\,dx = \int_0^1 2x\,e^{x^2}\,dx = e - 1 \approx 1.718">\int_0^1\int_0^{2x} e^{x^2}\,dy\,dx = \int_0^1 2x\,e^{x^2}\,dx = e - 1 \approx 1.718</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P5.</b> Compute <span class="m" data-tex="\iint (x^2 + y^2)\,dA">\iint (x^2 + y^2)\,dA</span> over the ring <span class="m" data-tex="1 \le r \le 2">1 \le r \le 2</span> in polar coordinates.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="x^2 + y^2 = r^2">x^2 + y^2 = r^2</span>, <span class="m" data-tex="dA = r\,dr\,d\theta">dA = r\,dr\,d\theta</span> → integrate <span class="m" data-tex="r^3">r^3</span>.</li><li><span class="m" data-tex="\int_0^{2\pi}\int_1^2 r^3\,dr\,d\theta = 2\pi \cdot \frac{16 - 1}{4} = \frac{15\pi}{2} \approx 23.56">\int_0^{2\pi}\int_1^2 r^3\,dr\,d\theta = 2\pi \cdot \frac{16 - 1}{4} = \frac{15\pi}{2} \approx 23.56</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P6.</b> Find the volume under the plane <span class="m" data-tex="z = 1 - x - y">z = 1 - x - y</span> over the first-quadrant triangle <span class="m" data-tex="x + y \le 1">x + y \le 1</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>Type I: <span class="m" data-tex="0 \le x \le 1">0 \le x \le 1</span>, <span class="m" data-tex="0 \le y \le 1 - x">0 \le y \le 1 - x</span>.</li><li><span class="m" data-tex="\int_0^1 \frac{(1 - x)^2}{2}\,dx = \frac16 \approx 0.1667">\int_0^1 \frac{(1 - x)^2}{2}\,dx = \frac16 \approx 0.1667</span>: the right tetrahedron with three edges of length 1 (base ½ × height 1 ÷ 3).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P7.</b> What is the average value of <span class="m" data-tex="f(x, y) = x^2">f(x, y) = x^2</span> on the unit disk?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="\iint x^2\,dA = \int_0^{2\pi}\int_0^1 r^2\cos^2\theta\,r\,dr\,d\theta = \frac14 \cdot \pi = \frac{\pi}{4}">\iint x^2\,dA = \int_0^{2\pi}\int_0^1 r^2\cos^2\theta\,r\,dr\,d\theta = \frac14 \cdot \pi = \frac{\pi}{4}</span>.</li><li>Divide by the area π: <span class="m" data-tex="1/4 = 0.25">1/4 = 0.25</span>. (By symmetry <span class="m" data-tex="x^2">x^2</span> and <span class="m" data-tex="y^2">y^2</span> have the same average, and their sum <span class="m" data-tex="r^2">r^2</span> averages ½, so each is ¼.)</li></ol></details></div>
+</section>
+
+<!-- 8 -->
+<section id="sx">
+  <h2 data-short="Exam prep"><span class="no">8</span>Exam-style problems</h2>
+  <div class="tip"><p class="tag">WHAT EXAMS USUALLY ASK FROM THIS CHAPTER</p><ul class="plain">
+    <li>Sketching a region and setting it up in both orders (type I and type II); reversing the order of an integral that cannot be done as given.</li>
+    <li>The volume of a solid bounded by several surfaces: find the top, the bottom and the base region D, then <span class="m" data-tex="\iint_D (\text{top} - \text{bottom})\,dA">\iint_D (\text{top} - \text{bottom})\,dA</span>.</li>
+    <li>Converting to polar coordinates for disks, rings, sectors or integrands with <span class="m" data-tex="x^2 + y^2">x^2 + y^2</span> (keep the r, get the θ range right).</li>
+    <li>Midpoint Riemann-sum estimates from a table of values; average values.</li>
+  </ul></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: reverse the order</span><span class="chip lvl">★★</span><span class="chip">about 10 min</span></p>
+    <p class="q"><b>E1.</b> For <span class="m" data-tex="I = \int_0^1 \int_{\sqrt{y}}^{1} \sqrt{1 + x^3}\,dx\,dy">I = \int_0^1 \int_{\sqrt{y}}^{1} \sqrt{1 + x^3}\,dx\,dy</span>,</p>
+    <ol class="parts"><li>sketch the region of integration and describe it as type I;</li><li>reverse the order of integration;</li><li>find the exact value of <span class="m" data-tex="I">I</span>.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) The given limits are <span class="m" data-tex="0 \le y \le 1">0 \le y \le 1</span>, <span class="m" data-tex="\sqrt{y} \le x \le 1">\sqrt{y} \le x \le 1</span>. The curve <span class="m" data-tex="x = \sqrt{y}">x = \sqrt{y}</span> is <span class="m" data-tex="y = x^2">y = x^2</span>, so the region lies under <span class="m" data-tex="y = x^2">y = x^2</span>, above the x axis and left of <span class="m" data-tex="x = 1">x = 1</span>; as type I, <span class="m" data-tex="0 \le x \le 1">0 \le x \le 1</span>, <span class="m" data-tex="0 \le y \le x^2">0 \le y \le x^2</span>.</li>
+      <li>(b) <span class="m" data-tex="I = \int_0^1 \int_0^{x^2} \sqrt{1 + x^3}\,dy\,dx">I = \int_0^1 \int_0^{x^2} \sqrt{1 + x^3}\,dy\,dx</span>.</li>
+      <li>(c) The inner integral is in y, so <span class="m" data-tex="\sqrt{1 + x^3}">\sqrt{1 + x^3}</span> is a constant: <span class="m" data-tex="\int_0^1 x^2\sqrt{1 + x^3}\,dx">\int_0^1 x^2\sqrt{1 + x^3}\,dx</span>. With <span class="m" data-tex="u = 1 + x^3">u = 1 + x^3</span>, <span class="m" data-tex="du = 3x^2\,dx">du = 3x^2\,dx</span>: <span class="m" data-tex="\frac{2}{9}\left[u^{3/2}\right]_1^2 = \frac{2}{9}(2\sqrt2 - 1) \approx 0.4063">\frac{2}{9}\left[u^{3/2}\right]_1^2 = \frac{2}{9}(2\sqrt2 - 1) \approx 0.4063</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Swapping the limits without a sketch and writing <span class="m" data-tex="\int_0^1\int_0^{\sqrt{x}}">\int_0^1\int_0^{\sqrt{x}}</span>. The region lies below <span class="m" data-tex="y = x^2">y = x^2</span>.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: volume of a solid bounded by surfaces</span><span class="chip lvl">★★</span><span class="chip">about 10 min</span></p>
+    <p class="q"><b>E2.</b> A solid is bounded by the parabolic cylinder <span class="m" data-tex="y = x^2">y = x^2</span> and the planes <span class="m" data-tex="z = 0">z = 0</span> and <span class="m" data-tex="y + z = 4">y + z = 4</span>.</p>
+    <ol class="parts"><li>Name the top surface, the bottom surface and the base region D.</li><li>Set up the volume as a double integral.</li><li>Find the volume.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) Top: <span class="m" data-tex="z = 4 - y">z = 4 - y</span>; bottom: <span class="m" data-tex="z = 0">z = 0</span>. They meet where <span class="m" data-tex="y = 4">y = 4</span>, so the base is D: <span class="m" data-tex="x^2 \le y \le 4">x^2 \le y \le 4</span>, that is <span class="m" data-tex="-2 \le x \le 2">-2 \le x \le 2</span>.</li>
+      <li>(b) <span class="m" data-tex="V = \int_{-2}^{2}\int_{x^2}^{4} (4 - y)\,dy\,dx">V = \int_{-2}^{2}\int_{x^2}^{4} (4 - y)\,dy\,dx</span>.</li>
+      <li>(c) Inner: <span class="m" data-tex="\frac{(4 - x^2)^2}{2}">\frac{(4 - x^2)^2}{2}</span>. Outer: <span class="m" data-tex="\frac12\int_{-2}^{2}(16 - 8x^2 + x^4)\,dx = \frac12\left(64 - \frac{128}{3} + \frac{64}{5}\right) = \frac{256}{15} \approx 17.07">\frac12\int_{-2}^{2}(16 - 8x^2 + x^4)\,dx = \frac12\left(64 - \frac{128}{3} + \frac{64}{5}\right) = \frac{256}{15} \approx 17.07</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Taking x only from 0 to 2 (<span class="m" data-tex="y = x^2">y = x^2</span> also exists for negative x). To use symmetry, double it: <span class="m" data-tex="2\int_0^2">2\int_0^2</span>.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: convert to polar</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E3.</b> <span class="m" data-tex="J = \int_0^2 \int_0^{\sqrt{4 - x^2}} (x^2 + y^2)^{3/2}\,dy\,dx">J = \int_0^2 \int_0^{\sqrt{4 - x^2}} (x^2 + y^2)^{3/2}\,dy\,dx</span></p>
+    <ol class="parts"><li>Describe the region of integration in words.</li><li>Convert <span class="m" data-tex="J">J</span> to polar coordinates.</li><li>Evaluate <span class="m" data-tex="J">J</span>.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) <span class="m" data-tex="0 \le y \le \sqrt{4 - x^2}">0 \le y \le \sqrt{4 - x^2}</span> is below the upper half of <span class="m" data-tex="x^2 + y^2 = 4">x^2 + y^2 = 4</span>, with <span class="m" data-tex="0 \le x \le 2">0 \le x \le 2</span>: the quarter disk of radius 2 in the first quadrant.</li>
+      <li>(b) <span class="m" data-tex="(x^2 + y^2)^{3/2} = r^3">(x^2 + y^2)^{3/2} = r^3</span>, <span class="m" data-tex="dA = r\,dr\,d\theta">dA = r\,dr\,d\theta</span>: <span class="m" data-tex="J = \int_0^{\pi/2}\int_0^2 r^3 \cdot r\,dr\,d\theta">J = \int_0^{\pi/2}\int_0^2 r^3 \cdot r\,dr\,d\theta</span>.</li>
+      <li>(c) <span class="m" data-tex="\frac{\pi}{2}\cdot\frac{2^5}{5} = \frac{16\pi}{5} \approx 10.05">\frac{\pi}{2}\cdot\frac{2^5}{5} = \frac{16\pi}{5} \approx 10.05</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Dropping the r and integrating only <span class="m" data-tex="r^3">r^3</span> (giving <span class="m" data-tex="2\pi">2\pi</span>), or letting θ run from 0 to 2π.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: polar volume (a ball with a hole)</span><span class="chip lvl">★★★</span><span class="chip">about 12 min</span></p>
+    <p class="q"><b>E4.</b> Find the volume of the solid inside the sphere <span class="m" data-tex="x^2 + y^2 + z^2 = 16">x^2 + y^2 + z^2 = 16</span> and outside the cylinder <span class="m" data-tex="x^2 + y^2 = 4">x^2 + y^2 = 4</span> (a ball with a cylindrical hole drilled through it).</p>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>Top <span class="m" data-tex="z = \sqrt{16 - r^2}">z = \sqrt{16 - r^2}</span>, bottom <span class="m" data-tex="z = -\sqrt{16 - r^2}">z = -\sqrt{16 - r^2}</span>; the base is the ring <span class="m" data-tex="2 \le r \le 4">2 \le r \le 4</span>.</li>
+      <li><span class="m" data-tex="V = \int_0^{2\pi}\int_2^4 2\sqrt{16 - r^2}\;r\,dr\,d\theta">V = \int_0^{2\pi}\int_2^4 2\sqrt{16 - r^2}\;r\,dr\,d\theta</span>.</li>
+      <li>With <span class="m" data-tex="u = 16 - r^2">u = 16 - r^2</span>: <span class="m" data-tex="\int_2^4 \sqrt{16 - r^2}\,r\,dr = \frac{1}{3}(12)^{3/2} = 8\sqrt3">\int_2^4 \sqrt{16 - r^2}\,r\,dr = \frac{1}{3}(12)^{3/2} = 8\sqrt3</span>.</li>
+      <li><span class="m" data-tex="V = 2\pi \cdot 2 \cdot 8\sqrt3 = 32\sqrt3\,\pi \approx 174.1">V = 2\pi \cdot 2 \cdot 8\sqrt3 = 32\sqrt3\,\pi \approx 174.1</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Computing only the top half and forgetting the factor 2, or integrating r from 0 (which gives the whole ball).</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: average value + show that</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E5.</b> The temperature on the triangular plate D with corners (0, 0), (3, 0), (0, 3) is <span class="m" data-tex="T(x, y) = 20 + 2x + y">T(x, y) = 20 + 2x + y</span> (°C).</p>
+    <ol class="parts"><li>Find the average value of <span class="m" data-tex="T">T</span> over D.</li><li>Show that it equals the temperature at the centroid (1, 1).</li><li>Explain in words why this always happens when <span class="m" data-tex="T">T</span> is linear.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) The area is 9/2. <span class="m" data-tex="\iint_D x\,dA = \int_0^3 x(3 - x)\,dx = 9/2">\iint_D x\,dA = \int_0^3 x(3 - x)\,dx = 9/2</span> and by symmetry <span class="m" data-tex="\iint_D y\,dA = 9/2">\iint_D y\,dA = 9/2</span>. <span class="m" data-tex="\iint_D T\,dA = 20 \cdot \frac92 + 2\cdot\frac92 + \frac92 = 103.5">\iint_D T\,dA = 20 \cdot \frac92 + 2\cdot\frac92 + \frac92 = 103.5</span>; the average is <span class="m" data-tex="103.5 / 4.5 = 23">103.5 / 4.5 = 23</span> °C.</li>
+      <li>(b) <span class="m" data-tex="T(1, 1) = 20 + 2 + 1 = 23">T(1, 1) = 20 + 2 + 1 = 23</span>, the same.</li>
+      <li>(c) Averaging is an integral, hence linear: <span class="m" data-tex="\text{avg}(20 + 2x + y) = 20 + 2\,\text{avg}(x) + \text{avg}(y)">\text{avg}(20 + 2x + y) = 20 + 2\,\text{avg}(x) + \text{avg}(y)</span>, and <span class="m" data-tex="\text{avg}(x)">\text{avg}(x)</span>, <span class="m" data-tex="\text{avg}(y)">\text{avg}(y)</span> are exactly the centroid's coordinates <span class="m" data-tex="(\bar x, \bar y)">(\bar x, \bar y)</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Forgetting to divide by the area and reporting <span class="m" data-tex="\iint T\,dA = 103.5">\iint T\,dA = 103.5</span> as the average.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: read an iterated integral</span><span class="chip lvl">★</span><span class="chip">about 6 min</span></p>
+    <p class="q"><b>E6.</b> <span class="m" data-tex="K = \int_0^2 \int_0^{2 - x} (2 - x - y)\,dy\,dx">K = \int_0^2 \int_0^{2 - x} (2 - x - y)\,dy\,dx</span> is the volume of a solid.</p>
+    <ol class="parts"><li>Describe the solid in words.</li><li>Evaluate <span class="m" data-tex="K">K</span>.</li><li>Write it in the other order and confirm the value.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) Base: the triangle <span class="m" data-tex="x, y \ge 0">x, y \ge 0</span>, <span class="m" data-tex="x + y \le 2">x + y \le 2</span>; height: the plane <span class="m" data-tex="z = 2 - x - y">z = 2 - x - y</span>. It is the tetrahedron bounded by the coordinate planes and the plane <span class="m" data-tex="x + y + z = 2">x + y + z = 2</span>.</li>
+      <li>(b) Inner <span class="m" data-tex="\frac{(2 - x)^2}{2}">\frac{(2 - x)^2}{2}</span>, outer <span class="m" data-tex="\int_0^2 \frac{(2 - x)^2}{2}\,dx = \frac{4}{3} \approx 1.333">\int_0^2 \frac{(2 - x)^2}{2}\,dx = \frac{4}{3} \approx 1.333</span> (= base area 2 × height 2 ÷ 3).</li>
+      <li>(c) <span class="m" data-tex="\int_0^2\int_0^{2 - y}(2 - x - y)\,dx\,dy = \frac43">\int_0^2\int_0^{2 - y}(2 - x - y)\,dx\,dy = \frac43</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Reading the base as the square [0, 2] × [0, 2]; the inner limit <span class="m" data-tex="2 - x">2 - x</span> makes it a triangle.</p></details></div>
+</section>
+
+<!-- 9 -->
+<section id="sm">
+  <h2 data-short="MATLAB practice"><span class="no">9</span>MATLAB practice</h2>
+  <p class="note">UMD MATH 241 uses MATLAB in every section. Copy the code below into MATLAB. The expected values were checked by doing the same calculation in Python (tools/ch10_numbers.py); MATLAB itself was not available here, so check the plots yourself.</p>
+  <div class="prob"><p class="q"><b>M1.</b> <b class="qt">Midpoint Riemann sums and integral2</b> Double the number of cells each time and watch how the midpoint error shrinks.</p>
+    <div class="codebox"><pre>f = @(x,y) 4 - x.^2/4 - y.^2/2;
+exact = integral2(f, 0, 2, 0, 2)            % exact volume
+for n = [2 4 8 16]
+    h = 2/n;  c = h/2 : h : 2;               % cell midpoints
+    [X, Y] = meshgrid(c, c);
+    F = f(X, Y);
+    S = sum(F(:)) * h^2;                     % sum of column volumes
+    fprintf('n = %2d   S = %.6f   error = %.6f\n', n, S, S - exact);
+end
+fsurf(f, [0 2 0 2]); xlabel x; ylabel y; zlabel z</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">exact = 12.0000
+n =  2   S = 12.250000   error = 0.250000
+n =  4   S = 12.062500   error = 0.062500
+n =  8   S = 12.015625   error = 0.015625
+n = 16   S = 12.003906   error = 0.003906</p><p>Error = <span class="m" data-tex="1/n^2">1/n^2</span>: doubling n quarters the error.</p></details></div>
+  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">Type I and type II with integral2</b> Function handles as limits integrate over general regions; the same region in both orders.</p>
+    <div class="codebox"><pre>% type I: 0 ≤ x ≤ 2, x^2 ≤ y ≤ 2x
+I1 = integral2(@(x,y) x.*y, 0, 2, @(x) x.^2, @(x) 2*x)
+% type II: first variable y (outer), second x (inner)
+I2 = integral2(@(y,x) x.*y, 0, 4, @(y) y/2, @(y) sqrt(y))
+A  = integral2(@(x,y) ones(size(x)), 0, 2, @(x) x.^2, @(x) 2*x)   % area</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">I1 = 2.6667
+I2 = 2.6667
+A  = 1.3333</p></details></div>
+  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">Polar coordinates and the Gaussian integral</b> A polar integral is just <span class="m" data-tex="f \cdot r">f \cdot r</span> integrated over a (θ, r) rectangle.</p>
+    <div class="codebox"><pre>V  = integral2(@(t,r) (4 - r.^2).*r, 0, 2*pi, 0, 2)     % under the paraboloid
+Vw = integral2(@(t,r) (4 - r.^2), 0, 2*pi, 0, 2)        % without the r
+G  = integral2(@(t,r) exp(-r.^2).*r, 0, 2*pi, 0, 10)    % 10 is effectively ∞
+I  = sqrt(G)
+check = integral(@(x) exp(-x.^2), -Inf, Inf)</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">V  = 25.1327   (8π)
+Vw = 33.5103   (wrong, 32π/3)
+G  = 3.1416    (π)
+I  = 1.7725    (√π)
+check = 1.7725</p></details></div>
+</section>
+
+<!-- 10 -->
+<section id="s8">
+  <h2 data-short="Summary and dictionary"><span class="no">10</span>Summary and dictionary</h2>
+  <div class="tbl"><table>
+    <caption>At a glance</caption>
+    <thead><tr><th class="num">§</th><th>What to remember</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>Volume = the limit of sums of columns (height × ΔA); the midpoint error ∝ cell size².</td></tr>
+      <tr><td class="num">2</td><td>Adding one row first gives the slice area A(x); <span class="m" data-tex="\iint f\,dA = \int A(x)\,dx">\iint f\,dA = \int A(x)\,dx</span>, in either order (Fubini).</td></tr>
+      <tr><td class="num">3</td><td>Draw the region; inner limits = curves at the strip's ends, outer limits = numbers.</td></tr>
+      <tr><td class="num">4</td><td>Reversing = the same region with strips the other way; choose the easy inner integral.</td></tr>
+      <tr><td class="num">5</td><td><span class="m" data-tex="dA = r\,dr\,d\theta">dA = r\,dr\,d\theta</span>: arc = radius × angle, so outer pieces are r times larger.</td></tr>
+      <tr><td class="num">6</td><td>Area <span class="m" data-tex="\iint 1">\iint 1</span>, average = volume ÷ area, between surfaces <span class="m" data-tex="\iint">\iint</span>(top − bottom).</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl"><table>
+    <caption>Dictionary</caption>
+    <thead><tr><th>Term</th><th>Full name</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>∬_R f dA</td><td>double integral</td><td>the (signed) volume under a surface</td></tr>
+      <tr><td>Σ Σ f ΔA</td><td>Riemann sum</td><td>a sum of column volumes</td></tr>
+      <tr><td>ΔA, dA</td><td>area element</td><td>the area of a small base piece</td></tr>
+      <tr><td>A(x)</td><td>cross-sectional area</td><td>the area of the slice at x</td></tr>
+      <tr><td>∫∫ … dy dx</td><td>iterated integral</td><td>integrate from the inside out</td></tr>
+      <tr><td>Fubini</td><td>Fubini's theorem</td><td>for continuous f the order does not matter</td></tr>
+      <tr><td>type I, II</td><td>type I / type II region</td><td>a region read with vertical / horizontal strips</td></tr>
+      <tr><td>(r, θ)</td><td>polar coordinates</td><td>distance and angle</td></tr>
+      <tr><td>r dr dθ</td><td>polar area element</td><td>the area of a small polar piece</td></tr>
+      <tr><td><span class="m" data-tex="f_{avg}">f_avg</span></td><td>average value</td><td>volume ÷ base area (levelled water)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Next: chapter 11, triple integrals and mass. Small boxes replace columns and masses replace areas, and the small pieces of cylindrical and spherical coordinates are measured in pictures, just like this chapter's r dr dθ.</p>
+</section>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/plan.js"></script>
+<script src="assets/c3.js"></script>
+<script src="assets/c3d.js"></script>
+<script src="ch10.js"></script>
+</body>
+</html>

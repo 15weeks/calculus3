@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MATH241 Ch 14 · Green's Theorem, Curl, Divergence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/c3.css">
+</head>
+<body data-chapter="14" data-base="ch14-green-curl-div">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">MATH241 CALCULUS III · CHAPTER 14 · PART V · WEEK 14</p>
+  <h1>Green's Theorem, Curl, Divergence</h1>
+  <p class="topic">Circulation and flux across a boundary, Green's theorem (cancellation of small squares), the area formula and the planimeter, the flux form and 2D divergence, curl (rotation), divergence (spreading), identities and the 3D conservative test</p>
+  <p class="lead">Chapter 13 added up work along a curve. This chapter is about <b>closed curves</b>. Picture a rubber loop floating on moving water: how much the water pushes it around (circulation) and how much flows out through it (flux). Cut the inside of the loop into small squares and the contributions on every edge shared by two neighbours cancel, so <b>only the outer boundary remains</b>. That one picture is Green's theorem, and one small square's circulation and flux divided by its area, the 'densities', are the curl and the divergence. In this chapter P (the x component of F) is <span class="c-miss"><span class="ck"></span>orange</span>, Q (the y component) <span class="c-ok"><span class="ck"></span>green</span>, circulation and curl <span class="c-fa"><span class="ck"></span>red</span>, flux and divergence <span class="c-vio"><span class="ck"></span>violet</span>. Lines and dots called 'black' in the figures appear white in dark mode.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 214" role="img" aria-label="Chapter 14 map" style="font-family: var(--sans);">
+      <defs><marker id="m14a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">Chapter map (click a box to jump to its section)</text>
+      <a href="#s1"><rect x="16" y="96" width="150" height="62" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="91" y="120" font-size="11" text-anchor="middle" fill="var(--muted)">∮ F·T ds, ∮ F·n ds</text><text x="91" y="144" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① Circulation, flux</text></a>
+      <text x="186" y="44" font-size="11.5" font-weight="700" fill="var(--fa)">Turning: circulation and curl</text>
+      <a href="#s2"><rect x="186" y="52" width="180" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="276" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">small squares cancel</text><text x="276" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② Green's theorem</text></a>
+      <a href="#s3"><rect x="386" y="52" width="180" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="476" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">½∮ x dy − y dx</text><text x="476" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ Area formula</text></a>
+      <a href="#s5"><rect x="586" y="52" width="180" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="676" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">paddle wheel</text><text x="676" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ curl</text></a>
+      <text x="186" y="136" font-size="11.5" font-weight="700" fill="var(--vio)">Escaping: flux and divergence</text>
+      <a href="#s4"><rect x="186" y="144" width="180" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="276" y="168" font-size="11" text-anchor="middle" fill="var(--muted)"><tspan font-style="italic">P</tspan><tspan dy="3.3" font-size="7.92" font-style="italic">x</tspan><tspan dy="-3.3"> + </tspan><tspan font-style="italic">Q</tspan><tspan dy="3.3" font-size="7.92" font-style="italic">y</tspan><tspan dy="-3.3"></tspan></text><text x="276" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ Flux form</text></a>
+      <a href="#s6"><rect x="386" y="144" width="180" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="476" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">spreading</text><text x="476" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ divergence</text></a>
+      <a href="#s7"><rect x="586" y="144" width="180" height="58" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="676" y="168" font-size="11" text-anchor="middle" fill="var(--ink)">curl(∇f) = 0</text><text x="676" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑦ Identities</text></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M166 116H174V81H184" marker-end="url(#m14a)"/><path d="M166 138H174V173H184" marker-end="url(#m14a)"/><path d="M366 81H384" marker-end="url(#m14a)"/><path d="M566 81H584" marker-end="url(#m14a)"/><path d="M366 173H384" marker-end="url(#m14a)"/><path d="M566 173H584" marker-end="url(#m14a)"/><path d="M676 110V142" stroke-dasharray="3 3" marker-end="url(#m14a)"/></g>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="Circulation and flux"><span class="no">1</span>Circulation and flux (2D)</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>A rubber loop floats on moving water. How do you measure, with two numbers, how much the current pushes it around and how much flows out through it?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>F = ⟨P, Q⟩</dt><dd>A vector field in the plane: P = its x component (orange), Q = its y component (green).</dd>
+    <dt>positive orientation</dt><dd>Going counterclockwise around a closed curve, so the region always stays on the left.</dd>
+    <dt>T, n</dt><dd>The unit tangent along the curve and the outward unit normal. Going counterclockwise, n is T turned 90° clockwise: <span class="m" data-tex="\mathbf T = \langle a, b\rangle">\mathbf T = \langle a, b\rangle</span> → <span class="m" data-tex="\mathbf n = \langle b, -a\rangle">\mathbf n = \langle b, -a\rangle</span>.</dd>
+    <dt>circulation</dt><dd><span class="m" data-tex="\oint \mathbf F\cdot\mathbf T\,ds">\oint \mathbf F\cdot\mathbf T\,ds</span>: the component along the curve (red), added once around.</dd>
+    <dt>flux</dt><dd><span class="m" data-tex="\oint \mathbf F\cdot\mathbf n\,ds">\oint \mathbf F\cdot\mathbf n\,ds</span>: the component crossing the curve outward (violet), added once around.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Pick a field and drag the circle's center (black dot) or its rim. Arrows on the circle: red = the component along the curve, F·T; violet = the outward component, F·n.</li>
+      <li>In 'rotation' only red is left, in 'source' only violet. The 'spiral' has both: with radius 1, circulation 6.283 and flux 3.142 wherever the center is.</li>
+      <li>In 'non-uniform' ⟨x², xy⟩ moving the circle changes both: the circulation grows as you move up, the flux as you move right (the reason comes in §5–6).</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i1f"><span>field</span>
+        <button type="button" data-v="spiral" aria-pressed="true">spiral</button>
+        <button type="button" data-v="rot" aria-pressed="false">rotation ⟨−y, x⟩</button>
+        <button type="button" data-v="src" aria-pressed="false">source ⟨x, y⟩</button>
+        <button type="button" data-v="shear" aria-pressed="false">shear ⟨y, 0⟩</button>
+        <button type="button" data-v="non" aria-pressed="false">non-uniform ⟨x², xy⟩</button>
+      </div>
+      <label>radius <input type="range" id="i1r" min="0.4" max="1.6" step="0.1" value="1"><output id="o1r"></output></label>
+    </div>
+    <canvas id="cv1" aria-label="A circle in a vector field: the component along the curve and the outward component"></canvas>
+    <div class="read" id="r1" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\Cr{\oint_C \mathbf F\cdot\mathbf T\,ds} = \oint_C \Co{P}\,dx + \Cg{Q}\,dy, \qquad \Cv{\oint_C \mathbf F\cdot\mathbf n\,ds} = \oint_C \Co{P}\,dy - \Cg{Q}\,dx"></div>
+  <p class="say">In words: a small piece of the curve is <span class="m" data-tex="d\mathbf r = \langle dx, dy\rangle = \mathbf T\,ds">d\mathbf r = \langle dx, dy\rangle = \mathbf T\,ds</span>, so adding the component along it gives <span class="m" data-tex="P\,dx + Q\,dy">P\,dx + Q\,dy</span>. The outward normal is that piece turned 90° clockwise, <span class="m" data-tex="\mathbf n\,ds = \langle dy, -dx\rangle">\mathbf n\,ds = \langle dy, -dx\rangle</span>, so the outgoing component gives <span class="m" data-tex="P\,dy - Q\,dx">P\,dy - Q\,dx</span>. Positive circulation means the field turns the loop counterclockwise; positive flux means a net flow from inside to outside.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p>On the unit circle <span class="m" data-tex="\mathbf r(t) = \langle\cos t, \sin t\rangle">\mathbf r(t) = \langle\cos t, \sin t\rangle</span>: <span class="m" data-tex="\mathbf T = \langle -\sin t, \cos t\rangle">\mathbf T = \langle -\sin t, \cos t\rangle</span>, <span class="m" data-tex="\mathbf n = \langle \cos t, \sin t\rangle">\mathbf n = \langle \cos t, \sin t\rangle</span>, <span class="m" data-tex="ds = dt">ds = dt</span>. The rotation field ⟨−y, x⟩ has <span class="m" data-tex="\mathbf F\cdot\mathbf T = \sin^2 t + \cos^2 t = 1">\mathbf F\cdot\mathbf T = \sin^2 t + \cos^2 t = 1</span> → circulation <span class="m" data-tex="2\pi \approx 6.283">2\pi \approx 6.283</span>, and <span class="m" data-tex="\mathbf F\cdot\mathbf n = 0">\mathbf F\cdot\mathbf n = 0</span> → flux 0. The source field ⟨x, y⟩ is the other way round: circulation 0, flux <span class="m" data-tex="2\pi">2\pi</span>.</p></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §6.4</b> (circulation form, flux form).</p>
+  <p class="key"><b>One line to remember.</b> Circulation = the sum of the component along the curve (<span class="m" data-tex="P\,dx + Q\,dy">P\,dx + Q\,dy</span>); flux = the sum of the outward component (<span class="m" data-tex="P\,dy - Q\,dx">P\,dy - Q\,dx</span>).</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="Green&#x27;s theorem"><span class="no">2</span>Green's theorem: small squares cancel</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>To measure a curve's circulation you must go once around it. Can the same number come from information inside the region alone?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>D, C = ∂D</dt><dd>The region D and its boundary curve C (positively oriented).</dd>
+    <dt><span class="m" data-tex="P_y">P_y</span>, <span class="m" data-tex="Q_x">Q_x</span></dt><dd>The partial derivatives <span class="m" data-tex="\partial P/\partial y">\partial P/\partial y</span> and <span class="m" data-tex="\partial Q/\partial x">\partial Q/\partial x</span> (chapter 7): how fast P changes going up and Q going right.</dd>
+    <dt>ΔA = h²</dt><dd>The area of one small square of side h.</dd>
+    <dt>2D curl</dt><dd><span class="m" data-tex="Q_x - P_y">Q_x - P_y</span>: a small square's circulation divided by its area (circulation density).</dd>
+  </dl></div>
+  <div class="derive" aria-label="Green's theorem derivation strip: bottom and top edges, right and left edges, shared edges cancel, only the boundary remains">
+    <div class="dstep"><span class="dn">1</span><canvas id="d2a" aria-label="Bottom and top edges of a small square"></canvas>
+      <p class="dt">The bottom edge goes right, <span class="m" data-tex="P(x, y)\,h">P(x, y)\,h</span>; the top goes left, <span class="m" data-tex="-P(x, y + h)\,h">-P(x, y + h)\,h</span>. Their sum is how much P dropped going up.</p>
+      <div class="dm" data-tex="\Co{\begin{gathered}[P(x,y) - P(x,y{+}h)]\,h \\ \approx -P_y\,h^2\end{gathered}}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d2b" aria-label="Right and left edges of a small square"></canvas>
+      <p class="dt">The right edge goes up, <span class="m" data-tex="Q(x + h, y)\,h">Q(x + h, y)\,h</span>; the left goes down, <span class="m" data-tex="-Q(x, y)\,h">-Q(x, y)\,h</span>. Their sum is how much Q grew going right.</p>
+      <div class="dm" data-tex="\Cg{\begin{gathered}[Q(x{+}h,y) - Q(x,y)]\,h \\ \approx Q_x\,h^2\end{gathered}}"></div></div>
+    <div class="dstep"><span class="dn">3</span><canvas id="d2c" aria-label="Two squares crossing their shared edge in opposite directions"></canvas>
+      <p class="dt">Two neighbours: one goes up the shared edge, the other comes down it, so the two cancel.</p>
+      <div class="dm" data-tex="\int_{e}\mathbf F\cdot d\mathbf r + \int_{-e}\mathbf F\cdot d\mathbf r = 0"></div></div>
+    <div class="dstep last"><span class="dn">4</span><canvas id="d2d" aria-label="Many squares: inner edges cancel and only the boundary remains"></canvas>
+      <p class="dt">Add all the squares: every inner edge cancels and only the outer boundary (red) remains.</p>
+      <div class="dm" data-tex="\Cr{\oint_C P\,dx + Q\,dy} = \iint_D (\Cg{Q_x} - \Co{P_y})\,dA"></div></div>
+  </div>
+  <p class="derive-cap">① plus ② is one small square's circulation ≈ <span class="m" data-tex="(Q_x - P_y)\,\Delta A">(Q_x - P_y)\,\Delta A</span>. In ①, if P shrinks going up (<span class="m" data-tex="P_y">P_y</span> &lt; 0), the bottom edge pushes harder and a counterclockwise circulation appears.</p>
+  <div class="eq" data-tex="\Cr{\oint_C P\,dx + Q\,dy} = \iint_D \left(\Cg{\frac{\partial Q}{\partial x}} - \Co{\frac{\partial P}{\partial y}}\right) dA"></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Change n to fill the circle with more small squares. Each square's four edge arrows are drawn slightly inset: on a shared edge two opposite arrows sit side by side (drawn faint); only the unpaired outer edges are red.</li>
+      <li>The first two readout values (the sum of the small squares' circulations and the circulation of the staircase boundary) agree for every n. As n grows the staircase hugs the circle and both approach the circle's value (14.137 for the rotation field).</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i2f"><span>field</span>
+        <button type="button" data-v="rot" aria-pressed="true">rotation ⟨−y, x⟩</button>
+        <button type="button" data-v="cub" aria-pressed="false">⟨−y³, x³⟩</button>
+        <button type="button" data-v="mix" aria-pressed="false">⟨y², 3x⟩</button>
+      </div>
+      <label>n <input type="range" id="i2n" min="2" max="24" step="1" value="8"><output id="o2n"></output></label>
+    </div>
+    <canvas id="cv2" aria-label="Small squares inside a circle of radius 1.5 with the circulation arrows on their edges"></canvas>
+    <div class="read" id="r2" aria-live="polite"></div>
+  </div>
+  <p class="say">In words: going around one small square, the bottom and top edges leave 'how much P dropped going up' and the right and left edges leave 'how much Q grew going right': <span class="m" data-tex="(Q_x - P_y)\,\Delta A">(Q_x - P_y)\,\Delta A</span>. Adding all the squares, each inner edge is crossed twice in opposite directions and cancels, leaving one trip around the outer boundary. So the boundary circulation = the sum of the circulation density inside.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="\mathbf F = \langle xy, x^2\rangle">\mathbf F = \langle xy, x^2\rangle</span> on the unit square <span class="m" data-tex="D = [0, 1]^2">D = [0, 1]^2</span>. Right side: <span class="m" data-tex="Q_x - P_y = 2x - x = x">Q_x - P_y = 2x - x = x</span> and <span class="m" data-tex="\iint_D x\,dA = 1/2">\iint_D x\,dA = 1/2</span>. Left side, edge by edge: bottom (<span class="m" data-tex="y = 0">y = 0</span>) 0, right (<span class="m" data-tex="x = 1">x = 1</span>) <span class="m" data-tex="\int_0^1 1\,dy = 1">\int_0^1 1\,dy = 1</span>, top (<span class="m" data-tex="y = 1">y = 1</span>, x from 1 to 0) <span class="m" data-tex="\int_1^0 x\,dx = -1/2">\int_1^0 x\,dx = -1/2</span>, left (<span class="m" data-tex="x = 0">x = 0</span>) 0 → total 1/2. They agree.</li>
+      <li><span class="m" data-tex="\mathbf F = \langle -y^3, x^3\rangle">\mathbf F = \langle -y^3, x^3\rangle</span> on the unit disk: <span class="m" data-tex="Q_x - P_y = 3x^2 + 3y^2 = 3r^2">Q_x - P_y = 3x^2 + 3y^2 = 3r^2</span>, and in polar coordinates <span class="m" data-tex="\int_0^{2\pi}\!\int_0^1 3r^2\,r\,dr\,d\theta = 3\pi/2 \approx 4.712">\int_0^{2\pi}\!\int_0^1 3r^2\,r\,dr\,d\theta = 3\pi/2 \approx 4.712</span>. The line integral <span class="m" data-tex="\int_0^{2\pi} (\sin^4 t + \cos^4 t)\,dt">\int_0^{2\pi} (\sin^4 t + \cos^4 t)\,dt</span> is also <span class="m" data-tex="3\pi/2">3\pi/2</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §6.4</b> (Green's theorem, circulation form).</p>
+  <p class="key"><b>One line to remember.</b> The boundary circulation = the sum of <span class="m" data-tex="Q_x - P_y">Q_x - P_y</span> inside, because shared edges cancel.</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="Area formula"><span class="no">3</span>The area formula and the planimeter</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>You walk once around a fence writing down only coordinates. Can you compute the area inside?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>area formula</dt><dd><span class="m" data-tex="A = \tfrac12\oint_C x\,dy - y\,dx">A = \tfrac12\oint_C x\,dy - y\,dx</span>: Green's theorem with a field whose curl is 1.</dd>
+    <dt>shoelace</dt><dd>The formula for a polygon's area from its vertex coordinates (cross-multiplied like shoelaces).</dd>
+    <dt>signed area</dt><dd>A counterclockwise triangle counts +, a clockwise one −.</dd>
+    <dt>planimeter</dt><dd>An instrument that reads off an area as you trace its boundary: Green's theorem in hardware.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Area-formula derivation strip: a field with curl 1, the triangle of one edge, the sum of the fan of triangles">
+    <div class="dstep"><span class="dn">1</span><canvas id="d3a" aria-label="A rotation field with curl 1 and a polygon"></canvas>
+      <p class="dt"><span class="m" data-tex="\mathbf F = \tfrac12\langle -y, x\rangle">\mathbf F = \tfrac12\langle -y, x\rangle</span> has <span class="m" data-tex="Q_x - P_y = \tfrac12 + \tfrac12 = 1">Q_x - P_y = \tfrac12 + \tfrac12 = 1</span>, so Green's right side is the area itself.</p>
+      <div class="dm" data-tex="\iint_D 1\,dA = \oint_C \tfrac12(x\,dy - y\,dx)"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d3b" aria-label="The triangle formed by one edge and the origin"></canvas>
+      <p class="dt">Along one straight edge the value is the signed area of the triangle formed by the origin and that edge; for (4, 1) → (3, 4) it is +6.5.</p>
+      <div class="dm" data-tex="\tfrac12\int_{P_iP_{i+1}} x\,dy - y\,dx = \tfrac12(x_i y_{i+1} - x_{i+1} y_i)"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d3c" aria-label="The triangles of all edges: parts outside cancel between + and −"></canvas>
+      <p class="dt">Adding every edge's triangle, the parts sticking out cancel between + (blue) and − (orange): 0.5 + 6.5 + 4.5 − 1.5 = 10.</p>
+      <div class="dm" data-tex="A = \tfrac12\sum_i (\Cb{x_i y_{i+1} - x_{i+1} y_i})"></div></div>
+  </div>
+  <div class="eq" data-tex="A = \iint_D 1\,dA = \frac12\oint_C x\,dy - y\,dx = \oint_C x\,dy = -\oint_C y\,dx, \qquad A = \frac12\sum_{i=1}^{m} (\Cb{x_i y_{i+1} - x_{i+1} y_i})"></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Drag the vertices (black dots). Blue triangles count + (counterclockwise), orange ones − (clockwise). The fan's center O (hollow dot) can be dragged too: wherever it sits, the total stays the same.</li>
+      <li>'▶ Trace' goes once around the boundary like a planimeter, accumulating ½(x dy − y dx).</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i3s"><span>Polygon</span>
+        <button type="button" data-v="sq" aria-pressed="true">example: tilted square</button>
+        <button type="button" data-v="cc" aria-pressed="false">concave polygon</button>
+      </div>
+      <button type="button" id="b3p">▶ Trace</button>
+    </div>
+    <canvas id="cv3" aria-label="A polygon and the fan of signed triangles drawn from the origin"></canvas>
+    <div class="read" id="r3" aria-live="polite"></div>
+  </div>
+  <p class="say">In words: to measure an area, put any field whose curl is 1 into Green's theorem. For a polygon this means adding, edge by edge, the signed area of the triangle that joins the edge to the origin: the shoelace formula. Pieces sticking outside are counted once + and once − and cancel. A planimeter does this integral mechanically with a single wheel.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li>Tilted square (1, 0), (4, 1), (3, 4), (0, 3): the terms <span class="m" data-tex="x_i y_{i+1} - x_{i+1} y_i">x_i y_{i+1} - x_{i+1} y_i</span> are 1, 13, 9, −3 → sum 20 → area 10, the square of the side length <span class="m" data-tex="\sqrt{10}">\sqrt{10}</span> of ⟨3, 1⟩. The last term, −3, is the clockwise triangle sticking out toward the origin.</li>
+      <li>Ellipse <span class="m" data-tex="x = 3\cos t">x = 3\cos t</span>, <span class="m" data-tex="y = 2\sin t">y = 2\sin t</span>: <span class="m" data-tex="\tfrac12\int_0^{2\pi} (3\cos t\cdot 2\cos t + 2\sin t\cdot 3\sin t)\,dt = \tfrac12\cdot 6\cdot 2\pi = 6\pi \approx 18.85">\tfrac12\int_0^{2\pi} (3\cos t\cdot 2\cos t + 2\sin t\cdot 3\sin t)\,dt = \tfrac12\cdot 6\cdot 2\pi = 6\pi \approx 18.85</span>, which is <span class="m" data-tex="\pi ab">\pi ab</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §6.4</b> (area calculations with Green's theorem).</p>
+  <p class="key"><b>One line to remember.</b> Area = <span class="m" data-tex="\tfrac12\oint (x\,dy - y\,dx)">\tfrac12\oint (x\,dy - y\,dx)</span>; for a polygon, the shoelace formula: one signed triangle per edge.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="Flux form"><span class="no">4</span>The flux form and divergence (2D)</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Green's theorem was about circulation. Is there the same story for the flux out through a curve?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt><span class="m" data-tex="P_x">P_x</span>, <span class="m" data-tex="Q_y">Q_y</span></dt><dd>How fast P changes going right and Q going up.</dd>
+    <dt>∇</dt><dd>Nabla (del): the symbol <span class="m" data-tex="\langle \partial/\partial x, \partial/\partial y, \partial/\partial z\rangle">\langle \partial/\partial x, \partial/\partial y, \partial/\partial z\rangle</span> used like a vector.</dd>
+    <dt>2D divergence</dt><dd><span class="m" data-tex="\nabla\cdot\mathbf F = P_x + Q_y">\nabla\cdot\mathbf F = P_x + Q_y</span>: the flux out of a small square divided by its area (flux density).</dd>
+  </dl></div>
+  <div class="derive" aria-label="Flux-form derivation strip: right and left edges, top and bottom edges, shared edges cancel">
+    <div class="dstep"><span class="dn">1</span><canvas id="d4a" aria-label="Flow through the right and left edges of a small square"></canvas>
+      <p class="dt"><span class="m" data-tex="P(x + h, y)\,h">P(x + h, y)\,h</span> flows out through the right edge and <span class="m" data-tex="P(x, y)\,h">P(x, y)\,h</span> flows in through the left.</p>
+      <div class="dm" data-tex="\Co{[P(x{+}h,y) - P(x,y)]\,h \approx P_x\,h^2}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d4b" aria-label="Flow through the top and bottom edges of a small square"></canvas>
+      <p class="dt"><span class="m" data-tex="Q(x, y + h)\,h">Q(x, y + h)\,h</span> flows out through the top and <span class="m" data-tex="Q(x, y)\,h">Q(x, y)\,h</span> flows in through the bottom.</p>
+      <div class="dm" data-tex="\Cg{[Q(x,y{+}h) - Q(x,y)]\,h \approx Q_y\,h^2}"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d4c" aria-label="Shared edge: one square's outflow is the neighbour's inflow"></canvas>
+      <p class="dt">On a shared edge one square's outflow is its neighbour's inflow, so they cancel and only the flux through the outer boundary (violet) remains.</p>
+      <div class="dm" data-tex="\Cv{\oint_C P\,dy - Q\,dx} = \iint_D (\Co{P_x} + \Cg{Q_y})\,dA"></div></div>
+  </div>
+  <div class="eq" data-tex="\Cv{\oint_C \mathbf F\cdot\mathbf n\,ds} = \iint_D \left(\Co{\frac{\partial P}{\partial x}} + \Cg{\frac{\partial Q}{\partial y}}\right) dA = \iint_D \nabla\cdot\mathbf F\,dA"></div>
+  <p class="say">In words: the same picture as §2, except the arrows cross the edges instead of running along them. One small square's net outflow is <span class="m" data-tex="(P_x + Q_y)\,\Delta A">(P_x + Q_y)\,\Delta A</span>, and on a shared edge 'out' equals the neighbour's 'in', so they cancel. Hence the total outward flux = the sum of the divergence inside (the 2D divergence theorem). Putting <span class="m" data-tex="\langle -Q, P\rangle">\langle -Q, P\rangle</span> into the circulation form gives the same formula.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li>Source ⟨x, y⟩ on the unit disk: <span class="m" data-tex="P_x + Q_y = 2">P_x + Q_y = 2</span> → <span class="m" data-tex="2\cdot\pi = 2\pi \approx 6.283">2\cdot\pi = 2\pi \approx 6.283</span>, the flux found directly in §1.</li>
+      <li><span class="m" data-tex="\mathbf F = \langle x^3, y^3\rangle">\mathbf F = \langle x^3, y^3\rangle</span> on the unit disk: <span class="m" data-tex="\nabla\cdot\mathbf F = 3x^2 + 3y^2">\nabla\cdot\mathbf F = 3x^2 + 3y^2</span> → <span class="m" data-tex="3\pi/2 \approx 4.712">3\pi/2 \approx 4.712</span>. Directly, <span class="m" data-tex="\oint P\,dy - Q\,dx = \int_0^{2\pi}(\cos^4 t + \sin^4 t)\,dt = 3\pi/2">\oint P\,dy - Q\,dx = \int_0^{2\pi}(\cos^4 t + \sin^4 t)\,dt = 3\pi/2</span>. It matches §2's <span class="m" data-tex="\langle -y^3, x^3\rangle">\langle -y^3, x^3\rangle</span> precisely because of the <span class="m" data-tex="\langle -Q, P\rangle">\langle -Q, P\rangle</span> relation.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §6.4</b> (flux form of Green's theorem), <b>§6.5</b> (divergence).</p>
+  <p class="key"><b>One line to remember.</b> The outward flux = the sum of <span class="m" data-tex="P_x + Q_y">P_x + Q_y</span> (the divergence) inside.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="Curl: paddle wheel"><span class="no">5</span>Curl: the paddle wheel</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Put a tiny paddle wheel in a current: will it spin? Can it spin even when the water flows in straight lines?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>2D curl</dt><dd><span class="m" data-tex="Q_x - P_y">Q_x - P_y</span> (§2). A paddle wheel spins at angular velocity <span class="m" data-tex="\tfrac12(Q_x - P_y)">\tfrac12(Q_x - P_y)</span> (+ = counterclockwise).</dd>
+    <dt>∇ × F</dt><dd>The 3D curl <span class="m" data-tex="\langle R_y - Q_z,\ P_z - R_x,\ Q_x - P_y\rangle">\langle R_y - Q_z,\ P_z - R_x,\ Q_x - P_y\rangle</span>; a wheel with axis n spins at <span class="m" data-tex="\tfrac12(\nabla\times\mathbf F)\cdot\mathbf n">\tfrac12(\nabla\times\mathbf F)\cdot\mathbf n</span>.</dd>
+    <dt>R</dt><dd>The z component of a 3D field (blue).</dd>
+    <dt>irrotational</dt><dd>A field with zero curl: a flow in which no tiny paddle wheel spins.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Drag the wheel to different places and press ▶. In 'shear' ⟨y, 0⟩ the water flows only horizontally, yet the wheel spins clockwise: the top blade is pushed harder than the bottom one (curl = −1).</li>
+      <li>In 'vortex' ⟨−y, x⟩/(x² + y²) with 'float' on, the wheel circles the origin but keeps its orientation (curl = 0). In 'rotation' it circles and spins as well (curl = 2).</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i5f"><span>field</span>
+        <button type="button" data-v="shear" aria-pressed="true">shear ⟨y, 0⟩</button>
+        <button type="button" data-v="rot" aria-pressed="false">rotation ⟨−y, x⟩</button>
+        <button type="button" data-v="vort" aria-pressed="false">vortex</button>
+        <button type="button" data-v="sq" aria-pressed="false">⟨0, x²⟩</button>
+      </div>
+      <div class="seg" id="i5d"><span>Wheel</span>
+        <button type="button" data-v="off" aria-pressed="true">fixed</button>
+        <button type="button" data-v="on" aria-pressed="false">float</button>
+      </div>
+      <button type="button" id="b5p">▶ Play</button>
+      <button type="button" id="b5r">Reset</button>
+    </div>
+    <canvas id="cv5" aria-label="A paddle wheel spinning in a 2D field"></canvas>
+    <div class="read" id="r5" aria-live="polite"></div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY (3D)</p><ol class="try">
+      <li>The rigid rotation <span class="m" data-tex="\mathbf F = \boldsymbol\omega\times\mathbf r">\mathbf F = \boldsymbol\omega\times\mathbf r</span> (<span class="m" data-tex="\boldsymbol\omega = \langle 0, 0.6, 0.8\rangle">\boldsymbol\omega = \langle 0, 0.6, 0.8\rangle</span>) has curl <span class="m" data-tex="2\boldsymbol\omega = \langle 0, 1.2, 1.6\rangle">2\boldsymbol\omega = \langle 0, 1.2, 1.6\rangle</span> (red arrow). Turn the wheel's axis n (blue) with the two sliders: it spins fastest (1 rad per second) when n is parallel to the curl and not at all when perpendicular.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>tilt θ <input type="range" id="i5t" min="0" max="180" step="5" value="45"><output id="o5t"></output></label>
+      <label>azimuth φ <input type="range" id="i5a" min="0" max="355" step="5" value="45"><output id="o5a"></output></label>
+      <button type="button" id="b5q">▶ Play</button>
+    </div>
+    <canvas id="cv5b" aria-label="A 3D rigid-rotation field, its curl vector, and a paddle wheel with an adjustable axis"></canvas>
+    <div class="read" id="r5b" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\Cr{\nabla\times\mathbf F} = \left\langle \Cb{R_y} - \Cg{Q_z},\ \Co{P_z} - \Cb{R_x},\ \Cg{Q_x} - \Co{P_y} \right\rangle, \qquad \omega = \tfrac12\,(\Cr{\nabla\times\mathbf F})\cdot\mathbf n"></div>
+  <p class="say">In words: curl is 'a tiny loop's circulation divided by its area'. In 2D it is the single number <span class="m" data-tex="Q_x - P_y">Q_x - P_y</span>; in 3D the value depends on which way the loop faces, so it becomes a vector: the circulation density of a loop with axis n is <span class="m" data-tex="(\nabla\times\mathbf F)\cdot\mathbf n">(\nabla\times\mathbf F)\cdot\mathbf n</span>. The vector points along the axis that turns hardest, its length is that strength, and a paddle wheel turns at half of it. The three components are the 2D curl of each coordinate plane, which makes them easy to remember: the z component is the xy-plane's <span class="m" data-tex="Q_x - P_y">Q_x - P_y</span>.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p><span class="m" data-tex="\mathbf F = \langle xy, yz, zx\rangle">\mathbf F = \langle xy, yz, zx\rangle</span>: <span class="m" data-tex="\nabla\times\mathbf F = \langle 0 - y,\ 0 - z,\ 0 - x\rangle = \langle -y, -z, -x\rangle">\nabla\times\mathbf F = \langle 0 - y,\ 0 - z,\ 0 - x\rangle = \langle -y, -z, -x\rangle</span>, which is <span class="m" data-tex="\langle -2, -3, -1\rangle">\langle -2, -3, -1\rangle</span> at (1, 2, 3). A 2D example: 'shear' ⟨y, 0⟩ has <span class="m" data-tex="Q_x - P_y = 0 - 1 = -1">Q_x - P_y = 0 - 1 = -1</span> → the wheel turns clockwise at 0.5 rad per second.</p></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §6.5</b> (curl).</p>
+  <p class="key"><b>One line to remember.</b> Curl = the circulation density of a tiny loop; a paddle wheel spins at ½ (curl · n). Even a straight flow can have curl.</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="Divergence: spreading"><span class="no">6</span>Divergence: spreading out</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Drop a blob of dye into a flow and it is carried along. Does the blob's area grow or shrink?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>∇ · F</dt><dd>The 3D divergence <span class="m" data-tex="P_x + Q_y + R_z">P_x + Q_y + R_z</span>: the flux out of a small box divided by its volume.</dd>
+    <dt>source, sink</dt><dd>div &gt; 0 (a source: fluid comes out), div &lt; 0 (a sink: fluid is drawn in).</dd>
+    <dt>incompressible</dt><dd>div = 0: shapes may change but the area (volume in 3D) does not.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Press ▶: the red square blob of dye rides the flow. The readout's 'area ratio' follows <span class="m" data-tex="e^{\mathrm{div}\cdot t}">e^{\mathrm{div}\cdot t}</span> (for fields with a constant div).</li>
+      <li>In 'saddle' ⟨x, −y⟩/2 the blob stretches one way and squeezes the other, growing long and thin, yet its area stays the same (div = 0). Drag the blob to start it elsewhere.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i6f"><span>field</span>
+        <button type="button" data-v="src" aria-pressed="true">source ⟨x, y⟩/2</button>
+        <button type="button" data-v="sink" aria-pressed="false">sink −⟨x, y⟩/2</button>
+        <button type="button" data-v="rot" aria-pressed="false">rotation ⟨−y, x⟩</button>
+        <button type="button" data-v="sad" aria-pressed="false">saddle ⟨x, −y⟩/2</button>
+      </div>
+      <button type="button" id="b6p">▶ Play</button>
+      <button type="button" id="b6r">Reset</button>
+    </div>
+    <canvas id="cv6" aria-label="A blob of dye carried by the flow and its changing area"></canvas>
+    <div class="read" id="r6" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\Cv{\nabla\cdot\mathbf F} = \Co{\frac{\partial P}{\partial x}} + \Cg{\frac{\partial Q}{\partial y}} + \Cb{\frac{\partial R}{\partial z}}, \qquad \frac{1}{A}\,\frac{dA}{dt} = \Cv{\nabla\cdot\mathbf F}"></div>
+  <p class="say">In words: divergence is 'how much the flow spreads out at a point'. The rate at which a tiny blob's area (volume in 3D) grows is exactly the div. With div = 0 the blob may turn, stretch or squash, but its area stays the same (an incompressible fluid such as water). In 3D one more share, <span class="m" data-tex="R_z">R_z</span>, joins.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p><span class="m" data-tex="\mathbf F = \langle xy, yz, zx\rangle">\mathbf F = \langle xy, yz, zx\rangle</span>: <span class="m" data-tex="\nabla\cdot\mathbf F = y + z + x">\nabla\cdot\mathbf F = y + z + x</span>, which is 6 at (1, 2, 3). The source ⟨x, y⟩/2 has div = 1, so a blob's area grows by a factor <span class="m" data-tex="e \approx 2.718">e \approx 2.718</span> per unit of time; the sink −⟨x, y⟩/2 shrinks it by <span class="m" data-tex="1/e \approx 0.368">1/e \approx 0.368</span>.</p></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §6.5</b> (divergence).</p>
+  <p class="key"><b>One line to remember.</b> Divergence = the rate of spreading (how fast a tiny blob's area or volume grows); 0 means incompressible.</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="Identities, conservative test"><span class="no">7</span>Identities and the 3D conservative test</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Chapter 13 tested a 2D field for being conservative with <span class="m" data-tex="P_y = Q_x">P_y = Q_x</span>. What about 3D? And can a field have zero curl yet fail to be conservative?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>gradient field</dt><dd>A field that can be written as <span class="m" data-tex="\nabla f">\nabla f</span> (conservative); f is the potential.</dd>
+    <dt>simply connected</dt><dd>Every closed curve in the region can shrink to a point without leaving it (no holes).</dd>
+    <dt>identities</dt><dd><span class="m" data-tex="\nabla\times(\nabla f) = \mathbf 0">\nabla\times(\nabla f) = \mathbf 0</span>, <span class="m" data-tex="\nabla\cdot(\nabla\times\mathbf F) = 0">\nabla\cdot(\nabla\times\mathbf F) = 0</span>.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>The vortex <span class="m" data-tex="\langle -y, x\rangle/(x^2 + y^2)">\langle -y, x\rangle/(x^2 + y^2)</span> has curl = 0 everywhere except at the origin. Drag the loop: around the origin the circulation is 2π = 6.283, otherwise 0.</li>
+    </ol></div>
+    <div class="ctl"><label>radius <input type="range" id="i7r" min="0.3" max="1.8" step="0.1" value="1"><output id="o7r"></output></label></div>
+    <canvas id="cv7" aria-label="The vortex field and a draggable loop: circulation 2π when it encloses the origin"></canvas>
+    <div class="read" id="r7" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\nabla\times(\nabla f) = \mathbf 0, \qquad \nabla\cdot(\nabla\times\mathbf F) = 0, \qquad \nabla\times\mathbf F = \mathbf 0 \ \text{on}\ \mathbb R^3 \iff \mathbf F = \nabla f"></div>
+  <p class="say">In words: a gradient field points downhill, so it cannot swirl: the mixed partial derivatives agree (Clairaut), so all three curl components are 0. Conversely, on a region without holes such as ℝ³, curl = 0 makes the circulation of every loop 0 (Stokes' theorem, chapter 15), so a potential exists. With a hole (the vortex is missing its origin) a loop around the hole is a different story. The other identity, div(curl F) = 0, says 'rotation alone creates no sources'.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <ol>
+      <li><span class="m" data-tex="\mathbf F = \langle 2xy + z,\ x^2,\ x\rangle">\mathbf F = \langle 2xy + z,\ x^2,\ x\rangle</span>: curl = ⟨0 − 0, 1 − 1, 2x − 2x⟩ = 0 and F is defined on all of ℝ³ → conservative.</li>
+      <li>Potential: from <span class="m" data-tex="f_x = 2xy + z">f_x = 2xy + z</span>, <span class="m" data-tex="f = x^2 y + xz + g(y, z)">f = x^2 y + xz + g(y, z)</span>; <span class="m" data-tex="f_y = x^2 + g_y = x^2">f_y = x^2 + g_y = x^2</span> → <span class="m" data-tex="g_y = 0">g_y = 0</span>; <span class="m" data-tex="f_z = x + g_z = x">f_z = x + g_z = x</span> → g is constant. So <span class="m" data-tex="f = x^2 y + xz">f = x^2 y + xz</span>.</li>
+      <li>The work from (0, 0, 0) to (1, 2, 3) is <span class="m" data-tex="f(1, 2, 3) - f(0, 0, 0) = 2 + 3 = 5">f(1, 2, 3) - f(0, 0, 0) = 2 + 3 = 5</span>, whatever the path.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §6.5</b> (curl and divergence identities, the curl test).</p>
+  <p class="key"><b>One line to remember.</b> curl(grad) = 0 and div(curl) = 0; on a region without holes, curl = 0 ⇔ conservative.</p>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="Problems"><span class="no">8</span>Problems</h2>
+  <div class="prob"><p class="q"><b>P1.</b> Use Green's theorem to find <span class="m" data-tex="\oint_C 3y\,dx + 5x\,dy">\oint_C 3y\,dx + 5x\,dy</span>, where C is the circle of radius 2, counterclockwise.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="Q_x - P_y = 5 - 3 = 2">Q_x - P_y = 5 - 3 = 2</span>.</li><li><span class="m" data-tex="\iint_D 2\,dA = 2\cdot\pi\cdot 2^2 = 8\pi \approx 25.13">\iint_D 2\,dA = 2\cdot\pi\cdot 2^2 = 8\pi \approx 25.13</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P2.</b> Find the area of the ellipse <span class="m" data-tex="x^2/16 + y^2/9 = 1">x^2/16 + y^2/9 = 1</span> with the area formula.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="x = 4\cos t">x = 4\cos t</span>, <span class="m" data-tex="y = 3\sin t">y = 3\sin t</span>, <span class="m" data-tex="0 \le t \le 2\pi">0 \le t \le 2\pi</span>.</li><li><span class="m" data-tex="\tfrac12\int_0^{2\pi} (12\cos^2 t + 12\sin^2 t)\,dt = 12\pi \approx 37.70">\tfrac12\int_0^{2\pi} (12\cos^2 t + 12\sin^2 t)\,dt = 12\pi \approx 37.70</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P3.</b> Find the area of the polygon with vertices (0, 0), (5, 0), (5, 2), (2, 4), (0, 3) with the shoelace formula.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>Terms <span class="m" data-tex="x_i y_{i+1} - x_{i+1} y_i">x_i y_{i+1} - x_{i+1} y_i</span>: 0, 10, 16, 6, 0.</li><li>Sum 32 → area 16.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P4.</b> Find the curl and divergence of <span class="m" data-tex="\mathbf F = \langle z, x, y\rangle">\mathbf F = \langle z, x, y\rangle</span> and <span class="m" data-tex="\mathbf G = \langle x^2 y, -xy^2, 0\rangle">\mathbf G = \langle x^2 y, -xy^2, 0\rangle</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="\nabla\times\mathbf F = \langle 1 - 0, 1 - 0, 1 - 0\rangle = \langle 1, 1, 1\rangle">\nabla\times\mathbf F = \langle 1 - 0, 1 - 0, 1 - 0\rangle = \langle 1, 1, 1\rangle</span>, <span class="m" data-tex="\nabla\cdot\mathbf F = 0">\nabla\cdot\mathbf F = 0</span>.</li><li><span class="m" data-tex="\nabla\times\mathbf G = \langle 0, 0, -y^2 - x^2\rangle">\nabla\times\mathbf G = \langle 0, 0, -y^2 - x^2\rangle</span>, <span class="m" data-tex="\nabla\cdot\mathbf G = 2xy - 2xy = 0">\nabla\cdot\mathbf G = 2xy - 2xy = 0</span>: a flow that turns clockwise everywhere away from the origin and does not spread.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P5.</b> Is <span class="m" data-tex="\mathbf F = \langle yz,\ xz,\ xy + 2z\rangle">\mathbf F = \langle yz,\ xz,\ xy + 2z\rangle</span> conservative? If so, find a potential.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>curl = ⟨x − x, y − y, z − z⟩ = 0 and F is defined on all of ℝ³ → conservative.</li><li><span class="m" data-tex="f = xyz + z^2">f = xyz + z^2</span> (check: <span class="m" data-tex="\nabla f = \langle yz, xz, xy + 2z\rangle">\nabla f = \langle yz, xz, xy + 2z\rangle</span>).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P6.</b> Use the flux form to find the flux of <span class="m" data-tex="\mathbf F = \langle x^3, y^3\rangle">\mathbf F = \langle x^3, y^3\rangle</span> out of the circle of radius 2.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="\nabla\cdot\mathbf F = 3x^2 + 3y^2 = 3r^2">\nabla\cdot\mathbf F = 3x^2 + 3y^2 = 3r^2</span>.</li><li><span class="m" data-tex="\int_0^{2\pi}\!\int_0^2 3r^2\,r\,dr\,d\theta = 2\pi\cdot 3\cdot 16/4 = 24\pi \approx 75.40">\int_0^{2\pi}\!\int_0^2 3r^2\,r\,dr\,d\theta = 2\pi\cdot 3\cdot 16/4 = 24\pi \approx 75.40</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P7.</b> On the unit circle C, <span class="m" data-tex="\oint_C \frac{-y\,dx + x\,dy}{x^2 + y^2} = 2\pi">\oint_C \frac{-y\,dx + x\,dy}{x^2 + y^2} = 2\pi</span>, yet the field's curl is 0. Does this contradict Green's theorem?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>No. Green's theorem needs P and Q to be smooth on all of D (every point inside), and this field is undefined at the origin.</li><li>For a loop that does not enclose the origin, Green applies and the circulation is 0 (the figure in §7).</li></ol></details></div>
+</section>
+
+<!-- 9 -->
+<section id="sx">
+  <h2 data-short="Exam prep"><span class="no">9</span>Exam-style problems</h2>
+  <div class="tip"><p class="tag">WHAT EXAMS USUALLY ASK FROM THIS CHAPTER</p><ul class="plain">
+    <li>A line integral around a closed curve by Green's theorem: sketch the region → <span class="m" data-tex="Q_x - P_y">Q_x - P_y</span> → a double integral; choosing the easier side.</li>
+    <li>'Verify Green's theorem': compute both the line integral (parametrize each piece) and the double integral.</li>
+    <li>An area as <span class="m" data-tex="\tfrac12\oint x\,dy - y\,dx">\tfrac12\oint x\,dy - y\,dx</span>: ellipses and parametric curves such as the astroid.</li>
+    <li>Computing curl and divergence, testing for conservative fields, finding a potential and using the fundamental theorem for line integrals.</li>
+    <li>Regions with holes (the inner boundary runs clockwise) and identity questions ('can this be a curl?').</li>
+  </ul></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: evaluate with Green's theorem</span><span class="chip lvl">★★</span><span class="chip">about 10 min</span></p>
+    <p class="q"><b>E1.</b> C is the positively oriented boundary of the region D enclosed by <span class="m" data-tex="y = x^2">y = x^2</span> and <span class="m" data-tex="y = 2x">y = 2x</span>. Evaluate <span class="m" data-tex="\oint_C y^2\,dx + 3xy\,dy">\oint_C y^2\,dx + 3xy\,dy</span>.</p>
+    <ol class="parts"><li>Sketch D and state the order in which C is traversed.</li><li>Find <span class="m" data-tex="Q_x - P_y">Q_x - P_y</span>.</li><li>Evaluate with Green's theorem.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) The curves meet where <span class="m" data-tex="x^2 = 2x">x^2 = 2x</span>: (0, 0) and (2, 4); the line is on top for <span class="m" data-tex="0 \le x \le 2">0 \le x \le 2</span>. Counterclockwise: along the parabola from (0, 0) to (2, 4), back along the line.</li>
+      <li>(b) <span class="m" data-tex="P = y^2">P = y^2</span>, <span class="m" data-tex="Q = 3xy">Q = 3xy</span>: <span class="m" data-tex="Q_x - P_y = 3y - 2y = y">Q_x - P_y = 3y - 2y = y</span>.</li>
+      <li>(c) <span class="m" data-tex="\int_0^2\!\int_{x^2}^{2x} y\,dy\,dx = \int_0^2 \tfrac12(4x^2 - x^4)\,dx = \tfrac12\left(\tfrac{32}{3} - \tfrac{32}{5}\right) = \tfrac{32}{15} \approx 2.133">\int_0^2\!\int_{x^2}^{2x} y\,dy\,dx = \int_0^2 \tfrac12(4x^2 - x^4)\,dx = \tfrac12\left(\tfrac{32}{3} - \tfrac{32}{5}\right) = \tfrac{32}{15} \approx 2.133</span>.</li>
+      <li>Check: the parabola piece gives <span class="m" data-tex="\int_0^2 7t^4\,dt = 224/5">\int_0^2 7t^4\,dt = 224/5</span>, the line piece <span class="m" data-tex="-128/3">-128/3</span>, total <span class="m" data-tex="32/15">32/15</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Writing the y-limits upside down (from <span class="m" data-tex="2x">2x</span> to <span class="m" data-tex="x^2">x^2</span>), which flips the sign. Check with a sketch which curve is on top.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: verify Green's theorem (both sides)</span><span class="chip lvl">★★</span><span class="chip">about 12 min</span></p>
+    <p class="q"><b>E2.</b> <span class="m" data-tex="\mathbf F = \langle x^2 y, -xy^2\rangle">\mathbf F = \langle x^2 y, -xy^2\rangle</span>, C = the unit circle (counterclockwise), D = the unit disk.</p>
+    <ol class="parts"><li>Compute the line integral <span class="m" data-tex="\oint_C \mathbf F\cdot d\mathbf r">\oint_C \mathbf F\cdot d\mathbf r</span> directly.</li><li>Compute <span class="m" data-tex="\iint_D (Q_x - P_y)\,dA">\iint_D (Q_x - P_y)\,dA</span>.</li><li>Explain the negative sign from the shape of the field.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) With <span class="m" data-tex="x = \cos t">x = \cos t</span>, <span class="m" data-tex="y = \sin t">y = \sin t</span>: <span class="m" data-tex="P\,dx + Q\,dy = -2\cos^2 t\sin^2 t\,dt = -\tfrac12\sin^2 2t\,dt">P\,dx + Q\,dy = -2\cos^2 t\sin^2 t\,dt = -\tfrac12\sin^2 2t\,dt</span> → <span class="m" data-tex="\int_0^{2\pi} = -\tfrac12\pi = -\pi/2 \approx -1.571">\int_0^{2\pi} = -\tfrac12\pi = -\pi/2 \approx -1.571</span>.</li>
+      <li>(b) <span class="m" data-tex="Q_x - P_y = -y^2 - x^2 = -r^2">Q_x - P_y = -y^2 - x^2 = -r^2</span> → <span class="m" data-tex="\int_0^{2\pi}\!\int_0^1 -r^2\,r\,dr\,d\theta = -2\pi\cdot\tfrac14 = -\pi/2">\int_0^{2\pi}\!\int_0^1 -r^2\,r\,dr\,d\theta = -2\pi\cdot\tfrac14 = -\pi/2</span>. They agree.</li>
+      <li>(c) The curl <span class="m" data-tex="-(x^2 + y^2) \le 0">-(x^2 + y^2) \le 0</span>: away from the origin a tiny paddle wheel turns clockwise everywhere. Their sum is the counterclockwise circulation, so it is negative.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Dropping the minus sign in <span class="m" data-tex="dx = -\sin t\,dt">dx = -\sin t\,dt</span> in (a); then the two sides disagree.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: area from the boundary</span><span class="chip lvl">★</span><span class="chip">about 6 min</span></p>
+    <p class="q"><b>E3.</b> Use Green's theorem to find the area enclosed by the astroid <span class="m" data-tex="\mathbf r(t) = \langle\cos^3 t, \sin^3 t\rangle">\mathbf r(t) = \langle\cos^3 t, \sin^3 t\rangle</span>, <span class="m" data-tex="0 \le t \le 2\pi">0 \le t \le 2\pi</span>. What percentage of the unit disk's area is it?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li><span class="m" data-tex="A = \tfrac12\oint x\,dy - y\,dx">A = \tfrac12\oint x\,dy - y\,dx</span> with <span class="m" data-tex="dx = -3\cos^2 t\sin t\,dt">dx = -3\cos^2 t\sin t\,dt</span> and <span class="m" data-tex="dy = 3\sin^2 t\cos t\,dt">dy = 3\sin^2 t\cos t\,dt</span>.</li>
+      <li><span class="m" data-tex="x\,dy - y\,dx = 3\cos^2 t\sin^2 t(\cos^2 t + \sin^2 t)\,dt = \tfrac34\sin^2 2t\,dt">x\,dy - y\,dx = 3\cos^2 t\sin^2 t(\cos^2 t + \sin^2 t)\,dt = \tfrac34\sin^2 2t\,dt</span>.</li>
+      <li><span class="m" data-tex="A = \tfrac12\cdot\tfrac34\cdot\pi = 3\pi/8 \approx 1.178">A = \tfrac12\cdot\tfrac34\cdot\pi = 3\pi/8 \approx 1.178</span>, which is 37.5% of the unit disk (<span class="m" data-tex="\pi">\pi</span>).</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Forgetting the leading ½ and answering <span class="m" data-tex="3\pi/4">3\pi/4</span>; the form without ½ uses <span class="m" data-tex="\oint x\,dy">\oint x\,dy</span> alone.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: conservative test + potential</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E4.</b> <span class="m" data-tex="\mathbf F = \langle 2xz + y^2,\ 2xy,\ x^2 + 3z^2\rangle">\mathbf F = \langle 2xz + y^2,\ 2xy,\ x^2 + 3z^2\rangle</span>.</p>
+    <ol class="parts"><li>Show that <span class="m" data-tex="\nabla\times\mathbf F = \mathbf 0">\nabla\times\mathbf F = \mathbf 0</span>.</li><li>Find f with <span class="m" data-tex="\nabla f = \mathbf F">\nabla f = \mathbf F</span>.</li><li>Evaluate <span class="m" data-tex="\int_C \mathbf F\cdot d\mathbf r">\int_C \mathbf F\cdot d\mathbf r</span> along the helix <span class="m" data-tex="\mathbf r(t) = \langle\cos t, \sin t, t/\pi\rangle">\mathbf r(t) = \langle\cos t, \sin t, t/\pi\rangle</span>, <span class="m" data-tex="0 \le t \le \pi">0 \le t \le \pi</span>.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) <span class="m" data-tex="\langle R_y - Q_z,\ P_z - R_x,\ Q_x - P_y\rangle = \langle 0 - 0,\ 2x - 2x,\ 2y - 2y\rangle = \mathbf 0">\langle R_y - Q_z,\ P_z - R_x,\ Q_x - P_y\rangle = \langle 0 - 0,\ 2x - 2x,\ 2y - 2y\rangle = \mathbf 0</span>, on all of ℝ³.</li>
+      <li>(b) <span class="m" data-tex="f = x^2 z + xy^2 + g(y, z)">f = x^2 z + xy^2 + g(y, z)</span>; <span class="m" data-tex="f_y = 2xy + g_y">f_y = 2xy + g_y</span> → <span class="m" data-tex="g_y = 0">g_y = 0</span>; <span class="m" data-tex="f_z = x^2 + g_z = x^2 + 3z^2">f_z = x^2 + g_z = x^2 + 3z^2</span> → <span class="m" data-tex="g = z^3">g = z^3</span>. So <span class="m" data-tex="f = x^2 z + xy^2 + z^3">f = x^2 z + xy^2 + z^3</span>.</li>
+      <li>(c) Start (1, 0, 0), end (−1, 0, 1): <span class="m" data-tex="f(-1, 0, 1) - f(1, 0, 0) = 2 - 0 = 2">f(-1, 0, 1) - f(1, 0, 0) = 2 - 0 = 2</span>. Integrating along the helix directly also gives 2.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Grinding through the helix integral in (c); with a potential, only the two endpoints matter.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: choose the easier side, a region with a hole</span><span class="chip lvl">★★★</span><span class="chip">about 12 min</span></p>
+    <p class="q"><b>E5.</b> C is the positively oriented boundary of the annulus <span class="m" data-tex="1 \le x^2 + y^2 \le 4">1 \le x^2 + y^2 \le 4</span>. Evaluate <span class="m" data-tex="\oint_C (e^{x^2} - y^3)\,dx + (x^3 + \cos y)\,dy">\oint_C (e^{x^2} - y^3)\,dx + (x^3 + \cos y)\,dy</span>.</p>
+    <ol class="parts"><li>Say why the direct computation is hard and what disappears under Green's theorem.</li><li>Which way does each of the two circles of C run?</li><li>Find the value.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) <span class="m" data-tex="e^{x^2}">e^{x^2}</span> has no tidy integral around a circle. But <span class="m" data-tex="e^{x^2}">e^{x^2}</span> depends only on x and <span class="m" data-tex="\cos y">\cos y</span> only on y, so they vanish from <span class="m" data-tex="P_y">P_y</span> and <span class="m" data-tex="Q_x">Q_x</span>: <span class="m" data-tex="Q_x - P_y = 3x^2 + 3y^2">Q_x - P_y = 3x^2 + 3y^2</span>.</li>
+      <li>(b) Keeping the region on the left: the outer circle counterclockwise, the inner circle clockwise.</li>
+      <li>(c) <span class="m" data-tex="\int_0^{2\pi}\!\int_1^2 3r^2\,r\,dr\,d\theta = 2\pi\cdot\tfrac34(16 - 1) = \tfrac{45\pi}{2} \approx 70.69">\int_0^{2\pi}\!\int_1^2 3r^2\,r\,dr\,d\theta = 2\pi\cdot\tfrac34(16 - 1) = \tfrac{45\pi}{2} \approx 70.69</span> (= the outer disk's <span class="m" data-tex="24\pi">24\pi</span> minus the inner disk's <span class="m" data-tex="3\pi/2">3\pi/2</span>).</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Running the inner circle counterclockwise too and answering <span class="m" data-tex="24\pi + 3\pi/2 = 51\pi/2 \approx 80.11">24\pi + 3\pi/2 = 51\pi/2 \approx 80.11</span>. The boundary of a hole runs clockwise.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: curl, divergence and an identity</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E6.</b> <span class="m" data-tex="\mathbf F = \langle xz,\ xyz,\ -y^2\rangle">\mathbf F = \langle xz,\ xyz,\ -y^2\rangle</span>.</p>
+    <ol class="parts"><li>Find <span class="m" data-tex="\nabla\times\mathbf F">\nabla\times\mathbf F</span> and <span class="m" data-tex="\nabla\cdot\mathbf F">\nabla\cdot\mathbf F</span> and their values at (1, 1, 1).</li><li>Is F conservative?</li><li>Show that <span class="m" data-tex="\mathbf G = \langle xy, yz, zx\rangle">\mathbf G = \langle xy, yz, zx\rangle</span> is not the curl of any vector field.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) <span class="m" data-tex="\nabla\times\mathbf F = \langle -2y - xy,\ x - 0,\ yz - 0\rangle = \langle -2y - xy, x, yz\rangle">\nabla\times\mathbf F = \langle -2y - xy,\ x - 0,\ yz - 0\rangle = \langle -2y - xy, x, yz\rangle</span>, which is <span class="m" data-tex="\langle -3, 1, 1\rangle">\langle -3, 1, 1\rangle</span> at (1, 1, 1). <span class="m" data-tex="\nabla\cdot\mathbf F = z + xz">\nabla\cdot\mathbf F = z + xz</span>, which is 2 there.</li>
+      <li>(b) No: the curl is not 0 (for example at (1, 1, 1)).</li>
+      <li>(c) If <span class="m" data-tex="\mathbf G = \nabla\times\mathbf H">\mathbf G = \nabla\times\mathbf H</span>, then <span class="m" data-tex="\nabla\cdot\mathbf G = \nabla\cdot(\nabla\times\mathbf H) = 0">\nabla\cdot\mathbf G = \nabla\cdot(\nabla\times\mathbf H) = 0</span>; but <span class="m" data-tex="\nabla\cdot\mathbf G = y + z + x \ne 0">\nabla\cdot\mathbf G = y + z + x \ne 0</span>. A contradiction.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Writing the second curl component as <span class="m" data-tex="R_x - P_z">R_x - P_z</span>, which flips its sign. The order is <span class="m" data-tex="P_z - R_x">P_z - R_x</span> (cycling x → y → z).</p></details></div>
+</section>
+
+<!-- 10 -->
+<section id="sm">
+  <h2 data-short="MATLAB practice"><span class="no">10</span>MATLAB practice</h2>
+  <p class="note">UMD MATH 241 uses MATLAB in every section. Copy the code below into MATLAB. The expected values were checked by doing the same calculation in Python (tools/ch14_numbers.py); MATLAB itself was not available here, so check the plots yourself.</p>
+  <div class="prob"><p class="q"><b>M1.</b> <b class="qt">Curl and divergence on a grid</b> Draw the spiral field ⟨x/2 − y, x + y/2⟩ with quiver and get its grid values with the curl and divergence functions.</p>
+    <div class="codebox"><pre>[X, Y] = meshgrid(-2:0.25:2);
+P = 0.5*X - Y;  Q = X + 0.5*Y;          % spiral field
+cz = curl(X, Y, P, Q);                   % z component of the curl
+dv = divergence(X, Y, P, Q);
+quiver(X, Y, P, Q); axis equal
+curl_range = [min(cz(:)) max(cz(:))]
+div_range  = [min(dv(:)) max(dv(:))]</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">curl_range = 2 2
+div_range  = 1 1</p><p>For a linear field the grid differences are exact: curl 2 and divergence 1 everywhere, so a paddle wheel turns at 1 rad per second.</p></details></div>
+  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">Checking both sides of Green's theorem</b> <span class="m" data-tex="\mathbf F = \langle -y^3, x^3\rangle">\mathbf F = \langle -y^3, x^3\rangle</span> on the unit circle: compare the line integral with the double integral in polar coordinates.</p>
+    <div class="codebox"><pre>t = linspace(0, 2*pi, 2001);
+x = cos(t);  y = sin(t);
+L = trapz(t, (-y.^3).*(-sin(t)) + (x.^3).*cos(t))   % line integral of P dx + Q dy
+D = integral2(@(r, th) 3*r.^2.*r, 0, 1, 0, 2*pi)    % (Q_x - P_y) dA in polar</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">L = 4.7124
+D = 4.7124   (= 3π/2)</p></details></div>
+  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">Shoelace and polyarea</b> Compute the area of §3's tilted square in two ways.</p>
+    <div class="codebox"><pre>x = [1 4 3 0];  y = [0 1 4 3];
+A1 = polyarea(x, y)
+A2 = 0.5*sum(x.*circshift(y, -1) - circshift(x, -1).*y)   % shoelace
+fill(x, y, [0.8 0.9 1]); axis equal</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">A1 = 10
+A2 = 10</p><p>Give the vertices in reverse (clockwise) order and A2 becomes −10 (a signed area); polyarea always returns a positive value.</p></details></div>
+</section>
+
+<!-- 11 -->
+<section id="s9">
+  <h2 data-short="Summary and dictionary"><span class="no">11</span>Summary and dictionary</h2>
+  <div class="tbl"><table>
+    <caption>At a glance</caption>
+    <thead><tr><th class="num">§</th><th>What to remember</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>Circulation <span class="m" data-tex="\oint P\,dx + Q\,dy">\oint P\,dx + Q\,dy</span> (along), flux <span class="m" data-tex="\oint P\,dy - Q\,dx">\oint P\,dy - Q\,dx</span> (out through).</td></tr>
+      <tr><td class="num">2</td><td>Green: the boundary circulation = <span class="m" data-tex="\iint (Q_x - P_y)\,dA">\iint (Q_x - P_y)\,dA</span>; shared edges cancel.</td></tr>
+      <tr><td class="num">3</td><td>Area = <span class="m" data-tex="\tfrac12\oint x\,dy - y\,dx">\tfrac12\oint x\,dy - y\,dx</span>; for polygons, the shoelace formula (signed triangles).</td></tr>
+      <tr><td class="num">4</td><td>Flux form: the outward flux = <span class="m" data-tex="\iint (P_x + Q_y)\,dA">\iint (P_x + Q_y)\,dA</span>.</td></tr>
+      <tr><td class="num">5</td><td>Curl = circulation density; a paddle wheel spins at ½ curl · n.</td></tr>
+      <tr><td class="num">6</td><td>Divergence = the rate of spreading; 0 means incompressible.</td></tr>
+      <tr><td class="num">7</td><td>curl(∇f) = 0, div(curl F) = 0; without holes, curl = 0 ⇔ conservative.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl"><table>
+    <caption>Dictionary</caption>
+    <thead><tr><th>Term</th><th>Full name</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>∮ F·T ds</td><td>circulation</td><td>how much the field pushes along the loop</td></tr>
+      <tr><td>∮ F·n ds</td><td>flux (across a curve)</td><td>how much flows out through the loop</td></tr>
+      <tr><td>C = ∂D</td><td>positively oriented boundary</td><td>the boundary traversed counterclockwise</td></tr>
+      <tr><td><span class="m" data-tex="Q_x">Q_x</span> − <span class="m" data-tex="P_y">P_y</span></td><td>2D curl (scalar curl)</td><td>circulation density</td></tr>
+      <tr><td>∇ × F</td><td>curl</td><td>the circulation density vector of a tiny loop</td></tr>
+      <tr><td>∇ · F</td><td>divergence</td><td>flux density, the rate of spreading</td></tr>
+      <tr><td>∇</td><td>nabla, del</td><td>the vector of partial derivatives</td></tr>
+      <tr><td>shoelace</td><td>shoelace (surveyor's) formula</td><td>a polygon's area from its vertices</td></tr>
+      <tr><td>planimeter</td><td>planimeter</td><td>an instrument that measures area by tracing</td></tr>
+      <tr><td>irrotational</td><td>irrotational field</td><td>a flow with zero curl</td></tr>
+      <tr><td>incompressible</td><td>incompressible field</td><td>a flow with zero divergence</td></tr>
+      <tr><td>source, sink</td><td>source, sink</td><td>places with div &gt; 0, div &lt; 0</td></tr>
+      <tr><td>simply connected</td><td>simply connected region</td><td>a region without holes</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Next: chapter 15, surface integrals, Stokes and the divergence theorem. Stretch this chapter's small squares into tiles on a curved surface and small boxes in a solid, and the five fundamental theorems of calculus become one picture.</p>
+</section>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/plan.js"></script>
+<script src="assets/c3.js"></script>
+<script src="assets/c3d.js"></script>
+<script src="ch14.js"></script>
+</body>
+</html>

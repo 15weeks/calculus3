@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MATH241 Calculus III · Contents</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/c3.css">
+</head>
+<body data-chapter="0" data-base="index">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">MATH241 CALCULUS III · CONTENTS</p>
+  <h1>Multivariable calculus, drawn</h1>
+  <p class="lead">Study pages that turn a US university Calculus III (multivariable calculus) course into a 15-chapter book. The topics follow the list on the University of Maryland's MATH 241 course page (XI vectors, lines and planes in space · XII vector-valued functions · XIII partial derivatives · XIV multiple integrals · XV calculus of vector fields), spread over 15 weeks. Two principles: <b>the picture comes first</b> (3D figures rotate with the mouse), and <b>every formula is derived from the concept</b> (numbered step pictures with formulas coloured to match). Each chapter runs question → picture → derivation → in words → worked example → problems → MATLAB practice.</p>
+  <div class="stage mapstage" id="homeMap"></div>
+</header>
+
+<section id="plan">
+  <h2 data-short="The 15-chapter plan"><span class="no">§</span>The 15-chapter plan</h2>
+  <p class="note">Click a chapter name to see what it covers, its goal, the week and further reading, the MATLAB practice, and its sections and figures.</p>
+  <div class="ctl"><button id="toggleAll" type="button">Expand all</button></div>
+  <div class="plan" id="planList"></div>
+</section>
+
+<section id="umd">
+  <h2 data-short="UMD topics and chapters"><span class="no">§</span>UMD MATH 241 topics and chapters</h2>
+  <p>Each line of the topic list on the UMD course page (by chapter, read 2026-12-04) is mapped to the chapter that covers it. That page says every section uses MATLAB, so each chapter ends with a short MATLAB practice. The UMD page names no textbook, so further reading points to section numbers in the free OpenStax <i>Calculus Volume 3</i> (Strang, Herman).</p>
+  <div class="tbl"><table>
+    <thead><tr><th>UMD topic</th><th>Items</th><th>Chapter</th><th>OpenStax</th></tr></thead>
+    <tbody>
+      <tr><td>XI. Vectors, Lines and Planes</td><td>Cartesian coordinates of space · Vectors</td><td>1</td><td>2.1–2.2</td></tr>
+      <tr><td></td><td>Dot and cross product</td><td>2</td><td>2.3–2.4</td></tr>
+      <tr><td></td><td>Lines · Planes</td><td>3</td><td>2.5</td></tr>
+      <tr><td>XII. Vector-valued Functions</td><td>Vector-valued functions · Tangents</td><td>4</td><td>3.1, 3.2, 3.4</td></tr>
+      <tr><td></td><td>Normals · Curvature</td><td>5</td><td>3.3–3.4</td></tr>
+      <tr><td>XIII. Partial Derivatives</td><td>Quadric surfaces</td><td>6</td><td>2.6, 4.1–4.2</td></tr>
+      <tr><td></td><td>Partial derivatives</td><td>7</td><td>4.3–4.4</td></tr>
+      <tr><td></td><td>Chain rule · Directional derivatives · Gradients</td><td>8</td><td>4.5–4.6</td></tr>
+      <tr><td></td><td>Extreme values · Lagrange multipliers</td><td>9</td><td>4.7–4.8</td></tr>
+      <tr><td>XIV. Multiple Integrals</td><td>Double and triple integrals · Volume</td><td>10, 11</td><td>5.1–5.5</td></tr>
+      <tr><td></td><td>Moments and centers of gravity</td><td>11</td><td>5.6</td></tr>
+      <tr><td></td><td>Change of variable · Surface area</td><td>12</td><td>5.7, 6.6</td></tr>
+      <tr><td>XV. Calculus of Vector Fields</td><td>Line integrals</td><td>13</td><td>6.1–6.3</td></tr>
+      <tr><td></td><td>Green's theorem</td><td>14</td><td>6.4–6.5</td></tr>
+      <tr><td></td><td>Surface integrals · Stokes' theorem · Divergence theorem</td><td>15</td><td>6.6–6.8</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="pattern">
+  <h2 data-short="How a section reads"><span class="no">§</span>How a section reads</h2>
+  <div class="cmp">
+    <div><h4>① Question</h4><p>The one question the section answers.</p></div>
+    <div><h4>② Picture</h4><p>Drag 3D figures to rotate them and drag points to move them. Follow the 'things to try' list.</p></div>
+    <div><h4>③ Derivation strip</h4><p>The way to a formula as numbered step pictures; each step's piece has the same colour in the full formula below.</p></div>
+    <div><h4>④ In words</h4><p>The formula read back as sentences.</p></div>
+    <div><h4>⑤ Worked example</h4><p>A calculation with numbers. Every number was recomputed with <code>tools/chNN_numbers.py</code> (Python).</p></div>
+    <div><h4>⑥ One line to remember</h4><p>The section's conclusion, collected again in the chapter summary.</p></div>
+  </div>
+</section>
+
+<section id="howto">
+  <h2 data-short="Using these pages"><span class="no">§</span>Using these pages</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>To do this</th><th>How</th></tr></thead>
+    <tbody>
+      <tr><td>Rotate a 3D figure</td><td>Drag with the mouse (sideways with a finger); double-click for the starting view. After clicking a figure, the arrow keys work too.</td></tr>
+      <tr><td>Switch language</td><td>The English / 한국어 button at the top of the left menu.</td></tr>
+      <tr><td>Worked solutions</td><td>Click 'Show the solution' under a problem. Try it first.</td></tr>
+      <tr><td>MATLAB practice</td><td>Use the 'Copy' button and paste into MATLAB. Expected results are under the code (checked by doing the same calculation in Python).</td></tr>
+      <tr><td>Check the numbers</td><td><code>tools/chNN_numbers.py</code> recomputes a chapter's example numbers.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">All figures are drawn new; no textbook or web figures were copied. Vectors are bold (<b>a</b>), components are written ⟨<span class="m" data-tex="a_1">a₁</span>, <span class="m" data-tex="a_2">a₂</span>, <span class="m" data-tex="a_3">a₃</span>⟩.</p>
+</section>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/plan.js"></script>
+<script src="assets/c3.js"></script>
+<script src="assets/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MATH241 Ch 6 · Functions of Several Variables</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/c3.css">
+</head>
+<body data-chapter="6" data-base="ch06-multivariable-functions">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">MATH241 CALCULUS III · CHAPTER 6 · PART III · WEEK 6</p>
+  <h1>Functions of Several Variables</h1>
+  <p class="topic">Functions of two and three variables, graphs as surfaces, level curves and contour maps, level surfaces, the six quadric surfaces and their traces, limits and continuity (limits that depend on the path)</p>
+  <p class="lead">Up to chapter 5 we handled points, vectors and curves. Now come functions with <b>two (or three) inputs</b>. Like heights on a map, each floor point <span class="m" data-tex="(x, y)">(x, y)</span> carries one number <span class="m" data-tex="f(x, y)">f(x, y)</span>. Stand that number up as a stick and the graph becomes a <b>surface</b>; join equal heights and you get a hiking map (a <b>contour map</b>). This chapter trains the eye to move between a surface and its contour map, recognizes quadric surfaces from three cross-sections (traces), and shows why a limit in several variables must check every path coming in. Colours are as in chapter 1: the x direction <span class="c-miss"><span class="ck"></span>orange</span>, the y direction <span class="c-ok"><span class="ck"></span>green</span>, the height z <span class="c-sig"><span class="ck"></span>blue</span>.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 214" role="img" aria-label="Chapter 6 map" style="font-family: var(--sans);">
+      <defs><marker id="m6a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">Chapter map (click a box to jump to its section)</text>
+      <text x="16" y="44" font-size="11.5" font-weight="700" fill="var(--sig)">Two variables: a height map</text>
+      <a href="#s1"><rect x="16" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">(x, y) ↦ z</text><text x="101" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① Domain, range</text></a>
+      <a href="#s2"><rect x="206" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">z = f(x, y)</text><text x="291" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② Graph = surface</text></a>
+      <a href="#s3"><rect x="396" y="52" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="481" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">f(x, y) = c</text><text x="481" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ Contour maps</text></a>
+      <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--fa)">Reading surfaces</text>
+      <a href="#s4"><rect x="16" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">f(x, y, z) = c</text><text x="101" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ level surface</text></a>
+      <a href="#s5"><rect x="206" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">three traces</text><text x="291" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ quadric surface</text></a>
+      <a href="#s6"><rect x="594" y="96" width="170" height="62" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="679" y="120" font-size="11" text-anchor="middle" fill="var(--ink)">every path in</text><text x="679" y="144" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ Limits, continuity</text></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M186 81H204" marker-end="url(#m6a)"/><path d="M376 81H394" marker-end="url(#m6a)"/><path d="M186 173H204" marker-end="url(#m6a)"/><path d="M481 110V122H101V142" stroke-dasharray="3 3" marker-end="url(#m6a)"/><path d="M566 81H580V110H592" marker-end="url(#m6a)"/><path d="M376 173H580V150H592" marker-end="url(#m6a)"/></g>
+      <text x="200" y="134" font-size="10.5" fill="var(--muted)">one dimension up</text>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="Domain and range"><span class="no">1</span>Functions of two variables: from the plane to a height</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Like a temperature map, every floor point carries one number. Where is the function defined (its domain), and which values come out (its range)?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>f(x, y)</dt><dd>A function of two variables: two inputs <span class="m" data-tex="(x, y)">(x, y)</span>, one output number <span class="m" data-tex="z">z</span>.</dd>
+    <dt>domain D</dt><dd>All inputs where the formula makes sense (inside √ ≥ 0, inside log &gt; 0, denominator ≠ 0).</dd>
+    <dt>range</dt><dd>All output values that actually occur.</dd>
+    <dt>independent, dependent variables</dt><dd><span class="m" data-tex="x, y">x, y</span> are freely chosen inputs; <span class="m" data-tex="z">z</span> is the output they determine.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Drag the floor point. The orange and green walks are the input <span class="m" data-tex="(x, y)">(x, y)</span>; the blue stick above it is the output <span class="m" data-tex="z = f(x, y)">z = f(x, y)</span>.</li>
+      <li>The pale blue region is the domain. Drag outside it and a red ✕ appears: no stick can stand there (undefined).</li>
+      <li>The thick band on the z axis is the range. Switch between the two functions.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i1f"><span>Function</span>
+        <button type="button" data-v="hemi" aria-pressed="true">√(9 − x² − y²)</button>
+        <button type="button" data-v="log" aria-pressed="false">ln(y − x²)</button>
+      </div>
+    </div>
+    <canvas id="cv1" aria-label="The domain on the floor, an input point and the output stick standing on it"></canvas>
+    <div class="read" id="r1" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="(\Co{x}, \Cg{y}) \in D \subset \R^2 \;\longmapsto\; \Cb{z} = f(\Co{x}, \Cg{y}) \in \R, \qquad f(x,y) = \sqrt{9 - x^2 - y^2}: \ D = \{x^2 + y^2 \le 9\}"></div>
+  <p class="say">In words: the input is a floor point and the output is the height of the stick standing on it. The domain is the part of the floor where a stick can stand; the range is the collection of possible stick heights. To find the domain, remove the places where the formula breaks (a negative under √, a non-positive inside log, a zero denominator).</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="f(x, y) = \sqrt{9 - x^2 - y^2}">f(x, y) = \sqrt{9 - x^2 - y^2}</span>: the inside of √ must be ≥ 0, so <span class="m" data-tex="x^2 + y^2 \le 9">x^2 + y^2 \le 9</span>, the disk of radius 3. The range is <span class="m" data-tex="[0, 3]">[0, 3]</span> (0 on the rim, 3 at the origin). <span class="m" data-tex="f(1, 2) = \sqrt{9 - 1 - 4} = 2">f(1, 2) = \sqrt{9 - 1 - 4} = 2</span>.</li>
+      <li><span class="m" data-tex="g(x, y) = \ln(y - x^2)">g(x, y) = \ln(y - x^2)</span>: <span class="m" data-tex="y - x^2 &gt; 0">y - x^2 &gt; 0</span>, the region above the parabola <span class="m" data-tex="y = x^2">y = x^2</span> (boundary excluded). <span class="m" data-tex="g(1, 3) = \ln 2 \approx 0.693">g(1, 3) = \ln 2 \approx 0.693</span>, <span class="m" data-tex="g(0, 1) = 0">g(0, 1) = 0</span>. It falls toward <span class="m" data-tex="-\infty">-\infty</span> near the parabola and grows without bound far above it, so the range is all real numbers.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §4.1</b> (Functions of Two Variables).</p>
+  <p class="key"><b>One line to remember.</b> A function of two variables = one height per floor point; the domain = the floor where a stick can stand.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="Graph = surface"><span class="no">2</span>The graph is a surface</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>The graph of a one-variable function <span class="m" data-tex="y = f(x)">y = f(x)</span> was a curve. Why is the graph of a function of two variables a surface?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>graph</dt><dd>All points <span class="m" data-tex="(x, y, f(x, y))">(x, y, f(x, y))</span>: the tops of all the sticks.</dd>
+    <dt>surface</dt><dd>What one equation <span class="m" data-tex="z = f(x, y)">z = f(x, y)</span> draws (chapter 1 §3: one equation = one surface).</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Increase the number of sticks with the slider: the stick tops (dots) crowd together and the shape of the surface appears.</li>
+      <li>Press 'Surface (N → ∞)': the tops of all sticks = the surface. Try the four functions.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i2f"><span>Function</span>
+        <button type="button" data-v="hemi" aria-pressed="true">√(9 − x² − y²)</button>
+        <button type="button" data-v="plane" aria-pressed="false">6 − 2x − 3y</button>
+        <button type="button" data-v="bowl" aria-pressed="false">(x² + y²)/3</button>
+        <button type="button" data-v="wave" aria-pressed="false">sin x cos y</button>
+      </div>
+      <label>sticks N <input type="range" id="i2n" min="2" max="16" step="1" value="6"><output id="o2n"></output></label>
+      <button type="button" id="b2s" aria-pressed="false">Surface (N → ∞)</button>
+    </div>
+    <canvas id="cv2" aria-label="Stick tops gathering into the graph surface"></canvas>
+    <div class="read" id="r2" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\text{graph}(f) = \{\, (\Co{x}, \Cg{y}, \Cb{z}) : \Cb{z} = f(\Co{x}, \Cg{y}),\ (x, y) \in D \,\} \qquad z = 6 - 2x - 3y \ \Rightarrow\ (3,0,0),\ (0,2,0),\ (0,0,6)"></div>
+  <p class="say">In words: one stick per input point; gather all the tops and you have the graph. The inputs fill a plane (two freedoms), so the tops form a surface with two freedoms. A one-variable function has a line of inputs (one freedom), which is why its graph was a curve.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="z = 6 - 2x - 3y">z = 6 - 2x - 3y</span> is a plane (first degree in x, y, z). Set two coordinates to 0 to get the axis crossings <span class="m" data-tex="(3, 0, 0)">(3, 0, 0)</span>, <span class="m" data-tex="(0, 2, 0)">(0, 2, 0)</span>, <span class="m" data-tex="(0, 0, 6)">(0, 0, 6)</span>; the triangle joining them is the part in the first octant.</li>
+      <li>Squaring <span class="m" data-tex="z = \sqrt{9 - x^2 - y^2}">z = \sqrt{9 - x^2 - y^2}</span> gives <span class="m" data-tex="x^2 + y^2 + z^2 = 9">x^2 + y^2 + z^2 = 9</span> (chapter 1's sphere) with <span class="m" data-tex="z \ge 0">z \ge 0</span>: the graph is the upper half of the sphere of radius 3, with its top at <span class="m" data-tex="(0, 0, 3)">(0, 0, 3)</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §4.1</b> (Graphing Functions of Two Variables).</p>
+  <p class="key"><b>One line to remember.</b> The graph = all the stick tops = the surface <span class="m" data-tex="z = f(x, y)">z = f(x, y)</span>.</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="Contour maps"><span class="no">3</span>Level curves and contour maps</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>How does a hiking map put a 3D mountain on flat paper? Why is it steep where the lines crowd together?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>level curve</dt><dd>All inputs with the same height c: the floor curve <span class="m" data-tex="f(x, y) = c">f(x, y) = c</span>.</dd>
+    <dt>contour map</dt><dd>A family of level curves for equally spaced c (a topographic map).</dd>
+    <dt>horizontal trace</dt><dd>The cross-section of the graph by the horizontal plane <span class="m" data-tex="z = c">z = c</span> (a curve in the air).</dd>
+  </dl></div>
+  <div class="derive" aria-label="Contour-map derivation strip: slice horizontally, drop to the floor, collect equal steps">
+    <div class="dstep"><span class="dn">1</span><canvas id="d3a" aria-label="The surface cut by the horizontal plane at height c"></canvas>
+      <p class="dt">Cut the surface with the horizontal plane at height <span class="m" data-tex="c">c</span> (blue): a cross-section curve appears (red).</p>
+      <div class="dm" data-tex="\Cb{z = c}\ \cap\ \{ z = f(x,y) \}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d3b" aria-label="The cross-section dropped to the floor"></canvas>
+      <p class="dt">Drop that curve straight down to the floor: the inputs whose height is c, the level curve.</p>
+      <div class="dm" data-tex="\Cr{f(x, y) = c}"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d3c" aria-label="The contour map for equal height steps (the floor seen from above)"></canvas>
+      <p class="dt">Drop c = 0, 1, 2, 3 and you have the contour map. For <span class="m" data-tex="f = 4 - x^2 - y^2">f = 4 - x^2 - y^2</span> the radii are 2, 1.73, 1.41, 1: the outer circles crowd together = steep.</p>
+      <div class="dm" data-tex="x^2 + y^2 = 4 - \Cr{c}"></div></div>
+  </div>
+  <p class="derive-cap">① and ② rotate together; ③ is the floor seen straight from above (the map).</p>
+  <div class="eq" data-tex="\Cr{f(x,y) = c} \iff (x, y, c) \in \text{graph}(f) \cap \{\Cb{z = c}\}, \qquad f = 4 - x^2 - y^2:\ \ x^2 + y^2 = 4 - c,\ \ r = \sqrt{4 - c}"></div>
+  <div class="row2">
+    <div class="stage">
+      <canvas id="cv3" aria-label="The surface, the slicing plane at height c and the contour map on a floor below"></canvas>
+    </div>
+    <div class="stage">
+      <canvas id="cv3b" aria-label="The contour map of the same function, seen from above"></canvas>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Move c: the blue plane on the left rises and falls, and its cross-section (red) appears as the same curve on the floor below and on the map at right.</li>
+      <li>With 'two hills' each peak gets its own closed loops, and where the loops first touch there is a saddle.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i3f"><span>Function</span>
+        <button type="button" data-v="dome" aria-pressed="true">4 − x² − y²</button>
+        <button type="button" data-v="hills" aria-pressed="false">two hills</button>
+        <button type="button" data-v="saddle" aria-pressed="false">(y² − x²)/2</button>
+      </div>
+      <label>c <input type="range" id="i3c" min="0" max="1" step="0.01" value="0.5"><output id="o3c"></output></label>
+    </div>
+    <div class="read" id="r3" aria-live="polite"></div>
+  </div>
+  <p class="say">In words: slice horizontally at height c and drop the cut to the floor: that is the level curve. Collect them for equally spaced heights and you have the contour map. Narrow gaps mean the same rise happens over a short distance, so the ground is steep there.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p><span class="m" data-tex="f(x, y) = 4 - x^2 - y^2">f(x, y) = 4 - x^2 - y^2</span>: <span class="m" data-tex="f = c">f = c</span> → <span class="m" data-tex="x^2 + y^2 = 4 - c">x^2 + y^2 = 4 - c</span>. For c = 0, 1, 2, 3 the radii are 2, 1.732, 1.414, 1 (c = 4 is the single top point). The gaps between neighbouring circles, from the outside in, are 0.268, 0.318, 0.414, 1: narrow outside. Indeed the steepness at radius r is <span class="m" data-tex="|d(4 - r^2)/dr| = 2r">|d(4 - r^2)/dr| = 2r</span>: 4 at the rim (r = 2) and 2 at r = 1.</p></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §4.1</b> (Level Curves).</p>
+  <p class="key"><b>One line to remember.</b> A level curve = the horizontal cut at height c dropped to the floor; crowded contour lines mean steep ground.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="Level surfaces"><span class="no">4</span>Functions of three variables and level surfaces</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>A function <span class="m" data-tex="w = f(x, y, z)">w = f(x, y, z)</span> that puts a number on every point of space, like the temperature in a room, has a four-dimensional graph we cannot draw. How do we see it?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>f(x, y, z)</dt><dd>A function of three variables: one number per point of space.</dd>
+    <dt>level surface</dt><dd>All points with the same value c, <span class="m" data-tex="f(x, y, z) = c">f(x, y, z) = c</span>: one equation = one surface.</dd>
+    <dt>isothermal surface</dt><dd>A surface of equal temperature (a level surface of a temperature function).</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>With 'temperature T', raise T: the isothermal surfaces are spheres around the origin (the hottest point), smaller for hotter values.</li>
+      <li>With 'x² + y² − z²', lower c from + to −: one sheet (an hourglass with a waist) → a cone at c = 0 → two separate sheets.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i4f"><span>Function</span>
+        <button type="button" data-v="temp" aria-pressed="true">temperature T</button>
+        <button type="button" data-v="hyp" aria-pressed="false">x² + y² − z²</button>
+      </div>
+      <label>c <input type="range" id="i4c" min="0" max="1" step="0.01" value="0.4"><output id="o4c"></output></label>
+    </div>
+    <canvas id="cv4" aria-label="Level surfaces of a function of three variables: nested spheres, hyperboloids and a cone"></canvas>
+    <div class="read" id="r4" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="T(x,y,z) = \frac{100}{1 + x^2 + y^2 + z^2} = c \iff x^2 + y^2 + z^2 = \frac{100}{c} - 1 \qquad x^2 + y^2 - z^2 = c:\ \begin{cases} c &gt; 0 &amp; \text{one sheet} \\ c = 0 &amp; \text{cone} \\ c &lt; 0 &amp; \text{two sheets} \end{cases}"></div>
+  <p class="say">In words: instead of the graph, draw the points with equal values. Just as level curves made a map in two variables, in three variables the level surfaces stack up like the layers of an onion. As c changes the surface grows and shrinks, and at some values of c it even changes shape.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="T = 100/(1 + x^2 + y^2 + z^2)">T = 100/(1 + x^2 + y^2 + z^2)</span>: T = 20 gives <span class="m" data-tex="x^2 + y^2 + z^2 = 100/20 - 1 = 4">x^2 + y^2 + z^2 = 100/20 - 1 = 4</span>, a sphere of radius 2. T = 50 → radius 1, T = 10 → radius 3. At the origin T = 100.</li>
+      <li><span class="m" data-tex="x^2 + y^2 - z^2 = 1">x^2 + y^2 - z^2 = 1</span>: a waist of radius 1 at z = 0, radius <span class="m" data-tex="\sqrt{1 + 4} = \sqrt 5 \approx 2.236">\sqrt{1 + 4} = \sqrt 5 \approx 2.236</span> at z = ±2. For c = 0, <span class="m" data-tex="z = \pm\sqrt{x^2 + y^2}">z = \pm\sqrt{x^2 + y^2}</span>, a cone opening at 45°. For c = −1, <span class="m" data-tex="z^2 = x^2 + y^2 + 1 \ge 1">z^2 = x^2 + y^2 + 1 \ge 1</span>, so <span class="m" data-tex="|z| \ge 1">|z| \ge 1</span>: two sheets with tips at <span class="m" data-tex="z = \pm 1">z = \pm 1</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §4.1</b> (Functions of More Than Two Variables).</p>
+  <p class="key"><b>One line to remember.</b> See a function of three variables as its family of level surfaces <span class="m" data-tex="f(x, y, z) = c">f(x, y, z) = c</span>.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="Quadric surfaces"><span class="no">5</span>Quadric surfaces: recognizing them by their traces</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>A single quadratic equation in <span class="m" data-tex="x, y, z">x, y, z</span> draws only six kinds of surface (up to position and orientation). How do you tell which one from the equation?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>quadric surface</dt><dd>A surface given by a second-degree equation in x, y, z.</dd>
+    <dt>trace</dt><dd>The cross-section by a plane <span class="m" data-tex="x = k">x = k</span>, <span class="m" data-tex="y = k">y = k</span> or <span class="m" data-tex="z = k">z = k</span>: an ellipse, a hyperbola or a parabola.</dd>
+    <dt>a, b, c</dt><dd>The size along each axis (read them like radii).</dd>
+    <dt>axis</dt><dd>The direction of the variable with the odd sign, or the first-degree variable: the surface opens along that axis.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Saddle derivation strip: traces x = k, y = k, z = k">
+    <div class="dstep"><span class="dn">1</span><canvas id="d5a" aria-label="Upward parabolas from the planes x = k"></canvas>
+      <p class="dt">Cut with <span class="m" data-tex="x = k">x = k</span>: <span class="m" data-tex="z = y^2 - k^2">z = y^2 - k^2</span>, parabolas opening upward (vertex lowered by k²).</p>
+      <div class="dm" data-tex="\Co{x = k}:\ z = y^2 - k^2"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d5b" aria-label="Downward parabolas from the planes y = k"></canvas>
+      <p class="dt">Cut with <span class="m" data-tex="y = k">y = k</span>: <span class="m" data-tex="z = k^2 - x^2">z = k^2 - x^2</span>, parabolas opening downward. Up one way, down the other.</p>
+      <div class="dm" data-tex="\Cg{y = k}:\ z = k^2 - x^2"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d5c" aria-label="Hyperbolas from the planes z = k and the saddle"></canvas>
+      <p class="dt">Cut with <span class="m" data-tex="z = k">z = k</span>: <span class="m" data-tex="y^2 - x^2 = k">y^2 - x^2 = k</span>, hyperbolas (two lines <span class="m" data-tex="y = \pm x">y = \pm x</span> when k = 0). Put the three together: a saddle, the hyperbolic paraboloid.</p>
+      <div class="dm" data-tex="\Cb{z = k}:\ y^2 - x^2 = k"></div></div>
+  </div>
+  <p class="derive-cap">The three pictures rotate together: the same surface <span class="m" data-tex="z = y^2 - x^2">z = y^2 - x^2</span> cut by planes in three directions.</p>
+  <div class="eq" data-tex="z = y^2 - x^2:\quad \Co{x = k} \to \text{parabola} \uparrow,\quad \Cg{y = k} \to \text{parabola} \downarrow,\quad \Cb{z = k} \to \text{hyperbola} \;\Longrightarrow\; \text{hyperbolic paraboloid}"></div>
+  <div class="tbl"><table>
+    <caption>The six quadric surfaces (standard forms with z as the axis)</caption>
+    <thead><tr><th>Name</th><th>Equation</th><th>Trace z = k</th><th>Traces x = k, y = k</th></tr></thead>
+    <tbody>
+      <tr><td>ellipsoid</td><td><span class="m" data-tex="\frac{x^2}{a^2} + \frac{y^2}{b^2} + \frac{z^2}{c^2} = 1">\frac{x^2}{a^2} + \frac{y^2}{b^2} + \frac{z^2}{c^2} = 1</span></td><td>ellipse</td><td>ellipses</td></tr>
+      <tr><td>hyperboloid of one sheet</td><td><span class="m" data-tex="\frac{x^2}{a^2} + \frac{y^2}{b^2} - \frac{z^2}{c^2} = 1">\frac{x^2}{a^2} + \frac{y^2}{b^2} - \frac{z^2}{c^2} = 1</span></td><td>ellipse (always)</td><td>hyperbolas</td></tr>
+      <tr><td>hyperboloid of two sheets</td><td><span class="m" data-tex="-\frac{x^2}{a^2} - \frac{y^2}{b^2} + \frac{z^2}{c^2} = 1">-\frac{x^2}{a^2} - \frac{y^2}{b^2} + \frac{z^2}{c^2} = 1</span></td><td>ellipse (only when <span class="m" data-tex="|k| \ge c">|k| \ge c</span>)</td><td>hyperbolas</td></tr>
+      <tr><td>elliptic cone</td><td><span class="m" data-tex="\frac{z^2}{c^2} = \frac{x^2}{a^2} + \frac{y^2}{b^2}">\frac{z^2}{c^2} = \frac{x^2}{a^2} + \frac{y^2}{b^2}</span></td><td>ellipse (a point at k = 0)</td><td>hyperbolas (two lines at k = 0)</td></tr>
+      <tr><td>elliptic paraboloid</td><td><span class="m" data-tex="\frac{z}{c} = \frac{x^2}{a^2} + \frac{y^2}{b^2}">\frac{z}{c} = \frac{x^2}{a^2} + \frac{y^2}{b^2}</span></td><td>ellipse</td><td>upward parabolas</td></tr>
+      <tr><td>hyperbolic paraboloid</td><td><span class="m" data-tex="\frac{z}{c} = \frac{y^2}{b^2} - \frac{x^2}{a^2}">\frac{z}{c} = \frac{y^2}{b^2} - \frac{x^2}{a^2}</span></td><td>hyperbolas</td><td>parabolas up and down</td></tr>
+    </tbody>
+  </table></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Pick a surface and a slicing plane (x = k orange, y = k green, z = k blue) and move k. The box below says whether the red trace is an ellipse, a hyperbola or a parabola.</li>
+      <li>Changing a, b, c stretches the surface along each axis; the kind stays the same.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i5q"><span>Surface</span>
+        <button type="button" data-v="ell" aria-pressed="true">ellipsoid</button>
+        <button type="button" data-v="h1" aria-pressed="false">one sheet</button>
+        <button type="button" data-v="h2" aria-pressed="false">two sheets</button>
+        <button type="button" data-v="cone" aria-pressed="false">cone</button>
+        <button type="button" data-v="ep" aria-pressed="false">elliptic parab.</button>
+        <button type="button" data-v="hp" aria-pressed="false">saddle</button>
+      </div>
+    </div>
+    <div class="ctl">
+      <div class="seg" id="i5t"><span>Trace</span>
+        <button type="button" data-v="x" aria-pressed="false">x = k</button>
+        <button type="button" data-v="y" aria-pressed="false">y = k</button>
+        <button type="button" data-v="z" aria-pressed="true">z = k</button>
+      </div>
+      <label>k <input type="range" id="i5k" min="-2.5" max="2.5" step="0.1" value="0.5"><output id="o5k"></output></label>
+      <label>a <input type="range" id="i5a" min="0.5" max="2.5" step="0.25" value="2"><output id="o5a"></output></label>
+      <label>b <input type="range" id="i5b" min="0.5" max="2.5" step="0.25" value="1.5"><output id="o5b"></output></label>
+      <label>c <input type="range" id="i5c" min="0.5" max="2.5" step="0.25" value="1"><output id="o5c"></output></label>
+    </div>
+    <canvas id="cv5" aria-label="Quadric gallery with a slicing plane and its trace"></canvas>
+    <div class="read" id="r5" aria-live="polite"></div>
+  </div>
+  <p class="say">In words: three kinds of trace tell all. A horizontal trace that is an ellipse wraps around the axis; a hyperbola means a saddle-like crossing; a parabola means the surface opens that way. In the equation, the variable with the odd sign (or the first-degree one) is the axis. Right side 1: one sheet or an ellipsoid; the odd-signed term on its own equal to 1: two sheets; right side 0: a cone.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="x^2/9 + y^2/4 + z^2 = 1">x^2/9 + y^2/4 + z^2 = 1</span>: all three squares positive, right side 1 → an ellipsoid with semi-axes 3, 2, 1. Cutting at <span class="m" data-tex="z = 0.5">z = 0.5</span> gives <span class="m" data-tex="x^2/9 + y^2/4 = 0.75">x^2/9 + y^2/4 = 0.75</span>: an ellipse with semi-axes <span class="m" data-tex="3\sqrt{0.75} \approx 2.598">3\sqrt{0.75} \approx 2.598</span> and <span class="m" data-tex="2\sqrt{0.75} \approx 1.732">2\sqrt{0.75} \approx 1.732</span>. For <span class="m" data-tex="|k| &gt; 1">|k| &gt; 1</span> there is no trace.</li>
+      <li><span class="m" data-tex="z = y^2 - x^2">z = y^2 - x^2</span> (the strip above): x = k → upward parabolas, y = k → downward parabolas, z = k → hyperbolas. The origin is lowest along y and highest along x, a saddle point (chapter 9).</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §2.6</b> (Quadric Surfaces).</p>
+  <p class="key"><b>One line to remember.</b> Recognize a quadric by its traces (ellipse, hyperbola, parabola); the odd-signed or first-degree variable is the axis.</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="Limits, continuity"><span class="no">6</span>Limits and continuity</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>In one variable two approaches, from the left and from the right, settled a limit. In the plane there are infinitely many paths into a point. What has to be checked?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>lim f = L</dt><dd><span class="m" data-tex="f">f</span> gets close to L as <span class="m" data-tex="(x, y) \to (a, b)">(x, y) \to (a, b)</span> <b>along every path</b>.</dd>
+    <dt>path</dt><dd>A way into the point: a line <span class="m" data-tex="y = mx">y = mx</span>, a parabola <span class="m" data-tex="y = kx^2">y = kx^2</span>, and so on.</dd>
+    <dt>continuous</dt><dd>The limit exists and equals the value, <span class="m" data-tex="\lim f = f(a, b)">\lim f = f(a, b)</span>.</dd>
+    <dt>r, θ</dt><dd>Distance to the origin and angle (polar coordinates); to prove a limit exists, squeeze <span class="m" data-tex="|f| \le">|f| \le</span> (something in r only).</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>With the first function change the slope m. Along the line <span class="m" data-tex="y = mx">y = mx</span> the height stays at <span class="m" data-tex="m/(1 + m^2)">m/(1 + m^2)</span> all the way in; it differs with m, so there is no limit.</li>
+      <li>The second function settles to 0 along every path (limit 0).</li>
+      <li>The third gives 0 along every line, yet switch the path to a 'parabola' and it gives 1/2: lines alone are not enough.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i6f"><span>Function</span>
+        <button type="button" data-v="f1" aria-pressed="true">xy/(x² + y²)</button>
+        <button type="button" data-v="f2" aria-pressed="false">x²y/(x² + y²)</button>
+        <button type="button" data-v="f3" aria-pressed="false">x²y/(x⁴ + y²)</button>
+      </div>
+      <div class="seg" id="i6p"><span>Path</span>
+        <button type="button" data-v="line" aria-pressed="true">y = m x</button>
+        <button type="button" data-v="par" aria-pressed="false">y = m x²</button>
+      </div>
+      <label>m <input type="range" id="i6m" min="-3" max="3" step="0.1" value="1"><output id="o6m"></output></label>
+    </div>
+    <canvas id="cv6" aria-label="A surface near the origin, a path into the origin and the heights along it"></canvas>
+    <div class="read" id="r6" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="f = \frac{xy}{x^2 + y^2},\quad \Cr{y = mx}:\ f(x, mx) = \frac{m x^2}{x^2 + m^2 x^2} = \frac{m}{1 + m^2} \quad (m = 0 \to 0,\ \ m = 1 \to \tfrac12) \;\Rightarrow\; \nexists \lim_{(x,y)\to(0,0)} f"></div>
+  <p class="say">In words: a limit exists when every path gives the same value. So two paths with different values are enough to say there is no limit. To show a limit does exist, checking a few paths is never enough (the third function!); you must squeeze <span class="m" data-tex="|f|">|f|</span> from above by something that depends only on the distance r. Continuity means limit = value; polynomials, and fractions where the denominator is not 0, are continuous wherever they are defined.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="xy/(x^2 + y^2)">xy/(x^2 + y^2)</span>: 0 along <span class="m" data-tex="y = 0">y = 0</span>, 1/2 along <span class="m" data-tex="y = x">y = x</span>, −1/2 along <span class="m" data-tex="y = -x">y = -x</span>. Two paths disagree, so there is no limit (<span class="m" data-tex="m">m</span> and <span class="m" data-tex="1/m">1/m</span> give the same value: m = 2 and m = 0.5 both give 0.4).</li>
+      <li><span class="m" data-tex="x^2 y/(x^2 + y^2)">x^2 y/(x^2 + y^2)</span>: in polar form <span class="m" data-tex="r\cos^2\theta\sin\theta">r\cos^2\theta\sin\theta</span>, and <span class="m" data-tex="|r\cos^2\theta\sin\theta| \le r">|r\cos^2\theta\sin\theta| \le r</span>. As r → 0 it is squeezed to 0, so the limit is 0; defining <span class="m" data-tex="f(0, 0) = 0">f(0, 0) = 0</span> makes it continuous.</li>
+      <li><span class="m" data-tex="\lim_{(x,y)\to(1,2)} (x^2 + xy)/(x + y)">\lim_{(x,y)\to(1,2)} (x^2 + xy)/(x + y)</span>: the denominator is 3 ≠ 0 at (1, 2), so the function is continuous there and we substitute: <span class="m" data-tex="(1 + 2)/3 = 1">(1 + 2)/3 = 1</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §4.2</b> (Limits and Continuity).</p>
+  <p class="key"><b>One line to remember.</b> A limit in several variables = the same value along every path; two disagreeing paths kill it, and to prove one exists squeeze with r.</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="Problems"><span class="no">7</span>Problems</h2>
+  <div class="prob"><p class="q"><b>P1.</b> Give the domain and range of <span class="m" data-tex="f(x, y) = \sqrt{16 - x^2 - 4y^2}">f(x, y) = \sqrt{16 - x^2 - 4y^2}</span> and find <span class="m" data-tex="f(2, 1)">f(2, 1)</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="16 - x^2 - 4y^2 \ge 0">16 - x^2 - 4y^2 \ge 0</span> → <span class="m" data-tex="x^2/16 + y^2/4 \le 1">x^2/16 + y^2/4 \le 1</span>: an elliptical disk with semi-axes 4 and 2.</li><li>Range <span class="m" data-tex="[0, 4]">[0, 4]</span> (0 on the rim, 4 at the origin).</li><li><span class="m" data-tex="f(2, 1) = \sqrt{16 - 4 - 4} = \sqrt 8 \approx 2.828">f(2, 1) = \sqrt{16 - 4 - 4} = \sqrt 8 \approx 2.828</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P2.</b> Sketch the level curves of <span class="m" data-tex="f(x, y) = y - x^2">f(x, y) = y - x^2</span> for c = −1, 0, 1, 2. What shape are they, and how are they spaced?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="y - x^2 = c">y - x^2 = c</span> → <span class="m" data-tex="y = x^2 + c">y = x^2 + c</span>: the same parabola shifted up or down by c.</li><li>The vertical spacing is always 1, so the slope in the y direction is the same everywhere.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P3.</b> What curve is the level curve <span class="m" data-tex="f = 4">f = 4</span> of <span class="m" data-tex="f(x, y) = x^2 + 4y^2">f(x, y) = x^2 + 4y^2</span>?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="x^2 + 4y^2 = 4">x^2 + 4y^2 = 4</span> → <span class="m" data-tex="x^2/4 + y^2 = 1">x^2/4 + y^2 = 1</span>: an ellipse with semi-axis 2 along x and 1 along y.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P4.</b> Which quadric is <span class="m" data-tex="4x^2 + 9y^2 + z^2 = 36">4x^2 + 9y^2 + z^2 = 36</span>? Give its semi-axes and its trace at <span class="m" data-tex="z = 0">z = 0</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>Divide by 36: <span class="m" data-tex="x^2/9 + y^2/4 + z^2/36 = 1">x^2/9 + y^2/4 + z^2/36 = 1</span>, all positive with right side 1 → an ellipsoid with semi-axes 3, 2, 6.</li><li><span class="m" data-tex="z = 0">z = 0</span>: <span class="m" data-tex="x^2/9 + y^2/4 = 1">x^2/9 + y^2/4 = 1</span>, an ellipse with semi-axes 3 and 2.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P5.</b> What surface is <span class="m" data-tex="x^2 - y^2 + z^2 = 1">x^2 - y^2 + z^2 = 1</span>, and what is its axis?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>The odd-signed variable is y → the axis is the y axis. Right side 1 with two positive terms → a hyperboloid of one sheet.</li><li>The trace <span class="m" data-tex="y = k">y = k</span> is <span class="m" data-tex="x^2 + z^2 = 1 + k^2">x^2 + z^2 = 1 + k^2</span>: always a circle; radius <span class="m" data-tex="\sqrt 5 \approx 2.236">\sqrt 5 \approx 2.236</span> at <span class="m" data-tex="y = 2">y = 2</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P6.</b> What surface is <span class="m" data-tex="x^2 + y^2 - z^2 = -4">x^2 + y^2 - z^2 = -4</span>? What is the radius of its trace at <span class="m" data-tex="z = 3">z = 3</span>?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="z^2 = x^2 + y^2 + 4 \ge 4">z^2 = x^2 + y^2 + 4 \ge 4</span> → <span class="m" data-tex="|z| \ge 2">|z| \ge 2</span>: a hyperboloid of two sheets with tips at <span class="m" data-tex="z = \pm 2">z = \pm 2</span>.</li><li><span class="m" data-tex="z = 3">z = 3</span>: <span class="m" data-tex="x^2 + y^2 = 9 - 4 = 5">x^2 + y^2 = 9 - 4 = 5</span>, radius <span class="m" data-tex="\sqrt 5 \approx 2.236">\sqrt 5 \approx 2.236</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P7.</b> Show that <span class="m" data-tex="\lim_{(x,y)\to(0,0)} x^2 y/(x^4 + y^2)">\lim_{(x,y)\to(0,0)} x^2 y/(x^4 + y^2)</span> does not exist.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>Along <span class="m" data-tex="y = 0">y = 0</span>: <span class="m" data-tex="0/x^4 = 0">0/x^4 = 0</span>. Along every line <span class="m" data-tex="y = mx">y = mx</span> as well: <span class="m" data-tex="m x^3/(x^4 + m^2x^2) = mx/(x^2 + m^2) \to 0">m x^3/(x^4 + m^2x^2) = mx/(x^2 + m^2) \to 0</span>.</li><li>Along <span class="m" data-tex="y = x^2">y = x^2</span>: <span class="m" data-tex="x^4/(x^4 + x^4) = 1/2">x^4/(x^4 + x^4) = 1/2</span>. Two paths disagree, so the limit does not exist (the third function in the figure above).</li></ol></details></div>
+</section>
+
+<!-- exam prep -->
+<section id="sx">
+  <h2 data-short="Exam prep"><span class="no">8</span>Exam-style problems</h2>
+  <div class="tip"><p class="tag">WHAT EXAMS USUALLY ASK</p><ul class="plain">
+    <li>Find and sketch a domain: combine the conditions from √, ln and denominators (including whether the boundary is in or out).</li>
+    <li>Draw level curves and contour maps; match maps with surfaces (spacing = steepness).</li>
+    <li>Complete the square to name a quadric and give its center, axis and traces.</li>
+    <li>Show a limit fails with two paths; evaluate limits by polar coordinates, factoring or substitution.</li>
+    <li>Choose a constant that makes a function continuous.</li>
+  </ul></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: domain</span><span class="chip lvl">★★</span><span class="chip">about 6 min</span></p>
+    <p class="q"><b>E1.</b> For <span class="m" data-tex="f(x, y) = \dfrac{\sqrt{y - x^2}}{\ln(4 - x^2 - y^2)}">f(x, y) = \dfrac{\sqrt{y - x^2}}{\ln(4 - x^2 - y^2)}</span>:</p>
+    <ol class="parts"><li>Write the domain as inequalities.</li><li>Describe the domain in words (which region, minus what).</li><li>Are (1, 1) and (0, √3) in the domain? If so, what is the value?</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>√: <span class="m" data-tex="y - x^2 \ge 0">y - x^2 \ge 0</span>. ln: <span class="m" data-tex="4 - x^2 - y^2 &gt; 0">4 - x^2 - y^2 &gt; 0</span>. Denominator ≠ 0: <span class="m" data-tex="\ln(4 - x^2 - y^2) \ne 0">\ln(4 - x^2 - y^2) \ne 0</span> → <span class="m" data-tex="x^2 + y^2 \ne 3">x^2 + y^2 \ne 3</span>.</li>
+      <li>The part of the region on or above the parabola <span class="m" data-tex="y = x^2">y = x^2</span> that lies inside the open disk <span class="m" data-tex="x^2 + y^2 &lt; 4">x^2 + y^2 &lt; 4</span>, with the circle <span class="m" data-tex="x^2 + y^2 = 3">x^2 + y^2 = 3</span> removed.</li>
+      <li>(1, 1): <span class="m" data-tex="1 - 1 = 0 \ge 0">1 - 1 = 0 \ge 0</span> and <span class="m" data-tex="x^2 + y^2 = 2">x^2 + y^2 = 2</span> → in, <span class="m" data-tex="f = 0/\ln 2 = 0">f = 0/\ln 2 = 0</span>. (0, √3): <span class="m" data-tex="x^2 + y^2 = 3">x^2 + y^2 = 3</span> makes the denominator <span class="m" data-tex="\ln 1 = 0">\ln 1 = 0</span> → out. (For reference, <span class="m" data-tex="f(0, 1) = 1/\ln 3 \approx 0.910">f(0, 1) = 1/\ln 3 \approx 0.910</span>.)</li>
+    </ol><p class="pitfall"><b>Common mistake</b> With ln in a denominator, the places where ln = 0 (here the circle <span class="m" data-tex="x^2 + y^2 = 3">x^2 + y^2 = 3</span>) must also go. The boundary <span class="m" data-tex="y = x^2">y = x^2</span>, where the inside of √ is 0, stays in.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: matching contour maps</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E2.</b> <span class="m" data-tex="f(x, y) = \sqrt{x^2 + y^2}">f(x, y) = \sqrt{x^2 + y^2}</span> and <span class="m" data-tex="g(x, y) = x^2 + y^2">g(x, y) = x^2 + y^2</span>.</p>
+    <ol class="parts"><li>Give the radii of both functions' level curves for c = 0, 1, 2, 3, 4.</li><li>Which function has equally spaced circles? What happens to the other map toward the outside?</li><li>Describe both graphs in words.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>f: <span class="m" data-tex="\sqrt{x^2 + y^2} = c">\sqrt{x^2 + y^2} = c</span> → radius c = 0, 1, 2, 3, 4. g: radius <span class="m" data-tex="\sqrt c">\sqrt c</span> = 0, 1, 1.414, 1.732, 2.</li>
+      <li>f's circles are 1 apart everywhere → constant steepness. g's gaps are 1, 0.414, 0.318, 0.268, crowding outward → steeper toward the outside.</li>
+      <li>f: the cone <span class="m" data-tex="z = \sqrt{x^2 + y^2}">z = \sqrt{x^2 + y^2}</span>, a funnel with straight sides. g: a paraboloid, a bowl that is flat at the bottom and steeper higher up.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Assuming the same level-curve shape means the same surface. The shapes agree; the spacing (how fast the height grows) tells the surfaces apart.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: level surfaces</span><span class="chip lvl">★★</span><span class="chip">about 6 min</span></p>
+    <p class="q"><b>E3.</b> Describe the level surfaces of <span class="m" data-tex="w = x^2 + 4y^2 + 9z^2">w = x^2 + 4y^2 + 9z^2</span>.</p>
+    <ol class="parts"><li>What are they for c &gt; 0, c = 0 and c &lt; 0?</li><li>Give the three semi-axes for c = 36.</li><li>Where does the c = 36 surface meet the z axis?</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>c &gt; 0: <span class="m" data-tex="\frac{x^2}{c} + \frac{y^2}{c/4} + \frac{z^2}{c/9} = 1">\frac{x^2}{c} + \frac{y^2}{c/4} + \frac{z^2}{c/9} = 1</span>, an ellipsoid. c = 0: the single point at the origin. c &lt; 0: a sum of squares cannot be negative, so the empty set.</li>
+      <li>c = 36: <span class="m" data-tex="\frac{x^2}{36} + \frac{y^2}{9} + \frac{z^2}{4} = 1">\frac{x^2}{36} + \frac{y^2}{9} + \frac{z^2}{4} = 1</span> → semi-axes 6, 3, 2.</li>
+      <li><span class="m" data-tex="x = y = 0">x = y = 0</span>: <span class="m" data-tex="9z^2 = 36">9z^2 = 36</span> → <span class="m" data-tex="z = \pm 2">z = \pm 2</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Reading the semi-axes off the coefficients (1, 4, 9). A semi-axis is <span class="m" data-tex="\sqrt{c/k}">\sqrt{c/k}</span> (k = that term's coefficient): the larger the coefficient, the shorter that direction.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: identify a quadric</span><span class="chip lvl">★★★</span><span class="chip">about 10 min</span></p>
+    <p class="q"><b>E4.</b> <span class="m" data-tex="x^2 - 4y^2 + z^2 - 2x + 8y - 2z = 2">x^2 - 4y^2 + z^2 - 2x + 8y - 2z = 2</span>.</p>
+    <ol class="parts"><li>Complete the square in x, y and z.</li><li>Name the surface and give its center (vertex) and axis.</li><li>Give the traces at <span class="m" data-tex="y = 2">y = 2</span> and <span class="m" data-tex="y = 3">y = 3</span>.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li><span class="m" data-tex="x^2 - 2x = (x - 1)^2 - 1">x^2 - 2x = (x - 1)^2 - 1</span>, <span class="m" data-tex="-4y^2 + 8y = -4(y - 1)^2 + 4">-4y^2 + 8y = -4(y - 1)^2 + 4</span>, <span class="m" data-tex="z^2 - 2z = (z - 1)^2 - 1">z^2 - 2z = (z - 1)^2 - 1</span>.</li>
+      <li>Substitute: <span class="m" data-tex="(x - 1)^2 - 4(y - 1)^2 + (z - 1)^2 = 2 + 1 - 4 + 1 = 0">(x - 1)^2 - 4(y - 1)^2 + (z - 1)^2 = 2 + 1 - 4 + 1 = 0</span>. Right side 0 → a cone: <span class="m" data-tex="(x - 1)^2 + (z - 1)^2 = 4(y - 1)^2">(x - 1)^2 + (z - 1)^2 = 4(y - 1)^2</span>, vertex (1, 1, 1), axis along y (the odd sign).</li>
+      <li><span class="m" data-tex="y = 2">y = 2</span>: <span class="m" data-tex="(x - 1)^2 + (z - 1)^2 = 4">(x - 1)^2 + (z - 1)^2 = 4</span>, a circle of radius 2 centered at (1, 2, 1). <span class="m" data-tex="y = 3">y = 3</span>: radius 4 (radius = <span class="m" data-tex="2|y - 1|">2|y - 1|</span>).</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Writing the constant as <span class="m" data-tex="-1">-1</span> when forming <span class="m" data-tex="-4(y - 1)^2">-4(y - 1)^2</span>; the −4 outside multiplies it too, giving <span class="m" data-tex="+4">+4</span>.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: three limits</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E5.</b> Find each limit or show it does not exist.</p>
+    <ol class="parts"><li><span class="m" data-tex="\lim_{(x,y)\to(0,0)} \dfrac{x^2 - y^2}{x^2 + y^2}">\lim_{(x,y)\to(0,0)} \dfrac{x^2 - y^2}{x^2 + y^2}</span></li><li><span class="m" data-tex="\lim_{(x,y)\to(0,0)} \dfrac{x^3 + y^3}{x^2 + y^2}">\lim_{(x,y)\to(0,0)} \dfrac{x^3 + y^3}{x^2 + y^2}</span></li><li><span class="m" data-tex="\lim_{(x,y)\to(2,1)} \dfrac{x^2 - 4y^2}{x - 2y}">\lim_{(x,y)\to(2,1)} \dfrac{x^2 - 4y^2}{x - 2y}</span></li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) Along the x axis (<span class="m" data-tex="y = 0">y = 0</span>) it is 1, along the y axis (<span class="m" data-tex="x = 0">x = 0</span>) −1 → no limit.</li>
+      <li>(b) Polar: <span class="m" data-tex="\frac{r^3(\cos^3\theta + \sin^3\theta)}{r^2} = r(\cos^3\theta + \sin^3\theta)">\frac{r^3(\cos^3\theta + \sin^3\theta)}{r^2} = r(\cos^3\theta + \sin^3\theta)</span>, absolute value ≤ 2r → 0. The limit is 0.</li>
+      <li>(c) Substituting gives 0/0. Factor: <span class="m" data-tex="\frac{(x - 2y)(x + 2y)}{x - 2y} = x + 2y">\frac{(x - 2y)(x + 2y)}{x - 2y} = x + 2y</span> (<span class="m" data-tex="x \ne 2y">x \ne 2y</span>) → <span class="m" data-tex="2 + 2 = 4">2 + 2 = 4</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> In (b), checking a few lines and writing 'limit 0'. Existence must be shown with an inequality that squeezes by r.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: make it continuous</span><span class="chip lvl">★★★</span><span class="chip">about 7 min</span></p>
+    <p class="q"><b>E6.</b> <span class="m" data-tex="f(x, y) = \dfrac{\sin(x^2 + y^2)}{x^2 + y^2}">f(x, y) = \dfrac{\sin(x^2 + y^2)}{x^2 + y^2}</span> for <span class="m" data-tex="(x, y) \ne (0, 0)">(x, y) \ne (0, 0)</span>, and <span class="m" data-tex="f(0, 0) = c">f(0, 0) = c</span>.</p>
+    <ol class="parts"><li>Substitute <span class="m" data-tex="u = x^2 + y^2">u = x^2 + y^2</span> to find <span class="m" data-tex="\lim_{(x,y)\to(0,0)} f">\lim_{(x,y)\to(0,0)} f</span>.</li><li>Which c makes f continuous at the origin?</li><li>With that c, is f continuous everywhere? Why?</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>As (x, y) → (0, 0), <span class="m" data-tex="u = r^2 \to 0^+">u = r^2 \to 0^+</span> along every path, and f depends only on u, so the limit is <span class="m" data-tex="\lim_{u\to0^+} \frac{\sin u}{u} = 1">\lim_{u\to0^+} \frac{\sin u}{u} = 1</span>.</li>
+      <li>c = 1 (limit = value).</li>
+      <li>Away from the origin it is a quotient of continuous functions with a non-zero denominator, hence continuous; at the origin (b) makes it continuous → continuous everywhere.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Setting c = 0 because the formula gives 0/0 at the origin. c must equal the limit, not a value of the formula.</p></details></div>
+</section>
+
+<!-- MATLAB -->
+<section id="sm">
+  <h2 data-short="MATLAB practice"><span class="no">9</span>MATLAB practice</h2>
+  <p class="note">Copy the code below into MATLAB. The expected values were checked by doing the same calculation in Python (tools/ch06_numbers.py); MATLAB itself was not available here, so check the plots yourself.</p>
+  <div class="prob"><p class="q"><b>M1.</b> <b class="qt">A surface and its contour map</b> Draw §3's dome with fsurf and fcontour side by side, and compute the level-curve radii and gaps.</p>
+    <div class="codebox"><pre>f = @(x,y) 4 - x.^2 - y.^2;
+subplot(1,2,1); fsurf(f, [-2 2 -2 2]); zlim([0 4])        % the surface
+subplot(1,2,2); fcontour(f, [-2 2 -2 2], 'LevelList', 0:1:3, 'ShowText', 'on'); axis equal
+r    = sqrt(4 - (0:3))      % level-curve radii
+gaps = -diff(r)             % neighbour gaps: narrow outside</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">r    = 2.0000  1.7321  1.4142  1.0000
+gaps = 0.2679  0.3178  0.4142</p></details></div>
+  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">Three level surfaces</b> Draw <span class="m" data-tex="x^2 + y^2 - z^2 = c">x^2 + y^2 - z^2 = c</span> for c = 1, 0, −1 with fimplicit3.</p>
+    <div class="codebox"><pre>cs = [1 0 -1];
+for i = 1:3
+    subplot(1,3,i)
+    fimplicit3(@(x,y,z) x.^2 + y.^2 - z.^2 - cs(i), [-2 2]);
+    title("c = " + cs(i)); axis equal
+end
+waist_at_z2 = sqrt(1 + 2^2)   % radius at z = 2 for c = 1</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">waist_at_z2 = 2.2361</p><p>Plots: one sheet (waist radius 1) → a cone → two sheets (tips at z = ±1).</p></details></div>
+  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">Different limits along different paths</b> Evaluate <span class="m" data-tex="xy/(x^2 + y^2)">xy/(x^2 + y^2)</span> near the origin along three lines.</p>
+    <div class="codebox"><pre>f = @(x,y) x.*y ./ (x.^2 + y.^2);
+t = 10.^-(1:6);              % distances toward the origin
+along_y0 = f(t, 0*t)         % y = 0
+along_yx = f(t, t)           % y = x
+along_y2x = f(t, 2*t)        % y = 2x</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">along_y0  = 0    0    0    0    0    0
+along_yx  = 0.5000  0.5000  0.5000  0.5000  0.5000  0.5000
+along_y2x = 0.4000  0.4000  0.4000  0.4000  0.4000  0.4000</p><p>The three values stay different however close to the origin you go, so the limit does not exist.</p></details></div>
+</section>
+
+<!-- summary -->
+<section id="sz">
+  <h2 data-short="Summary and dictionary"><span class="no">10</span>Summary and dictionary</h2>
+  <div class="tbl"><table>
+    <caption>At a glance</caption>
+    <thead><tr><th class="num">§</th><th>What to remember</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>A function of two variables = one height per floor point; the domain is where the formula does not break.</td></tr>
+      <tr><td class="num">2</td><td>The graph = the stick tops = the surface <span class="m" data-tex="z = f(x, y)">z = f(x, y)</span>.</td></tr>
+      <tr><td class="num">3</td><td>A level curve <span class="m" data-tex="f = c">f = c</span> = the horizontal cut dropped to the floor; crowded means steep.</td></tr>
+      <tr><td class="num">4</td><td>A function of three variables is seen through its level surfaces <span class="m" data-tex="f(x, y, z) = c">f(x, y, z) = c</span>.</td></tr>
+      <tr><td class="num">5</td><td>Quadrics are recognized by their traces; the odd-signed or first-degree variable is the axis.</td></tr>
+      <tr><td class="num">6</td><td>A limit = the same value along every path; two disagreeing paths kill it, existence by squeezing with r; continuity = limit = value.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl"><table>
+    <caption>Dictionary</caption>
+    <thead><tr><th>Term</th><th>Full name</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>f(x, y)</td><td>function of two variables</td><td>two inputs, one output</td></tr>
+      <tr><td>D</td><td>domain</td><td>inputs where the formula makes sense</td></tr>
+      <tr><td>range</td><td>range</td><td>all output values</td></tr>
+      <tr><td>graph</td><td>graph of f</td><td>all points (x, y, f(x, y)) = a surface</td></tr>
+      <tr><td>f(x, y) = c</td><td>level curve</td><td>the curve of inputs at height c</td></tr>
+      <tr><td>contour map</td><td>contour map</td><td>level curves at equal steps</td></tr>
+      <tr><td>f(x, y, z) = c</td><td>level surface</td><td>the surface of points with value c</td></tr>
+      <tr><td>trace</td><td>trace</td><td>the cross-section curve by a plane</td></tr>
+      <tr><td>quadric</td><td>quadric surface</td><td>the surface of a quadratic equation</td></tr>
+      <tr><td>ellipsoid …</td><td>ellipsoid, hyperboloid, cone, paraboloid</td><td>the six kinds of quadric</td></tr>
+      <tr><td>lim</td><td>limit</td><td>the value approached along every path</td></tr>
+      <tr><td>continuous</td><td>continuity</td><td>limit = value</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Next: chapter 7, partial derivatives and tangent planes. The two slopes from slicing a surface in the x and y directions fix one tangent plane, and zooming in makes the surface flat.</p>
+</section>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/plan.js"></script>
+<script src="assets/c3.js"></script>
+<script src="assets/c3d.js"></script>
+<script src="ch06.js"></script>
+</body>
+</html>

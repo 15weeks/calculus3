@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MATH241 Ch 5 · Arc Length and Curvature</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/c3.css">
+</head>
+<body data-chapter="5" data-base="ch05-arc-curvature">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">MATH241 CALCULUS III · CHAPTER 5 · PART II · WEEK 5</p>
+  <h1>Arc Length and Curvature</h1>
+  <p class="topic">Arc length and arc-length parametrization, the unit tangent T, curvature κ and the osculating circle, the normal N and binormal B (TNB), tangential and normal components of acceleration</p>
+  <p class="lead">Chapter 4's 'adding small moves' now measures the <b>length</b> of a curve, and the <b>turning rate</b> of the unit tangent T (direction only) defines how sharply a curve bends: the curvature κ. Three pictures carry the chapter: a polygon hugging the curve until its length becomes an integral; the tips of all the T's gathered at the origin, moving over the unit sphere at speed κ; and the acceleration splitting into a 'speeding up' share along T and a 'turning' share along N. Colours: the curve is black, T <span class="c-fa"><span class="ck"></span>red</span>, N <span class="c-vio"><span class="ck"></span>violet</span>, B <span class="c-ok"><span class="ck"></span>green</span> and the osculating circle a dashed <span class="c-miss"><span class="ck"></span>orange</span>. When x, y, z components appear in a formula they are orange, green and blue as in chapter 1. Lines and dots called 'black' in the figures appear white in dark mode.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 214" role="img" aria-label="Chapter 5 map" style="font-family: var(--sans);">
+      <defs><marker id="m5a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">Chapter map (click a box to jump to its section)</text>
+      <text x="16" y="44" font-size="11.5" font-weight="700" fill="var(--sig)">How long</text>
+      <a href="#s1"><rect x="16" y="52" width="220" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="126" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">L = ∫ |r′(t)| dt</text><text x="126" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① Arc length</text></a>
+      <a href="#s2"><rect x="256" y="52" width="220" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="366" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">|dr/ds| = 1</text><text x="366" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② Parametrize by length</text></a>
+      <a href="#s3"><rect x="496" y="52" width="220" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="606" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">T = r′ / |r′|</text><text x="606" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ Unit tangent</text></a>
+      <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--fa)">How sharply it bends</text>
+      <a href="#s4"><rect x="16" y="144" width="220" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="126" y="168" font-size="11" text-anchor="middle" fill="var(--ink)">κ = |dT/ds| = |r′ × r″| / |r′|³</text><text x="126" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ Curvature, osculating circle</text></a>
+      <a href="#s5"><rect x="256" y="144" width="220" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="366" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">N = T′/|T′|, B = T × N</text><text x="366" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ The TNB frame</text></a>
+      <a href="#s6"><rect x="496" y="144" width="220" height="58" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="606" y="168" font-size="11" text-anchor="middle" fill="var(--ink)">a = <tspan font-style="italic">a</tspan><tspan dy="3.3" font-size="7.92" font-style="italic">T</tspan><tspan dy="-3.3"> T + </tspan><tspan font-style="italic">a</tspan><tspan dy="3.3" font-size="7.92" font-style="italic">N</tspan><tspan dy="-3.3"> N</tspan></text><text x="606" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ Two shares of a</text></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M236 81H254" marker-end="url(#m5a)"/><path d="M476 81H494" marker-end="url(#m5a)"/><path d="M236 173H254" marker-end="url(#m5a)"/><path d="M476 173H494" marker-end="url(#m5a)"/><path d="M606 110V126H190V142" stroke-dasharray="3 3" marker-end="url(#m5a)"/></g>
+      <text x="300" y="122" font-size="10.5" fill="var(--muted)">how fast T turns</text>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="Arc length"><span class="no">1</span>Arc length: adding small pieces</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>A bent curve cannot be measured with a straight ruler. How do you find its length?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>arc length L</dt><dd>The length measured along the curve.</dd>
+    <dt>Δrᵢ</dt><dd>The i-th chord: the straight segment between neighbouring points on the curve (chapter 4's secant vector).</dd>
+    <dt>|r′(t)|</dt><dd>The speed: distance along the curve per unit time.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Arc-length derivation strip: sum of chords, one piece ≈ speed × time, the integral">
+    <div class="dstep"><span class="dn">1</span><canvas id="d1a" aria-label="The curve cut into a polygon of 6 chords"></canvas>
+      <p class="dt">Cut the curve into n pieces and join them with chords; the sum of the chord lengths is the polygon's length (pictured n = 6).</p>
+      <div class="dm" data-tex="L \approx \sum_{i=1}^{n} |\Cr{\Delta\mathbf r_i}|"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d1b" aria-label="One chord next to the velocity × time vector"></canvas>
+      <p class="dt">One short piece is chapter 4's secant: <span class="m" data-tex="\Delta\mathbf r \approx \mathbf r'(t_i)\,\Delta t">\Delta\mathbf r \approx \mathbf r'(t_i)\,\Delta t</span>. As a length, speed × time, and the speed is chapter 1's distance formula.</p>
+      <div class="dm" data-tex="|\Cr{\Delta\mathbf r_i}| \approx \sqrt{\Co{x'^2} + \Cg{y'^2} + \Cb{z'^2}}\;\Delta t"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d1c" aria-label="A 24-chord polygon almost on the curve"></canvas>
+      <p class="dt">As n → ∞ the polygon hugs the curve and the sum becomes an integral (pictured n = 24: 12.92 → 12.95).</p>
+      <div class="dm" data-tex="L = \int_a^b |\mathbf r'(t)|\,dt"></div></div>
+  </div>
+  <p class="derive-cap">The three pictures rotate together: one turn of the helix <span class="m" data-tex="\langle 2\cos t, 2\sin t, 0.5t\rangle">\langle 2\cos t, 2\sin t, 0.5t\rangle</span>.</p>
+  <div class="eq" data-tex="L = \lim_{n\to\infty}\sum_{i=1}^{n} |\Cr{\Delta\mathbf r_i}| = \int_a^b |\mathbf r'(t)|\,dt = \int_a^b \sqrt{\Co{x'(t)^2} + \Cg{y'(t)^2} + \Cb{z'(t)^2}}\;dt"></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Increase n: the red polygon's length climbs toward the integral from below (a chord is never longer than its arc).</li>
+      <li>'Twisted cubic' has speed <span class="m" data-tex="1 + 2t^2">1 + 2t^2</span>, so the integral can be done by hand. Doubling n cuts the error to about a quarter.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i1c"><span>Curve</span>
+        <button type="button" data-v="helix" aria-pressed="true">helix, one turn</button>
+        <button type="button" data-v="cubic" aria-pressed="false">twisted cubic</button>
+        <button type="button" data-v="trefoil" aria-pressed="false">trefoil knot</button>
+      </div>
+      <label>n <input type="range" id="i1n" min="1" max="64" step="1" value="6"><output id="o1n"></output></label>
+    </div>
+    <canvas id="cv1" aria-label="A curve with its n-piece polygon, the polygon's length and the integral"></canvas>
+    <div class="read" id="r1" aria-live="polite"></div>
+  </div>
+  <p class="say">In words: cut the curve finely and add the straight pieces for an estimate; each piece is 'speed × time taken'. Cut infinitely finely and the sum becomes an integral: the length of a curve = the integral of the speed over time. That is exactly what a car's odometer does (it adds up the speedometer reading over time).</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="\mathbf r(t) = \langle t, t^2, \tfrac23 t^3\rangle">\mathbf r(t) = \langle t, t^2, \tfrac23 t^3\rangle</span>, <span class="m" data-tex="0 \le t \le 1">0 \le t \le 1</span>: <span class="m" data-tex="|\mathbf r'| = \sqrt{1 + 4t^2 + 4t^4} = 1 + 2t^2">|\mathbf r'| = \sqrt{1 + 4t^2 + 4t^4} = 1 + 2t^2</span> (a perfect square!), so <span class="m" data-tex="L = \int_0^1 (1 + 2t^2)\,dt = 1 + \tfrac23 = \tfrac53 \approx 1.667">L = \int_0^1 (1 + 2t^2)\,dt = 1 + \tfrac23 = \tfrac53 \approx 1.667</span>. Polygons: 1.5635 for n = 1, 1.6389 for 2, 1.6597 for 4, 1.6649 for 8 (errors 0.103 → 0.028 → 0.007 → 0.002).</li>
+      <li>One turn of the helix <span class="m" data-tex="\langle 2\cos t, 2\sin t, 0.5t\rangle">\langle 2\cos t, 2\sin t, 0.5t\rangle</span>: constant speed <span class="m" data-tex="\sqrt{4.25}">\sqrt{4.25}</span>, so <span class="m" data-tex="L = 2\pi\sqrt{4.25} \approx 12.953">L = 2\pi\sqrt{4.25} \approx 12.953</span>. Check: unroll the cylinder and the helix becomes the hypotenuse of a right triangle with base <span class="m" data-tex="4\pi">4\pi</span> (the circumference) and height <span class="m" data-tex="\pi">\pi</span> (the rise): <span class="m" data-tex="\sqrt{(4\pi)^2 + \pi^2} \approx 12.953">\sqrt{(4\pi)^2 + \pi^2} \approx 12.953</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §3.3</b> (Arc Length and Curvature).</p>
+  <p class="key"><b>One line to remember.</b> Length = the integral of speed, <span class="m" data-tex="\int_a^b |\mathbf r'(t)|\,dt">\int_a^b |\mathbf r'(t)|\,dt</span> (the limit of chord sums).</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="Parametrize by length"><span class="no">2</span>Parametrizing by arc length</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Can the same curve be run at one steady pace, exactly 1 unit of length per unit of time?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>s(t)</dt><dd>The arc length function: the distance travelled along the curve from the start up to time t (the odometer reading).</dd>
+    <dt>r(s)</dt><dd>Reparametrized by arc length: the same curve with s in place of t.</dd>
+    <dt>unit speed</dt><dd><span class="m" data-tex="|d\mathbf r/ds| = 1">|d\mathbf r/ds| = 1</span>: moving 1 unit of length raises s by exactly 1.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>The hollow 'equal t' dots spread apart toward the end (the point speeds up). The red 'equal s' dots sit evenly along the curve.</li>
+      <li>On the right, cut the height s at equal steps (red horizontal lines) and drop down from the curve: that is the t for each s. This is the picture of solving <span class="m" data-tex="t = t(s)">t = t(s)</span> backwards.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i2m"><span>Ticks</span>
+        <button type="button" data-v="both" aria-pressed="true">both</button>
+        <button type="button" data-v="t" aria-pressed="false">equal t</button>
+        <button type="button" data-v="s" aria-pressed="false">equal s</button>
+      </div>
+    </div>
+    <div class="row2">
+      <canvas id="cv2" aria-label="A curve marked at equal t steps and at equal s steps"></canvas>
+      <canvas id="cv2g" aria-label="Graph of the arc length function s(t) and reading it backwards"></canvas>
+    </div>
+    <div class="read" id="r2" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="s(t) = \int_a^t |\mathbf r'(u)|\,du, \qquad \frac{ds}{dt} = |\mathbf r'(t)|, \qquad \frac{d\mathbf r}{ds} = \frac{d\mathbf r/dt}{ds/dt} = \frac{\mathbf r'(t)}{|\mathbf r'(t)|}, \qquad \left|\frac{d\mathbf r}{ds}\right| = 1"></div>
+  <p class="say">In words: <span class="m" data-tex="s(t)">s(t)</span> is the distance walked up to time t, so it always increases. Hence it can be turned around, <span class="m" data-tex="t = t(s)">t = t(s)</span>, and in the new parametrization the chain rule gives <span class="m" data-tex="d\mathbf r/ds = \mathbf r'(t) / |\mathbf r'(t)|">d\mathbf r/ds = \mathbf r'(t) / |\mathbf r'(t)|</span>, of length 1: 'move 1 unit, s goes up by 1'. Same path, a different clock (chapter 4 §4). This length-based clock is the reference for T and κ in the next sections.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li>The helix <span class="m" data-tex="\langle 2\cos t, 2\sin t, 0.5t\rangle">\langle 2\cos t, 2\sin t, 0.5t\rangle</span>: <span class="m" data-tex="s = \sqrt{4.25}\,t \approx 2.062t">s = \sqrt{4.25}\,t \approx 2.062t</span>, so <span class="m" data-tex="t = s/\sqrt{4.25}">t = s/\sqrt{4.25}</span> and <span class="m" data-tex="\mathbf r(s) = \langle 2\cos\frac{s}{\sqrt{4.25}}, 2\sin\frac{s}{\sqrt{4.25}}, \frac{0.5s}{\sqrt{4.25}}\rangle">\mathbf r(s) = \langle 2\cos\frac{s}{\sqrt{4.25}}, 2\sin\frac{s}{\sqrt{4.25}}, \frac{0.5s}{\sqrt{4.25}}\rangle</span>. The point 10 units along the curve from the start: <span class="m" data-tex="t \approx 4.851">t \approx 4.851</span>, (0.276, −1.981, 2.425).</li>
+      <li>The pictured curve <span class="m" data-tex="\langle t, t^2, \tfrac23 t^3\rangle">\langle t, t^2, \tfrac23 t^3\rangle</span>: <span class="m" data-tex="s(t) = t + \tfrac23 t^3">s(t) = t + \tfrac23 t^3</span> (for example <span class="m" data-tex="s(1) = 5/3">s(1) = 5/3</span>). Steps of 0.2 in t cover 0.205, 0.237, 0.301, … 1.101 of length, growing. Backwards, s = 0.5, 1, 2, 4 happen at t = 0.442, 0.735, 1.104, 1.544 (solving a cubic numerically).</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §3.3</b> (arc-length function, parametrization by arc length).</p>
+  <p class="key"><b>One line to remember.</b> s = distance walked; parametrized by s, the speed is always 1.</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="Unit tangent T"><span class="no">3</span>The unit tangent T</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Strip the pace out of the velocity and keep only the direction: what do you see?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>T(t)</dt><dd>The unit tangent <span class="m" data-tex="\mathbf r'/|\mathbf r'|">\mathbf r'/|\mathbf r'|</span>: the direction the curve is heading (length 1).</dd>
+    <dt>T moved to the origin</dt><dd>Start every T at the origin and its tip lies on the sphere of radius 1 (the tangent indicatrix).</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Press ▶. The T on the left curve (red) and the same T moved to the origin on the right move together; the two pictures rotate together.</li>
+      <li>On the helix the tip of T runs steadily around one circle on the sphere (height 0.243): the bending is the same everywhere. On the trefoil the tip speeds up and slows down.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i3c"><span>Curve</span>
+        <button type="button" data-v="helix" aria-pressed="true">helix</button>
+        <button type="button" data-v="cubic" aria-pressed="false">twisted cubic</button>
+        <button type="button" data-v="trefoil" aria-pressed="false">trefoil knot</button>
+      </div>
+      <label>t <input type="range" id="i3t" min="0" max="1000" step="1" value="150"><output id="o3t"></output></label>
+      <button type="button" id="b3p">▶</button>
+    </div>
+    <div class="row2">
+      <canvas id="cv3" aria-label="Unit tangents T along the curve"></canvas>
+      <canvas id="cv3b" aria-label="T moved to the origin: its tip moving on the unit sphere"></canvas>
+    </div>
+    <div class="read" id="r3" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\Cr{\mathbf T(t)} = \frac{\mathbf r'(t)}{|\mathbf r'(t)|}, \qquad |\Cr{\mathbf T}| = 1 \;\Rightarrow\; \Cr{\mathbf T}\cdot\Cr{\mathbf T}' = 0"></div>
+  <p class="say">In words: T is chapter 1's unit vector applied to the velocity, the 'heading' of length 1. Its length is always 1, so by chapter 4 §4 <span class="m" data-tex="\mathbf T'">\mathbf T'</span> is perpendicular to <span class="m" data-tex="\mathbf T">\mathbf T</span>: T can only turn, never stretch. Gather all the T's at the origin and their tips move over the unit sphere, faster where the curve bends more; for a straight line the tip stays at one point.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p>The helix: <span class="m" data-tex="\mathbf T(t) = \langle -2\sin t, 2\cos t, 0.5\rangle / \sqrt{4.25}">\mathbf T(t) = \langle -2\sin t, 2\cos t, 0.5\rangle / \sqrt{4.25}</span>, which is <span class="m" data-tex="\langle 0, 0.970, 0.243\rangle">\langle 0, 0.970, 0.243\rangle</span> at <span class="m" data-tex="t = 0">t = 0</span>. Its z component is always <span class="m" data-tex="0.5/\sqrt{4.25} \approx 0.243">0.5/\sqrt{4.25} \approx 0.243</span>, so the tip of T circles at height 0.243 with radius 0.970. On the twisted cubic <span class="m" data-tex="\langle t, t^2, \tfrac23 t^3\rangle">\langle t, t^2, \tfrac23 t^3\rangle</span> at <span class="m" data-tex="t = 1">t = 1</span>: <span class="m" data-tex="\mathbf r' = \langle 1, 2, 2\rangle">\mathbf r' = \langle 1, 2, 2\rangle</span>, <span class="m" data-tex="|\mathbf r'| = 3">|\mathbf r'| = 3</span>, so <span class="m" data-tex="\mathbf T = \langle 1/3, 2/3, 2/3\rangle">\mathbf T = \langle 1/3, 2/3, 2/3\rangle</span>.</p></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §3.2–3.3</b> (unit tangent vector).</p>
+  <p class="key"><b>One line to remember.</b> T = the velocity with only its direction left; length 1 means T′ ⟂ T, so T can only turn.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="Curvature, osculating circle"><span class="no">4</span>Curvature: how fast T turns</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Can one number say how sharply a curve bends? How sharply does a circle of radius R bend?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>κ (kappa)</dt><dd>Curvature: how much T turns per unit of length, <span class="m" data-tex="|d\mathbf T/ds|">|d\mathbf T/ds|</span>.</dd>
+    <dt>ρ = 1/κ</dt><dd>Radius of curvature: the radius of the circle that fits the curve best at that point.</dd>
+    <dt>osculating circle</dt><dd>The circle sharing the curve's T, κ and bending side at the point (the 'kissing circle').</dd>
+  </dl></div>
+  <div class="derive" aria-label="Derivation strip: the curvature of a circle">
+    <div class="dstep"><span class="dn">1</span><canvas id="d4a" aria-label="Two points on a circle of radius R and the arc between them"></canvas>
+      <p class="dt">On a circle of radius R, turning through the angle Δθ walks a length <span class="m" data-tex="R\,\Delta\theta">R\,\Delta\theta</span>.</p>
+      <div class="dm" data-tex="\Delta s = R\,\Delta\theta"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d4b" aria-label="The two T vectors moved to one base point"></canvas>
+      <p class="dt">Moved to one base point, the two T's also differ by the angle Δθ; the gap between tips of two unit arrows is ≈ Δθ.</p>
+      <div class="dm" data-tex="|\Cr{\Delta\mathbf T}| \approx \Delta\theta"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d4c" aria-label="A small and a large circle compared"></canvas>
+      <p class="dt">Divide and Δθ cancels, leaving 1/R: the smaller the circle, the sharper the bend (pictured: R = 1 and R = 2).</p>
+      <div class="dm" data-tex="\kappa = \lim\frac{|\Cr{\Delta\mathbf T}|}{\Delta s} = \frac{\Delta\theta}{R\,\Delta\theta} = \frac{1}{R}"></div></div>
+  </div>
+  <p class="derive-cap">Measure κ at a point of any curve and a circle of radius 1/κ (the osculating circle) fits it exactly there, as the figure below shows.</p>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Move the point with ▶ or the t slider. The dashed orange circle slides along the curve touching it, and the graph on the right shows κ at that point.</li>
+      <li>At the parabola's vertex κ = 2 (circle radius 0.5) is largest, and the circle grows farther out. At an inflection point of the sine curve κ = 0: the circle grows without bound into a line.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i4c"><span>Curve</span>
+        <button type="button" data-v="parab" aria-pressed="true">parabola y = x²</button>
+        <button type="button" data-v="ellip" aria-pressed="false">ellipse</button>
+        <button type="button" data-v="sine" aria-pressed="false">y = sin x</button>
+      </div>
+      <label>t <input type="range" id="i4t" min="0" max="1000" step="1" value="700"><output id="o4t"></output></label>
+      <button type="button" id="b4p">▶</button>
+    </div>
+    <div class="row2">
+      <canvas id="cv4" aria-label="The osculating circle sliding along the curve with T and N"></canvas>
+      <canvas id="cv4g" aria-label="Graph of the curvature κ along the curve"></canvas>
+    </div>
+    <div class="read" id="r4" aria-live="polite"></div>
+  </div>
+  <div class="derive" aria-label="Derivation strip: κ = |r′ × r″| / |r′|³">
+    <div class="dstep"><span class="dn">1</span><canvas id="d4d" aria-label="The velocity r′ points along T with length s′"></canvas>
+      <p class="dt">Velocity = speed × direction, with speed <span class="m" data-tex="s' = ds/dt">s' = ds/dt</span> (§2).</p>
+      <div class="dm" data-tex="\mathbf r' = \Cr{s'\,\mathbf T}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d4e" aria-label="The acceleration r″ split into a T share and an N share"></canvas>
+      <p class="dt">Product rule: <span class="m" data-tex="\mathbf r'' = s''\mathbf T + s'\mathbf T'">\mathbf r'' = s''\mathbf T + s'\mathbf T'</span>, and <span class="m" data-tex="\mathbf T' = \frac{d\mathbf T}{ds}\,s' = \kappa s'\,\mathbf N">\mathbf T' = \frac{d\mathbf T}{ds}\,s' = \kappa s'\,\mathbf N</span> (N = the way T turns).</p>
+      <div class="dm" data-tex="\mathbf r'' = s''\,\mathbf T + \Cv{\kappa s'^2\,\mathbf N}"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d4f" aria-label="The parallelogram of r′ and r″: its height is the N share"></canvas>
+      <p class="dt">The cross product = the parallelogram's area = base <span class="m" data-tex="|\mathbf r'|">|\mathbf r'|</span> × height. The T share is parallel to r′ and adds no area; the height is the N share alone.</p>
+      <div class="dm" data-tex="|\mathbf r'\times\mathbf r''| = \Cr{s'}\cdot\Cv{\kappa s'^2} \;\Rightarrow\; \kappa = \frac{|\mathbf r'\times\mathbf r''|}{|\mathbf r'|^3}"></div></div>
+  </div>
+  <p class="derive-cap">Pictured: the twisted cubic <span class="m" data-tex="\langle t, t^2, \tfrac23 t^3\rangle">\langle t, t^2, \tfrac23 t^3\rangle</span> at <span class="m" data-tex="t = 1">t = 1</span> (<span class="m" data-tex="s' = 3">s' = 3</span>, <span class="m" data-tex="s'' = 4">s'' = 4</span>, N share 2). The three pictures rotate together.</p>
+  <div class="eq" data-tex="\kappa = \left|\frac{d\Cr{\mathbf T}}{ds}\right| = \frac{|\Cr{\mathbf T}'(t)|}{|\mathbf r'(t)|} = \frac{|\mathbf r'\times\mathbf r''|}{|\mathbf r'|^3}, \qquad y = f(x):\ \ \kappa = \frac{|f''(x)|}{\big(1 + f'(x)^2\big)^{3/2}}, \qquad \rho = \frac{1}{\kappa}"></div>
+  <p class="say">In words: κ is 'how much T turned per unit of length'. A circle has 1/R everywhere and a line 0. As the second strip shows, to compute it drop the T share of the acceleration and keep the N share, which is <span class="m" data-tex="\kappa s'^2">\kappa s'^2</span>; the cross product drops the T share automatically. For a plane curve <span class="m" data-tex="y = f(x)">y = f(x)</span>, view it as <span class="m" data-tex="\langle x, f(x), 0\rangle">\langle x, f(x), 0\rangle</span> and use the same formula.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li>The twisted cubic at <span class="m" data-tex="t = 1">t = 1</span>: <span class="m" data-tex="\mathbf r' = \langle 1, 2, 2\rangle">\mathbf r' = \langle 1, 2, 2\rangle</span>, <span class="m" data-tex="\mathbf r'' = \langle 0, 2, 4\rangle">\mathbf r'' = \langle 0, 2, 4\rangle</span>, <span class="m" data-tex="\mathbf r'\times\mathbf r'' = \langle 4, -4, 2\rangle">\mathbf r'\times\mathbf r'' = \langle 4, -4, 2\rangle</span> (length 6), so <span class="m" data-tex="\kappa = 6/27 = 2/9 \approx 0.222">\kappa = 6/27 = 2/9 \approx 0.222</span> and <span class="m" data-tex="\rho = 4.5">\rho = 4.5</span>.</li>
+      <li>The helix <span class="m" data-tex="\langle 2\cos t, 2\sin t, 0.5t\rangle">\langle 2\cos t, 2\sin t, 0.5t\rangle</span>: <span class="m" data-tex="\kappa = 2/4.25 \approx 0.471">\kappa = 2/4.25 \approx 0.471</span>, <span class="m" data-tex="\rho = 2.125">\rho = 2.125</span>, a little more than the cylinder's radius 2 (the climb straightens the bend slightly).</li>
+      <li>The parabola <span class="m" data-tex="y = x^2">y = x^2</span>: <span class="m" data-tex="\kappa = 2">\kappa = 2</span> at <span class="m" data-tex="x = 0">x = 0</span> (<span class="m" data-tex="\rho = 0.5">\rho = 0.5</span>) and <span class="m" data-tex="\kappa = 2/5^{3/2} \approx 0.179">\kappa = 2/5^{3/2} \approx 0.179</span> at <span class="m" data-tex="x = 1">x = 1</span> (<span class="m" data-tex="\rho \approx 5.590">\rho \approx 5.590</span>). The ellipse <span class="m" data-tex="\langle 2\cos t, \sin t\rangle">\langle 2\cos t, \sin t\rangle</span>: <span class="m" data-tex="\kappa = 2">\kappa = 2</span> at the ends of the long axis (<span class="m" data-tex="\rho = 0.5">\rho = 0.5</span>) and <span class="m" data-tex="\kappa = 0.25">\kappa = 0.25</span> at the ends of the short axis (<span class="m" data-tex="\rho = 4">\rho = 4</span>).</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §3.3</b> (curvature, osculating circle).</p>
+  <p class="key"><b>One line to remember.</b> κ = |dT/ds| = |r′ × r″| / |r′|³; a circle has 1/R, and the osculating circle has radius 1/κ.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="The TNB frame"><span class="no">5</span>Normal N, binormal B and the TNB frame</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Besides the heading T, how do you pin down the 'bending side' and the 'twisting axis' at a point of a curve?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>N</dt><dd>Principal unit normal <span class="m" data-tex="\mathbf T'/|\mathbf T'|">\mathbf T'/|\mathbf T'|</span>: the side the curve bends toward (toward the osculating circle's centre).</dd>
+    <dt>B</dt><dd>Binormal <span class="m" data-tex="\mathbf T\times\mathbf N">\mathbf T\times\mathbf N</span>: the third axis, perpendicular to both T and N.</dd>
+    <dt>osculating plane</dt><dd>The plane of T and N: where the curve momentarily lies and the osculating circle sits; its normal is B.</dd>
+    <dt>TNB frame</dt><dd>The Frenet frame: three mutually perpendicular unit vectors travelling along the curve.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Press ▶: the three axes T (red), N (violet) and B (green) travel along the curve. The translucent violet patch is the osculating plane and the dashed orange circle the osculating circle inside it.</li>
+      <li>On the helix N always points horizontally at the axis (the same way as chapter 4 §6's acceleration). On the trefoil the patch keeps tilting and twisting (torsion).</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i5c"><span>Curve</span>
+        <button type="button" data-v="helix" aria-pressed="true">helix</button>
+        <button type="button" data-v="cubic" aria-pressed="false">twisted cubic</button>
+        <button type="button" data-v="trefoil" aria-pressed="false">trefoil knot</button>
+      </div>
+      <label>t <input type="range" id="i5t" min="0" max="1000" step="1" value="400"><output id="o5t"></output></label>
+      <button type="button" id="b5p">▶</button>
+    </div>
+    <canvas id="cv5" aria-label="The TNB frame moving along a curve, with the osculating plane and circle"></canvas>
+    <div class="read" id="r5" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\Cr{\mathbf T} = \frac{\mathbf r'}{|\mathbf r'|}, \qquad \Cv{\mathbf N} = \frac{\Cr{\mathbf T}'(t)}{|\Cr{\mathbf T}'(t)|}, \qquad \Cg{\mathbf B} = \Cr{\mathbf T}\times\Cv{\mathbf N} = \frac{\mathbf r'\times\mathbf r''}{|\mathbf r'\times\mathbf r''|}, \qquad \mathbf c = \mathbf r + \frac{1}{\kappa}\,\Cv{\mathbf N}"></div>
+  <p class="say">In words: T has length 1, so <span class="m" data-tex="\mathbf T'">\mathbf T'</span> is perpendicular to T (§3); its direction is N, the way T turns (the osculating circle's centre <span class="m" data-tex="\mathbf c">\mathbf c</span> lies <span class="m" data-tex="1/\kappa">1/\kappa</span> away on that side). The third axis comes from a cross product, <span class="m" data-tex="\mathbf B = \mathbf T\times\mathbf N">\mathbf B = \mathbf T\times\mathbf N</span>. T, N, B are mutually perpendicular unit vectors: a local coordinate system riding on the curve. As strip ③ of §4 showed, <span class="m" data-tex="\mathbf r'\times\mathbf r''">\mathbf r'\times\mathbf r''</span> points along B, so B can be found without going through N.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <ol>
+      <li>The twisted cubic at <span class="m" data-tex="t = 1">t = 1</span>: <span class="m" data-tex="\mathbf T = \langle 1, 2, 2\rangle/3">\mathbf T = \langle 1, 2, 2\rangle/3</span>, <span class="m" data-tex="\mathbf B = \langle 4, -4, 2\rangle/6 = \langle 2, -2, 1\rangle/3">\mathbf B = \langle 4, -4, 2\rangle/6 = \langle 2, -2, 1\rangle/3</span>, <span class="m" data-tex="\mathbf N = \mathbf B\times\mathbf T = \langle -2, -1, 2\rangle/3">\mathbf N = \mathbf B\times\mathbf T = \langle -2, -1, 2\rangle/3</span>. Check: all mutual dot products are 0. The osculating circle's centre is <span class="m" data-tex="\mathbf r(1) + 4.5\,\mathbf N = (1, 1, 0.667) + 1.5\langle -2, -1, 2\rangle = (-2, -0.5, 3.667)">\mathbf r(1) + 4.5\,\mathbf N = (1, 1, 0.667) + 1.5\langle -2, -1, 2\rangle = (-2, -0.5, 3.667)</span>.</li>
+      <li>The helix at <span class="m" data-tex="t = 0">t = 0</span>: <span class="m" data-tex="\mathbf T = \langle 0, 0.970, 0.243\rangle">\mathbf T = \langle 0, 0.970, 0.243\rangle</span>, <span class="m" data-tex="\mathbf N = \langle -1, 0, 0\rangle">\mathbf N = \langle -1, 0, 0\rangle</span> (toward the z axis), <span class="m" data-tex="\mathbf B = \langle 0, -0.243, 0.970\rangle">\mathbf B = \langle 0, -0.243, 0.970\rangle</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §3.3</b> (normal and binormal vectors, osculating plane).</p>
+  <p class="key"><b>One line to remember.</b> T = heading, N = bending side (along <span class="m" data-tex="\mathbf T'">\mathbf T'</span>), B = T × N; the osculating circle lies in the T–N plane with centre <span class="m" data-tex="\mathbf r + \mathbf N/\kappa">\mathbf r + \mathbf N/\kappa</span>.</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="Two shares of a"><span class="no">6</span>Tangential and normal components of acceleration</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Braking on a bend throws you both forward and sideways. Can those two pulls be split into two shares of the acceleration?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt><span class="m" data-tex="a_T">a_T</span></dt><dd>Tangential component: the rate of change of speed, <span class="m" data-tex="d|\mathbf v|/dt">d|\mathbf v|/dt</span> (gas pedal and brake).</dd>
+    <dt><span class="m" data-tex="a_N">a_N</span></dt><dd>Normal component: the share that turns the direction, <span class="m" data-tex="\kappa|\mathbf v|^2 = |\mathbf v|^2/\rho">\kappa|\mathbf v|^2 = |\mathbf v|^2/\rho</span> (the steering wheel).</dd>
+    <dt>μ g</dt><dd>A rough limit on the acceleration the tyres can supply (μ ≈ 0.8 on a dry road); beyond it the car skids.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Move the car to the end of the elliptical track (the sharpest bend, ρ = 54 m) and raise the speed: the violet <span class="m" data-tex="a_N">a_N</span> grows with the square of the speed.</li>
+      <li>Brake there (<span class="m" data-tex="a_T">a_T</span> &lt; 0) and the black total acceleration leaves the grey 'friction circle': a skid. On the long side (ρ = 250 m) the same speed has room to spare.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>position <input type="range" id="i6p" min="0" max="360" step="1" value="0"><output id="o6p"></output></label>
+      <label>speed <input type="range" id="i6v" min="5" max="35" step="0.5" value="20"><output id="o6v"></output></label>
+      <label><span class="m" data-tex="a_T">a_T</span> <input type="range" id="i6a" min="-6" max="4" step="0.5" value="0"><output id="o6a"></output></label>
+    </div>
+    <canvas id="cv6" aria-label="A car on an elliptical track with the tangential and normal components of acceleration and the friction circle"></canvas>
+    <div class="read" id="r6" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\mathbf a = \underbrace{\Cr{\frac{d|\mathbf v|}{dt}}}_{a_T}\,\Cr{\mathbf T} + \underbrace{\Cv{\kappa|\mathbf v|^2}}_{a_N}\,\Cv{\mathbf N}, \qquad a_T = \frac{\mathbf v\cdot\mathbf a}{|\mathbf v|}, \qquad a_N = \frac{|\mathbf v\times\mathbf a|}{|\mathbf v|} = \sqrt{|\mathbf a|^2 - a_T^2}"></div>
+  <p class="say">In words: this is step ② of the second strip in §4 (<span class="m" data-tex="\mathbf r'' = s''\mathbf T + \kappa s'^2\mathbf N">\mathbf r'' = s''\mathbf T + \kappa s'^2\mathbf N</span> with <span class="m" data-tex="s' = |\mathbf v|">s' = |\mathbf v|</span>). Acceleration = (change of speed)·T + (speed² × κ)·N. The pedals set <span class="m" data-tex="a_T">a_T</span>; the road's bend and the speed set <span class="m" data-tex="a_N">a_N</span>. Twice the speed on the same bend means four times the <span class="m" data-tex="a_N">a_N</span>, which is why you slow down for curves. <span class="m" data-tex="a_T">a_T</span> comes from a dot product (the shadow on v) and <span class="m" data-tex="a_N">a_N</span> from a cross product (the parallelogram's height).</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li>A 50 m bend at 20 m/s (72 km/h): <span class="m" data-tex="a_N = 400/50 = 8">a_N = 400/50 = 8</span> m/s² (about 0.82 g). Braking at 3 m/s² there gives <span class="m" data-tex="|\mathbf a| = \sqrt{64 + 9} \approx 8.544">|\mathbf a| = \sqrt{64 + 9} \approx 8.544</span> m/s².</li>
+      <li>The twisted cubic at <span class="m" data-tex="t = 1">t = 1</span>: <span class="m" data-tex="\mathbf v = \langle 1, 2, 2\rangle">\mathbf v = \langle 1, 2, 2\rangle</span>, <span class="m" data-tex="\mathbf a = \langle 0, 2, 4\rangle">\mathbf a = \langle 0, 2, 4\rangle</span>, so <span class="m" data-tex="a_T = 12/3 = 4">a_T = 12/3 = 4</span> and <span class="m" data-tex="a_N = |\langle 4, -4, 2\rangle|/3 = 2">a_N = |\langle 4, -4, 2\rangle|/3 = 2</span>. Check: <span class="m" data-tex="\sqrt{|\mathbf a|^2 - a_T^2} = \sqrt{20 - 16} = 2">\sqrt{|\mathbf a|^2 - a_T^2} = \sqrt{20 - 16} = 2</span>.</li>
+      <li>The pictured track (half-axes 150 m and 90 m): ρ = 54 m at the ends and 250 m on the sides. At 20 m/s, <span class="m" data-tex="a_N">a_N</span> is 7.41 m/s² at the ends and 1.6 on the sides; the friction limit 0.8 g = 7.84 m/s², so the ends are close to the limit.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §3.4</b> (components of the acceleration vector).</p>
+  <p class="key"><b>One line to remember.</b> <span class="m" data-tex="\mathbf a = (d|\mathbf v|/dt)\,\mathbf T + \kappa|\mathbf v|^2\,\mathbf N">\mathbf a = (d|\mathbf v|/dt)\,\mathbf T + \kappa|\mathbf v|^2\,\mathbf N</span>: the pedals give the T share, the bend and speed² the N share.</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="Problems"><span class="no">7</span>Problems</h2>
+  <div class="prob"><p class="q"><b>P1.</b> Find the length of <span class="m" data-tex="\mathbf r(t) = \langle 2t, t^2, \ln t\rangle">\mathbf r(t) = \langle 2t, t^2, \ln t\rangle</span>, <span class="m" data-tex="1 \le t \le e">1 \le t \le e</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="|\mathbf r'|^2 = 4 + 4t^2 + 1/t^2 = (2t + 1/t)^2">|\mathbf r'|^2 = 4 + 4t^2 + 1/t^2 = (2t + 1/t)^2</span>.</li><li><span class="m" data-tex="L = \int_1^e (2t + 1/t)\,dt = (e^2 - 1) + 1 = e^2 \approx 7.389">L = \int_1^e (2t + 1/t)\,dt = (e^2 - 1) + 1 = e^2 \approx 7.389</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P2.</b> Parametrize the helix <span class="m" data-tex="\langle 3\cos t, 3\sin t, 4t\rangle">\langle 3\cos t, 3\sin t, 4t\rangle</span> by arc length and find the point <span class="m" data-tex="5\pi">5\pi</span> units along the curve from the start.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="|\mathbf r'| = \sqrt{9 + 16} = 5">|\mathbf r'| = \sqrt{9 + 16} = 5</span>, so <span class="m" data-tex="s = 5t">s = 5t</span> and <span class="m" data-tex="t = s/5">t = s/5</span>.</li><li><span class="m" data-tex="\mathbf r(s) = \langle 3\cos\frac{s}{5}, 3\sin\frac{s}{5}, \frac{4s}{5}\rangle">\mathbf r(s) = \langle 3\cos\frac{s}{5}, 3\sin\frac{s}{5}, \frac{4s}{5}\rangle</span>.</li><li><span class="m" data-tex="s = 5\pi">s = 5\pi</span> → <span class="m" data-tex="t = \pi">t = \pi</span>: <span class="m" data-tex="(-3, 0, 4\pi) \approx (-3, 0, 12.566)">(-3, 0, 4\pi) \approx (-3, 0, 12.566)</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P3.</b> What are the curvature and radius of curvature of the helix in P2?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="\mathbf r' = \langle -3\sin t, 3\cos t, 4\rangle">\mathbf r' = \langle -3\sin t, 3\cos t, 4\rangle</span>, <span class="m" data-tex="\mathbf r'' = \langle -3\cos t, -3\sin t, 0\rangle">\mathbf r'' = \langle -3\cos t, -3\sin t, 0\rangle</span>, <span class="m" data-tex="|\mathbf r'\times\mathbf r''| = |\langle 12\sin t, -12\cos t, 9\rangle| = 15">|\mathbf r'\times\mathbf r''| = |\langle 12\sin t, -12\cos t, 9\rangle| = 15</span>.</li><li><span class="m" data-tex="\kappa = 15/125 = 3/25 = 0.12">\kappa = 15/125 = 3/25 = 0.12</span>, <span class="m" data-tex="\rho \approx 8.333">\rho \approx 8.333</span> (much more than the radius 3: a steeply climbing helix).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P4.</b> Find the curvature of <span class="m" data-tex="y = x^3">y = x^3</span> at <span class="m" data-tex="x = 1">x = 1</span>. Where is the curvature 0?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="f' = 3x^2 = 3">f' = 3x^2 = 3</span>, <span class="m" data-tex="f'' = 6x = 6">f'' = 6x = 6</span>, so <span class="m" data-tex="\kappa = 6/(1 + 9)^{3/2} \approx 0.190">\kappa = 6/(1 + 9)^{3/2} \approx 0.190</span> and <span class="m" data-tex="\rho \approx 5.270">\rho \approx 5.270</span>.</li><li>At <span class="m" data-tex="x = 0">x = 0</span>, where <span class="m" data-tex="f'' = 6x = 0">f'' = 6x = 0</span> (the inflection point): the osculating circle becomes a line.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P5.</b> Find T, N and B of <span class="m" data-tex="\mathbf r(t) = \langle \cos t, \sin t, t\rangle">\mathbf r(t) = \langle \cos t, \sin t, t\rangle</span> at <span class="m" data-tex="t = 0">t = 0</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="\mathbf T = \langle -\sin t, \cos t, 1\rangle/\sqrt2">\mathbf T = \langle -\sin t, \cos t, 1\rangle/\sqrt2</span> → <span class="m" data-tex="\mathbf T(0) = \langle 0, 1, 1\rangle/\sqrt2">\mathbf T(0) = \langle 0, 1, 1\rangle/\sqrt2</span>.</li><li><span class="m" data-tex="\mathbf T' = \langle -\cos t, -\sin t, 0\rangle/\sqrt2">\mathbf T' = \langle -\cos t, -\sin t, 0\rangle/\sqrt2</span>, so <span class="m" data-tex="\mathbf N(0) = \langle -1, 0, 0\rangle">\mathbf N(0) = \langle -1, 0, 0\rangle</span> (toward the axis).</li><li><span class="m" data-tex="\mathbf B = \mathbf T\times\mathbf N = \langle 0, -1, 1\rangle/\sqrt2">\mathbf B = \mathbf T\times\mathbf N = \langle 0, -1, 1\rangle/\sqrt2</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P6.</b> For the plane motion <span class="m" data-tex="\mathbf r(t) = \langle t, t^2\rangle">\mathbf r(t) = \langle t, t^2\rangle</span> at <span class="m" data-tex="t = 1">t = 1</span>, find <span class="m" data-tex="a_T">a_T</span>, <span class="m" data-tex="a_N">a_N</span> and κ.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="\mathbf v = \langle 1, 2\rangle">\mathbf v = \langle 1, 2\rangle</span> (speed <span class="m" data-tex="\sqrt5">\sqrt5</span>), <span class="m" data-tex="\mathbf a = \langle 0, 2\rangle">\mathbf a = \langle 0, 2\rangle</span>.</li><li><span class="m" data-tex="a_T = \mathbf v\cdot\mathbf a/|\mathbf v| = 4/\sqrt5 \approx 1.789">a_T = \mathbf v\cdot\mathbf a/|\mathbf v| = 4/\sqrt5 \approx 1.789</span>, <span class="m" data-tex="a_N = |1\cdot 2 - 2\cdot 0|/\sqrt5 = 2/\sqrt5 \approx 0.894">a_N = |1\cdot 2 - 2\cdot 0|/\sqrt5 = 2/\sqrt5 \approx 0.894</span>.</li><li><span class="m" data-tex="\kappa = a_N/|\mathbf v|^2 = 0.894/5 \approx 0.179">\kappa = a_N/|\mathbf v|^2 = 0.894/5 \approx 0.179</span> (the parabola value from §4).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P7.</b> A car takes a 125 m bend at 25 m/s while braking at 4 m/s². Find <span class="m" data-tex="a_N">a_N</span> and the size of the total acceleration.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="a_N = 25^2/125 = 5">a_N = 25^2/125 = 5</span> m/s².</li><li><span class="m" data-tex="|\mathbf a| = \sqrt{5^2 + 4^2} \approx 6.403">|\mathbf a| = \sqrt{5^2 + 4^2} \approx 6.403</span> m/s².</li></ol></details></div>
+</section>
+
+<!-- 8 -->
+<section id="sx">
+  <h2 data-short="Exam prep"><span class="no">8</span>Exam-style problems</h2>
+  <div class="tip"><p class="tag">WHAT EXAMS USUALLY ASK</p><ul class="plain">
+    <li>Set up and evaluate an arc length; the expression under the root is often a perfect square.</li>
+    <li>Curvature: <span class="m" data-tex="|\mathbf r'\times\mathbf r''|/|\mathbf r'|^3">|\mathbf r'\times\mathbf r''|/|\mathbf r'|^3</span> for space curves and <span class="m" data-tex="|f''|/(1 + f'^2)^{3/2}">|f''|/(1 + f'^2)^{3/2}</span> for plane graphs; 'where is the curvature largest'.</li>
+    <li>T, N, B at a point and the equation of the osculating plane (chapter 3's plane equation).</li>
+    <li>Finding <span class="m" data-tex="a_T">a_T</span> and <span class="m" data-tex="a_N">a_N</span>, with car-on-a-bend applications.</li>
+    <li>Reparametrizing by arc length (find <span class="m" data-tex="s(t)">s(t)</span> and solve it backwards).</li>
+  </ul></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: set up and evaluate a length</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E1.</b> Let <span class="m" data-tex="\mathbf r(t) = \langle \sqrt2\,t, e^t, e^{-t}\rangle">\mathbf r(t) = \langle \sqrt2\,t, e^t, e^{-t}\rangle</span>.</p>
+    <ol class="parts"><li>Show that the speed is <span class="m" data-tex="e^t + e^{-t}">e^t + e^{-t}</span>.</li><li>Find the length for <span class="m" data-tex="0 \le t \le 1">0 \le t \le 1</span>.</li><li>Find the arc length function <span class="m" data-tex="s(t)">s(t)</span> measured from <span class="m" data-tex="t = 0">t = 0</span> and write t in terms of s.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) <span class="m" data-tex="\mathbf r' = \langle \sqrt2, e^t, -e^{-t}\rangle">\mathbf r' = \langle \sqrt2, e^t, -e^{-t}\rangle</span> and <span class="m" data-tex="|\mathbf r'|^2 = 2 + e^{2t} + e^{-2t} = (e^t + e^{-t})^2">|\mathbf r'|^2 = 2 + e^{2t} + e^{-2t} = (e^t + e^{-t})^2</span>.</li>
+      <li>(b) <span class="m" data-tex="L = \int_0^1 (e^t + e^{-t})\,dt = e - e^{-1} \approx 2.350">L = \int_0^1 (e^t + e^{-t})\,dt = e - e^{-1} \approx 2.350</span>.</li>
+      <li>(c) <span class="m" data-tex="s(t) = e^t - e^{-t} = 2\sinh t">s(t) = e^t - e^{-t} = 2\sinh t</span>, so <span class="m" data-tex="t = \sinh^{-1}(s/2) = \ln\!\big(s/2 + \sqrt{s^2/4 + 1}\big)">t = \sinh^{-1}(s/2) = \ln\!\big(s/2 + \sqrt{s^2/4 + 1}\big)</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Fumbling the sign of <span class="m" data-tex="(-e^{-t})^2">(-e^{-t})^2</span> into <span class="m" data-tex="2 + e^{2t} - e^{-2t}">2 + e^{2t} - e^{-2t}</span>; a square is never negative.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: find the maximum curvature</span><span class="chip lvl">★★★</span><span class="chip">about 10 min</span></p>
+    <p class="q"><b>E2.</b> The curve <span class="m" data-tex="y = e^x">y = e^x</span>.</p>
+    <ol class="parts"><li>Find <span class="m" data-tex="\kappa(x)">\kappa(x)</span>.</li><li>Find the point where the curvature is largest.</li><li>What is the radius of curvature there?</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) <span class="m" data-tex="f' = f'' = e^x">f' = f'' = e^x</span>, so <span class="m" data-tex="\kappa = \dfrac{e^x}{(1 + e^{2x})^{3/2}}">\kappa = \dfrac{e^x}{(1 + e^{2x})^{3/2}}</span>.</li>
+      <li>(b) Set the derivative to 0: the numerator <span class="m" data-tex="e^x(1 + e^{2x})^{3/2} - e^x\cdot\tfrac32(1 + e^{2x})^{1/2}\cdot 2e^{2x} = 0">e^x(1 + e^{2x})^{3/2} - e^x\cdot\tfrac32(1 + e^{2x})^{1/2}\cdot 2e^{2x} = 0</span> gives <span class="m" data-tex="1 + e^{2x} = 3e^{2x}">1 + e^{2x} = 3e^{2x}</span>, so <span class="m" data-tex="e^{2x} = \tfrac12">e^{2x} = \tfrac12</span>, <span class="m" data-tex="x = -\tfrac12\ln 2 \approx -0.347">x = -\tfrac12\ln 2 \approx -0.347</span>, the point <span class="m" data-tex="(-0.347, 0.707)">(-0.347, 0.707)</span>.</li>
+      <li>(c) <span class="m" data-tex="\kappa_{\max} = \frac{1/\sqrt2}{(3/2)^{3/2}} \approx 0.385">\kappa_{\max} = \frac{1/\sqrt2}{(3/2)^{3/2}} \approx 0.385</span>, so <span class="m" data-tex="\rho \approx 2.598">\rho \approx 2.598</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Assuming 'largest κ = largest f″': the slope factor <span class="m" data-tex="(1 + f'^2)^{3/2}">(1 + f'^2)^{3/2}</span> in the denominator changes too.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: TNB + osculating plane</span><span class="chip lvl">★★★</span><span class="chip">about 12 min</span></p>
+    <p class="q"><b>E3.</b> For the twisted cubic <span class="m" data-tex="\mathbf r(t) = \langle t, t^2, t^3\rangle">\mathbf r(t) = \langle t, t^2, t^3\rangle</span> at the point (1, 1, 1):</p>
+    <ol class="parts"><li>Find the curvature.</li><li>Find B and N.</li><li>Write the equation of the osculating plane.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(1, 1, 1) is <span class="m" data-tex="t = 1">t = 1</span>: <span class="m" data-tex="\mathbf r' = \langle 1, 2, 3\rangle">\mathbf r' = \langle 1, 2, 3\rangle</span>, <span class="m" data-tex="\mathbf r'' = \langle 0, 2, 6\rangle">\mathbf r'' = \langle 0, 2, 6\rangle</span>, <span class="m" data-tex="\mathbf r'\times\mathbf r'' = \langle 6, -6, 2\rangle">\mathbf r'\times\mathbf r'' = \langle 6, -6, 2\rangle</span> (length <span class="m" data-tex="2\sqrt{19} \approx 8.718">2\sqrt{19} \approx 8.718</span>).</li>
+      <li>(a) <span class="m" data-tex="\kappa = 2\sqrt{19}/14^{3/2} \approx 0.166">\kappa = 2\sqrt{19}/14^{3/2} \approx 0.166</span>.</li>
+      <li>(b) <span class="m" data-tex="\mathbf B = \langle 3, -3, 1\rangle/\sqrt{19}">\mathbf B = \langle 3, -3, 1\rangle/\sqrt{19}</span>, <span class="m" data-tex="\mathbf T = \langle 1, 2, 3\rangle/\sqrt{14}">\mathbf T = \langle 1, 2, 3\rangle/\sqrt{14}</span>, <span class="m" data-tex="\mathbf N = \mathbf B\times\mathbf T = \langle -11, -8, 9\rangle/\sqrt{266}">\mathbf N = \mathbf B\times\mathbf T = \langle -11, -8, 9\rangle/\sqrt{266}</span>.</li>
+      <li>(c) The plane with normal B: <span class="m" data-tex="3(x - 1) - 3(y - 1) + (z - 1) = 0">3(x - 1) - 3(y - 1) + (z - 1) = 0</span>, that is <span class="m" data-tex="3x - 3y + z = 1">3x - 3y + z = 1</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Using N as the osculating plane's normal: T and N lie in that plane, so its normal is B.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: <span class="m" data-tex="a_T">a_T</span> and <span class="m" data-tex="a_N">a_N</span></span><span class="chip lvl">★★</span><span class="chip">about 7 min</span></p>
+    <p class="q"><b>E4.</b> <span class="m" data-tex="\mathbf r(t) = \langle t^2, 2t, \ln t\rangle">\mathbf r(t) = \langle t^2, 2t, \ln t\rangle</span>, <span class="m" data-tex="t &gt; 0">t &gt; 0</span>.</p>
+    <ol class="parts"><li>Simplify the speed.</li><li>Find <span class="m" data-tex="a_T">a_T</span> and <span class="m" data-tex="a_N">a_N</span> at <span class="m" data-tex="t = 1">t = 1</span>.</li><li>What is the curvature there?</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) <span class="m" data-tex="\mathbf v = \langle 2t, 2, 1/t\rangle">\mathbf v = \langle 2t, 2, 1/t\rangle</span> and <span class="m" data-tex="|\mathbf v|^2 = 4t^2 + 4 + 1/t^2 = (2t + 1/t)^2">|\mathbf v|^2 = 4t^2 + 4 + 1/t^2 = (2t + 1/t)^2</span>, so the speed is <span class="m" data-tex="2t + 1/t">2t + 1/t</span>.</li>
+      <li>(b) <span class="m" data-tex="a_T = \frac{d}{dt}(2t + 1/t) = 2 - 1/t^2 = 1">a_T = \frac{d}{dt}(2t + 1/t) = 2 - 1/t^2 = 1</span>. With <span class="m" data-tex="\mathbf a = \langle 2, 0, -1/t^2\rangle">\mathbf a = \langle 2, 0, -1/t^2\rangle</span>, <span class="m" data-tex="|\mathbf a|^2 = 5">|\mathbf a|^2 = 5</span>, so <span class="m" data-tex="a_N = \sqrt{5 - 1} = 2">a_N = \sqrt{5 - 1} = 2</span>.</li>
+      <li>(c) <span class="m" data-tex="\kappa = a_N/|\mathbf v|^2 = 2/9 \approx 0.222">\kappa = a_N/|\mathbf v|^2 = 2/9 \approx 0.222</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Writing <span class="m" data-tex="a_T">a_T</span> as <span class="m" data-tex="|\mathbf a|">|\mathbf a|</span>: <span class="m" data-tex="|\mathbf a|">|\mathbf a|</span> combines both shares, while <span class="m" data-tex="a_T">a_T</span> is only the derivative of the speed.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: show that + osculating circle</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E5.</b> View the plane curve <span class="m" data-tex="y = f(x)">y = f(x)</span> as <span class="m" data-tex="\mathbf r(x) = \langle x, f(x), 0\rangle">\mathbf r(x) = \langle x, f(x), 0\rangle</span>.</p>
+    <ol class="parts"><li>Derive <span class="m" data-tex="\kappa = |f''|/(1 + f'^2)^{3/2}">\kappa = |f''|/(1 + f'^2)^{3/2}</span> from <span class="m" data-tex="\kappa = |\mathbf r'\times\mathbf r''|/|\mathbf r'|^3">\kappa = |\mathbf r'\times\mathbf r''|/|\mathbf r'|^3</span>.</li><li>Write the osculating circle of <span class="m" data-tex="y = x^2 - 4x + 5">y = x^2 - 4x + 5</span> at its vertex.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) <span class="m" data-tex="\mathbf r' = \langle 1, f', 0\rangle">\mathbf r' = \langle 1, f', 0\rangle</span>, <span class="m" data-tex="\mathbf r'' = \langle 0, f'', 0\rangle">\mathbf r'' = \langle 0, f'', 0\rangle</span>, <span class="m" data-tex="\mathbf r'\times\mathbf r'' = \langle 0, 0, f''\rangle">\mathbf r'\times\mathbf r'' = \langle 0, 0, f''\rangle</span> and <span class="m" data-tex="|\mathbf r'| = \sqrt{1 + f'^2}">|\mathbf r'| = \sqrt{1 + f'^2}</span>, which gives the formula.</li>
+      <li>(b) Vertex (2, 1): <span class="m" data-tex="f' = 0">f' = 0</span>, <span class="m" data-tex="f'' = 2">f'' = 2</span>, so <span class="m" data-tex="\kappa = 2">\kappa = 2</span> and <span class="m" data-tex="\rho = 0.5">\rho = 0.5</span>. It is concave up, so the centre is above, at (2, 1.5): <span class="m" data-tex="(x - 2)^2 + (y - 1.5)^2 = 0.25">(x - 2)^2 + (y - 1.5)^2 = 0.25</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Putting the centre below the curve: the centre is always on the N side, the side the curve bends toward (the concave side).</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: application (a bend in the road)</span><span class="chip lvl">★</span><span class="chip">about 5 min</span></p>
+    <p class="q"><b>E6.</b> On an 80 m bend the tyres can supply a sideways acceleration of 0.7 g (g = 9.8 m/s²).</p>
+    <ol class="parts"><li>What is the top speed without skidding?</li><li>At 20 m/s while braking at 3 m/s², how large is the total acceleration?</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) <span class="m" data-tex="v^2/80 = 0.7 \times 9.8">v^2/80 = 0.7 \times 9.8</span>, so <span class="m" data-tex="v = \sqrt{548.8} \approx 23.43">v = \sqrt{548.8} \approx 23.43</span> m/s (about 84.3 km/h).</li>
+      <li>(b) <span class="m" data-tex="a_N = 400/80 = 5">a_N = 400/80 = 5</span> and <span class="m" data-tex="a_T = -3">a_T = -3</span>, so <span class="m" data-tex="|\mathbf a| = \sqrt{25 + 9} \approx 5.831">|\mathbf a| = \sqrt{25 + 9} \approx 5.831</span> m/s².</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Writing <span class="m" data-tex="a_N = v/\rho">a_N = v/\rho</span>: it is the speed squared, <span class="m" data-tex="v^2/\rho">v^2/\rho</span>, so doubling the speed quadruples it.</p></details></div>
+</section>
+
+<!-- 9 -->
+<section id="sm">
+  <h2 data-short="MATLAB practice"><span class="no">9</span>MATLAB practice</h2>
+  <p class="note">UMD MATH 241 uses MATLAB in every section. Copy the code below into MATLAB. The expected values were checked by doing the same calculation in Python (tools/ch05_numbers.py); MATLAB itself was not available here, so check the plots yourself.</p>
+  <div class="prob"><p class="q"><b>M1.</b> <b class="qt">Length by integral and by polygon</b> §1's curve <span class="m" data-tex="\langle t, t^2, \tfrac23 t^3\rangle">\langle t, t^2, \tfrac23 t^3\rangle</span>, <span class="m" data-tex="0 \le t \le 1">0 \le t \le 1</span>.</p>
+    <div class="codebox"><pre>speed = @(t) 1 + 2*t.^2;                     % |r'(t)| (a perfect square)
+L = integral(speed, 0, 1)
+for n = [1 2 4 8 16]
+  t  = linspace(0, 1, n+1);
+  P  = [t; t.^2; 2*t.^3/3];                   % vertices, one per column
+  Lp = sum(vecnorm(diff(P, 1, 2)));           % sum of chord lengths
+  fprintf('n = %2d   polygon = %.5f   error = %.5f\n', n, Lp, L - Lp);
+end</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">L = 1.6667
+n =  1   polygon = 1.56347   error = 0.10319
+n =  2   polygon = 1.63887   error = 0.02780
+n =  4   polygon = 1.65965   error = 0.00702
+n =  8   polygon = 1.66491   error = 0.00176
+n = 16   polygon = 1.66623   error = 0.00044</p><p>Doubling n cuts the error to about a quarter.</p></details></div>
+  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">Curvature and the osculating circle</b> Compute κ with the cross-product formula, then draw the osculating circle of <span class="m" data-tex="y = x^2">y = x^2</span> at <span class="m" data-tex="x = 1">x = 1</span>.</p>
+    <div class="codebox"><pre>r1 = @(t) [1, 2*t, 2*t.^2];   r2 = @(t) [0, 2, 4*t];
+kappa = @(t) norm(cross(r1(t), r2(t))) / norm(r1(t))^3;
+k1  = kappa(1)
+rho = 1/k1
+x0 = 1;  f1 = 2*x0;  f2 = 2;                  % f', f'' of y = x^2
+k  = abs(f2)/(1 + f1^2)^(3/2)
+N  = [-f1, 1]/sqrt(1 + f1^2);                 % bending side (concave up)
+C  = [x0, x0^2] + N/k                         % centre of the osculating circle
+th = linspace(0, 2*pi, 200);
+fplot(@(x) x.^2, [-2 3], 'LineWidth', 2); hold on; axis equal; grid on
+plot(C(1) + cos(th)/k, C(2) + sin(th)/k, '--')</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">k1 = 0.2222
+rho = 4.5000
+k = 0.1789
+C = -4.0000  3.5000</p></details></div>
+  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">The TNB frame of the helix</b> T, B, N and κ of <span class="m" data-tex="\langle 2\cos t, 2\sin t, 0.5t\rangle">\langle 2\cos t, 2\sin t, 0.5t\rangle</span> at <span class="m" data-tex="t = 0">t = 0</span>.</p>
+    <div class="codebox"><pre>r1 = @(t) [-2*sin(t), 2*cos(t), 0.5];  r2 = @(t) [-2*cos(t), -2*sin(t), 0];
+t0 = 0;
+T = r1(t0)/norm(r1(t0))
+B = cross(r1(t0), r2(t0));  B = B/norm(B)     % direction of r' x r''
+N = cross(B, T)
+kappa = norm(cross(r1(t0), r2(t0)))/norm(r1(t0))^3</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">T = 0  0.9701  0.2425
+B = 0  -0.2425  0.9701
+N = -1  0  0
+kappa = 0.4706</p></details></div>
+</section>
+
+<!-- 10 -->
+<section id="s8">
+  <h2 data-short="Summary and dictionary"><span class="no">10</span>Summary and dictionary</h2>
+  <div class="tbl"><table>
+    <caption>At a glance</caption>
+    <thead><tr><th class="num">§</th><th>What to remember</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>Length = <span class="m" data-tex="\int_a^b |\mathbf r'(t)|\,dt">\int_a^b |\mathbf r'(t)|\,dt</span>: the limit of chord sums, speed × time added up.</td></tr>
+      <tr><td class="num">2</td><td><span class="m" data-tex="s(t)">s(t)</span> = distance walked; parametrized by s, the speed is 1.</td></tr>
+      <tr><td class="num">3</td><td><span class="m" data-tex="\mathbf T = \mathbf r'/|\mathbf r'|">\mathbf T = \mathbf r'/|\mathbf r'|</span>; length 1, so <span class="m" data-tex="\mathbf T' \perp \mathbf T">\mathbf T' \perp \mathbf T</span>.</td></tr>
+      <tr><td class="num">4</td><td><span class="m" data-tex="\kappa = |d\mathbf T/ds| = |\mathbf r'\times\mathbf r''|/|\mathbf r'|^3">\kappa = |d\mathbf T/ds| = |\mathbf r'\times\mathbf r''|/|\mathbf r'|^3</span>; a circle has 1/R; the osculating circle has radius 1/κ.</td></tr>
+      <tr><td class="num">5</td><td><span class="m" data-tex="\mathbf N = \mathbf T'/|\mathbf T'|">\mathbf N = \mathbf T'/|\mathbf T'|</span>, <span class="m" data-tex="\mathbf B = \mathbf T\times\mathbf N">\mathbf B = \mathbf T\times\mathbf N</span>; B is the osculating plane's normal.</td></tr>
+      <tr><td class="num">6</td><td><span class="m" data-tex="\mathbf a = (d|\mathbf v|/dt)\,\mathbf T + \kappa|\mathbf v|^2\,\mathbf N">\mathbf a = (d|\mathbf v|/dt)\,\mathbf T + \kappa|\mathbf v|^2\,\mathbf N</span>.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl"><table>
+    <caption>Dictionary</caption>
+    <thead><tr><th>Term</th><th>Full name</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>L</td><td>arc length</td><td>length along the curve</td></tr>
+      <tr><td>s(t)</td><td>arc length function</td><td>distance walked (odometer)</td></tr>
+      <tr><td>T</td><td>unit tangent vector</td><td>the heading</td></tr>
+      <tr><td>κ</td><td>curvature</td><td>how much T turns per unit length</td></tr>
+      <tr><td>ρ = 1/κ</td><td>radius of curvature</td><td>radius of the best-fitting circle</td></tr>
+      <tr><td>—</td><td>osculating circle</td><td>the circle that kisses the curve</td></tr>
+      <tr><td>N</td><td>principal unit normal</td><td>the side the curve bends toward</td></tr>
+      <tr><td>B</td><td>binormal vector</td><td>T × N, the third axis</td></tr>
+      <tr><td>—</td><td>osculating plane</td><td>the plane of T and N</td></tr>
+      <tr><td><span class="m" data-tex="a_T">a_T</span>, <span class="m" data-tex="a_N">a_N</span></td><td>tangential, normal components of acceleration</td><td>the share changing speed, the share changing direction</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Next: chapter 6, functions of several variables and quadric surfaces. From curves (one input) to surfaces (two inputs), read through height maps (contour maps) and cross-sections.</p>
+</section>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/plan.js"></script>
+<script src="assets/c3.js"></script>
+<script src="assets/c3d.js"></script>
+<script src="ch05.js"></script>
+</body>
+</html>

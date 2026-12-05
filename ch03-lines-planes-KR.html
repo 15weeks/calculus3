@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MATH241 3장 · 직선과 평면</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/c3.css">
+</head>
+<body data-chapter="3" data-base="ch03-lines-planes">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">MATH241 CALCULUS III · 3장 · PART I · WEEK 3</p>
+  <h1>직선과 평면</h1>
+  <p class="topic">직선의 vector·매개·대칭 방정식, 평행·교차·꼬인 직선, 법선으로 정하는 평면, 세 점의 평면, 두 평면의 각과 교선, 점·직선·평면 사이 거리</p>
+  <p class="lead">평면 기하에서는 직선 하나를 <span class="m" data-tex="y = mx + b">y = mx + b</span>로 썼습니다. 공간에서는 기울기 숫자 하나로 방향을 정할 수 없어서 그림 두 개로 다시 시작합니다: <b>직선 = 점 + 방향</b>, <b>평면 = 점 + 법선</b>. 2장의 dot product가 '수직' 조건 (평면의 식)을, cross product가 '두 방향에 모두 수직인 방향' (법선, 교선의 방향)을 줍니다. 거리 공식은 모두 한 생각에서 나옵니다: 가장 짧은 길은 수직이고, 그 길이는 정사영 (그림자)으로 잽니다. 색은 첫 직선·출발점 vector가 <span class="c-fa"><span class="ck"></span>빨강</span>, 방향·법선이 <span class="c-vio"><span class="ck"></span>보라</span>, 결과가 검정입니다. 그림에서 '검정'이라 부르는 선과 점은 어두운 화면에서는 흰색으로 보입니다.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 214" role="img" aria-label="3장 지도" style="font-family: var(--sans);">
+      <defs><marker id="m3a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">3장 지도 (상자를 누르면 그 절로 갑니다)</text>
+      <text x="16" y="44" font-size="11.5" font-weight="700" fill="var(--fa)">직선 = 점 + 방향</text>
+      <a href="#s1"><rect x="16" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">r = <tspan font-style="italic">r</tspan><tspan dy="3.3" font-size="7.92">0</tspan><tspan dy="-3.3"> + t v</tspan></text><text x="101" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① 직선의 식</text></a>
+      <a href="#s2"><rect x="206" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">평행 · 교차 · 꼬임</text><text x="291" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② 두 직선</text></a>
+      <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--vio)">평면 = 점 + 법선</text>
+      <a href="#s3"><rect x="16" y="144" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="101" y="168" font-size="11" text-anchor="middle" fill="var(--ink)">n · (r − <tspan font-style="italic">r</tspan><tspan dy="3.3" font-size="7.92">0</tspan><tspan dy="-3.3">) = 0</tspan></text><text x="101" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ 평면의 식</text></a>
+      <a href="#s4"><rect x="206" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">n = PQ × PR</text><text x="291" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ 세 점</text></a>
+      <a href="#s5"><rect x="396" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">u = <tspan font-style="italic">n</tspan><tspan dy="3.3" font-size="7.92">1</tspan><tspan dy="-3.3"> × </tspan><tspan font-style="italic">n</tspan><tspan dy="3.3" font-size="7.92">2</tspan><tspan dy="-3.3"></tspan></text><text x="481" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ 두 평면</text></a>
+      <a href="#s6"><rect x="594" y="96" width="170" height="62" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="679" y="120" font-size="11" text-anchor="middle" fill="var(--ink)">|n · b| / |n|</text><text x="679" y="144" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ 거리</text></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M186 81H204" marker-end="url(#m3a)"/><path d="M186 173H204" marker-end="url(#m3a)"/><path d="M376 173H394" marker-end="url(#m3a)"/><path d="M376 81H580V112H592" marker-end="url(#m3a)"/><path d="M566 173H580V142H592" marker-end="url(#m3a)"/></g>
+      <text x="420" y="74" font-size="10.5" fill="var(--muted)">꼬인 직선 사이 거리</text>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="직선의 식"><span class="no">1</span>직선: 점 + 방향</h2>
+  <div class="ask"><p class="tag">질문</p><p>공간의 직선 하나를 숫자로 적으려면 무엇이 필요할까요? 평면에서처럼 <span class="m" data-tex="y = mx + b">y = mx + b</span>로 쓸 수 있을까요?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt><span class="m" data-tex="r_0">r₀</span></dt><dd>직선 위 한 점 <span class="m" data-tex="P_0(x_0, y_0, z_0)">P_0(x_0, y_0, z_0)</span>의 position vector (출발점).</dd>
+    <dt>v</dt><dd>direction vector <span class="m" data-tex="\langle a, b, c\rangle">\langle a, b, c\rangle</span>: 직선이 뻗는 방향. 0이 아닌 어떤 배수를 써도 같은 직선.</dd>
+    <dt>t</dt><dd>parameter: 직선 위를 움직이는 숫자 (시간처럼). t = 0이면 출발점.</dd>
+    <dt>parametric / symmetric</dt><dd>매개 방정식 (성분마다 t의 식), 대칭 방정식 (t를 지운 꼴).</dd>
+  </dl></div>
+  <div class="derive" aria-label="직선 식 유도 띠: 점과 방향, t배 걷기, 모든 t">
+    <div class="dstep"><span class="dn">1</span><canvas id="d1a" aria-label="출발점의 position vector와 방향 vector"></canvas>
+      <p class="dt">출발점 <span class="m" data-tex="P_0">P_0</span> (원점에서 빨간 <span class="m" data-tex="\mathbf r_0">\mathbf r_0</span>)와 방향 v (보라) 두 가지만 정하면 됩니다.</p>
+      <div class="dm" data-tex="\Cr{\mathbf r_0} = \langle 1, 0, 2\rangle, \quad \Cv{\mathbf v} = \langle 2, 1, -1\rangle"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d1b" aria-label="출발점에서 방향으로 t배 걷기"></canvas>
+      <p class="dt">출발점에서 방향으로 t배 걸으면 직선 위의 점 P. 그림은 t = 2 (v를 두 번).</p>
+      <div class="dm" data-tex="\overrightarrow{P_0P} = t\,\Cv{\mathbf v}"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d1c" aria-label="모든 t가 그리는 직선과 t 눈금"></canvas>
+      <p class="dt">t가 모든 실수를 돌면 (음수는 뒤로) 직선 전체. 원점에서 보면 <span class="m" data-tex="\mathbf r = \mathbf r_0 + \overrightarrow{P_0P}">\mathbf r = \mathbf r_0 + \overrightarrow{P_0P}</span>.</p>
+      <div class="dm" data-tex="\mathbf r(t) = \Cr{\mathbf r_0} + t\,\Cv{\mathbf v}"></div></div>
+  </div>
+  <p class="derive-cap">세 그림은 함께 돕니다. 예: <span class="m" data-tex="P_0(1, 0, 2)">P_0(1, 0, 2)</span>, <span class="m" data-tex="\mathbf v = \langle 2, 1, -1\rangle">\mathbf v = \langle 2, 1, -1\rangle</span>.</p>
+  <div class="eq" data-tex="\mathbf r(t) = \Cr{\mathbf r_0} + t\,\Cv{\mathbf v} \iff \begin{cases} x = \Co{x_0 + at} \\ y = \Cg{y_0 + bt} \\ z = \Cb{z_0 + ct} \end{cases} \iff \frac{x - x_0}{a} = \frac{y - y_0}{b} = \frac{z - z_0}{c}"></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>t slider를 움직이면 검은 점 P(t)가 직선을 따라갑니다. t &lt; 0이면 출발점 뒤쪽.</li>
+      <li>출발점 <span class="m" data-tex="P_0">P_0</span>나 보라 방향의 머리를 끌어 보세요. 방향을 두 배로 늘여도 직선은 그대로 (t 눈금 간격만 바뀜).</li>
+    </ol></div>
+    <div class="ctl"><label>t <input type="range" id="i1t" min="-2" max="3" step="0.1" value="1.5"><output id="o1t"></output></label></div>
+    <canvas id="cv1" aria-label="출발점과 방향으로 정한 직선 위를 움직이는 점"></canvas>
+    <div class="read" id="r1" aria-live="polite"></div>
+  </div>
+  <p class="say">말로 하면: 직선 위의 점 = 출발점 + (방향 vector를 몇 배). t가 모든 실수를 돌면 직선 전체가 됩니다. 성분마다 쓰면 parametric equations, 세 식에서 t를 지우면 symmetric equations입니다 (분모 a, b, c = 방향의 성분; 0인 성분이 있으면 그 좌표는 고정이라 '<span class="m" data-tex="x = x_0">x = x_0</span>'처럼 따로 씁니다). 공간에는 '기울기' 숫자 하나로 방향을 정할 수 없어서 <span class="m" data-tex="y = mx + b">y = mx + b</span> 꼴이 없습니다.</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <p><span class="m" data-tex="P_0(1, 0, 2)">P_0(1, 0, 2)</span>를 지나고 <span class="m" data-tex="\mathbf v = \langle 2, 1, -1\rangle">\mathbf v = \langle 2, 1, -1\rangle</span>에 평행한 직선: <span class="m" data-tex="x = 1 + 2t">x = 1 + 2t</span>, <span class="m" data-tex="y = t">y = t</span>, <span class="m" data-tex="z = 2 - t">z = 2 - t</span>; 대칭형 <span class="m" data-tex="\frac{x - 1}{2} = \frac{y}{1} = \frac{z - 2}{-1}">\frac{x - 1}{2} = \frac{y}{1} = \frac{z - 2}{-1}</span>. t = −1, 0, 1, 2이면 (−1, −1, 3), (1, 0, 2), (3, 1, 1), (5, 2, 0). 마지막 점에서 z = 0이니, 이 직선은 t = 2일 때 xy-평면을 (5, 2, 0)에서 뚫고 지나갑니다.</p></div>
+  <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §2.5</b> (Equations of Lines and Planes in Space: lines).</p>
+  <p class="key"><b>기억할 한 줄.</b> 직선 = 점 + t × 방향: <span class="m" data-tex="\mathbf r = \mathbf r_0 + t\mathbf v">\mathbf r = \mathbf r_0 + t\mathbf v</span>. 성분으로 쓰면 parametric, t를 지우면 symmetric.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="두 직선"><span class="no">2</span>두 직선: 평행, 교차, 꼬임</h2>
+  <div class="ask"><p class="tag">질문</p><p>평면에서 두 직선은 평행하거나 만납니다. 공간에는 셋째 경우가 있습니다. 어떻게 판정할까요?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt>parallel</dt><dd>방향이 평행: <span class="m" data-tex="\mathbf v_1\times\mathbf v_2 = \mathbf 0">\mathbf v_1\times\mathbf v_2 = \mathbf 0</span> (성분의 비가 같음).</dd>
+    <dt>intersecting</dt><dd>한 점을 함께 지남 (그 점에서 사이각을 잼).</dd>
+    <dt>skew</dt><dd>꼬인 위치: 평행하지도 만나지도 않음. 공간에서만 생깁니다.</dd>
+    <dt>common perpendicular</dt><dd>두 직선에 모두 수직인 가장 짧은 선분. 그 길이가 두 직선 사이 거리.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>세 단추로 빨강 <span class="m" data-tex="L_1">L_1</span>과 보라 <span class="m" data-tex="L_2">L_2</span>의 관계를 바꿔 보세요. 점선 = 두 직선에서 가장 가까운 두 점을 잇는 선분 (만나면 길이 0).</li>
+      <li><span class="m" data-tex="L_2">L_2</span>의 점이나 방향의 머리를 끌어 보세요. 그림을 돌려 보면 꼬인 두 직선은 어느 방향에서 봐도 만나지 않습니다 (겹쳐 보이는 것은 앞뒤로 떨어진 것).</li>
+    </ol></div>
+    <div class="ctl"><div class="seg" id="i2p"><span><span class="m" data-tex="L_2">L₂</span> 고르기</span><button type="button" data-v="meet" aria-pressed="true">만남</button><button type="button" data-v="skew" aria-pressed="false">꼬임</button><button type="button" data-v="par" aria-pressed="false">평행</button></div></div>
+    <canvas id="cv2" aria-label="두 직선과 가장 가까운 두 점, 그 사이 거리"></canvas>
+    <div class="read" id="r2" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\Cr{\mathbf v_1}\times\Cv{\mathbf v_2} = \mathbf 0 \;\;(\parallel), \qquad d = \frac{|(\mathbf r_2 - \mathbf r_1)\cdot(\Cr{\mathbf v_1}\times\Cv{\mathbf v_2})|}{|\Cr{\mathbf v_1}\times\Cv{\mathbf v_2}|}, \qquad \cos\theta = \frac{|\Cr{\mathbf v_1}\cdot\Cv{\mathbf v_2}|}{|\Cr{\mathbf v_1}|\,|\Cv{\mathbf v_2}|}"></div>
+  <p class="say">말로 하면: 먼저 방향을 봅니다. 방향이 평행이면 두 직선은 평행 (또는 같은 직선). 아니면 만나는지 봅니다: 서로 다른 매개변수 t, s로 x, y, z 세 식을 세우고, 두 식으로 t, s를 구해 셋째 식이 맞으면 만나고 안 맞으면 꼬인 위치입니다. 꼬인 두 직선 사이 거리는 두 직선의 점을 잇는 vector를 <span class="m" data-tex="\mathbf v_1\times\mathbf v_2">\mathbf v_1\times\mathbf v_2</span> (두 방향에 모두 수직인 방향)에 정사영한 그림자입니다 (§6과 같은 생각). 그 값이 0이면 만나는 것이고, 사이각은 방향 vector 사이의 예각입니다.</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <ol>
+      <li><span class="m" data-tex="L_1">L_1</span>: <span class="m" data-tex="\langle 1, 0, 1\rangle + t\langle 2, 1, 0\rangle">\langle 1, 0, 1\rangle + t\langle 2, 1, 0\rangle</span>, <span class="m" data-tex="L_2">L_2</span>: <span class="m" data-tex="\langle 2, 1, 3\rangle + s\langle 1, 0, -2\rangle">\langle 2, 1, 3\rangle + s\langle 1, 0, -2\rangle</span>. z식 <span class="m" data-tex="1 = 3 - 2s">1 = 3 - 2s</span> → s = 1, y식 t = 1, x식 <span class="m" data-tex="1 + 2 = 2 + 1">1 + 2 = 2 + 1</span> ✓ → (3, 1, 1)에서 만납니다. 사이각: <span class="m" data-tex="\cos\theta = 2/5">\cos\theta = 2/5</span> → θ ≈ 66.42°.</li>
+      <li><span class="m" data-tex="L_3">L_3</span>: <span class="m" data-tex="\langle 0, 2, -1\rangle + s\langle 1, 0, 1\rangle">\langle 0, 2, -1\rangle + s\langle 1, 0, 1\rangle</span>와 <span class="m" data-tex="L_1">L_1</span>: y식 t = 2, z식 <span class="m" data-tex="1 = -1 + s">1 = -1 + s</span> → s = 2, x식 <span class="m" data-tex="5 \ne 2">5 \ne 2</span> → 꼬인 위치. <span class="m" data-tex="\mathbf v_1\times\mathbf v_3 = \langle 1, -2, -1\rangle">\mathbf v_1\times\mathbf v_3 = \langle 1, -2, -1\rangle</span>, 두 점을 잇는 vector ⟨−1, 2, −2⟩와의 dot product −3 → 거리 <span class="m" data-tex="3/\sqrt 6 \approx 1.225">3/\sqrt 6 \approx 1.225</span>. 가장 가까운 두 점은 (3, 1, 1)과 (2.5, 2, 1.5).</li>
+    </ol></div>
+  <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §2.5</b> (intersecting, parallel and skew lines).</p>
+  <p class="key"><b>기억할 한 줄.</b> 방향이 평행? → 평행. 아니면 t, s를 따로 두고 풀어 맞으면 교차, 안 맞으면 꼬임 (거리 = <span class="m" data-tex="\mathbf v_1\times\mathbf v_2">\mathbf v_1\times\mathbf v_2</span> 방향 그림자).</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="평면의 식"><span class="no">3</span>평면: 점 + 법선</h2>
+  <div class="ask"><p class="tag">질문</p><p>평면 하나를 정하는 가장 짧은 정보는 무엇일까요? 평면의 방정식은 왜 늘 <span class="m" data-tex="ax + by + cz = d">ax + by + cz = d</span> 꼴일까요?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt>n</dt><dd>normal vector <span class="m" data-tex="\langle a, b, c\rangle">\langle a, b, c\rangle</span> (법선): 평면에 수직인 vector.</dd>
+    <dt>r − <span class="m" data-tex="r_0">r₀</span></dt><dd>평면 위의 한 점 <span class="m" data-tex="P_0">P_0</span>에서 다른 점 P로 가는 vector: 평면 안에 누워 있음.</dd>
+    <dt>d</dt><dd>상수 <span class="m" data-tex="d = \mathbf n\cdot\mathbf r_0">d = \mathbf n\cdot\mathbf r_0</span>. d만 바꾸면 법선 방향으로 평행 이동한 평면.</dd>
+  </dl></div>
+  <div class="derive" aria-label="평면 식 유도 띠: 점과 법선, 평면 안의 vector는 모두 법선과 수직, 펼치기">
+    <div class="dstep"><span class="dn">1</span><canvas id="d3a" aria-label="평면 위의 한 점과 법선 vector"></canvas>
+      <p class="dt">점 <span class="m" data-tex="P_0(1, 1, 1)">P_0(1, 1, 1)</span>과 법선 <span class="m" data-tex="\mathbf n = \langle 2, 1, 2\rangle">\mathbf n = \langle 2, 1, 2\rangle</span> (보라)을 정합니다. 평면은 이 점을 지나고 n에 수직이어야 합니다.</p>
+      <div class="dm" data-tex="P_0(1, 1, 1), \quad \Cv{\mathbf n} = \langle 2, 1, 2\rangle"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d3b" aria-label="평면 안의 여러 vector가 모두 법선과 직각"></canvas>
+      <p class="dt">평면 위의 점 P마다 빨간 vector <span class="m" data-tex="\mathbf r - \mathbf r_0">\mathbf r - \mathbf r_0</span>는 평면 안에 누워 있어 n과 직각: dot product가 0 (2장 §2).</p>
+      <div class="dm" data-tex="\Cv{\mathbf n}\cdot\Cr{(\mathbf r - \mathbf r_0)} = 0"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d3c" aria-label="펼친 식이 그리는 평면"></canvas>
+      <p class="dt">dot product를 성분으로 펼치면 일차식. x, y, z의 계수가 바로 법선의 성분입니다.</p>
+      <div class="dm" data-tex="\begin{aligned}&amp;\Cv{2}(x - 1) + \Cv{1}(y - 1) + \Cv{2}(z - 1) = 0 \\ &amp;\iff \Cv{2}x + y + \Cv{2}z = 5\end{aligned}"></div></div>
+  </div>
+  <p class="derive-cap">세 그림은 함께 돕니다. ②의 직각 표시가 '평면 안의 모든 vector ⟂ n'을 보여 줍니다.</p>
+  <div class="eq" data-tex="\Cv{\mathbf n}\cdot\Cr{(\mathbf r - \mathbf r_0)} = 0 \iff \Cv{a}(x - x_0) + \Cv{b}(y - y_0) + \Cv{c}(z - z_0) = 0 \iff \Cv{a}x + \Cv{b}y + \Cv{c}z = d"></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>보라 법선의 머리를 끌어 평면을 기울여 보세요. 식의 계수가 법선의 성분을 그대로 따라갑니다.</li>
+      <li>점 <span class="m" data-tex="P_0">P_0</span>를 끌면 평면이 법선 방향으로 평행 이동하고 d만 바뀝니다. 검은 점선 = 원점에서 평면까지의 수직선, 길이 <span class="m" data-tex="|d|/|\mathbf n|">|d|/|\mathbf n|</span>.</li>
+    </ol></div>
+    <canvas id="cv3" aria-label="법선과 한 점으로 정한 평면, 원점에서의 거리"></canvas>
+    <div class="read" id="r3" aria-live="polite"></div>
+  </div>
+  <p class="say">말로 하면: 평면 위의 어떤 두 점을 이어도 그 vector는 평면 안에 누워 있으니 법선과 수직입니다. 이 조건 하나 (dot product = 0)가 평면 위의 점 전체를 고릅니다. 펼치면 x, y, z의 계수가 바로 법선의 성분이라, 식만 보고 법선을 읽을 수 있습니다: <span class="m" data-tex="2x + y + 2z = 5">2x + y + 2z = 5</span>의 법선은 ⟨2, 1, 2⟩. d를 바꾸면 같은 법선을 가진 평행한 평면이 되고, 원점까지의 거리는 <span class="m" data-tex="|d|/|\mathbf n|">|d|/|\mathbf n|</span>입니다.</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <p>법선 <span class="m" data-tex="\mathbf n = \langle 2, 1, 2\rangle">\mathbf n = \langle 2, 1, 2\rangle</span>, 점 <span class="m" data-tex="P_0(1, 1, 1)">P_0(1, 1, 1)</span>: <span class="m" data-tex="2(x - 1) + (y - 1) + 2(z - 1) = 0">2(x - 1) + (y - 1) + 2(z - 1) = 0</span> → <span class="m" data-tex="2x + y + 2z = 5">2x + y + 2z = 5</span> (d = n · <span class="m" data-tex="r_0">r₀</span> = 2 + 1 + 2). <span class="m" data-tex="|\mathbf n| = 3">|\mathbf n| = 3</span>이므로 원점에서 평면까지 거리 <span class="m" data-tex="5/3 \approx 1.667">5/3 \approx 1.667</span>. 식 <span class="m" data-tex="2x + y + 2z = 0">2x + y + 2z = 0</span>은 원점을 지나는 평행한 평면입니다.</p></div>
+  <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §2.5</b> (equations of planes).</p>
+  <p class="key"><b>기억할 한 줄.</b> 평면 = 점 + 법선: <span class="m" data-tex="\mathbf n\cdot(\mathbf r - \mathbf r_0) = 0">\mathbf n\cdot(\mathbf r - \mathbf r_0) = 0</span>, 계수 = 법선.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="세 점"><span class="no">4</span>세 점이 정하는 평면</h2>
+  <div class="ask"><p class="tag">질문</p><p>세 점 P, Q, R을 지나는 평면의 식은? 법선은 어디서 얻을까요?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt>PQ, PR</dt><dd>세 점이 주는 평면 안의 두 vector.</dd>
+    <dt>n = PQ × PR</dt><dd>두 vector에 모두 수직 = 평면의 법선 (2장 §5).</dd>
+    <dt>collinear</dt><dd>세 점이 한 직선 위: cross product가 0이라 평면이 하나로 정해지지 않음.</dd>
+    <dt>intercept form</dt><dd><span class="m" data-tex="x/p + y/q + z/r = 1">x/p + y/q + z/r = 1</span>: 세 축과 (p, 0, 0), (0, q, 0), (0, 0, r)에서 만나는 평면.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>세 점 P, Q, R을 끌어 보세요. 빨강 PQ와 보라 PR의 cross product (검정)가 늘 평면에 수직입니다.</li>
+      <li>세 점을 한 줄로 세우면 법선이 사라지고 평면이 정해지지 않습니다 (경고).</li>
+    </ol></div>
+    <canvas id="cv4" aria-label="세 점, 그 사이 두 vector와 cross product 법선, 평면"></canvas>
+    <div class="read" id="r4" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\mathbf n = \Cr{\overrightarrow{PQ}}\times\Cv{\overrightarrow{PR}}, \qquad \mathbf n\cdot(\mathbf r - \mathbf r_P) = 0"></div>
+  <p class="say">말로 하면: 세 점이 평면 안의 두 vector PQ, PR을 줍니다. 둘 다 평면 안에 누워 있으니, 둘에 모두 수직인 cross product가 법선입니다. 그다음은 §3 그대로 (어느 점을 <span class="m" data-tex="P_0">P_0</span>로 써도 같은 식). 세 점이 한 직선 위에 있으면 두 vector가 평행해 cross product가 0이 되고, 그 직선을 품는 평면은 무수히 많습니다.</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <p>P(1, 0, 0), Q(0, 2, 0), R(0, 0, 3): <span class="m" data-tex="\overrightarrow{PQ} = \langle -1, 2, 0\rangle">\overrightarrow{PQ} = \langle -1, 2, 0\rangle</span>, <span class="m" data-tex="\overrightarrow{PR} = \langle -1, 0, 3\rangle">\overrightarrow{PR} = \langle -1, 0, 3\rangle</span>, <span class="m" data-tex="\mathbf n = \langle 6, 3, 2\rangle">\mathbf n = \langle 6, 3, 2\rangle</span>. <span class="m" data-tex="6(x - 1) + 3y + 2z = 0">6(x - 1) + 3y + 2z = 0</span> → <span class="m" data-tex="6x + 3y + 2z = 6">6x + 3y + 2z = 6</span>, 곧 <span class="m" data-tex="\frac{x}{1} + \frac{y}{2} + \frac{z}{3} = 1">\frac{x}{1} + \frac{y}{2} + \frac{z}{3} = 1</span> (세 축과 1, 2, 3에서 만나는 intercept form). 확인: Q에서 6, R에서 6.</p></div>
+  <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §2.5</b> (the plane through three points).</p>
+  <p class="key"><b>기억할 한 줄.</b> 세 점 → 두 vector → cross product = 법선 → §3의 식.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="두 평면"><span class="no">5</span>두 평면: 각과 교선</h2>
+  <div class="ask"><p class="tag">질문</p><p>평행하지 않은 두 평면은 직선 하나에서 만납니다. 그 직선의 방향과, 두 평면이 이루는 각은 어떻게 구할까요?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt>두 평면의 각</dt><dd>두 법선 사이의 예각 (0°–90°).</dd>
+    <dt>line of intersection</dt><dd>교선: 두 식을 함께 만족하는 점 전체.</dd>
+    <dt><span class="m" data-tex="n_1">n₁</span> × <span class="m" data-tex="n_2">n₂</span></dt><dd>두 법선에 모두 수직 = 두 평면 모두에 누운 방향 = 교선의 방향.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>단추로 둘째 평면을 바꿔 보세요: 예제, 수직 (법선끼리 dot product 0), 평행 (교선 없음).</li>
+      <li><span class="m" data-tex="d_2">d_2</span> slider로 둘째 평면을 평행 이동하면 교선도 따라 옮겨 가지만 방향은 그대로입니다 (방향은 법선만으로 정해지므로).</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i5p"><span>둘째 평면</span><button type="button" data-v="ex" aria-pressed="true">x − 2y + 3z</button><button type="button" data-v="perp" aria-pressed="false">x − y</button><button type="button" data-v="par" aria-pressed="false">x + y + z</button></div>
+      <label><span class="m" data-tex="d_2">d₂</span> <input type="range" id="i5d" min="-3" max="4" step="0.5" value="1"><output id="o5d"></output></label>
+    </div>
+    <canvas id="cv5" aria-label="두 평면, 교선, 두 법선 사이의 각"></canvas>
+    <div class="read" id="r5" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\cos\theta = \frac{|\Cr{\mathbf n_1}\cdot\Cv{\mathbf n_2}|}{|\Cr{\mathbf n_1}|\,|\Cv{\mathbf n_2}|}, \qquad \mathbf u = \Cr{\mathbf n_1}\times\Cv{\mathbf n_2}"></div>
+  <p class="say">말로 하면: 두 평면이 기울어진 정도의 차이는 법선의 차이와 같으니, 사이각 = 법선 사이 각입니다 (둔각이면 예각 쪽을 쓰려고 절댓값을 붙임). 교선은 두 평면 모두에 놓이므로 두 법선 모두와 수직: 방향 = <span class="m" data-tex="\mathbf n_1\times\mathbf n_2">\mathbf n_1\times\mathbf n_2</span>. 교선 위의 한 점은 좌표 하나를 정하고 (예: z = 0) 나머지 두 식을 풀어 얻습니다. <span class="m" data-tex="\mathbf n_1\times\mathbf n_2 = \mathbf 0">\mathbf n_1\times\mathbf n_2 = \mathbf 0</span>이면 평행 (또는 같은 평면).</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <p><span class="m" data-tex="x + y + z = 1">x + y + z = 1</span>과 <span class="m" data-tex="x - 2y + 3z = 1">x - 2y + 3z = 1</span>: <span class="m" data-tex="\mathbf n_1\cdot\mathbf n_2 = 1 - 2 + 3 = 2">\mathbf n_1\cdot\mathbf n_2 = 1 - 2 + 3 = 2</span>, <span class="m" data-tex="|\mathbf n_1| = \sqrt 3">|\mathbf n_1| = \sqrt 3</span>, <span class="m" data-tex="|\mathbf n_2| = \sqrt{14}">|\mathbf n_2| = \sqrt{14}</span> → <span class="m" data-tex="\cos\theta = 2/\sqrt{42} \approx 0.309">\cos\theta = 2/\sqrt{42} \approx 0.309</span>, θ ≈ 72.02°. 방향 <span class="m" data-tex="\mathbf u = \langle 5, -2, -3\rangle">\mathbf u = \langle 5, -2, -3\rangle</span>. z = 0으로 두면 <span class="m" data-tex="x + y = 1">x + y = 1</span>, <span class="m" data-tex="x - 2y = 1">x - 2y = 1</span> → (1, 0, 0). 교선: <span class="m" data-tex="\mathbf r = \langle 1, 0, 0\rangle + t\langle 5, -2, -3\rangle">\mathbf r = \langle 1, 0, 0\rangle + t\langle 5, -2, -3\rangle</span> (t = 1의 점 (6, −2, −3)도 두 식을 모두 만족).</p></div>
+  <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §2.5</b> (angle between planes, line of intersection).</p>
+  <p class="key"><b>기억할 한 줄.</b> 두 평면의 각 = 법선의 각; 교선의 방향 = <span class="m" data-tex="\mathbf n_1\times\mathbf n_2">\mathbf n_1\times\mathbf n_2</span>.</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="거리"><span class="no">6</span>거리: 점·직선·평면</h2>
+  <div class="ask"><p class="tag">질문</p><p>점에서 평면까지 가장 짧은 거리는? 직선까지는? 꼬인 두 직선 사이는?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt>거리</dt><dd>가장 짧은 길의 길이 = 수직으로 내려간 길이.</dd>
+    <dt>foot of the perpendicular</dt><dd>수선의 발: 수직으로 내려가 닿은 점 (가장 가까운 점).</dd>
+    <dt>b</dt><dd>평면 (또는 직선) 위의 아무 점 <span class="m" data-tex="P_0">P_0</span>에서 주어진 점 <span class="m" data-tex="P_1">P_1</span>까지의 vector.</dd>
+  </dl></div>
+  <div class="derive" aria-label="점과 평면 사이 거리 유도 띠: b, 법선 방향 그림자, 좌표 공식">
+    <div class="dstep"><span class="dn">1</span><canvas id="d6a" aria-label="평면 위의 점에서 주어진 점까지의 vector b"></canvas>
+      <p class="dt">평면 위 아무 점 <span class="m" data-tex="P_0">P_0</span>에서 <span class="m" data-tex="P_1">P_1</span>까지 빨간 vector b를 그립니다. 예: <span class="m" data-tex="P_0(0, 1, 1)">P_0(0, 1, 1)</span>, <span class="m" data-tex="P_1(2, 1, 3)">P_1(2, 1, 3)</span> → b = ⟨2, 0, 2⟩.</p>
+      <div class="dm" data-tex="\Cr{\mathbf b} = \overrightarrow{P_0P_1}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d6b" aria-label="b가 법선 방향에 드리운 그림자"></canvas>
+      <p class="dt">거리 = b가 법선 n 방향에 드리운 그림자의 길이 (2장 §3). 평면 방향 성분은 거리와 상관없습니다. 예: 6/3 = 2.</p>
+      <div class="dm" data-tex="D = \dfrac{|\Cv{\mathbf n}\cdot\Cr{\mathbf b}|}{|\Cv{\mathbf n}|}"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d6c" aria-label="주어진 점에서 평면까지의 수직선과 수선의 발"></canvas>
+      <p class="dt"><span class="m" data-tex="P_0">P_0</span>는 평면 위라 <span class="m" data-tex="ax_0 + by_0 + cz_0 = d">ax_0 + by_0 + cz_0 = d</span>: 성분으로 펼치면 <span class="m" data-tex="P_0">P_0</span>가 사라지고 <span class="m" data-tex="P_1">P_1</span>과 식만 남습니다.</p>
+      <div class="dm" data-tex="D = \dfrac{|ax_1 + by_1 + cz_1 - d|}{\sqrt{a^2 + b^2 + c^2}}"></div></div>
+  </div>
+  <p class="derive-cap">그림의 평면: <span class="m" data-tex="x + 2y + 2z = 4">x + 2y + 2z = 4</span> (법선 ⟨1, 2, 2⟩, 길이 3). 세 그림은 함께 돕니다.</p>
+  <div class="eq" data-tex="D_{\text{plane}} = \frac{|\Cv{\mathbf n}\cdot\Cr{\mathbf b}|}{|\Cv{\mathbf n}|} = \frac{|ax_1 + by_1 + cz_1 - d|}{\sqrt{a^2 + b^2 + c^2}}, \qquad D_{\text{line}} = \frac{|\overrightarrow{P_0Q}\times\Cv{\mathbf v}|}{|\Cv{\mathbf v}|}"></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>'점–평면': 빨간 점을 끌어 보세요. 검은 수직선의 길이가 공식의 값과 같습니다. 평면 아래로 가면 부호 있는 값이 음수가 됩니다.</li>
+      <li>'점–직선': 거리 = <span class="m" data-tex="P_0">P₀</span>Q와 v가 만드는 평행사변형 (연한 면)의 넓이 ÷ 밑변 |v| = 높이.</li>
+      <li>'꼬인 직선': §2의 두 직선과 공통 수선 (길이 1.225).</li>
+    </ol></div>
+    <div class="ctl"><div class="seg" id="i6m"><span>거리</span><button type="button" data-v="plane" aria-pressed="true">점–평면</button><button type="button" data-v="line" aria-pressed="false">점–직선</button><button type="button" data-v="skew" aria-pressed="false">꼬인 직선</button></div></div>
+    <canvas id="cv6" aria-label="점과 평면, 점과 직선, 꼬인 두 직선 사이의 수직 거리"></canvas>
+    <div class="read" id="r6" aria-live="polite"></div>
+  </div>
+  <p class="say">말로 하면: 가장 짧은 길은 수직으로 내려가는 길입니다. 평면까지: 평면 위 아무 점에서 출발한 vector b를 법선 방향으로 정사영하면 그 길이가 거리이고, 출발점을 어디로 잡든 평면 방향 성분만 달라질 뿐 그림자는 같습니다. 직선까지: <span class="m" data-tex="\overrightarrow{P_0Q}">\overrightarrow{P_0Q}</span>와 v가 만드는 평행사변형의 넓이를 밑변 |v|로 나누면 높이, 곧 거리입니다. 꼬인 두 직선: 두 방향 모두에 수직인 <span class="m" data-tex="\mathbf v_1\times\mathbf v_2">\mathbf v_1\times\mathbf v_2</span> 방향의 그림자 (§2).</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <ol>
+      <li>(2, 1, 3)에서 <span class="m" data-tex="x + 2y + 2z = 4">x + 2y + 2z = 4</span>까지: <span class="m" data-tex="|2 + 2 + 6 - 4|/3 = 2">|2 + 2 + 6 - 4|/3 = 2</span>. 수선의 발 <span class="m" data-tex="(4/3, -1/3, 5/3) \approx (1.333, -0.333, 1.667)">(4/3, -1/3, 5/3) \approx (1.333, -0.333, 1.667)</span>.</li>
+      <li>Q(1, 3, 2)에서 직선 <span class="m" data-tex="t\langle 1, 1, 1\rangle">t\langle 1, 1, 1\rangle</span>까지: <span class="m" data-tex="\overrightarrow{OQ}\times\mathbf v = \langle 1, 1, -2\rangle">\overrightarrow{OQ}\times\mathbf v = \langle 1, 1, -2\rangle</span>, 길이 <span class="m" data-tex="\sqrt 6">\sqrt 6</span>, <span class="m" data-tex="|\mathbf v| = \sqrt 3">|\mathbf v| = \sqrt 3</span> → 거리 <span class="m" data-tex="\sqrt 2 \approx 1.414">\sqrt 2 \approx 1.414</span>. 가장 가까운 점 (2, 2, 2).</li>
+      <li>평행한 두 평면 <span class="m" data-tex="x + 2y + 2z = 4">x + 2y + 2z = 4</span>와 <span class="m" data-tex="x + 2y + 2z = 13">x + 2y + 2z = 13</span> 사이: <span class="m" data-tex="|13 - 4|/3 = 3">|13 - 4|/3 = 3</span>.</li>
+    </ol></div>
+  <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §2.5</b> (distance from a point to a plane or line, distance between skew lines).</p>
+  <p class="key"><b>기억할 한 줄.</b> 거리 = 수직 방향의 그림자: 평면까지 <span class="m" data-tex="|\mathbf n\cdot\mathbf b|/|\mathbf n|">|\mathbf n\cdot\mathbf b|/|\mathbf n|</span>, 직선까지 넓이 ÷ 밑변.</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="연습 문제"><span class="no">7</span>연습 문제</h2>
+  <div class="prob"><p class="q"><b>P1.</b> (2, −1, 3)과 (4, 0, 1)을 지나는 직선의 parametric equations와 symmetric equations를 쓰고, xy-평면과 만나는 점을 구하세요.</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li>방향 v = ⟨2, 1, −2⟩ (두 점의 차).</li><li><span class="m" data-tex="x = 2 + 2t">x = 2 + 2t</span>, <span class="m" data-tex="y = -1 + t">y = -1 + t</span>, <span class="m" data-tex="z = 3 - 2t">z = 3 - 2t</span>; <span class="m" data-tex="\frac{x - 2}{2} = \frac{y + 1}{1} = \frac{z - 3}{-2}">\frac{x - 2}{2} = \frac{y + 1}{1} = \frac{z - 3}{-2}</span>.</li><li>z = 0 → t = 1.5 → (5, 0.5, 0).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P2.</b> <span class="m" data-tex="L_1">L_1</span>: <span class="m" data-tex="\langle 1, 2, 0\rangle + t\langle 1, -1, 2\rangle">\langle 1, 2, 0\rangle + t\langle 1, -1, 2\rangle</span>와 <span class="m" data-tex="L_2">L_2</span>: <span class="m" data-tex="\langle 2, 0, 3\rangle + s\langle 2, 1, -1\rangle">\langle 2, 0, 3\rangle + s\langle 2, 1, -1\rangle</span>는 평행, 교차, 꼬임 중 무엇인가요?</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li>방향의 비가 다르니 평행 아님.</li><li>y, z식: <span class="m" data-tex="2 - t = s">2 - t = s</span>, <span class="m" data-tex="2t = 3 - s">2t = 3 - s</span> → t = 1, s = 1. x식: <span class="m" data-tex="1 + 1 = 2">1 + 1 = 2</span> 대 <span class="m" data-tex="2 + 2 = 4">2 + 2 = 4</span> → 맞지 않음: 꼬인 위치.</li><li>(덤) 거리: <span class="m" data-tex="\mathbf v_1\times\mathbf v_2 = \langle -1, 5, 3\rangle">\mathbf v_1\times\mathbf v_2 = \langle -1, 5, 3\rangle</span>, <span class="m" data-tex="(\mathbf r_2 - \mathbf r_1)\cdot">(\mathbf r_2 - \mathbf r_1)\cdot</span> 그것 <span class="m" data-tex="= -2">= -2</span> → <span class="m" data-tex="2/\sqrt{35} \approx 0.338">2/\sqrt{35} \approx 0.338</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P3.</b> (1, −2, 3)을 지나고 법선이 ⟨2, 1, −1⟩인 평면의 식은?</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="2(x - 1) + (y + 2) - (z - 3) = 0">2(x - 1) + (y + 2) - (z - 3) = 0</span>.</li><li><span class="m" data-tex="2x + y - z = -3">2x + y - z = -3</span>. 확인: 2 − 2 − 3 = −3.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P4.</b> A(1, 1, 0), B(2, 0, 1), C(0, 2, 2)를 지나는 평면의 식은?</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="\overrightarrow{AB} = \langle 1, -1, 1\rangle">\overrightarrow{AB} = \langle 1, -1, 1\rangle</span>, <span class="m" data-tex="\overrightarrow{AC} = \langle -1, 1, 2\rangle">\overrightarrow{AC} = \langle -1, 1, 2\rangle</span>, cross product ⟨−3, −3, 0⟩ → 법선 ⟨1, 1, 0⟩.</li><li><span class="m" data-tex="x + y = 2">x + y = 2</span> (A, B, C 모두 2). z가 빠졌으니 z축과 나란한 수직 평면입니다 (1장 §3).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P5.</b> <span class="m" data-tex="2x - y + z = 3">2x - y + z = 3</span>과 <span class="m" data-tex="x + y + 2z = 1">x + y + 2z = 1</span>의 사이각과 교선을 구하세요.</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="\mathbf n_1\cdot\mathbf n_2 = 2 - 1 + 2 = 3">\mathbf n_1\cdot\mathbf n_2 = 2 - 1 + 2 = 3</span>, <span class="m" data-tex="|\mathbf n_1| = |\mathbf n_2| = \sqrt 6">|\mathbf n_1| = |\mathbf n_2| = \sqrt 6</span> → cos θ = 0.5, θ = 60°.</li><li>방향 <span class="m" data-tex="\mathbf n_1\times\mathbf n_2 = \langle -3, -3, 3\rangle">\mathbf n_1\times\mathbf n_2 = \langle -3, -3, 3\rangle</span> ∥ ⟨1, 1, −1⟩.</li><li>z = 0: <span class="m" data-tex="2x - y = 3">2x - y = 3</span>, <span class="m" data-tex="x + y = 1">x + y = 1</span> → (4/3, −1/3, 0). 교선 <span class="m" data-tex="\langle 4/3, -1/3, 0\rangle + t\langle 1, 1, -1\rangle">\langle 4/3, -1/3, 0\rangle + t\langle 1, 1, -1\rangle</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P6.</b> (1, 2, 3)에서 평면 <span class="m" data-tex="2x - 2y + z = 5">2x - 2y + z = 5</span>까지의 거리는?</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="|2 - 4 + 3 - 5|/\sqrt{4 + 4 + 1} = 4/3 \approx 1.333">|2 - 4 + 3 - 5|/\sqrt{4 + 4 + 1} = 4/3 \approx 1.333</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P7.</b> 직선 <span class="m" data-tex="\langle 2, -1, 1\rangle + t\langle 1, 2, -1\rangle">\langle 2, -1, 1\rangle + t\langle 1, 2, -1\rangle</span>은 평면 <span class="m" data-tex="x + y + z = 4">x + y + z = 4</span>와 어디서 만나나요?</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li>대입: <span class="m" data-tex="(2 + t) + (-1 + 2t) + (1 - t) = 2 + 2t = 4">(2 + t) + (-1 + 2t) + (1 - t) = 2 + 2t = 4</span> → t = 1.</li><li>점 (3, 1, 0).</li></ol></details></div>
+</section>
+
+<!-- 8 -->
+<section id="sx">
+  <h2 data-short="시험 대비"><span class="no">8</span>시험 대비 문제</h2>
+  <div class="tip"><p class="tag">시험에 잘 나오는 것</p><ul class="plain">
+    <li>두 점 또는 점과 평행한 방향으로 직선 식 쓰기; parametric ↔ symmetric.</li>
+    <li>두 직선이 평행·교차·꼬임인지 판정, 교점과 사이각.</li>
+    <li>세 점, 또는 점과 직선을 품는 평면 (cross product로 법선).</li>
+    <li>두 평면의 교선과 사이각.</li>
+    <li>거리: 점–평면, 점–직선, 꼬인 두 직선; 직선과 평면의 관계 (평행, 포함, 교차).</li>
+  </ul></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 점과 직선을 품는 평면</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
+    <p class="q"><b>E1.</b> 점 A(1, −1, 2)와 직선 <span class="m" data-tex="x = 2 + t">x = 2 + t</span>, <span class="m" data-tex="y = 1 - t">y = 1 - t</span>, <span class="m" data-tex="z = 3t">z = 3t</span>가 있습니다.</p>
+    <ol class="parts"><li>A와 이 직선을 모두 품는 평면의 식을 구하세요.</li><li>그 평면이 z축과 만나는 점을 구하세요.</li></ol>
+    <details><summary>풀이 보기</summary><ol class="stepsol" type="a">
+      <li>직선 위 B(2, 1, 0), 방향 v = ⟨1, −1, 3⟩. <span class="m" data-tex="\overrightarrow{AB} = \langle 1, 2, -2\rangle">\overrightarrow{AB} = \langle 1, 2, -2\rangle</span>. 법선 <span class="m" data-tex="\overrightarrow{AB}\times\mathbf v = \langle 4, -5, -3\rangle">\overrightarrow{AB}\times\mathbf v = \langle 4, -5, -3\rangle</span>. <span class="m" data-tex="4(x - 1) - 5(y + 1) - 3(z - 2) = 0">4(x - 1) - 5(y + 1) - 3(z - 2) = 0</span> → <span class="m" data-tex="4x - 5y - 3z = 3">4x - 5y - 3z = 3</span>. 확인: B에서 8 − 5 − 0 = 3, B + v = (3, 0, 3)에서 12 − 9 = 3.</li>
+      <li>x = y = 0 → −3z = 3 → (0, 0, −1).</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> 직선의 방향 v를 그대로 법선으로 씀. 법선은 평면 안의 두 방향 (AB와 v) 모두에 수직이어야 하니 cross product가 필요합니다.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 두 직선의 관계</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
+    <p class="q"><b>E2.</b> <span class="m" data-tex="L_1">L_1</span>: <span class="m" data-tex="\langle 1, 1, 0\rangle + t\langle 2, -1, 1\rangle">\langle 1, 1, 0\rangle + t\langle 2, -1, 1\rangle</span>, <span class="m" data-tex="L_2">L_2</span>: <span class="m" data-tex="\langle 2, -1, 0\rangle + s\langle 1, 1, 1\rangle">\langle 2, -1, 0\rangle + s\langle 1, 1, 1\rangle</span>.</p>
+    <ol class="parts"><li>두 직선이 만남을 보이고 교점을 구하세요.</li><li>두 직선의 사이각을 구하세요.</li><li>두 직선을 모두 품는 평면의 식을 구하세요.</li></ol>
+    <details><summary>풀이 보기</summary><ol class="stepsol" type="a">
+      <li>z식 t = s, y식 <span class="m" data-tex="1 - t = -1 + s">1 - t = -1 + s</span> → t = s = 1. x식 <span class="m" data-tex="1 + 2 = 2 + 1">1 + 2 = 2 + 1</span> ✓ → 교점 (3, 0, 1).</li>
+      <li><span class="m" data-tex="\cos\theta = |2 - 1 + 1|/(\sqrt 6\sqrt 3) = 2/\sqrt{18} \approx 0.471">\cos\theta = |2 - 1 + 1|/(\sqrt 6\sqrt 3) = 2/\sqrt{18} \approx 0.471</span> → θ ≈ 61.87°.</li>
+      <li>법선 <span class="m" data-tex="\mathbf v_1\times\mathbf v_2 = \langle -2, -1, 3\rangle">\mathbf v_1\times\mathbf v_2 = \langle -2, -1, 3\rangle</span>, 교점을 넣으면 <span class="m" data-tex="-2x - y + 3z = -3">-2x - y + 3z = -3</span>, 곧 <span class="m" data-tex="2x + y - 3z = 3">2x + y - 3z = 3</span>. 확인: (1, 1, 0)에서 3, (2, −1, 0)에서 3.</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> 두 직선에 같은 매개변수 t를 씀. 두 점이 '같은 시각'에 만날 필요는 없으니 t와 s를 따로 두어야 합니다.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 꼬인 직선과 거리</span><span class="chip lvl">★★★</span><span class="chip">약 10분</span></p>
+    <p class="q"><b>E3.</b> <span class="m" data-tex="L_1">L_1</span>: <span class="m" data-tex="t\langle 1, 1, 0\rangle">t\langle 1, 1, 0\rangle</span> (원점을 지남), <span class="m" data-tex="L_2">L_2</span>: <span class="m" data-tex="\langle 1, 0, 3\rangle + s\langle 0, 1, 1\rangle">\langle 1, 0, 3\rangle + s\langle 0, 1, 1\rangle</span>.</p>
+    <ol class="parts"><li>두 직선이 꼬인 위치임을 보이세요.</li><li>두 직선 사이 거리를 구하세요.</li><li>각 직선을 품는 평행한 두 평면을 구하고, 그 두 평면 사이 거리로 (b)를 확인하세요.</li></ol>
+    <details><summary>풀이 보기</summary><ol class="stepsol" type="a">
+      <li>방향 ⟨1, 1, 0⟩, ⟨0, 1, 1⟩은 평행하지 않음. x식 t = 1, y식 t = s → s = 1, z식 <span class="m" data-tex="0 = 3 + 1">0 = 3 + 1</span> ✗ → 꼬인 위치.</li>
+      <li><span class="m" data-tex="\mathbf n = \mathbf v_1\times\mathbf v_2 = \langle 1, -1, 1\rangle">\mathbf n = \mathbf v_1\times\mathbf v_2 = \langle 1, -1, 1\rangle</span>, 두 점을 잇는 ⟨1, 0, 3⟩과의 dot product 4 → 거리 <span class="m" data-tex="4/\sqrt 3 \approx 2.309">4/\sqrt 3 \approx 2.309</span>.</li>
+      <li>법선 n으로: <span class="m" data-tex="L_1">L_1</span>을 품는 <span class="m" data-tex="x - y + z = 0">x - y + z = 0</span>, <span class="m" data-tex="L_2">L_2</span>를 품는 <span class="m" data-tex="x - y + z = 4">x - y + z = 4</span>. 평행한 두 평면 사이 거리 <span class="m" data-tex="|4 - 0|/\sqrt 3 \approx 2.309">|4 - 0|/\sqrt 3 \approx 2.309</span> ✓.</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> 방향이 평행하지 않다는 것만 보고 '꼬인 위치'라고 결론 냄 (만날 수도 있음). 또 거리에서 <span class="m" data-tex="|\mathbf r_2 - \mathbf r_1|">|\mathbf r_2 - \mathbf r_1|</span>로 나누는 실수: 나누는 것은 <span class="m" data-tex="|\mathbf n|">|\mathbf n|</span>입니다.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 두 평면의 교선</span><span class="chip lvl">★★</span><span class="chip">약 7분</span></p>
+    <p class="q"><b>E4.</b> 평면 <span class="m" data-tex="2x - y + 2z = 1">2x - y + 2z = 1</span>과 <span class="m" data-tex="x + 2y - 2z = 3">x + 2y - 2z = 3</span>에 대해:</p>
+    <ol class="parts"><li>교선의 parametric equations를 구하세요.</li><li>두 평면의 사이각을 구하세요.</li><li>원점을 지나고 교선에 수직인 평면을 구하세요.</li></ol>
+    <details><summary>풀이 보기</summary><ol class="stepsol" type="a">
+      <li>방향 <span class="m" data-tex="\mathbf n_1\times\mathbf n_2 = \langle -2, 6, 5\rangle">\mathbf n_1\times\mathbf n_2 = \langle -2, 6, 5\rangle</span>. z = 0: <span class="m" data-tex="2x - y = 1">2x - y = 1</span>, <span class="m" data-tex="x + 2y = 3">x + 2y = 3</span> → (1, 1, 0). <span class="m" data-tex="x = 1 - 2t">x = 1 - 2t</span>, <span class="m" data-tex="y = 1 + 6t">y = 1 + 6t</span>, <span class="m" data-tex="z = 5t">z = 5t</span> (t = 1의 (−1, 7, 5)가 두 식을 만족: 1, 3).</li>
+      <li><span class="m" data-tex="|\mathbf n_1\cdot\mathbf n_2| = |2 - 2 - 4| = 4">|\mathbf n_1\cdot\mathbf n_2| = |2 - 2 - 4| = 4</span>, <span class="m" data-tex="|\mathbf n_1| = |\mathbf n_2| = 3">|\mathbf n_1| = |\mathbf n_2| = 3</span> → cos θ = 4/9 ≈ 0.444, θ ≈ 63.61°.</li>
+      <li>교선의 방향이 법선: <span class="m" data-tex="-2x + 6y + 5z = 0">-2x + 6y + 5z = 0</span>.</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> <span class="m" data-tex="\mathbf n_1">\mathbf n_1</span>이나 <span class="m" data-tex="\mathbf n_1 + \mathbf n_2">\mathbf n_1 + \mathbf n_2</span>를 교선의 방향으로 씀. 교선은 두 평면 모두에 놓이므로 두 법선 모두와 수직인 <span class="m" data-tex="\mathbf n_1\times\mathbf n_2">\mathbf n_1\times\mathbf n_2</span>입니다.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 거리, 수선의 발, 대칭점</span><span class="chip lvl">★★</span><span class="chip">약 7분</span></p>
+    <p class="q"><b>E5.</b> 점 P(3, 1, −2)와 평면 <span class="m" data-tex="x + 2y - 2z = 4">x + 2y - 2z = 4</span>에 대해:</p>
+    <ol class="parts"><li>P에서 평면까지 거리를 구하세요.</li><li>평면 위에서 P에 가장 가까운 점 (수선의 발)을 구하세요.</li><li>평면에 대한 P의 대칭점을 구하세요.</li></ol>
+    <details><summary>풀이 보기</summary><ol class="stepsol" type="a">
+      <li><span class="m" data-tex="\mathbf n\cdot P - d = 3 + 2 + 4 - 4 = 5">\mathbf n\cdot P - d = 3 + 2 + 4 - 4 = 5</span>, <span class="m" data-tex="|\mathbf n| = 3">|\mathbf n| = 3</span> → 거리 5/3 ≈ 1.667.</li>
+      <li>법선 방향으로 <span class="m" data-tex="5/|\mathbf n|^2 = 5/9">5/|\mathbf n|^2 = 5/9</span>만큼 되돌아감: <span class="m" data-tex="P - (5/9)\langle 1, 2, -2\rangle = (22/9, -1/9, -8/9) \approx (2.444, -0.111, -0.889)">P - (5/9)\langle 1, 2, -2\rangle = (22/9, -1/9, -8/9) \approx (2.444, -0.111, -0.889)</span>. 확인: <span class="m" data-tex="(22 - 2 + 16)/9 = 4">(22 - 2 + 16)/9 = 4</span>.</li>
+      <li>두 배 되돌아감: <span class="m" data-tex="P - (10/9)\langle 1, 2, -2\rangle = (17/9, -11/9, 2/9) \approx (1.889, -1.222, 0.222)">P - (10/9)\langle 1, 2, -2\rangle = (17/9, -11/9, 2/9) \approx (1.889, -1.222, 0.222)</span> (그 중점이 (b)의 점).</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> 수선의 발에서 <span class="m" data-tex="|\mathbf n|^2">|\mathbf n|^2</span> 대신 <span class="m" data-tex="|\mathbf n|">|\mathbf n|</span>로 나눔 (n이 unit vector가 아니면 틀림). 거리 공식의 절댓값을 빼먹어 음수 거리를 쓰는 실수도 흔합니다.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 직선과 평면의 관계</span><span class="chip lvl">★★★</span><span class="chip">약 9분</span></p>
+    <p class="q"><b>E6.</b> 직선 L: <span class="m" data-tex="x = 2 + t">x = 2 + t</span>, <span class="m" data-tex="y = -1 + 2t">y = -1 + 2t</span>, <span class="m" data-tex="z = 1 - t">z = 1 - t</span>에 대해:</p>
+    <ol class="parts"><li>L이 평면 <span class="m" data-tex="3x - y + z = 8">3x - y + z = 8</span> 안에 통째로 놓임을 보이세요.</li><li>L이 평면 <span class="m" data-tex="x - y - z = 0">x - y - z = 0</span>과 평행하지만 그 안에 있지 않음을 보이고, L과 그 평면 사이 거리를 구하세요.</li><li>L과 평면 <span class="m" data-tex="x + y + z = 4">x + y + z = 4</span> 사이의 각을 구하세요.</li></ol>
+    <details><summary>풀이 보기</summary><ol class="stepsol" type="a">
+      <li>대입: <span class="m" data-tex="3(2 + t) - (-1 + 2t) + (1 - t) = 8">3(2 + t) - (-1 + 2t) + (1 - t) = 8</span> (t가 모두 지워짐) → 모든 t에서 성립.</li>
+      <li><span class="m" data-tex="\mathbf n\cdot\mathbf v = 1 - 2 + 1 = 0">\mathbf n\cdot\mathbf v = 1 - 2 + 1 = 0</span> → 평행. 점 (2, −1, 1)을 넣으면 2 + 1 − 1 = 2 ≠ 0 → 평면 밖. 거리 <span class="m" data-tex="|2|/\sqrt 3 \approx 1.155">|2|/\sqrt 3 \approx 1.155</span>.</li>
+      <li>직선과 평면의 각 φ는 법선과의 각의 나머지 (90° − ·): <span class="m" data-tex="\sin\varphi = |\mathbf v\cdot\mathbf n|/(|\mathbf v||\mathbf n|) = 2/(\sqrt 6\sqrt 3) \approx 0.471">\sin\varphi = |\mathbf v\cdot\mathbf n|/(|\mathbf v||\mathbf n|) = 2/(\sqrt 6\sqrt 3) \approx 0.471</span> → φ ≈ 28.13°.</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> 직선–평면 각에 cos를 씀: <span class="m" data-tex="|\mathbf v\cdot\mathbf n|/(|\mathbf v||\mathbf n|)">|\mathbf v\cdot\mathbf n|/(|\mathbf v||\mathbf n|)</span>은 법선과의 각의 cos이고, 평면과의 각은 그 나머지라 sin입니다.</p></details></div>
+</section>
+
+<!-- 9 -->
+<section id="sm">
+  <h2 data-short="MATLAB 실습"><span class="no">9</span>MATLAB 실습</h2>
+  <p class="note">아래 code를 복사해 MATLAB에 붙여 넣으세요. 기대값은 같은 계산을 Python (tools/ch03_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
+  <div class="prob"><p class="q"><b>M1.</b> <b class="qt">세 점의 평면</b> §4의 예제를 cross와 dot으로 풀고 평면을 그립니다.</p>
+    <div class="codebox"><pre>P = [1 0 0];  Q = [0 2 0];  R = [0 0 3];
+n = cross(Q - P, R - P)              % 법선 / normal
+d = dot(n, P)                        % n·r = d의 d / the d of n·r = d
+fimplicit3(@(x,y,z) n(1)*x + n(2)*y + n(3)*z - d, [-1 3 -1 3 -1 4]); hold on
+plot3([P(1) Q(1) R(1) P(1)], [P(2) Q(2) R(2) P(2)], [P(3) Q(3) R(3) P(3)], 'ko-', 'LineWidth', 2)
+axis equal; view(40, 22)</pre></div>
+    <details><summary>기대값</summary><p class="mlout">n = 6  3  2
+d = 6</p></details></div>
+  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">두 평면의 교선과 사이각</b> §5의 예제: 방향은 cross, 한 점은 z = 0으로 두고 2×2 연립방정식.</p>
+    <div class="codebox"><pre>n1 = [1 1 1];  n2 = [1 -2 3];  d1 = 1;  d2 = 1;
+v = cross(n1, n2)                              % 교선의 방향 / direction of the line
+p = [n1(1:2); n2(1:2)] \ [d1; d2]              % z = 0일 때 (x, y) / (x, y) at z = 0
+theta = acosd(abs(dot(n1, n2)) / (norm(n1) * norm(n2)))   % 사이각 (도) / angle in degrees</pre></div>
+    <details><summary>기대값</summary><p class="mlout">v = 5  -2  -3
+p = 1  0        (점 (1, 0, 0))
+theta = 72.0247</p></details></div>
+  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">거리 두 가지</b> 점–평면 (§6)과 꼬인 직선 (§2)의 거리.</p>
+    <div class="codebox"><pre>n = [1 2 2];  d = 4;  P1 = [2 1 3];
+D = abs(dot(n, P1) - d) / norm(n)              % 점–평면 / point to plane
+A1 = [1 0 1];  v1 = [2 1 0];  A2 = [0 2 -1];  v2 = [1 0 1];
+m  = cross(v1, v2);
+Dl = abs(dot(A2 - A1, m)) / norm(m)            % 꼬인 직선 / skew lines</pre></div>
+    <details><summary>기대값</summary><p class="mlout">D = 2
+Dl = 1.2247</p></details></div>
+</section>
+
+<!-- 10 -->
+<section id="s8">
+  <h2 data-short="정리와 기호 사전"><span class="no">10</span>정리와 기호 사전</h2>
+  <div class="tbl"><table>
+    <caption>한눈에</caption>
+    <thead><tr><th class="num">§</th><th>기억할 것</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>직선 <span class="m" data-tex="\mathbf r = \mathbf r_0 + t\mathbf v">\mathbf r = \mathbf r_0 + t\mathbf v</span>; 성분으로 parametric, t를 지우면 symmetric.</td></tr>
+      <tr><td class="num">2</td><td>방향 평행 → 평행; 아니면 t, s로 풀어 맞으면 교차, 안 맞으면 꼬임.</td></tr>
+      <tr><td class="num">3</td><td>평면 <span class="m" data-tex="\mathbf n\cdot(\mathbf r - \mathbf r_0) = 0">\mathbf n\cdot(\mathbf r - \mathbf r_0) = 0</span>, 즉 <span class="m" data-tex="ax + by + cz = d">ax + by + cz = d</span>; 계수 = 법선.</td></tr>
+      <tr><td class="num">4</td><td>세 점 → <span class="m" data-tex="\mathbf n = \overrightarrow{PQ}\times\overrightarrow{PR}">\mathbf n = \overrightarrow{PQ}\times\overrightarrow{PR}</span>.</td></tr>
+      <tr><td class="num">5</td><td>두 평면의 각 = 법선의 각; 교선 방향 = <span class="m" data-tex="\mathbf n_1\times\mathbf n_2">\mathbf n_1\times\mathbf n_2</span>.</td></tr>
+      <tr><td class="num">6</td><td>거리 = 수직 방향 그림자: <span class="m" data-tex="|\mathbf n\cdot\mathbf b|/|\mathbf n|">|\mathbf n\cdot\mathbf b|/|\mathbf n|</span>, <span class="m" data-tex="|\overrightarrow{P_0Q}\times\mathbf v|/|\mathbf v|">|\overrightarrow{P_0Q}\times\mathbf v|/|\mathbf v|</span>.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl"><table>
+    <caption>기호 사전</caption>
+    <thead><tr><th>기호·용어</th><th>영어 이름</th><th>뜻</th></tr></thead>
+    <tbody>
+      <tr><td><span class="m" data-tex="r_0">r₀</span>, v</td><td>position vector, direction vector</td><td>출발점과 방향</td></tr>
+      <tr><td>t</td><td>parameter</td><td>직선 위를 움직이는 숫자</td></tr>
+      <tr><td>parametric</td><td>parametric equations</td><td>성분마다 t의 식</td></tr>
+      <tr><td>symmetric</td><td>symmetric equations</td><td>t를 지운 식</td></tr>
+      <tr><td>skew</td><td>skew lines</td><td>평행도 아니고 만나지도 않는 두 직선</td></tr>
+      <tr><td>n</td><td>normal vector</td><td>평면에 수직인 vector</td></tr>
+      <tr><td>ax + by + cz = d</td><td>scalar equation of a plane</td><td>계수 = 법선</td></tr>
+      <tr><td>collinear</td><td>collinear</td><td>한 직선 위</td></tr>
+      <tr><td>intercept form</td><td>intercept form</td><td>x/p + y/q + z/r = 1</td></tr>
+      <tr><td>line of intersection</td><td>line of intersection</td><td>두 평면의 교선</td></tr>
+      <tr><td>foot</td><td>foot of the perpendicular</td><td>수선의 발 (가장 가까운 점)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">다음 장: 4장 vector 함수와 운동. 이 장의 직선 <span class="m" data-tex="\mathbf r_0 + t\mathbf v">\mathbf r_0 + t\mathbf v</span>는 가장 단순한 vector 함수입니다. 다음 장은 t에 따라 휘어 가는 곡선 <span class="m" data-tex="\mathbf r(t)">\mathbf r(t)</span>와, 그 tangent vector (미분)를 봅니다.</p>
+</section>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/plan.js"></script>
+<script src="assets/c3.js"></script>
+<script src="assets/c3d.js"></script>
+<script src="ch03.js"></script>
+</body>
+</html>

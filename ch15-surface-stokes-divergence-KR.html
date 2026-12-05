@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MATH241 15장 · 면적분, Stokes, Divergence 정리</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/c3.css">
+</head>
+<body data-chapter="15" data-base="ch15-surface-stokes-divergence">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">MATH241 CALCULUS III · 15장 · PART V · WEEK 15</p>
+  <h1>면적분, Stokes, Divergence 정리</h1>
+  <p class="topic">곡면 위 스칼라 적분, 방향 있는 곡면과 flux ∬ F · n dS, flux 계산, Stokes 정리, Divergence 정리, 미적분 기본 정리 다섯 가지를 하나로</p>
+  <p class="lead">14장의 작은 사각형을 이제 <b>곡면 위의 작은 조각</b>과 <b>입체 속의 작은 상자</b>로 넓힙니다. 먼저 곡면 위에서 값을 더하는 면적분 (껍질의 질량)과, 곡면을 뚫고 지나는 흐름인 flux를 '작은 조각 하나를 지나는 양 <span class="m" data-tex="\mathbf F\cdot\mathbf n\,\Delta S">\mathbf F\cdot\mathbf n\,\Delta S</span>'에서 만듭니다. 그다음 14장과 똑같은 상쇄 그림 두 개가 이 과목의 마지막 두 정리를 줍니다: 곡면 위의 타일이 공유 변에서 지워지면 Stokes 정리, 입체 속의 상자가 공유 면에서 지워지면 Divergence 정리. 끝에서 미적분의 기본 정리 다섯 개를 한 그림으로 묶습니다. 이 장에서 F는 <span class="c-fa"><span class="ck"></span>빨강</span>, 법선 n은 <span class="c-sig"><span class="ck"></span>파랑</span>, <span class="m" data-tex="\mathbf r_u">\mathbf r_u</span>는 <span class="c-miss"><span class="ck"></span>주황</span>, <span class="m" data-tex="\mathbf r_v">\mathbf r_v</span>는 <span class="c-ok"><span class="ck"></span>초록</span>, flux는 <span class="c-vio"><span class="ck"></span>보라</span>입니다. 그림에서 '검정'이라 부르는 선과 점은 어두운 화면에서는 흰색으로 보입니다.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 214" role="img" aria-label="15장 지도" style="font-family: var(--sans);">
+      <defs><marker id="m15a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">15장 지도 (상자를 누르면 그 절로 갑니다)</text>
+      <text x="16" y="44" font-size="11.5" font-weight="700" fill="var(--sig)">곡면 위에서 더하기</text>
+      <a href="#s1"><rect x="16" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">∬ f dS</text><text x="101" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① 스칼라 면적분</text></a>
+      <a href="#s2"><rect x="206" y="52" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="291" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">F·n ΔS</text><text x="291" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② flux</text></a>
+      <a href="#s3"><rect x="396" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">⟨−<tspan font-style="italic">g</tspan><tspan dy="3.3" font-size="7.92" font-style="italic">x</tspan><tspan dy="-3.3">, −</tspan><tspan font-style="italic">g</tspan><tspan dy="3.3" font-size="7.92" font-style="italic">y</tspan><tspan dy="-3.3">, 1⟩ dA</tspan></text><text x="481" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ flux 계산</text></a>
+      <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--fa)">상쇄 그림 두 개</text>
+      <a href="#s4"><rect x="16" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">타일이 지워짐</text><text x="101" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ Stokes 정리</text></a>
+      <a href="#s5"><rect x="206" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">상자가 지워짐</text><text x="291" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ Divergence 정리</text></a>
+      <a href="#s6"><rect x="594" y="96" width="170" height="62" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="679" y="120" font-size="11" text-anchor="middle" fill="var(--ink)">안쪽 변화 = 경계</text><text x="679" y="144" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ 다섯 정리를 하나로</text></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M186 81H204" marker-end="url(#m15a)"/><path d="M376 81H394" marker-end="url(#m15a)"/><path d="M186 173H204" marker-end="url(#m15a)"/><path d="M566 81H580V112H592" marker-end="url(#m15a)"/><path d="M376 173H580V142H592" marker-end="url(#m15a)"/><path d="M291 110V124H101V142" stroke-dasharray="3 3" marker-end="url(#m15a)"/></g>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="스칼라 면적분"><span class="no">1</span>곡면 위 스칼라 적분</h2>
+  <div class="ask"><p class="tag">질문</p><p>얇은 반구 껍질의 밀도가 높이에 따라 다릅니다. 껍질 전체의 질량은 어떻게 구할까요?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt>S, r(u, v)</dt><dd>곡면과 그 매개화 (12장): 평면의 점 (u, v)를 공간의 점으로 보냄.</dd>
+    <dt>dS</dt><dd>곡면의 작은 넓이 조각 <span class="m" data-tex="|\mathbf r_u\times\mathbf r_v|\,du\,dv">|\mathbf r_u\times\mathbf r_v|\,du\,dv</span>. 그래프 <span class="m" data-tex="z = g(x, y)">z = g(x, y)</span>면 <span class="m" data-tex="\sqrt{1 + g_x^2 + g_y^2}\,dA">\sqrt{1 + g_x^2 + g_y^2}\,dA</span>.</dd>
+    <dt>∬ f dS</dt><dd>곡면 위 스칼라 적분: 조각마다 f × 넓이를 더한 것.</dd>
+    <dt>φ, θ</dt><dd>구 좌표의 두 각 (11장): φ는 z축에서 내려온 각, θ는 방위각. 단위구에서 <span class="m" data-tex="dS = \sin\phi\,d\phi\,d\theta">dS = \sin\phi\,d\phi\,d\theta</span>.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>밀도를 고르고 n을 바꾸세요. 조각의 색이 그 조각의 밀도이고, 읽기 칸의 합 Σ δ ΔS는 n을 키울수록 정확한 값에 다가갑니다 (δ = z: n = 6에서 3.178, 정확한 값 π = 3.142).</li>
+      <li>주황·초록 화살표는 한 조각의 두 변 <span class="m" data-tex="\mathbf r_\phi\,\Delta\phi">\mathbf r_\phi\,\Delta\phi</span>, <span class="m" data-tex="\mathbf r_\theta\,\Delta\theta">\mathbf r_\theta\,\Delta\theta</span>입니다. 두 vector의 cross product 길이가 그 조각의 넓이.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i1d"><span>밀도</span>
+        <button type="button" data-v="one" aria-pressed="false">δ = 1 (넓이)</button>
+        <button type="button" data-v="z" aria-pressed="true">δ = z</button>
+        <button type="button" data-v="x2" aria-pressed="false">δ = x²</button>
+      </div>
+      <label>n <input type="range" id="i1n" min="2" max="16" step="1" value="6"><output id="o1n"></output></label>
+    </div>
+    <canvas id="cv1" aria-label="밀도로 칠한 반구 조각들과 한 조각의 두 변 vector"></canvas>
+    <div class="read" id="r1" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\iint_S f\,dS = \iint_D f(\mathbf r(u,v))\,|\Co{\mathbf r_u}\times\Cg{\mathbf r_v}|\,du\,dv, \qquad z = g(x,y):\ dS = \sqrt{1 + g_x^2 + g_y^2}\,dA"></div>
+  <p class="say">말로 하면: 곡면을 작은 조각으로 자르고 조각마다 '밀도 × 넓이'를 더합니다. 넓이는 12장에서 본 대로 두 변 vector의 cross product 길이라서 결국 평면 영역 D 위의 이중적분이 됩니다. 껍질의 질량, 곡면 위 평균 온도, 넓이 (f = 1)가 모두 이 꼴입니다.</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <ol>
+      <li>단위 반구 (<span class="m" data-tex="z \ge 0">z \ge 0</span>), 밀도 δ = z: <span class="m" data-tex="\iint z\,dS = \int_0^{2\pi}\!\int_0^{\pi/2} \cos\phi\sin\phi\,d\phi\,d\theta = 2\pi\cdot\tfrac12 = \pi \approx 3.142">\iint z\,dS = \int_0^{2\pi}\!\int_0^{\pi/2} \cos\phi\sin\phi\,d\phi\,d\theta = 2\pi\cdot\tfrac12 = \pi \approx 3.142</span>. 넓이가 <span class="m" data-tex="2\pi \approx 6.283">2\pi \approx 6.283</span>이니 평균 높이는 <span class="m" data-tex="\pi/2\pi = 1/2">\pi/2\pi = 1/2</span>입니다.</li>
+      <li>포물면 <span class="m" data-tex="z = x^2 + y^2">z = x^2 + y^2</span>, <span class="m" data-tex="r \le 1">r \le 1</span>의 넓이: <span class="m" data-tex="\int_0^{2\pi}\!\int_0^1 \sqrt{1 + 4r^2}\,r\,dr\,d\theta = \tfrac{\pi}{6}(5\sqrt5 - 1) \approx 5.330">\int_0^{2\pi}\!\int_0^1 \sqrt{1 + 4r^2}\,r\,dr\,d\theta = \tfrac{\pi}{6}(5\sqrt5 - 1) \approx 5.330</span>.</li>
+    </ol></div>
+  <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §6.6</b> (surface integral of a scalar-valued function).</p>
+  <p class="key"><b>기억할 한 줄.</b> ∬ f dS = 조각마다 f × 넓이. 넓이 조각 = <span class="m" data-tex="|\mathbf r_u\times\mathbf r_v|\,du\,dv">|\mathbf r_u\times\mathbf r_v|\,du\,dv</span>.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="flux"><span class="no">2</span>flux: 조각을 지나는 흐름</h2>
+  <div class="ask"><p class="tag">질문</p><p>물살이 비스듬히 그물을 지나갑니다. 1초에 그물을 지나는 물의 부피는 그물 넓이와 물살의 세기만으로 정해질까요?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt>n</dt><dd>곡면의 unit normal. 방향 있는 곡면 (oriented surface)은 n을 한쪽으로 고르게 정한 곡면 (닫힌 곡면은 보통 바깥쪽).</dd>
+    <dt>∬ F·n dS</dt><dd>flux: 곡면을 지나는 흐름의 양 (F가 속도면 초당 부피).</dd>
+    <dt><span class="m" data-tex="r_u">r_u</span> × <span class="m" data-tex="r_v">r_v</span></dt><dd>조각의 법선 방향과 넓이 배율을 함께: <span class="m" data-tex="\mathbf n\,dS = (\mathbf r_u\times\mathbf r_v)\,du\,dv">\mathbf n\,dS = (\mathbf r_u\times\mathbf r_v)\,du\,dv</span>.</dd>
+    <dt>Möbius 띠</dt><dd>면이 하나뿐인 곡면: n을 고르게 정할 수 없어 flux를 정의할 수 없음.</dd>
+  </dl></div>
+  <div class="derive" aria-label="flux 유도 띠: 기울어진 기둥, 법선 성분, 휜 곡면의 조각">
+    <div class="dstep"><span class="dn">1</span><canvas id="d2a" aria-label="평평한 조각을 지나는 흐름이 채우는 기울어진 기둥"></canvas>
+      <p class="dt">고른 흐름 F가 평평한 조각 ΔS를 지나면, Δt 동안 지나간 물은 기울어진 기둥 (빨강)을 채웁니다: 밑넓이 ΔS, 높이 <span class="m" data-tex="(\mathbf F\cdot\mathbf n)\,\Delta t">(\mathbf F\cdot\mathbf n)\,\Delta t</span> (파란 점선).</p>
+      <div class="dm" data-tex="\frac{\Delta V}{\Delta t} = (\Cr{\mathbf F}\cdot\Cb{\mathbf n})\,\Delta S"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d2b" aria-label="F를 법선 성분과 조각을 따라가는 성분으로 나눔"></canvas>
+      <p class="dt">F를 법선 방향 (검정)과 조각을 따라 미끄러지는 방향 (회색)으로 나누면 지나가는 것은 법선 성분뿐입니다.</p>
+      <div class="dm" data-tex="\Cr{\mathbf F}\cdot\Cb{\mathbf n} = |\Cr{\mathbf F}|\cos\theta"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d2c" aria-label="휜 곡면의 작은 조각과 r_u, r_v, 법선"></canvas>
+      <p class="dt">휜 곡면도 작은 조각은 평평합니다: <span class="m" data-tex="\mathbf n\,\Delta S \approx (\mathbf r_u\times\mathbf r_v)\,\Delta u\,\Delta v">\mathbf n\,\Delta S \approx (\mathbf r_u\times\mathbf r_v)\,\Delta u\,\Delta v</span>. 모든 조각을 더하면 flux.</p>
+      <div class="dm" data-tex="\Cv{\iint_S \mathbf F\cdot\mathbf n\,dS} = \iint_D \Cr{\mathbf F}\cdot(\Co{\mathbf r_u}\times\Cg{\mathbf r_v})\,du\,dv"></div></div>
+  </div>
+  <p class="derive-cap">세 그림은 함께 돕니다. ①의 기둥을 옆에서 보면 기울어진 정도와 높이 <span class="m" data-tex="(\mathbf F\cdot\mathbf n)\,\Delta t">(\mathbf F\cdot\mathbf n)\,\Delta t</span>가 잘 보입니다.</p>
+  <div class="eq" data-tex="\Cv{\iint_S \mathbf F\cdot\mathbf n\,dS} = \iint_D \Cr{\mathbf F}(\mathbf r(u,v))\cdot(\Co{\mathbf r_u}\times\Cg{\mathbf r_v})\,du\,dv, \qquad z = g(x,y):\ \mathbf n\,dS = \langle -g_x, -g_y, 1\rangle\,dA"></div>
+  <p class="say">말로 하면: flux = 조각마다 '법선 방향 속도 × 넓이'의 합. 흐름이 조각과 나란하면 아무것도 지나가지 않고 (cos 90° = 0), 수직이면 가장 많이 지나갑니다. 휜 곡면도 작은 조각은 거의 평평하니 같은 생각을 조각마다 하면 되고, <span class="m" data-tex="\mathbf r_u\times\mathbf r_v">\mathbf r_u\times\mathbf r_v</span>가 법선 방향과 넓이 배율을 한꺼번에 줍니다. 그래프 곡면에서 위쪽 법선이면 <span class="m" data-tex="\langle -g_x, -g_y, 1\rangle\,dA">\langle -g_x, -g_y, 1\rangle\,dA</span>. n을 반대로 고르면 flux의 부호가 바뀝니다.</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <p>물살 <span class="m" data-tex="\mathbf F = \langle 2, 0, 1\rangle">\mathbf F = \langle 2, 0, 1\rangle</span> m/s가 넓이 3 m²인 그물 (unit normal <span class="m" data-tex="\mathbf n = \langle 0.6, 0, 0.8\rangle">\mathbf n = \langle 0.6, 0, 0.8\rangle</span>)을 지납니다: <span class="m" data-tex="\mathbf F\cdot\mathbf n = 1.2 + 0.8 = 2.0">\mathbf F\cdot\mathbf n = 1.2 + 0.8 = 2.0</span> m/s → 초당 <span class="m" data-tex="2.0 \times 3 = 6">2.0 \times 3 = 6</span> m³. 물살의 속력은 <span class="m" data-tex="|\mathbf F| = \sqrt5 \approx 2.236">|\mathbf F| = \sqrt5 \approx 2.236</span> m/s지만 그물에 비스듬해서 (법선과 θ ≈ 26.57°) 그만큼 다 지나가지는 못합니다.</p></div>
+  <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §6.6</b> (orientation of a surface, surface integral of a vector field).</p>
+  <p class="key"><b>기억할 한 줄.</b> flux = <span class="m" data-tex="\iint \mathbf F\cdot\mathbf n\,dS = \iint \mathbf F\cdot(\mathbf r_u\times\mathbf r_v)\,du\,dv">\iint \mathbf F\cdot\mathbf n\,dS = \iint \mathbf F\cdot(\mathbf r_u\times\mathbf r_v)\,du\,dv</span>: 법선 성분만 지나간다.</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="flux 계산"><span class="no">3</span>flux 계산</h2>
+  <div class="ask"><p class="tag">질문</p><p>구, 포물면 같은 곡면에서 flux를 실제로 어떻게 계산할까요? 대칭은 언제 도와줄까요?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt>구의 법선</dt><dd>반지름 a인 구의 바깥 법선 <span class="m" data-tex="\mathbf n = \tfrac1a\langle x, y, z\rangle">\mathbf n = \tfrac1a\langle x, y, z\rangle</span> (원점에서 그 점으로 가는 방향), <span class="m" data-tex="dS = a^2\sin\phi\,d\phi\,d\theta">dS = a^2\sin\phi\,d\phi\,d\theta</span>.</dd>
+    <dt>그래프 곡면</dt><dd><span class="m" data-tex="z = g(x, y)">z = g(x, y)</span>에 위쪽 법선: <span class="m" data-tex="\mathbf n\,dS = \langle -g_x, -g_y, 1\rangle\,dA">\mathbf n\,dS = \langle -g_x, -g_y, 1\rangle\,dA</span>.</dd>
+    <dt>홀수 대칭</dt><dd>대칭인 영역 위에서 x (또는 y)에 대해 홀수인 항의 적분은 0.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>곡면과 field를 고르세요. 조각 색: 파랑 = 법선 쪽으로 지나감 (+), 주황 = 반대쪽으로 지나감 (−). 파란 화살표 = n, 빨간 화살표 = F.</li>
+      <li>'소용돌이' ⟨−y, x, 0⟩는 두 곡면 모두에서 flux 0: 흐름이 곡면을 따라 돌기만 합니다. 구에 ⟨0, 0, 1⟩을 넣으면 아래 반쪽으로 들어온 만큼 위 반쪽으로 나가 0.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i3s"><span>곡면</span>
+        <button type="button" data-v="sph" aria-pressed="false">단위구 (바깥)</button>
+        <button type="button" data-v="par" aria-pressed="true">포물면 z = 4 − x² − y² (위)</button>
+      </div>
+      <div class="seg" id="i3f"><span>F</span>
+        <button type="button" data-v="rad" aria-pressed="false">⟨x, y, z⟩</button>
+        <button type="button" data-v="swap" aria-pressed="true">⟨y, x, z⟩</button>
+        <button type="button" data-v="up" aria-pressed="false">⟨0, 0, 1⟩</button>
+        <button type="button" data-v="swirl" aria-pressed="false">소용돌이 ⟨−y, x, 0⟩</button>
+      </div>
+    </div>
+    <canvas id="cv3" aria-label="곡면의 조각을 F·n의 부호로 칠하고 법선과 field 화살표를 그린 3D 그림"></canvas>
+    <div class="read" id="r3" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\mathbf n = \tfrac{1}{a}\langle x, y, z\rangle,\ \ dS = a^2\sin\phi\,d\phi\,d\theta \qquad\qquad \Cb{\mathbf n}\,dS = \langle -g_x, -g_y, 1\rangle\,dA"></div>
+  <p class="say">말로 하면: 구는 법선이 곧 위치 방향이라 <span class="m" data-tex="\mathbf F\cdot\mathbf n">\mathbf F\cdot\mathbf n</span>이 간단해지고, 그래프 곡면은 <span class="m" data-tex="\langle -g_x, -g_y, 1\rangle\,dA">\langle -g_x, -g_y, 1\rangle\,dA</span> 한 줄로 끝납니다. 계산하기 전에 대칭을 보세요: 원판 위에서 <span class="m" data-tex="xy">xy</span>, <span class="m" data-tex="x">x</span>, <span class="m" data-tex="y">y</span> 같은 홀수 항은 사라집니다. 답의 부호는 고른 법선 방향 (바깥, 위쪽)에 대한 것입니다.</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <ol>
+      <li><span class="m" data-tex="\mathbf F = \langle x, y, z\rangle">\mathbf F = \langle x, y, z\rangle</span>, 단위구, 바깥: <span class="m" data-tex="\mathbf F\cdot\mathbf n = x^2 + y^2 + z^2 = 1">\mathbf F\cdot\mathbf n = x^2 + y^2 + z^2 = 1</span> → flux = 넓이 <span class="m" data-tex="4\pi \approx 12.57">4\pi \approx 12.57</span>.</li>
+      <li><span class="m" data-tex="\mathbf F = \langle y, x, z\rangle">\mathbf F = \langle y, x, z\rangle</span>, 포물면 <span class="m" data-tex="z = 4 - x^2 - y^2">z = 4 - x^2 - y^2</span> (<span class="m" data-tex="z \ge 0">z \ge 0</span>), 위쪽: <span class="m" data-tex="\mathbf n\,dS = \langle 2x, 2y, 1\rangle\,dA">\mathbf n\,dS = \langle 2x, 2y, 1\rangle\,dA</span> → <span class="m" data-tex="\mathbf F\cdot\mathbf n\,dS = (4xy + 4 - r^2)\,dA">\mathbf F\cdot\mathbf n\,dS = (4xy + 4 - r^2)\,dA</span>. <span class="m" data-tex="4xy">4xy</span>는 대칭으로 0이고 <span class="m" data-tex="\int_0^{2\pi}\!\int_0^2 (4 - r^2)\,r\,dr\,d\theta = 2\pi(8 - 4) = 8\pi \approx 25.13">\int_0^{2\pi}\!\int_0^2 (4 - r^2)\,r\,dr\,d\theta = 2\pi(8 - 4) = 8\pi \approx 25.13</span>.</li>
+    </ol></div>
+  <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §6.6</b> (flux integrals).</p>
+  <p class="key"><b>기억할 한 줄.</b> 구: n = r/a. 그래프: n dS = ⟨−<span class="m" data-tex="g_x">g_x</span>, −<span class="m" data-tex="g_y">g_y</span>, 1⟩ dA. 먼저 대칭으로 지울 항을 찾는다.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="Stokes 정리"><span class="no">4</span>Stokes 정리</h2>
+  <div class="ask"><p class="tag">질문</p><p>14장의 Green 정리는 평면 영역의 이야기였습니다. 경계가 공간 곡선이고 그 위에 휜 곡면이 걸려 있으면 어떻게 될까요?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt>∂S</dt><dd>곡면 S의 경계 곡선.</dd>
+    <dt>오른손 방향</dt><dd>오른손 엄지를 n 쪽으로 세우면 나머지 손가락이 경계를 도는 방향.</dd>
+    <dt>타일</dt><dd>곡면을 나눈 작은 조각. 충분히 작으면 평평해서 그 위에서 14장의 작은 사각형 결과를 쓸 수 있음.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Stokes 정리 유도 띠: 타일 하나의 순환, 공유 변의 상쇄, 경계만 남음">
+    <div class="dstep"><span class="dn">1</span><canvas id="d4a" aria-label="곡면 위 타일 하나와 그 둘레의 순환, 법선"></canvas>
+      <p class="dt">타일 하나는 평평한 작은 고리: 14장처럼 순환 ≈ 순환 밀도 × 넓이. 3D에서 그 밀도는 타일 법선 방향의 curl 성분입니다.</p>
+      <div class="dm" data-tex="\oint_{\partial(\Delta S)}\mathbf F\cdot d\mathbf r \approx (\Cr{\nabla\times\mathbf F})\cdot\Cb{\mathbf n}\,\Delta S"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d4b" aria-label="공유 변을 반대로 지나는 이웃한 두 타일"></canvas>
+      <p class="dt">이웃한 두 타일은 공유 변 (회색)을 반대로 지나 지워집니다 (14장 §2와 같은 그림).</p>
+      <div class="dm" data-tex="\int_{e}\mathbf F\cdot d\mathbf r + \int_{-e}\mathbf F\cdot d\mathbf r = 0"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d4c" aria-label="모든 타일: 안쪽 변은 지워지고 경계 곡선만 남음"></canvas>
+      <p class="dt">모든 타일을 더하면 곡면 안쪽 변은 모두 지워지고 경계 곡선 (빨강) 한 바퀴만 남습니다.</p>
+      <div class="dm" data-tex="\Cr{\oint_{\partial S}\mathbf F\cdot d\mathbf r} = \iint_S (\nabla\times\mathbf F)\cdot\Cb{\mathbf n}\,dS"></div></div>
+  </div>
+  <div class="eq" data-tex="\Cr{\oint_{\partial S} \mathbf F\cdot d\mathbf r} = \iint_S (\nabla\times\mathbf F)\cdot\Cb{\mathbf n}\,dS"></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>h를 바꾸면 같은 경계 (단위원)에 걸린 곡면 <span class="m" data-tex="z = h(1 - x^2 - y^2)">z = h(1 - x^2 - y^2)</span>가 부풀거나 가라앉습니다 (h = 0이면 평평한 원판). 타일 색 = <span class="m" data-tex="(\nabla\times\mathbf F)\cdot\mathbf n">(\nabla\times\mathbf F)\cdot\mathbf n</span> (파랑 +, 주황 −), <span class="m" data-tex="\mathbf F = \langle -y, x, xz\rangle">\mathbf F = \langle -y, x, xz\rangle</span>.</li>
+      <li>타일 색은 h에 따라 달라지지만 읽기 칸의 합은 늘 2π = 6.283입니다: 경계가 같으면 curl의 flux도 같습니다.</li>
+    </ol></div>
+    <div class="ctl"><label>h <input type="range" id="i4h" min="-1" max="1.5" step="0.1" value="0.8"><output id="o4h"></output></label></div>
+    <canvas id="cv4" aria-label="같은 경계에 걸린 곡면들과 curl·n으로 칠한 타일"></canvas>
+    <div class="read" id="r4" aria-live="polite"></div>
+  </div>
+  <p class="say">말로 하면: Stokes 정리는 '휜 곡면 위의 Green 정리'입니다. 타일 하나의 순환 = 그 타일 법선 방향의 curl 성분 × 넓이, 타일끼리의 공유 변은 지워지고 곡면의 경계만 남습니다. 그래서 경계가 같으면 어떤 곡면을 골라도 curl의 flux가 같고, 계산하기 쉬운 곡면 (보통 평평한 원판)을 고르면 됩니다. 곡면이 xy-평면의 평평한 영역이면 n = k라서 그대로 Green 정리입니다.</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <ol>
+      <li><span class="m" data-tex="\mathbf F = \langle -y, x, xz\rangle">\mathbf F = \langle -y, x, xz\rangle</span>, <span class="m" data-tex="\nabla\times\mathbf F = \langle 0, -z, 2\rangle">\nabla\times\mathbf F = \langle 0, -z, 2\rangle</span>. 경계 = 단위원 (<span class="m" data-tex="z = 0">z = 0</span>): <span class="m" data-tex="\oint \mathbf F\cdot d\mathbf r = \int_0^{2\pi}(\sin^2 t + \cos^2 t)\,dt = 2\pi \approx 6.283">\oint \mathbf F\cdot d\mathbf r = \int_0^{2\pi}(\sin^2 t + \cos^2 t)\,dt = 2\pi \approx 6.283</span>. 위쪽 반구로 계산해도 <span class="m" data-tex="2\pi">2\pi</span>, 곡면 <span class="m" data-tex="z = h(1 - r^2)">z = h(1 - r^2)</span> 어느 것이든 <span class="m" data-tex="2\pi">2\pi</span>.</li>
+      <li>꼭짓점이 (1, 0, 0), (0, 1, 0), (0, 0, 1)인 삼각형 둘레의 <span class="m" data-tex="\mathbf F = \langle z, x, y\rangle">\mathbf F = \langle z, x, y\rangle</span> 순환: <span class="m" data-tex="\nabla\times\mathbf F = \langle 1, 1, 1\rangle">\nabla\times\mathbf F = \langle 1, 1, 1\rangle</span>이고 평면 <span class="m" data-tex="z = 1 - x - y">z = 1 - x - y</span>에서 <span class="m" data-tex="\mathbf n\,dS = \langle 1, 1, 1\rangle\,dA">\mathbf n\,dS = \langle 1, 1, 1\rangle\,dA</span> → <span class="m" data-tex="\iint 3\,dA = 3\cdot\tfrac12 = 3/2">\iint 3\,dA = 3\cdot\tfrac12 = 3/2</span>. 세 변을 직접 돌아도 1/2 + 1/2 + 1/2 = 3/2.</li>
+    </ol></div>
+  <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §6.7</b> (Stokes' theorem).</p>
+  <p class="key"><b>기억할 한 줄.</b> 경계의 순환 = 곡면을 지나는 curl의 flux. 경계가 같으면 곡면은 아무것이나.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="Divergence 정리"><span class="no">5</span>Divergence 정리</h2>
+  <div class="ask"><p class="tag">질문</p><p>풍선 같은 닫힌 곡면에서 빠져나가는 흐름의 총량을, 겉면을 다 돌지 않고 속을 보고 알 수 있을까요?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt>E, ∂E</dt><dd>입체와 그 경계 곡면 (바깥 법선).</dd>
+    <dt>∯</dt><dd>닫힌 곡면 위의 적분 기호.</dd>
+    <dt>Gauss 법칙</dt><dd>점전하 field <span class="m" data-tex="\mathbf r/|\mathbf r|^3">\mathbf r/|\mathbf r|^3</span>의 flux는 전하를 감싸는 어떤 닫힌 곡면에서나 4π.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Divergence 정리 유도 띠: 상자 하나의 flux, 공유 면의 상쇄, 바깥 면만 남음">
+    <div class="dstep"><span class="dn">1</span><canvas id="d5a" aria-label="작은 상자 하나와 여섯 면의 flux"></canvas>
+      <p class="dt">작은 상자 하나: x 방향 두 면에서 나감 − 들어옴 ≈ <span class="m" data-tex="P_x\,\Delta V">P_x\,\Delta V</span>, y 면 <span class="m" data-tex="Q_y\,\Delta V">Q_y\,\Delta V</span>, z 면 <span class="m" data-tex="R_z\,\Delta V">R_z\,\Delta V</span> (14장 §4의 3D판).</p>
+      <div class="dm" data-tex="\oiint_{\partial(\Delta V)}\mathbf F\cdot\mathbf n\,dS \approx (\Co{P_x} + \Cg{Q_y} + \Cb{R_z})\,\Delta V"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d5b" aria-label="면을 함께 쓰는 두 상자"></canvas>
+      <p class="dt">이웃한 두 상자의 공유 면: 한쪽의 나감이 다른 쪽의 들어옴 (법선이 반대)이라 지워집니다.</p>
+      <div class="dm" data-tex="\mathbf F\cdot\mathbf n + \mathbf F\cdot(-\mathbf n) = 0"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d5c" aria-label="여러 상자: 바깥 면의 flux만 남음"></canvas>
+      <p class="dt">모든 상자를 더하면 안쪽 면은 모두 지워지고 바깥 곡면의 flux (보라)만 남습니다.</p>
+      <div class="dm" data-tex="\Cv{\oiint_{\partial E}\mathbf F\cdot\mathbf n\,dS} = \iiint_E \nabla\cdot\mathbf F\,dV"></div></div>
+  </div>
+  <div class="eq" data-tex="\Cv{\oiint_{\partial E} \mathbf F\cdot\mathbf n\,dS} = \iiint_E (\Co{P_x} + \Cg{Q_y} + \Cb{R_z})\,dV = \iiint_E \nabla\cdot\mathbf F\,dV"></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
+      <li>n을 키워 정육면체 <span class="m" data-tex="[-1, 1]^3">[-1, 1]^3</span>을 작은 상자로 나눠 보세요 (n = 4면 안쪽 공유 면이 144개). 바깥 면 색: 파랑 = 나감, 주황 = 들어옴. 읽기 칸의 바깥 flux와 Σ div ΔV는 n이 무엇이든 같습니다.</li>
+      <li>⟨x², 0, 0⟩: 오른쪽 면으로 4가 나가고 왼쪽 면으로 4가 들어와 합 0. 속에서도 div = 2x가 오른쪽은 +, 왼쪽은 −라 지워집니다. '작은 상자'를 누르면 상자마다 div 색이 보입니다.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i5f"><span>F</span>
+        <button type="button" data-v="a" aria-pressed="true">⟨x, y², z⟩</button>
+        <button type="button" data-v="rad" aria-pressed="false">⟨x, y, z⟩</button>
+        <button type="button" data-v="swirl" aria-pressed="false">⟨−y, x, 0⟩</button>
+        <button type="button" data-v="xx" aria-pressed="false">⟨x², 0, 0⟩</button>
+      </div>
+      <div class="seg" id="i5m"><span>보기</span>
+        <button type="button" data-v="out" aria-pressed="true">바깥 면</button>
+        <button type="button" data-v="box" aria-pressed="false">작은 상자</button>
+      </div>
+      <label>n <input type="range" id="i5n" min="1" max="4" step="1" value="2"><output id="o5n"></output></label>
+    </div>
+    <canvas id="cv5" aria-label="작은 상자로 나눈 정육면체와 바깥 면의 flux"></canvas>
+    <div class="read" id="r5" aria-live="polite"></div>
+  </div>
+  <p class="say">말로 하면: 작은 상자 하나에서 순수하게 나가는 양 = divergence × 부피이고, 상자끼리의 공유 면은 지워져 바깥 껍질의 flux만 남습니다. 그래서 풍선 밖으로 나가는 총량 = 속에서 생겨나는 양 (div)의 합. 속에 샘이 없으면 (div = 0) 들어온 만큼 나갑니다. 점전하처럼 한 점에서만 정의되지 않는 field는 그 점을 작은 구로 떼어 따로 계산합니다 (Gauss 법칙).</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <ol>
+      <li><span class="m" data-tex="\mathbf F = \langle x, y^2, z\rangle">\mathbf F = \langle x, y^2, z\rangle</span>, 정육면체 <span class="m" data-tex="[-1, 1]^3">[-1, 1]^3</span>: <span class="m" data-tex="\nabla\cdot\mathbf F = 2 + 2y">\nabla\cdot\mathbf F = 2 + 2y</span> → <span class="m" data-tex="\iiint (2 + 2y)\,dV = 16">\iiint (2 + 2y)\,dV = 16</span> (2y 부분은 대칭으로 0). 면으로 직접: x 면 4 + 4, y 면 4 − 4, z 면 4 + 4 → 16.</li>
+      <li><span class="m" data-tex="\mathbf F = \langle x, y, z\rangle">\mathbf F = \langle x, y, z\rangle</span>, 단위구: <span class="m" data-tex="\nabla\cdot\mathbf F = 3">\nabla\cdot\mathbf F = 3</span> → <span class="m" data-tex="3\cdot\tfrac43\pi = 4\pi \approx 12.57">3\cdot\tfrac43\pi = 4\pi \approx 12.57</span>, §3에서 직접 구한 값과 같습니다.</li>
+      <li>점전하 field <span class="m" data-tex="\mathbf F = \mathbf r/|\mathbf r|^3">\mathbf F = \mathbf r/|\mathbf r|^3</span>: 원점 밖에서 div = 0이고 반지름 a인 구의 flux는 a와 상관없이 4π. 원점을 감싸는 어떤 닫힌 곡면에서도 4π, 감싸지 않으면 0.</li>
+    </ol></div>
+  <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §6.8</b> (the divergence theorem).</p>
+  <p class="key"><b>기억할 한 줄.</b> 닫힌 곡면의 바깥 flux = 속의 divergence 합. 공유 면이 지워지기 때문.</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="다섯 정리를 하나로"><span class="no">6</span>다섯 정리를 하나로</h2>
+  <div class="ask"><p class="tag">질문</p><p>미적분의 기본 정리, 선적분의 기본 정리, Green, Stokes, Divergence. 다섯 개를 따로 외워야 할까요?</p></div>
+  <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
+    <dt>Ω, ∂Ω</dt><dd>영역 (선분, 곡선, 평면 영역, 곡면, 입체)과 그 경계 (끝점, 닫힌 곡선, 닫힌 곡면).</dd>
+    <dt>미분 쪽</dt><dd>f′, ∇f, <span class="m" data-tex="Q_x - P_y">Q_x - P_y</span>, ∇ × F, ∇ · F: 영역 안에서 '변하는 정도'.</dd>
+    <dt>generalized Stokes</dt><dd>다섯 정리를 한 줄 <span class="m" data-tex="\int_\Omega d\omega = \int_{\partial\Omega}\omega">\int_\Omega d\omega = \int_{\partial\Omega}\omega</span>로 묶은 식 (뒤 과목에서 differential form으로 씀).</dd>
+  </dl></div>
+  <div class="derive" aria-label="미적분의 기본 정리 다섯 개를 나란히 놓은 띠">
+    <div class="dstep"><span class="dn">1</span><canvas id="d6a" aria-label="선분과 두 끝점: 미적분의 기본 정리"></canvas>
+      <p class="dt">선분 [a, b]: 안쪽에서 f′를 더하면 경계 두 점의 값 차이 (b는 +, a는 −).</p>
+      <div class="dm" data-tex="\int_a^b \Cb{f'(x)}\,dx = \Cr{f(b) - f(a)}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d6b" aria-label="공간 곡선과 두 끝점: 선적분의 기본 정리"></canvas>
+      <p class="dt">곡선 C: ∇f를 따라 더하면 끝점 두 개의 값 차이.</p>
+      <div class="dm" data-tex="\int_C \Cb{\nabla f}\cdot d\mathbf r = \Cr{f(B) - f(A)}"></div></div>
+    <div class="dstep"><span class="dn">3</span><canvas id="d6c" aria-label="평면 영역과 경계 곡선: Green 정리"></canvas>
+      <p class="dt">평면 영역 D: 순환 밀도를 더하면 경계 곡선의 순환.</p>
+      <div class="dm" data-tex="\iint_D (\Cb{Q_x - P_y})\,dA = \Cr{\oint_{\partial D} P\,dx + Q\,dy}"></div></div>
+    <div class="dstep"><span class="dn">4</span><canvas id="d6d" aria-label="곡면과 경계 곡선: Stokes 정리"></canvas>
+      <p class="dt">곡면 S: curl의 flux = 경계 곡선의 순환.</p>
+      <div class="dm" data-tex="\iint_S (\Cb{\nabla\times\mathbf F})\cdot\mathbf n\,dS = \Cr{\oint_{\partial S}\mathbf F\cdot d\mathbf r}"></div></div>
+    <div class="dstep last"><span class="dn">5</span><canvas id="d6e" aria-label="입체와 경계 곡면: Divergence 정리"></canvas>
+      <p class="dt">입체 E: divergence를 더하면 경계 곡면의 flux.</p>
+      <div class="dm" data-tex="\iiint_E \Cb{\nabla\cdot\mathbf F}\,dV = \Cr{\oiint_{\partial E}\mathbf F\cdot\mathbf n\,dS}"></div></div>
+  </div>
+  <p class="derive-cap">파랑 = 영역 안의 '미분', 빨강 = 경계. 모두 같은 모양입니다: 안쪽의 변화를 더하면 경계만 남는다 (안쪽은 이웃끼리 지워지므로). ②, ④, ⑤는 함께 돕니다.</p>
+  <div class="eq" data-tex="\int_{\Omega} \Cb{d\omega} = \Cr{\int_{\partial\Omega} \omega}"></div>
+  <div class="tbl"><table>
+    <caption>다섯 정리 한눈에</caption>
+    <thead><tr><th>정리</th><th>영역 Ω (차원)</th><th>경계 ∂Ω</th><th>안쪽의 '미분'</th></tr></thead>
+    <tbody>
+      <tr><td>미적분의 기본 정리</td><td>선분 [a, b] (1)</td><td>두 점 a, b</td><td>f′</td></tr>
+      <tr><td>선적분의 기본 정리 (13장)</td><td>곡선 C (1)</td><td>끝점 A, B</td><td>∇f</td></tr>
+      <tr><td>Green (14장)</td><td>평면 영역 D (2)</td><td>닫힌 곡선 ∂D</td><td><span class="m" data-tex="Q_x">Q_x</span> − <span class="m" data-tex="P_y">P_y</span></td></tr>
+      <tr><td>Stokes</td><td>곡면 S (2)</td><td>닫힌 곡선 ∂S</td><td>∇ × F</td></tr>
+      <tr><td>Divergence</td><td>입체 E (3)</td><td>닫힌 곡면 ∂E</td><td>∇ · F</td></tr>
+    </tbody>
+  </table></div>
+  <p class="say">말로 하면: 다섯 정리는 한 문장입니다. '영역 안의 변화를 모두 더하면 경계의 값만 남는다.' 이유도 모두 같습니다: 영역을 잘게 나누면 이웃한 조각의 공유 경계 (점·변·면)가 두 번, 반대 부호로 세어져 지워집니다. 영역의 차원이 1, 2, 3으로 올라가며 '미분'이 f′, curl, div로 바뀔 뿐입니다. 그리고 '경계에는 경계가 없다' (닫힌 곡면에는 경계 곡선이 없음)는 것이 curl(∇f) = 0과 div(curl F) = 0의 그림입니다. 전자기학의 Maxwell 방정식에서 Gauss 법칙은 Divergence 정리로, Faraday 법칙은 Stokes 정리로 적분형과 미분형을 오갑니다.</p>
+  <div class="ex"><p class="tag">계산 예제</p>
+    <p>닫힌 곡면 S에서는 어떤 F든 <span class="m" data-tex="\oiint_S (\nabla\times\mathbf F)\cdot\mathbf n\,dS = 0">\oiint_S (\nabla\times\mathbf F)\cdot\mathbf n\,dS = 0</span>. Divergence 정리로: <span class="m" data-tex="\iiint \nabla\cdot(\nabla\times\mathbf F)\,dV = 0">\iiint \nabla\cdot(\nabla\times\mathbf F)\,dV = 0</span>. Stokes로: S를 곡선 하나로 잘라 두 뚜껑으로 나누면 두 뚜껑의 경계는 같은 곡선을 반대로 돌아 지워집니다. 예: 단위구와 <span class="m" data-tex="\mathbf F = \langle -y, x, xz\rangle">\mathbf F = \langle -y, x, xz\rangle</span>로 직접 계산해도 0.</p></div>
+  <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §6.3</b> (fundamental theorem for line integrals), <b>§6.4</b> (Green), <b>§6.7</b> (Stokes), <b>§6.8</b> (divergence).</p>
+  <p class="key"><b>기억할 한 줄.</b> 다섯 정리 = 안쪽 변화의 합 = 경계의 값. 공유 경계가 지워지기 때문.</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="연습 문제"><span class="no">7</span>연습 문제</h2>
+  <div class="prob"><p class="q"><b>P1.</b> 단위구 S에서 <span class="m" data-tex="\iint_S (x^2 + y^2)\,dS">\iint_S (x^2 + y^2)\,dS</span>를 구하세요.</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li>대칭으로 <span class="m" data-tex="\iint x^2 = \iint y^2 = \iint z^2 = \tfrac13\iint (x^2 + y^2 + z^2)\,dS = \tfrac13\cdot 4\pi">\iint x^2 = \iint y^2 = \iint z^2 = \tfrac13\iint (x^2 + y^2 + z^2)\,dS = \tfrac13\cdot 4\pi</span>.</li><li><span class="m" data-tex="\iint (x^2 + y^2)\,dS = \tfrac{8\pi}{3} \approx 8.378">\iint (x^2 + y^2)\,dS = \tfrac{8\pi}{3} \approx 8.378</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P2.</b> <span class="m" data-tex="\mathbf F = \langle 0, 0, z\rangle">\mathbf F = \langle 0, 0, z\rangle</span>가 단위구 밖으로 나가는 flux를 직접, 그리고 Divergence 정리로 구하세요.</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li>직접: <span class="m" data-tex="\mathbf F\cdot\mathbf n = z^2">\mathbf F\cdot\mathbf n = z^2</span> → <span class="m" data-tex="\iint z^2\,dS = 4\pi/3 \approx 4.189">\iint z^2\,dS = 4\pi/3 \approx 4.189</span> (P1과 같은 대칭).</li><li>Divergence: <span class="m" data-tex="\nabla\cdot\mathbf F = 1">\nabla\cdot\mathbf F = 1</span> → 부피 <span class="m" data-tex="\tfrac43\pi">\tfrac43\pi</span>. 같습니다.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P3.</b> <span class="m" data-tex="\mathbf F = \langle x, y, 0\rangle">\mathbf F = \langle x, y, 0\rangle</span>가 원기둥 <span class="m" data-tex="x^2 + y^2 = 4">x^2 + y^2 = 4</span>, <span class="m" data-tex="0 \le z \le 3">0 \le z \le 3</span>의 옆면을 지나 바깥으로 나가는 flux는?</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li>옆면의 바깥 법선 <span class="m" data-tex="\mathbf n = \langle x, y, 0\rangle/2">\mathbf n = \langle x, y, 0\rangle/2</span> → <span class="m" data-tex="\mathbf F\cdot\mathbf n = (x^2 + y^2)/2 = 2">\mathbf F\cdot\mathbf n = (x^2 + y^2)/2 = 2</span>.</li><li>넓이 <span class="m" data-tex="2\pi\cdot 2\cdot 3 = 12\pi">2\pi\cdot 2\cdot 3 = 12\pi</span> → flux <span class="m" data-tex="24\pi \approx 75.40">24\pi \approx 75.40</span>. (뚜껑과 바닥은 F에 z 성분이 없어 0; Divergence로 확인: div 2 × 부피 <span class="m" data-tex="12\pi">12\pi</span> = <span class="m" data-tex="24\pi">24\pi</span>.)</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P4.</b> Stokes 정리로 <span class="m" data-tex="\mathbf F = \langle -y, x, 0\rangle">\mathbf F = \langle -y, x, 0\rangle</span>의 순환을 반구 <span class="m" data-tex="x^2 + y^2 + z^2 = 4">x^2 + y^2 + z^2 = 4</span>, <span class="m" data-tex="z \ge 0">z \ge 0</span>의 경계를 따라 구하세요.</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="\nabla\times\mathbf F = \langle 0, 0, 2\rangle">\nabla\times\mathbf F = \langle 0, 0, 2\rangle</span>. 경계는 원 <span class="m" data-tex="x^2 + y^2 = 4">x^2 + y^2 = 4</span>이니 반구 대신 평평한 원판 (n = k)을 씁니다.</li><li><span class="m" data-tex="\iint 2\,dA = 2\cdot 4\pi = 8\pi \approx 25.13">\iint 2\,dA = 2\cdot 4\pi = 8\pi \approx 25.13</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P5.</b> <span class="m" data-tex="\mathbf F = \langle x^3, y^3, z^3\rangle">\mathbf F = \langle x^3, y^3, z^3\rangle</span>가 단위구 밖으로 나가는 flux는?</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="\nabla\cdot\mathbf F = 3(x^2 + y^2 + z^2) = 3\rho^2">\nabla\cdot\mathbf F = 3(x^2 + y^2 + z^2) = 3\rho^2</span>.</li><li>구 좌표: <span class="m" data-tex="\int_0^{2\pi}\!\int_0^\pi\!\int_0^1 3\rho^2\,\rho^2\sin\phi\,d\rho\,d\phi\,d\theta = 3\cdot\tfrac15\cdot 2\cdot 2\pi = \tfrac{12\pi}{5} \approx 7.540">\int_0^{2\pi}\!\int_0^\pi\!\int_0^1 3\rho^2\,\rho^2\sin\phi\,d\rho\,d\phi\,d\theta = 3\cdot\tfrac15\cdot 2\cdot 2\pi = \tfrac{12\pi}{5} \approx 7.540</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P6.</b> <span class="m" data-tex="\mathbf F = \langle x, y, z\rangle">\mathbf F = \langle x, y, z\rangle</span>가 닫힌 원기둥 (<span class="m" data-tex="x^2 + y^2 \le 4">x^2 + y^2 \le 4</span>, <span class="m" data-tex="0 \le z \le 3">0 \le z \le 3</span>, 옆면·뚜껑·바닥 모두) 밖으로 나가는 flux는?</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="\nabla\cdot\mathbf F = 3">\nabla\cdot\mathbf F = 3</span>, 부피 <span class="m" data-tex="\pi\cdot 4\cdot 3 = 12\pi">\pi\cdot 4\cdot 3 = 12\pi</span>.</li><li>flux = <span class="m" data-tex="36\pi \approx 113.1">36\pi \approx 113.1</span> (면 세 개를 따로 적분할 필요가 없음).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P7.</b> 다음에 어떤 정리가 가장 쉬운가요? (a) 공간의 닫힌 곡선 C에서 <span class="m" data-tex="\oint_C \mathbf F\cdot d\mathbf r">\oint_C \mathbf F\cdot d\mathbf r</span> (b) 닫힌 곡면의 flux (c) <span class="m" data-tex="\int_C \nabla f\cdot d\mathbf r">\int_C \nabla f\cdot d\mathbf r</span> (d) xy-평면 위 닫힌 곡선의 <span class="m" data-tex="\oint P\,dx + Q\,dy">\oint P\,dx + Q\,dy</span></p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li>(a) Stokes (C에 걸린 쉬운 곡면 고르기) (b) Divergence (c) 선적분의 기본 정리 (끝점만) (d) Green.</li></ol></details></div>
+</section>
+
+<!-- 8 -->
+<section id="sx">
+  <h2 data-short="시험 대비"><span class="no">8</span>시험 대비 문제</h2>
+  <div class="tip"><p class="tag">이 장에서 시험에 잘 나오는 것</p><ul class="plain">
+    <li>곡면 위 스칼라 적분: 매개화, <span class="m" data-tex="|\mathbf r_u\times\mathbf r_v|">|\mathbf r_u\times\mathbf r_v|</span> 또는 <span class="m" data-tex="\sqrt{1 + g_x^2 + g_y^2}">\sqrt{1 + g_x^2 + g_y^2}</span>, 대칭 쓰기.</li>
+    <li>flux: 방향 (위쪽·바깥) 정하기, 그래프면 <span class="m" data-tex="\langle -g_x, -g_y, 1\rangle\,dA">\langle -g_x, -g_y, 1\rangle\,dA</span>, 구면 <span class="m" data-tex="\mathbf n = \mathbf r/a">\mathbf n = \mathbf r/a</span>.</li>
+    <li>'Stokes 정리를 확인하라' (양쪽 계산), 또는 경계가 같은 더 쉬운 곡면으로 바꾸기.</li>
+    <li>Divergence 정리로 닫힌 곡면의 flux; 열린 곡면은 뚜껑을 덮고 뚜껑 몫을 빼기.</li>
+    <li>점전하 field (Gauss 법칙), 어떤 정리를 쓸지 고르기, div(curl F) = 0.</li>
+  </ul></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: Stokes 정리 확인 + 쉬운 곡면</span><span class="chip lvl">★★</span><span class="chip">약 12분</span></p>
+    <p class="q"><b>E1.</b> <span class="m" data-tex="\mathbf F = \langle z, x, y\rangle">\mathbf F = \langle z, x, y\rangle</span>, S = 포물면 <span class="m" data-tex="z = 1 - x^2 - y^2">z = 1 - x^2 - y^2</span> (<span class="m" data-tex="z \ge 0">z \ge 0</span>), 위쪽 법선.</p>
+    <ol class="parts"><li>경계를 따라 <span class="m" data-tex="\oint_{\partial S}\mathbf F\cdot d\mathbf r">\oint_{\partial S}\mathbf F\cdot d\mathbf r</span>를 계산하세요.</li><li><span class="m" data-tex="\iint_S (\nabla\times\mathbf F)\cdot\mathbf n\,dS">\iint_S (\nabla\times\mathbf F)\cdot\mathbf n\,dS</span>를 계산하세요.</li><li>같은 경계의 평평한 원판으로 (b)를 다시 계산하세요.</li></ol>
+    <details><summary>풀이 보기</summary><ol class="stepsol">
+      <li>(a) 경계 = 단위원 <span class="m" data-tex="(\cos t, \sin t, 0)">(\cos t, \sin t, 0)</span>: <span class="m" data-tex="\mathbf F = \langle 0, \cos t, \sin t\rangle">\mathbf F = \langle 0, \cos t, \sin t\rangle</span>, <span class="m" data-tex="d\mathbf r = \langle -\sin t, \cos t, 0\rangle\,dt">d\mathbf r = \langle -\sin t, \cos t, 0\rangle\,dt</span> → <span class="m" data-tex="\int_0^{2\pi}\cos^2 t\,dt = \pi \approx 3.142">\int_0^{2\pi}\cos^2 t\,dt = \pi \approx 3.142</span>.</li>
+      <li>(b) <span class="m" data-tex="\nabla\times\mathbf F = \langle 1, 1, 1\rangle">\nabla\times\mathbf F = \langle 1, 1, 1\rangle</span>, <span class="m" data-tex="\mathbf n\,dS = \langle 2x, 2y, 1\rangle\,dA">\mathbf n\,dS = \langle 2x, 2y, 1\rangle\,dA</span> → <span class="m" data-tex="\iint_{r \le 1} (2x + 2y + 1)\,dA = 0 + 0 + \pi = \pi">\iint_{r \le 1} (2x + 2y + 1)\,dA = 0 + 0 + \pi = \pi</span>.</li>
+      <li>(c) 원판에서 <span class="m" data-tex="\mathbf n = \mathbf k">\mathbf n = \mathbf k</span>: <span class="m" data-tex="(\nabla\times\mathbf F)\cdot\mathbf k = 1">(\nabla\times\mathbf F)\cdot\mathbf k = 1</span> → 원판 넓이 π. 셋 다 같습니다.</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> (b)에서 위쪽 법선의 부호를 <span class="m" data-tex="\langle -2x, -2y, 1\rangle">\langle -2x, -2y, 1\rangle</span>으로 쓰는 것. <span class="m" data-tex="g = 1 - r^2">g = 1 - r^2</span>이면 <span class="m" data-tex="-g_x = 2x">-g_x = 2x</span>입니다.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: Divergence 정리 + 면 하나</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
+    <p class="q"><b>E2.</b> <span class="m" data-tex="\mathbf F = \langle xy, yz, zx\rangle">\mathbf F = \langle xy, yz, zx\rangle</span>, E = 단위 정육면체 <span class="m" data-tex="[0, 1]^3">[0, 1]^3</span>.</p>
+    <ol class="parts"><li><span class="m" data-tex="\nabla\cdot\mathbf F">\nabla\cdot\mathbf F</span>를 구하세요.</li><li>정육면체 밖으로 나가는 총 flux를 구하세요.</li><li>면 <span class="m" data-tex="x = 1">x = 1</span>을 지나는 flux만 구하고, 나머지 다섯 면의 합을 쓰세요.</li></ol>
+    <details><summary>풀이 보기</summary><ol class="stepsol">
+      <li>(a) <span class="m" data-tex="\nabla\cdot\mathbf F = y + z + x">\nabla\cdot\mathbf F = y + z + x</span>.</li>
+      <li>(b) <span class="m" data-tex="\iiint (x + y + z)\,dV = \tfrac12 + \tfrac12 + \tfrac12 = 3/2">\iiint (x + y + z)\,dV = \tfrac12 + \tfrac12 + \tfrac12 = 3/2</span>.</li>
+      <li>(c) <span class="m" data-tex="x = 1">x = 1</span>에서 <span class="m" data-tex="\mathbf F\cdot\mathbf i = xy = y">\mathbf F\cdot\mathbf i = xy = y</span> → <span class="m" data-tex="\int_0^1\!\int_0^1 y\,dy\,dz = 1/2">\int_0^1\!\int_0^1 y\,dy\,dz = 1/2</span>. 나머지 다섯 면의 합 = 3/2 − 1/2 = 1.</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> (b)에서 정육면체를 <span class="m" data-tex="[-1, 1]^3">[-1, 1]^3</span>처럼 대칭이라 보고 0이라 답하는 것. <span class="m" data-tex="[0, 1]^3">[0, 1]^3</span>에서는 x, y, z가 모두 양수입니다.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 뚜껑 덮고 빼기</span><span class="chip lvl">★★★</span><span class="chip">약 12분</span></p>
+    <p class="q"><b>E3.</b> <span class="m" data-tex="\mathbf F = \langle y^2, x^2, z + 3\rangle">\mathbf F = \langle y^2, x^2, z + 3\rangle</span>이 포물면 S: <span class="m" data-tex="z = 4 - x^2 - y^2">z = 4 - x^2 - y^2</span> (<span class="m" data-tex="z \ge 0">z \ge 0</span>)를 위쪽으로 지나는 flux를 Divergence 정리로 구하세요.</p>
+    <ol class="parts"><li>S는 닫힌 곡면이 아닙니다. 무엇을 더해 닫나요?</li><li>속의 <span class="m" data-tex="\iiint \nabla\cdot\mathbf F\,dV">\iiint \nabla\cdot\mathbf F\,dV</span>를 구하세요.</li><li>더한 면의 flux를 빼서 답을 구하세요.</li></ol>
+    <details><summary>풀이 보기</summary><ol class="stepsol">
+      <li>(a) 바닥 원판 D: <span class="m" data-tex="z = 0">z = 0</span>, <span class="m" data-tex="x^2 + y^2 \le 4">x^2 + y^2 \le 4</span>, 바깥 (아래쪽) 법선 <span class="m" data-tex="-\mathbf k">-\mathbf k</span>.</li>
+      <li>(b) <span class="m" data-tex="\nabla\cdot\mathbf F = 1">\nabla\cdot\mathbf F = 1</span> → 부피 <span class="m" data-tex="\int_0^{2\pi}\!\int_0^2 (4 - r^2)\,r\,dr\,d\theta = 8\pi">\int_0^{2\pi}\!\int_0^2 (4 - r^2)\,r\,dr\,d\theta = 8\pi</span>.</li>
+      <li>(c) 바닥: <span class="m" data-tex="\mathbf F\cdot(-\mathbf k) = -(0 + 3) = -3">\mathbf F\cdot(-\mathbf k) = -(0 + 3) = -3</span> → <span class="m" data-tex="-3\cdot 4\pi = -12\pi">-3\cdot 4\pi = -12\pi</span>. 그래서 S의 flux = <span class="m" data-tex="8\pi - (-12\pi) = 20\pi \approx 62.83">8\pi - (-12\pi) = 20\pi \approx 62.83</span>. 직접 계산해도 <span class="m" data-tex="\iint (7 - r^2)\,dA = 20\pi">\iint (7 - r^2)\,dA = 20\pi</span>.</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> 바닥의 법선을 위쪽 <span class="m" data-tex="+\mathbf k">+\mathbf k</span>로 잡아 <span class="m" data-tex="8\pi - 12\pi = -4\pi">8\pi - 12\pi = -4\pi</span>로 답하는 것. 닫힌 곡면의 법선은 모두 바깥쪽입니다.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: Stokes로 공간 곡선의 선적분</span><span class="chip lvl">★★</span><span class="chip">약 10분</span></p>
+    <p class="q"><b>E4.</b> C는 평면 <span class="m" data-tex="z = 2 + x">z = 2 + x</span>와 원기둥 <span class="m" data-tex="x^2 + y^2 = 1">x^2 + y^2 = 1</span>의 교선이고, 위에서 보면 반시계로 돕니다. <span class="m" data-tex="\mathbf F = \langle y^2, x, z^2\rangle">\mathbf F = \langle y^2, x, z^2\rangle</span>일 때 <span class="m" data-tex="\oint_C \mathbf F\cdot d\mathbf r">\oint_C \mathbf F\cdot d\mathbf r</span>를 구하세요.</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol">
+      <li><span class="m" data-tex="\nabla\times\mathbf F = \langle 0 - 0, 0 - 0, 1 - 2y\rangle = \langle 0, 0, 1 - 2y\rangle">\nabla\times\mathbf F = \langle 0 - 0, 0 - 0, 1 - 2y\rangle = \langle 0, 0, 1 - 2y\rangle</span>.</li>
+      <li>S = 원기둥 안의 평면 조각, 위쪽: <span class="m" data-tex="g = 2 + x">g = 2 + x</span>이므로 <span class="m" data-tex="\mathbf n\,dS = \langle -1, 0, 1\rangle\,dA">\mathbf n\,dS = \langle -1, 0, 1\rangle\,dA</span> → <span class="m" data-tex="(\nabla\times\mathbf F)\cdot\mathbf n\,dS = (1 - 2y)\,dA">(\nabla\times\mathbf F)\cdot\mathbf n\,dS = (1 - 2y)\,dA</span>.</li>
+      <li>단위 원판에서 <span class="m" data-tex="\iint (1 - 2y)\,dA = \pi - 0 = \pi \approx 3.142">\iint (1 - 2y)\,dA = \pi - 0 = \pi \approx 3.142</span>. (<span class="m" data-tex="\mathbf r(t) = \langle\cos t, \sin t, 2 + \cos t\rangle">\mathbf r(t) = \langle\cos t, \sin t, 2 + \cos t\rangle</span>로 직접 돌아도 π.)</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> 원기둥의 옆면을 곡면으로 고르는 것. 옆면은 C를 경계로 갖는 곡면이 아닙니다 (아래로 끝없이 열려 있음). C에 걸린 평면 조각을 고르세요.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 점전하와 Gauss 법칙</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
+    <p class="q"><b>E5.</b> <span class="m" data-tex="\mathbf F = \mathbf r/|\mathbf r|^3">\mathbf F = \mathbf r/|\mathbf r|^3</span> (<span class="m" data-tex="\mathbf r = \langle x, y, z\rangle \ne \mathbf 0">\mathbf r = \langle x, y, z\rangle \ne \mathbf 0</span>).</p>
+    <ol class="parts"><li>원점 밖에서 <span class="m" data-tex="\nabla\cdot\mathbf F = 0">\nabla\cdot\mathbf F = 0</span>임을 보이세요.</li><li>반지름 a인 구 밖으로 나가는 flux를 직접 구하세요.</li><li>정육면체 <span class="m" data-tex="[-1, 1]^3">[-1, 1]^3</span>의 겉면 밖으로 나가는 flux는? 원점을 감싸지 않는 닫힌 곡면이면?</li></ol>
+    <details><summary>풀이 보기</summary><ol class="stepsol">
+      <li>(a) <span class="m" data-tex="\partial_x (x/\rho^3) = 1/\rho^3 - 3x^2/\rho^5">\partial_x (x/\rho^3) = 1/\rho^3 - 3x^2/\rho^5</span> (<span class="m" data-tex="\rho = |\mathbf r|">\rho = |\mathbf r|</span>). 세 개를 더하면 <span class="m" data-tex="3/\rho^3 - 3\rho^2/\rho^5 = 0">3/\rho^3 - 3\rho^2/\rho^5 = 0</span>.</li>
+      <li>(b) 구 위에서 <span class="m" data-tex="\mathbf F\cdot\mathbf n = (a/a^3) = 1/a^2">\mathbf F\cdot\mathbf n = (a/a^3) = 1/a^2</span>, 넓이 <span class="m" data-tex="4\pi a^2">4\pi a^2</span> → flux 4π (a와 무관), 약 12.57.</li>
+      <li>(c) 정육면체와 안쪽 작은 구 사이의 입체에서는 div = 0 → (정육면체 flux) − (구 flux) = 0 → 정육면체 flux = 4π. 원점을 감싸지 않으면 속 전체에서 div = 0이라 flux 0.</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> (c)에서 'div = 0이니 flux도 0'이라 답하는 것. F가 원점에서 정의되지 않아 원점을 감싸는 입체에는 Divergence 정리를 바로 쓸 수 없습니다.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 경계가 같은 곡면으로 바꾸기</span><span class="chip lvl">★★</span><span class="chip">약 7분</span></p>
+    <p class="q"><b>E6.</b> S는 구 <span class="m" data-tex="x^2 + y^2 + z^2 = 4">x^2 + y^2 + z^2 = 4</span> 중 <span class="m" data-tex="z \ge 1">z \ge 1</span>인 부분 (위쪽 법선)이고 <span class="m" data-tex="\mathbf F = \langle xz, yz, xy\rangle">\mathbf F = \langle xz, yz, xy\rangle</span>입니다. <span class="m" data-tex="\iint_S (\nabla\times\mathbf F)\cdot\mathbf n\,dS">\iint_S (\nabla\times\mathbf F)\cdot\mathbf n\,dS</span>를 구하세요.</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol">
+      <li>경계: <span class="m" data-tex="z = 1">z = 1</span>이면 <span class="m" data-tex="x^2 + y^2 = 3">x^2 + y^2 = 3</span>, 반지름 <span class="m" data-tex="\sqrt3">\sqrt3</span>인 원.</li>
+      <li>Stokes로 선적분: <span class="m" data-tex="\mathbf r(t) = \langle\sqrt3\cos t, \sqrt3\sin t, 1\rangle">\mathbf r(t) = \langle\sqrt3\cos t, \sqrt3\sin t, 1\rangle</span>, <span class="m" data-tex="\mathbf F\cdot d\mathbf r = (-3\cos t\sin t + 3\sin t\cos t)\,dt = 0">\mathbf F\cdot d\mathbf r = (-3\cos t\sin t + 3\sin t\cos t)\,dt = 0</span> → 답 0.</li>
+      <li>확인: 평평한 원판 (<span class="m" data-tex="z = 1">z = 1</span>, n = k)에서 <span class="m" data-tex="\nabla\times\mathbf F = \langle x - y, x - y, 0\rangle">\nabla\times\mathbf F = \langle x - y, x - y, 0\rangle</span>의 k 성분이 0이라 역시 0.</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> 경계 원의 반지름을 2 (구의 반지름)로 쓰는 것. 높이 1에서 자른 원의 반지름은 <span class="m" data-tex="\sqrt{4 - 1} = \sqrt3">\sqrt{4 - 1} = \sqrt3</span>입니다.</p></details></div>
+</section>
+
+<!-- 9 -->
+<section id="sm">
+  <h2 data-short="MATLAB 실습"><span class="no">9</span>MATLAB 실습</h2>
+  <p class="note">UMD MATH 241은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. 기대값은 같은 계산을 Python (tools/ch15_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
+  <div class="prob"><p class="q"><b>M1.</b> <b class="qt">반구 껍질의 질량</b> 밀도 δ = z인 단위 반구의 질량과 넓이를 integral2로 구하고, 밀도로 칠한 곡면을 그립니다.</p>
+    <div class="codebox"><pre>mass = integral2(@(ph, th) cos(ph).*sin(ph), 0, pi/2, 0, 2*pi)   % δ = z, dS = sin φ dφ dθ
+area = integral2(@(ph, th) sin(ph), 0, pi/2, 0, 2*pi)
+[PH, TH] = meshgrid(linspace(0, pi/2, 20), linspace(0, 2*pi, 40));
+surf(sin(PH).*cos(TH), sin(PH).*sin(TH), cos(PH), cos(PH));      % 색 = 밀도 / colour = density
+axis equal; colorbar</pre></div>
+    <details><summary>기대값</summary><p class="mlout">mass = 3.1416
+area = 6.2832</p><p>평균 밀도 = mass/area = 0.5: 반구 위 평균 높이는 반지름의 절반입니다.</p></details></div>
+  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">포물면을 지나는 flux</b> §3 예제: <span class="m" data-tex="\mathbf F = \langle y, x, z\rangle">\mathbf F = \langle y, x, z\rangle</span>, <span class="m" data-tex="z = 4 - x^2 - y^2">z = 4 - x^2 - y^2</span>, 위쪽. 극좌표에서 <span class="m" data-tex="\mathbf F\cdot(\mathbf r_r\times\mathbf r_\theta)">\mathbf F\cdot(\mathbf r_r\times\mathbf r_\theta)</span>를 적분합니다.</p>
+    <div class="codebox"><pre>g = @(r, th) (4*r.^2.*cos(th).*sin(th) + 4 - r.^2).*r;   % F·(r_r × r_θ), r_r × r_θ = r⟨2x, 2y, 1⟩
+flux = integral2(g, 0, 2, 0, 2*pi)
+flux_over_pi = flux/pi</pre></div>
+    <details><summary>기대값</summary><p class="mlout">flux = 25.1327
+flux_over_pi = 8.0000</p></details></div>
+  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">정육면체에서 Divergence 정리</b> §5 예제 <span class="m" data-tex="\mathbf F = \langle x, y^2, z\rangle">\mathbf F = \langle x, y^2, z\rangle</span>, <span class="m" data-tex="[-1, 1]^3">[-1, 1]^3</span>: 속의 적분과 여섯 면의 flux를 비교합니다.</p>
+    <div class="codebox"><pre>vol = integral3(@(x, y, z) 2 + 2*y, -1, 1, -1, 1, -1, 1)   % ∭ div F dV
+one = @(a, b) ones(size(a));
+A = integral2(one, -1, 1, -1, 1);                % 면 하나의 넓이 4 / one face's area, 4
+faces = (1 + 1)*A + (1 - 1)*A + (1 + 1)*A        % x 면, y 면, z 면의 F·n / F·n on the x, y, z faces</pre></div>
+    <details><summary>기대값</summary><p class="mlout">vol = 16
+faces = 16</p><p>y 면은 <span class="m" data-tex="y^2 = 1">y^2 = 1</span>이 위 (+1)와 아래 (법선 −1)에서 지워져 0입니다.</p></details></div>
+</section>
+
+<!-- 10 -->
+<section id="s9">
+  <h2 data-short="정리와 기호 사전"><span class="no">10</span>정리와 기호 사전</h2>
+  <div class="tbl"><table>
+    <caption>한눈에</caption>
+    <thead><tr><th class="num">§</th><th>기억할 것</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td><span class="m" data-tex="\iint f\,dS">\iint f\,dS</span> = 조각마다 f × 넓이, <span class="m" data-tex="dS = |\mathbf r_u\times\mathbf r_v|\,du\,dv">dS = |\mathbf r_u\times\mathbf r_v|\,du\,dv</span>.</td></tr>
+      <tr><td class="num">2</td><td>flux = <span class="m" data-tex="\iint \mathbf F\cdot\mathbf n\,dS = \iint \mathbf F\cdot(\mathbf r_u\times\mathbf r_v)\,du\,dv">\iint \mathbf F\cdot\mathbf n\,dS = \iint \mathbf F\cdot(\mathbf r_u\times\mathbf r_v)\,du\,dv</span>; 법선 성분만 지나감.</td></tr>
+      <tr><td class="num">3</td><td>구: n = r/a; 그래프: <span class="m" data-tex="\langle -g_x, -g_y, 1\rangle\,dA">\langle -g_x, -g_y, 1\rangle\,dA</span>; 대칭 먼저.</td></tr>
+      <tr><td class="num">4</td><td>Stokes: 경계 순환 = curl의 flux; 경계가 같으면 곡면은 아무것이나.</td></tr>
+      <tr><td class="num">5</td><td>Divergence: 닫힌 곡면의 바깥 flux = 속의 div 합; 열린 곡면은 뚜껑을 덮고 빼기.</td></tr>
+      <tr><td class="num">6</td><td>다섯 정리 = 안쪽 변화의 합 = 경계의 값 (<span class="m" data-tex="\int_\Omega d\omega = \int_{\partial\Omega}\omega">\int_\Omega d\omega = \int_{\partial\Omega}\omega</span>).</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl"><table>
+    <caption>기호 사전</caption>
+    <thead><tr><th>기호·용어</th><th>영어 이름</th><th>뜻</th></tr></thead>
+    <tbody>
+      <tr><td>∬ f dS</td><td>surface integral of a scalar function</td><td>곡면 위에서 f를 더함</td></tr>
+      <tr><td>dS</td><td>surface area element</td><td>곡면의 작은 넓이</td></tr>
+      <tr><td>n</td><td>unit normal</td><td>곡면에 수직인 길이 1 vector</td></tr>
+      <tr><td>방향 있는 곡면</td><td>oriented surface</td><td>n을 한쪽으로 고르게 정한 곡면</td></tr>
+      <tr><td>∬ F·n dS</td><td>flux (surface integral of a vector field)</td><td>곡면을 지나는 흐름의 양</td></tr>
+      <tr><td>∂S, ∂E</td><td>boundary</td><td>곡면의 경계 곡선, 입체의 경계 곡면</td></tr>
+      <tr><td>∯</td><td>integral over a closed surface</td><td>닫힌 곡면 위의 적분</td></tr>
+      <tr><td>Stokes' theorem</td><td>Stokes' theorem</td><td>경계 순환 = curl의 flux</td></tr>
+      <tr><td>divergence theorem</td><td>divergence (Gauss's) theorem</td><td>바깥 flux = 속의 div 합</td></tr>
+      <tr><td>Möbius strip</td><td>Möbius strip</td><td>면이 하나뿐인 곡면</td></tr>
+      <tr><td>r/|r|³</td><td>inverse-square (point-charge) field</td><td>점전하 field, 감싸면 flux 4π</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">이것으로 15장이 끝납니다. 1장의 '세 걸음'에서 시작해, 미분 (기울기, gradient, curl, div)과 적분 (선·면·부피)이 마지막에 '안쪽의 변화 = 경계' 하나로 만났습니다. 처음부터 다시 보려면 1장 공간과 vector로.</p>
+</section>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/plan.js"></script>
+<script src="assets/c3.js"></script>
+<script src="assets/c3d.js"></script>
+<script src="ch15.js"></script>
+</body>
+</html>

@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MATH241 Ch 7 · Partial Derivatives and Tangent Planes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/c3.css">
+</head>
+<body data-chapter="7" data-base="ch07-partial-tangent">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">MATH241 CALCULUS III · CHAPTER 7 · PART III · WEEK 7</p>
+  <h1>Partial Derivatives and Tangent Planes</h1>
+  <p class="topic">Partial derivatives as slopes of slices, higher-order partials and Clairaut's theorem, tangent planes, linear approximation and differentials, differentiability, error estimates</p>
+  <p class="lead">Standing on a surface there is no single 'slope': walking east and walking north climb differently. This chapter starts by slicing the surface in the <b>x direction</b> and the <b>y direction</b> and doing one-variable calculus twice (partial derivatives). The two tangent lines from those slopes fix one plane (with a normal from the cross product), and that tangent plane stands in for the surface near the point (linear approximation). We watch the surface flatten as we zoom in, and meet a surface that never flattens (not differentiable). The main example is <span class="m" data-tex="f(x, y) = 4 - x^2 - 2y^2">f(x, y) = 4 - x^2 - 2y^2</span> at the point (1, 1). Colours: x direction <span class="c-miss"><span class="ck"></span>orange</span>, y direction <span class="c-ok"><span class="ck"></span>green</span>, change in height <span class="c-sig"><span class="ck"></span>blue</span>, normal <span class="c-fa"><span class="ck"></span>red</span>.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 214" role="img" aria-label="Chapter 7 map" style="font-family: var(--sans);">
+      <defs><marker id="m7a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">Chapter map (click a box to jump to its section)</text>
+      <text x="16" y="44" font-size="11.5" font-weight="700" fill="var(--sig)">Two slopes</text>
+      <a href="#s1"><rect x="16" y="52" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="101" y="76" font-size="11" text-anchor="middle" fill="var(--ink)"><tspan font-style="italic">f</tspan><tspan dy="3.3" font-size="7.92" font-style="italic">x</tspan><tspan dy="-3.3">, </tspan><tspan font-style="italic">f</tspan><tspan dy="3.3" font-size="7.92" font-style="italic">y</tspan><tspan dy="-3.3"></tspan></text><text x="101" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① Slopes of slices</text></a>
+      <a href="#s2"><rect x="206" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="76" font-size="11" text-anchor="middle" fill="var(--muted)"><tspan font-style="italic">f</tspan><tspan dy="3.3" font-size="7.92">xy</tspan><tspan dy="-3.3"> = </tspan><tspan font-style="italic">f</tspan><tspan dy="3.3" font-size="7.92">yx</tspan><tspan dy="-3.3"></tspan></text><text x="291" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② Higher order, Clairaut</text></a>
+      <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--fa)">A plane that stands in</text>
+      <a href="#s3"><rect x="16" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">n = u × v</text><text x="101" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ tangent plane</text></a>
+      <a href="#s4"><rect x="206" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">dz ≈ Δz</text><text x="291" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ Linear approximation</text></a>
+      <a href="#s5"><rect x="396" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">flat when zoomed?</text><text x="481" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ Differentiability</text></a>
+      <a href="#s6"><rect x="594" y="96" width="170" height="62" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="679" y="120" font-size="11" text-anchor="middle" fill="var(--ink)">dV = 2πrh dr + πr² dh</text><text x="679" y="144" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ Error estimates</text></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M186 81H204" marker-end="url(#m7a)"/><path d="M101 110V142" marker-end="url(#m7a)"/><path d="M186 173H204" marker-end="url(#m7a)"/><path d="M376 173H394" marker-end="url(#m7a)"/><path d="M566 173H580V150H592" marker-end="url(#m7a)"/><path d="M376 81H580V110H592" stroke-dasharray="3 3" marker-end="url(#m7a)"/></g>
+      <text x="108" y="130" font-size="10.5" fill="var(--muted)">two tangent lines</text>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="Slopes of slices"><span class="no">1</span>Partial derivatives: slopes of one-direction slices</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>From a point on a surface, how fast do you climb walking east (the x direction)? North (the y direction)? How can one-variable calculus answer that?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt><span class="m" data-tex="f_x">f_x</span>, ∂f/∂x</dt><dd>Hold y fixed as a constant and differentiate in x alone: the slope of the slice curve at y = b.</dd>
+    <dt><span class="m" data-tex="f_y">f_y</span>, ∂f/∂y</dt><dd>Hold x fixed and differentiate in y: the slope of the slice at x = a.</dd>
+    <dt>slice</dt><dd>The curve cut from the surface by the vertical plane <span class="m" data-tex="y = b">y = b</span> (or <span class="m" data-tex="x = a">x = a</span>).</dd>
+    <dt>h</dt><dd>A small step in the x (or y) direction.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Partial-derivative derivation strip: slice curve, secant slope, the tangent as h → 0">
+    <div class="dstep"><span class="dn">1</span><canvas id="d1a" aria-label="The slice of the surface by the plane y = b"></canvas>
+      <p class="dt">Fix <span class="m" data-tex="y = b">y = b</span> and the surface becomes one curve <span class="m" data-tex="z = f(x, b)">z = f(x, b)</span>: a function of x alone.</p>
+      <div class="dm" data-tex="z = \Co{f(x,\,b)}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d1b" aria-label="A secant on the slice: the x-step h and the change in height"></canvas>
+      <p class="dt">Step h in x and the height changes; the secant slope = change in height ÷ h. At (1, 1) with h = 0.5 it is −2.5.</p>
+      <div class="dm" data-tex="\dfrac{\Cb{f(a+h,\,b) - f(a,\,b)}}{\Co{h}}"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d1c" aria-label="The tangent line as h → 0 and its slope f_x"></canvas>
+      <p class="dt">As h → 0 the secant turns into the tangent line, whose slope is <span class="m" data-tex="f_x(a, b)">f_x(a, b)</span>: h = 0.1 → −2.1, 0.01 → −2.01 → −2.</p>
+      <div class="dm" data-tex="\Co{f_x(a,b)} = \lim_{h\to0}\dfrac{f(a+h,b) - f(a,b)}{h}"></div></div>
+  </div>
+  <p class="derive-cap">The three pictures rotate together; only the curve cut by the orange plane <span class="m" data-tex="y = 1">y = 1</span> from the faint surface matters.</p>
+  <div class="eq" data-tex="\Co{f_x(a,b)} = \lim_{h\to0}\frac{f(a+h,\,b) - f(a,b)}{h}, \qquad \Cg{f_y(a,b)} = \lim_{h\to0}\frac{f(a,\,b+h) - f(a,b)}{h}"></div>
+  <div class="row2">
+    <div class="stage">
+      <canvas id="cv1" aria-label="A point on the surface, the x and y slices and their two tangent lines"></canvas>
+    </div>
+    <div class="stage">
+      <canvas id="cv1b" aria-label="The two slice curves as plane graphs: z = f(x, b) and z = f(a, y)"></canvas>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Drag the floor point in the left figure. Orange curve = the slice <span class="m" data-tex="y = b">y = b</span>, green curve = the slice <span class="m" data-tex="x = a">x = a</span>; on the right the two curves are laid flat as plane graphs.</li>
+      <li>Increase b: the y slope <span class="m" data-tex="f_y = -4b">f_y = -4b</span> grows faster than the x slope <span class="m" data-tex="f_x = -2a">f_x = -2a</span> (because of the <span class="m" data-tex="2y^2">2y^2</span> term).</li>
+    </ol></div>
+    <div class="read" id="r1" aria-live="polite"></div>
+  </div>
+  <p class="say">In words: a partial derivative differentiates in one variable while the other is frozen. In the picture it is the slope of the curve cut from the surface by a vertical plane in one direction. The calculation uses the one-variable rules unchanged, treating the frozen variable as a constant.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="f = 4 - x^2 - 2y^2">f = 4 - x^2 - 2y^2</span>: treating y as a constant, <span class="m" data-tex="f_x = -2x">f_x = -2x</span>; treating x as a constant, <span class="m" data-tex="f_y = -4y">f_y = -4y</span>. At (1, 1): <span class="m" data-tex="f = 1">f = 1</span>, <span class="m" data-tex="f_x = -2">f_x = -2</span>, <span class="m" data-tex="f_y = -4">f_y = -4</span>, so the ground drops 2 per unit step east and 4 per unit step north.</li>
+      <li><span class="m" data-tex="g = x^2y^3">g = x^2y^3</span>: <span class="m" data-tex="g_x = 2xy^3">g_x = 2xy^3</span>, <span class="m" data-tex="g_y = 3x^2y^2">g_y = 3x^2y^2</span>. At (2, 1): <span class="m" data-tex="g_x = 4">g_x = 4</span>, <span class="m" data-tex="g_y = 12">g_y = 12</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §4.3</b> (Partial Derivatives).</p>
+  <p class="key"><b>One line to remember.</b> <span class="m" data-tex="f_x">f_x</span> = the slope of the slice with y fixed; <span class="m" data-tex="f_y">f_y</span> = the slope of the slice with x fixed.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="Higher order, Clairaut"><span class="no">2</span>Higher-order partials and Clairaut's theorem</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>What does differentiating <span class="m" data-tex="f_x">f_x</span> again with respect to y measure? Why does the other order, <span class="m" data-tex="f_y">f_y</span> differentiated in x, give the same value?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt><span class="m" data-tex="f_{xx}">f_xx</span>, <span class="m" data-tex="f_{yy}">f_yy</span></dt><dd>Twice in the same variable: how the slice curve bends (concave or convex).</dd>
+    <dt><span class="m" data-tex="f_{xy}">f_xy</span> = (<span class="m" data-tex="f_x">f_x</span>)_y</dt><dd>The rate at which the x slope changes as you move in y: the surface's 'twist'.</dd>
+    <dt>Clairaut's theorem</dt><dd>If <span class="m" data-tex="f_{xy}">f_{xy}</span> and <span class="m" data-tex="f_{yx}">f_{yx}</span> are continuous, then <span class="m" data-tex="f_{xy} = f_{yx}">f_{xy} = f_{yx}</span>.</dd>
+    <dt><span class="m" data-tex="f_{++},\ f_{+0},\ f_{0+},\ f_{00}">f_{++},\ f_{+0},\ f_{0+},\ f_{00}</span></dt><dd>The heights at the four corners of a small rectangle: <span class="m" data-tex="f(a{+}h, b{+}k)">f(a{+}h, b{+}k)</span>, <span class="m" data-tex="f(a{+}h, b)">f(a{+}h, b)</span>, <span class="m" data-tex="f(a, b{+}k)">f(a, b{+}k)</span>, <span class="m" data-tex="f(a, b)">f(a, b)</span>.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Clairaut derivation strip: the x slope at y = b, the x slope at y = b + k, the four-corner formula">
+    <div class="dstep"><span class="dn">1</span><canvas id="d2a" aria-label="The slice y = 0.5 of z = xy: a line of slope 0.5"></canvas>
+      <p class="dt">The slice <span class="m" data-tex="y = b">y = b</span> of the twisted surface <span class="m" data-tex="z = xy">z = xy</span> is a line of slope b: an x slope of 0.5 at b = 0.5.</p>
+      <div class="dm" data-tex="\Co{f_x(a,b)} \approx \dfrac{f_{+0} - f_{00}}{h}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d2b" aria-label="The slice y = 1.5: a line of slope 1.5"></canvas>
+      <p class="dt">Move k in y: the slice <span class="m" data-tex="y = b + k">y = b + k</span> has x slope 1.5. The slope changed by 1: that is the twist.</p>
+      <div class="dm" data-tex="\Cr{f_x(a,b{+}k)} \approx \dfrac{f_{++} - f_{0+}}{h}"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d2c" aria-label="Heights at the four corners of a small rectangle with signs + − − +"></canvas>
+      <p class="dt">Change in slope ÷ k = the four corners added with signs + − − +, divided by hk. The formula is the same with x and y swapped, so <span class="m" data-tex="f_{xy} = f_{yx}">f_{xy} = f_{yx}</span>. Pictured: (2.25 − 0.75 − 0.75 + 0.25)/1 = 1.</p>
+      <div class="dm" data-tex="f_{xy} \approx \dfrac{f_{++} - f_{+0} - f_{0+} + f_{00}}{hk}"></div></div>
+  </div>
+  <p class="derive-cap">The three pictures rotate together (a = b = 0.5, h = k = 1). In the four-corner formula x and y enter on an equal footing.</p>
+  <div class="eq" data-tex="f_{xy} = (f_x)_y = \frac{\partial^2 f}{\partial y\,\partial x}, \qquad f_{xy}(a,b) = \lim_{h,k\to0}\frac{f(a{+}h,b{+}k) - f(a{+}h,b) - f(a,b{+}k) + f(a,b)}{hk} = f_{yx}(a,b)"></div>
+  <p class="say">In words: <span class="m" data-tex="f_{xy}">f_{xy}</span> asks how the east slope changes as you go north. Measured on a small rectangle it is the four corner heights added with signs + − − +, and that same expression also reads as how the north slope changes as you go east. So (when continuous) the order does not matter: Clairaut's theorem.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p><span class="m" data-tex="f = x^3y^2 - 3xy">f = x^3y^2 - 3xy</span>: <span class="m" data-tex="f_x = 3x^2y^2 - 3y">f_x = 3x^2y^2 - 3y</span>, <span class="m" data-tex="f_y = 2x^3y - 3x">f_y = 2x^3y - 3x</span>, <span class="m" data-tex="f_{xx} = 6xy^2">f_{xx} = 6xy^2</span>, <span class="m" data-tex="f_{yy} = 2x^3">f_{yy} = 2x^3</span>, <span class="m" data-tex="f_{xy} = f_{yx} = 6x^2y - 3">f_{xy} = f_{yx} = 6x^2y - 3</span>. At (1, 2): <span class="m" data-tex="f_x = 6">f_x = 6</span>, <span class="m" data-tex="f_y = 1">f_y = 1</span>, <span class="m" data-tex="f_{xx} = 24">f_{xx} = 24</span>, <span class="m" data-tex="f_{yy} = 2">f_{yy} = 2</span>, <span class="m" data-tex="f_{xy} = 9">f_{xy} = 9</span>. The four-corner formula with h = k = 0.01 gives 9.15, approaching 9 as h, k shrink.</p></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §4.3</b> (Higher-Order Partial Derivatives, Clairaut's theorem).</p>
+  <p class="key"><b>One line to remember.</b> <span class="m" data-tex="f_{xy}">f_{xy}</span> = the twist; the four-corner formula is symmetric in x and y, so <span class="m" data-tex="f_{xy} = f_{yx}">f_{xy} = f_{yx}</span>.</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="tangent plane"><span class="no">3</span>Tangent planes: the plane of two tangent lines</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>How do you find the plane that just touches a surface at a point? Are two slopes enough?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>u, v</dt><dd>The tangent directions of the two slices: <span class="m" data-tex="\mathbf u = \langle 1, 0, f_x\rangle">\mathbf u = \langle 1, 0, f_x\rangle</span> (one step in x rises <span class="m" data-tex="f_x">f_x</span>), <span class="m" data-tex="\mathbf v = \langle 0, 1, f_y\rangle">\mathbf v = \langle 0, 1, f_y\rangle</span>.</dd>
+    <dt>n</dt><dd>The normal vector, perpendicular to the plane: <span class="m" data-tex="\mathbf n = \mathbf u \times \mathbf v">\mathbf n = \mathbf u \times \mathbf v</span> (chapter 2).</dd>
+    <dt>tangent plane</dt><dd>The plane through P perpendicular to n (chapter 3's 'point plus normal').</dd>
+  </dl></div>
+  <div class="derive" aria-label="Tangent-plane derivation strip: two tangent vectors, the cross-product normal, the plane from a point and a normal">
+    <div class="dstep"><span class="dn">1</span><canvas id="d3a" aria-label="The two tangent vectors u and v at P"></canvas>
+      <p class="dt">The tangent directions of the two slices; at (1, 1) <span class="m" data-tex="f_x = -2">f_x = -2</span> and <span class="m" data-tex="f_y = -4">f_y = -4</span>.</p>
+      <div class="dm" data-tex="\Co{\mathbf u} = \langle 1, 0, -2\rangle,\ \ \Cg{\mathbf v} = \langle 0, 1, -4\rangle"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d3b" aria-label="The normal n = u × v, perpendicular to both"></canvas>
+      <p class="dt">The vector perpendicular to both is the cross product; in general <span class="m" data-tex="\langle -f_x, -f_y, 1\rangle">\langle -f_x, -f_y, 1\rangle</span>.</p>
+      <div class="dm" data-tex="\Cr{\mathbf n} = \Co{\mathbf u} \times \Cg{\mathbf v} = \langle 2, 4, 1 \rangle"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d3c" aria-label="The tangent plane through P perpendicular to n"></canvas>
+      <p class="dt">Through P(1, 1, 1), perpendicular to n: <span class="m" data-tex="2(x - 1) + 4(y - 1) + (z - 1) = 0">2(x - 1) + 4(y - 1) + (z - 1) = 0</span>, i.e. <span class="m" data-tex="z = 7 - 2x - 4y">z = 7 - 2x - 4y</span>.</p>
+      <div class="dm" data-tex="z = 1 \Co{- 2}(x - 1) \Cg{- 4}(y - 1)"></div></div>
+  </div>
+  <p class="derive-cap">The three pictures rotate together; the grey plane touches the surface at P.</p>
+  <div class="eq" data-tex="\Cr{\mathbf n} = \langle 1, 0, \Co{f_x} \rangle \times \langle 0, 1, \Cg{f_y} \rangle = \langle -\Co{f_x}, -\Cg{f_y}, 1 \rangle \;\Longrightarrow\; z = f(a,b) + \Co{f_x(a,b)}\,(x - a) + \Cg{f_y(a,b)}\,(y - b)"></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Drag the floor point and the grey tangent plane slides along the surface; the red normal stays perpendicular to it.</li>
+      <li>Go to the top (0, 0): <span class="m" data-tex="f_x = f_y = 0">f_x = f_y = 0</span> and the plane turns horizontal (chapter 9's critical point).</li>
+    </ol></div>
+    <canvas id="cv3" aria-label="A tangent plane and its normal moving over the surface"></canvas>
+    <div class="read" id="r3" aria-live="polite"></div>
+  </div>
+  <p class="say">In words: both slice tangent lines must lie in the tangent plane, and only one plane contains two different lines through a point, so the two slopes <span class="m" data-tex="f_x">f_x</span> and <span class="m" data-tex="f_y">f_y</span> fix the plane. The normal is the cross product of the two directions; the plane equation is chapter 3's 'point plus normal'.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p>At (1, 1, 1) on <span class="m" data-tex="z = 4 - x^2 - 2y^2">z = 4 - x^2 - 2y^2</span>: <span class="m" data-tex="\mathbf u = \langle 1, 0, -2\rangle">\mathbf u = \langle 1, 0, -2\rangle</span>, <span class="m" data-tex="\mathbf v = \langle 0, 1, -4\rangle">\mathbf v = \langle 0, 1, -4\rangle</span>, <span class="m" data-tex="\mathbf n = \mathbf u \times \mathbf v = \langle 2, 4, 1\rangle">\mathbf n = \mathbf u \times \mathbf v = \langle 2, 4, 1\rangle</span> (length <span class="m" data-tex="\sqrt{21} \approx 4.583">\sqrt{21} \approx 4.583</span>). Tangent plane: <span class="m" data-tex="z = 1 - 2(x - 1) - 4(y - 1) = 7 - 2x - 4y">z = 1 - 2(x - 1) - 4(y - 1) = 7 - 2x - 4y</span>. Check: (1, 1) gives 1.</p></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §4.4</b> (Tangent Planes).</p>
+  <p class="key"><b>One line to remember.</b> Tangent plane = the plane of the two tangent lines: <span class="m" data-tex="z = f + f_x(x - a) + f_y(y - b)">z = f + f_x(x - a) + f_y(y - b)</span>, normal <span class="m" data-tex="\langle -f_x, -f_y, 1\rangle">\langle -f_x, -f_y, 1\rangle</span>.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="Linear approximation"><span class="no">4</span>Linear approximation and differentials</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>If you move a little from the point, how accurately does the tangent plane estimate the change in height?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>L(x, y)</dt><dd>The linearization: the height of the tangent plane; near the point <span class="m" data-tex="f \approx L">f \approx L</span>.</dd>
+    <dt>dx, dy</dt><dd>Small changes in x and y (= Δx, Δy).</dd>
+    <dt>dz</dt><dd>The differential: the change in height along the plane, <span class="m" data-tex="f_x\,dx + f_y\,dy">f_x\,dx + f_y\,dy</span>.</dd>
+    <dt>Δz</dt><dd>The actual change in height on the surface, <span class="m" data-tex="f(a{+}dx, b{+}dy) - f(a, b)">f(a{+}dx, b{+}dy) - f(a, b)</span>.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Slide the zoom right: the window half-width w shrinks and the picture is enlarged by the same factor in x, y and z. The surface hugs the grey plane and flattens out.</li>
+      <li>The two bars at Q: blue = the actual change Δz, red = the plane's change dz. In the box below, the gap ÷ w² stays at −0.86: the gap shrinks as fast as w².</li>
+    </ol></div>
+    <div class="ctl"><label>zoom <input type="range" id="i4z" min="0" max="2" step="0.05" value="0"><output id="o4z"></output></label></div>
+    <canvas id="cv4" aria-label="Zooming in: the surface flattens onto the tangent plane; bars for Δz and dz"></canvas>
+    <div class="read" id="r4" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="L(x,y) = f(a,b) + f_x(a,b)(x - a) + f_y(a,b)(y - b), \qquad \Cr{dz} = f_x\,dx + f_y\,dy \;\approx\; \Cb{\Delta z} = f(a{+}dx,\,b{+}dy) - f(a,b)"></div>
+  <p class="say">In words: near the point the tangent plane can stand in for the surface. The change along the plane, dz, differs from the actual change Δz only by about the square of the step. Make the step 10 times smaller and the error drops 100 times, so on zooming in the surface becomes indistinguishable from the plane.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p><span class="m" data-tex="f = 4 - x^2 - 2y^2">f = 4 - x^2 - 2y^2</span>, from (1, 1) to (1.05, 1.1): <span class="m" data-tex="dx = 0.05">dx = 0.05</span>, <span class="m" data-tex="dy = 0.1">dy = 0.1</span>. <span class="m" data-tex="dz = -2(0.05) - 4(0.1) = -0.5">dz = -2(0.05) - 4(0.1) = -0.5</span>, so <span class="m" data-tex="L = 0.5">L = 0.5</span>. Actually <span class="m" data-tex="f(1.05, 1.1) = 4 - 1.1025 - 2.42 = 0.4775">f(1.05, 1.1) = 4 - 1.1025 - 2.42 = 0.4775</span>, <span class="m" data-tex="\Delta z = -0.5225">\Delta z = -0.5225</span>. The gap <span class="m" data-tex="-0.0225 = -(dx^2 + 2dy^2)">-0.0225 = -(dx^2 + 2dy^2)</span> is the size of the step squared. (Going to (1.1, 0.95) instead gives <span class="m" data-tex="dz = 0">dz = 0</span> and <span class="m" data-tex="\Delta z = -0.015">\Delta z = -0.015</span>.)</p></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §4.4</b> (Linear Approximations, Differentials).</p>
+  <p class="key"><b>One line to remember.</b> <span class="m" data-tex="\Delta z \approx dz = f_x\,dx + f_y\,dy">\Delta z \approx dz = f_x\,dx + f_y\,dy</span>; the error is as small as the step squared = flat when zoomed in.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="Differentiability"><span class="no">5</span>Differentiability</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>If both partial derivatives <span class="m" data-tex="f_x">f_x</span> and <span class="m" data-tex="f_y">f_y</span> exist, does the tangent plane always stand in well for the surface?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>differentiable</dt><dd><span class="m" data-tex="\Delta z = f_x\Delta x + f_y\Delta y + \varepsilon_1\Delta x + \varepsilon_2\Delta y">\Delta z = f_x\Delta x + f_y\Delta y + \varepsilon_1\Delta x + \varepsilon_2\Delta y</span> with <span class="m" data-tex="\varepsilon_1, \varepsilon_2 \to 0">\varepsilon_1, \varepsilon_2 \to 0</span> as the step → 0: the surface flattens when zoomed in.</dd>
+    <dt><span class="m" data-tex="\varepsilon_1">ε₁</span>, <span class="m" data-tex="\varepsilon_2">ε₂</span></dt><dd>The leftover error rates after the plane estimate.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>This is chapter 6's <span class="m" data-tex="f = xy/(x^2 + y^2)">f = xy/(x^2 + y^2)</span> with <span class="m" data-tex="f(0, 0) = 0">f(0, 0) = 0</span>. f = 0 on both axes, so <span class="m" data-tex="f_x(0, 0) = f_y(0, 0) = 0">f_x(0, 0) = f_y(0, 0) = 0</span>: the 'plane' the partials suggest is the grey <span class="m" data-tex="z = 0">z = 0</span>.</li>
+      <li>Zoom in exactly as in §4 (same factor in x, y and z). Far from flattening, it gets steeper and steeper: not differentiable.</li>
+    </ol></div>
+    <div class="ctl"><label>zoom <input type="range" id="i5z" min="0" max="1.5" step="0.05" value="0"><output id="o5z"></output></label></div>
+    <canvas id="cv5" aria-label="The surface xy/(x² + y²), which never flattens when zoomed in"></canvas>
+    <div class="read" id="r5" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\Delta z = f_x\,\Delta x + f_y\,\Delta y + \varepsilon_1\Delta x + \varepsilon_2\Delta y,\ \ \varepsilon_{1,2} \to 0 \qquad f_x, f_y \text{ continuous near } (a,b) \;\Rightarrow\; f \text{ differentiable}"></div>
+  <p class="say">In words: partial derivatives look in two directions only. Differentiable is the stronger claim that a plane fits in every direction. <span class="m" data-tex="xy/(x^2 + y^2)">xy/(x^2 + y^2)</span> is flat along both axes but equals 1/2 all along the diagonal <span class="m" data-tex="y = x">y = x</span>, so it is not even continuous at the origin and no plane can stand in for it. The practical test: partial derivatives that are continuous near the point imply differentiability.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p><span class="m" data-tex="f(x, y) = xy/(x^2 + y^2)">f(x, y) = xy/(x^2 + y^2)</span> with <span class="m" data-tex="f(0, 0) = 0">f(0, 0) = 0</span>: <span class="m" data-tex="f(h, 0) = 0">f(h, 0) = 0</span>, so <span class="m" data-tex="f_x(0, 0) = \lim (0 - 0)/h = 0">f_x(0, 0) = \lim (0 - 0)/h = 0</span>, and likewise <span class="m" data-tex="f_y(0, 0) = 0">f_y(0, 0) = 0</span>. The plane the partials suggest is <span class="m" data-tex="z = 0">z = 0</span>, yet <span class="m" data-tex="f = 1/2">f = 1/2</span> along <span class="m" data-tex="y = x">y = x</span>, so however close to the origin it stays 1/2 away from that plane. By contrast <span class="m" data-tex="4 - x^2 - 2y^2">4 - x^2 - 2y^2</span> has continuous partials <span class="m" data-tex="-2x">-2x</span> and <span class="m" data-tex="-4y">-4y</span>, so it is differentiable everywhere.</p></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §4.4</b> (Differentiability).</p>
+  <p class="key"><b>One line to remember.</b> Partials exist ≠ differentiable; continuous partials ⇒ differentiable (flat when zoomed in).</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="Error estimates"><span class="no">6</span>Application: estimating errors</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>A cylinder's radius and height are each measured with up to 0.1 cm of error. How wrong can the volume be?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>V = πr²h</dt><dd>Cylinder volume (r radius, h height).</dd>
+    <dt>dr, dh</dt><dd>Measurement errors (largest size).</dd>
+    <dt>relative error</dt><dd><span class="m" data-tex="dV/V">dV/V</span>: the error as a fraction of the whole.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Increase dr and dh (drawn large so they show). Red shell = <span class="m" data-tex="2\pi r h\,dr">2\pi r h\,dr</span>, blue lid = <span class="m" data-tex="\pi r^2\,dh">\pi r^2\,dh</span>: together they are dV.</li>
+      <li>The dashed corner ring is the piece dV leaves out (of size dr·dh): the difference from the actual ΔV.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>dr (cm) <input type="range" id="i6r" min="0" max="2" step="0.1" value="1.5"><output id="o6r"></output></label>
+      <label>dh (cm) <input type="range" id="i6h" min="0" max="2" step="0.1" value="1.5"><output id="o6h"></output></label>
+    </div>
+    <canvas id="cv6" aria-label="dV seen as the shell (dr) and the lid (dh) of a cylinder"></canvas>
+    <div class="read" id="r6" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="dV = V_r\,dr + V_h\,dh = \Cr{2\pi r h\,dr} + \Cb{\pi r^2\,dh}, \qquad \frac{dV}{V} = 2\,\frac{dr}{r} + \frac{dh}{h}"></div>
+  <p class="say">In words: growing the radius by dr adds a shell of thickness dr to the side (area <span class="m" data-tex="2\pi r h">2\pi r h</span> × thickness); growing the height by dh adds a lid (area <span class="m" data-tex="\pi r^2">\pi r^2</span> × thickness). Together they make dV. When the signs of the errors are unknown, add absolute values for the worst case. The 2 in front of the r term of the relative error comes from r being squared.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p>r = 10 cm, h = 25 cm, |dr|, |dh| ≤ 0.1 cm: <span class="m" data-tex="V = 2500\pi \approx 7853.98">V = 2500\pi \approx 7853.98</span> cm³. <span class="m" data-tex="dV = 2\pi(10)(25)(0.1) + \pi(100)(0.1) = 50\pi + 10\pi = 60\pi \approx 188.50">dV = 2\pi(10)(25)(0.1) + \pi(100)(0.1) = 50\pi + 10\pi = 60\pi \approx 188.50</span> cm³ (the exact worst-case <span class="m" data-tex="\Delta V \approx 60.451\pi \approx 189.91">\Delta V \approx 60.451\pi \approx 189.91</span>). Relative error <span class="m" data-tex="2(0.01) + 0.004 = 0.024">2(0.01) + 0.004 = 0.024</span> = 2.4%. The shell term is 5 times the lid term, so measuring the radius more accurately matters more.</p></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §4.4</b> (Differentials).</p>
+  <p class="key"><b>One line to remember.</b> Worst-case error ≈ <span class="m" data-tex="|f_x||dx| + |f_y||dy|">|f_x||dx| + |f_y||dy|</span>; the larger term tells which measurement to improve.</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="Problems"><span class="no">7</span>Problems</h2>
+  <div class="prob"><p class="q"><b>P1.</b> Find <span class="m" data-tex="f_x(1, -1)">f_x(1, -1)</span> and <span class="m" data-tex="f_y(1, -1)">f_y(1, -1)</span> for <span class="m" data-tex="f(x, y) = x^2y + 3y^3">f(x, y) = x^2y + 3y^3</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="f_x = 2xy">f_x = 2xy</span> → <span class="m" data-tex="f_x(1, -1) = -2">f_x(1, -1) = -2</span>.</li><li><span class="m" data-tex="f_y = x^2 + 9y^2">f_y = x^2 + 9y^2</span> → <span class="m" data-tex="f_y(1, -1) = 1 + 9 = 10">f_y(1, -1) = 1 + 9 = 10</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P2.</b> Find all four second-order partials of <span class="m" data-tex="f = e^x\sin y">f = e^x\sin y</span> and compute <span class="m" data-tex="f_{xx} + f_{yy}">f_{xx} + f_{yy}</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="f_x = e^x\sin y">f_x = e^x\sin y</span>, <span class="m" data-tex="f_y = e^x\cos y">f_y = e^x\cos y</span>.</li><li><span class="m" data-tex="f_{xx} = e^x\sin y">f_{xx} = e^x\sin y</span>, <span class="m" data-tex="f_{yy} = -e^x\sin y">f_{yy} = -e^x\sin y</span>, <span class="m" data-tex="f_{xy} = f_{yx} = e^x\cos y">f_{xy} = f_{yx} = e^x\cos y</span> (Clairaut).</li><li><span class="m" data-tex="f_{xx} + f_{yy} = 0">f_{xx} + f_{yy} = 0</span>: such a function is called harmonic.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P3.</b> Find the tangent plane to <span class="m" data-tex="z = x^2 + y^2">z = x^2 + y^2</span> at (1, 2, 5).</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="f_x = 2x = 2">f_x = 2x = 2</span>, <span class="m" data-tex="f_y = 2y = 4">f_y = 2y = 4</span>.</li><li><span class="m" data-tex="z = 5 + 2(x - 1) + 4(y - 2) = 2x + 4y - 5">z = 5 + 2(x - 1) + 4(y - 2) = 2x + 4y - 5</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P4.</b> Use the linear approximation of <span class="m" data-tex="f(x, y) = \sqrt{x^2 + y^2}">f(x, y) = \sqrt{x^2 + y^2}</span> at (3, 4) to estimate <span class="m" data-tex="\sqrt{3.02^2 + 3.97^2}">\sqrt{3.02^2 + 3.97^2}</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="f(3, 4) = 5">f(3, 4) = 5</span>, <span class="m" data-tex="f_x = x/f = 0.6">f_x = x/f = 0.6</span>, <span class="m" data-tex="f_y = y/f = 0.8">f_y = y/f = 0.8</span>.</li><li><span class="m" data-tex="L = 5 + 0.6(0.02) + 0.8(-0.03) = 5 + 0.012 - 0.024 = 4.988">L = 5 + 0.6(0.02) + 0.8(-0.03) = 5 + 0.012 - 0.024 = 4.988</span>.</li><li>The actual value is 4.98812: off by about 0.0001.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P5.</b> A rectangle's sides are measured as 30 cm and 20 cm, each with up to 0.1 cm of error. What are the largest error and the relative error of the area?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="A = xy">A = xy</span>, <span class="m" data-tex="dA = y\,dx + x\,dy = 20(0.1) + 30(0.1) = 5">dA = y\,dx + x\,dy = 20(0.1) + 30(0.1) = 5</span> cm².</li><li><span class="m" data-tex="A = 600">A = 600</span> cm², so the relative error is 5/600 ≈ 0.83%.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P6.</b> For <span class="m" data-tex="f = \sin(x^2y)">f = \sin(x^2y)</span> compute <span class="m" data-tex="f_{xy}">f_{xy}</span> and <span class="m" data-tex="f_{yx}">f_{yx}</span> separately and confirm they agree.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="f_x = 2xy\cos(x^2y)">f_x = 2xy\cos(x^2y)</span> → <span class="m" data-tex="f_{xy} = 2x\cos(x^2y) - 2x^3y\sin(x^2y)">f_{xy} = 2x\cos(x^2y) - 2x^3y\sin(x^2y)</span>.</li><li><span class="m" data-tex="f_y = x^2\cos(x^2y)">f_y = x^2\cos(x^2y)</span> → <span class="m" data-tex="f_{yx} = 2x\cos(x^2y) - 2x^3y\sin(x^2y)">f_{yx} = 2x\cos(x^2y) - 2x^3y\sin(x^2y)</span>.</li><li>They agree (Clairaut).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P7.</b> Show that <span class="m" data-tex="u(x, t) = e^{-t}\sin x">u(x, t) = e^{-t}\sin x</span> satisfies the heat equation <span class="m" data-tex="u_t = u_{xx}">u_t = u_{xx}</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="u_t = -e^{-t}\sin x">u_t = -e^{-t}\sin x</span>.</li><li><span class="m" data-tex="u_x = e^{-t}\cos x">u_x = e^{-t}\cos x</span>, <span class="m" data-tex="u_{xx} = -e^{-t}\sin x">u_{xx} = -e^{-t}\sin x</span>.</li><li>The two agree, so it satisfies the equation.</li></ol></details></div>
+</section>
+
+<!-- exam prep -->
+<section id="sx">
+  <h2 data-short="Exam prep"><span class="no">8</span>Exam-style problems</h2>
+  <div class="tip"><p class="tag">WHAT EXAMS USUALLY ASK</p><ul class="plain">
+    <li>Partial and second-order derivatives (with the product and chain rules), checked with Clairaut.</li>
+    <li>Equations of tangent planes and normal lines.</li>
+    <li>Estimating values by linear approximation; worst-case and relative errors with differentials.</li>
+    <li>Partials at the origin from the limit definition; a function with partials that is not differentiable.</li>
+    <li>Showing that a function satisfies a PDE (heat, Laplace).</li>
+  </ul></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: computing partials</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E1.</b> <span class="m" data-tex="f(x, y) = x\,e^{xy}">f(x, y) = x\,e^{xy}</span>.</p>
+    <ol class="parts"><li>Find <span class="m" data-tex="f_x">f_x</span> and <span class="m" data-tex="f_y">f_y</span>.</li><li>Find <span class="m" data-tex="f_{xy}">f_{xy}</span> and <span class="m" data-tex="f_{yx}">f_{yx}</span> separately and check they agree.</li><li>Evaluate them at (1, 0).</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>Product rule: <span class="m" data-tex="f_x = e^{xy} + x \cdot y\,e^{xy} = (1 + xy)e^{xy}">f_x = e^{xy} + x \cdot y\,e^{xy} = (1 + xy)e^{xy}</span>. In y, x is a constant: <span class="m" data-tex="f_y = x \cdot x\,e^{xy} = x^2e^{xy}">f_y = x \cdot x\,e^{xy} = x^2e^{xy}</span>.</li>
+      <li><span class="m" data-tex="f_{xy} = x\,e^{xy} + (1 + xy)\,x\,e^{xy} = x(2 + xy)e^{xy}">f_{xy} = x\,e^{xy} + (1 + xy)\,x\,e^{xy} = x(2 + xy)e^{xy}</span>, <span class="m" data-tex="f_{yx} = 2x\,e^{xy} + x^2y\,e^{xy} = x(2 + xy)e^{xy}">f_{yx} = 2x\,e^{xy} + x^2y\,e^{xy} = x(2 + xy)e^{xy}</span>.</li>
+      <li>At (1, 0): <span class="m" data-tex="f_x = 1">f_x = 1</span>, <span class="m" data-tex="f_y = 1">f_y = 1</span>, <span class="m" data-tex="f_{xy} = f_{yx} = 2">f_{xy} = f_{yx} = 2</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Writing only <span class="m" data-tex="x\,y\,e^{xy}">x\,y\,e^{xy}</span> for <span class="m" data-tex="f_x">f_x</span>, treating the leading x as a constant. x appears both in front and in the exponent, so the product rule is needed.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: tangent plane, linear approximation</span><span class="chip lvl">★★</span><span class="chip">about 10 min</span></p>
+    <p class="q"><b>E2.</b> <span class="m" data-tex="f(x, y) = \sqrt{29 - x^2 - 4y^2}">f(x, y) = \sqrt{29 - x^2 - 4y^2}</span> at the point (3, 2).</p>
+    <ol class="parts"><li>Find the tangent plane to the surface <span class="m" data-tex="z = f(x, y)">z = f(x, y)</span>.</li><li>Use it to estimate <span class="m" data-tex="f(2.9, 2.05)">f(2.9, 2.05)</span> and compare with the actual value.</li><li>Write the normal line at that point.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li><span class="m" data-tex="f(3, 2) = \sqrt{29 - 9 - 16} = 2">f(3, 2) = \sqrt{29 - 9 - 16} = 2</span>. <span class="m" data-tex="f_x = -x/f = -3/2">f_x = -x/f = -3/2</span>, <span class="m" data-tex="f_y = -4y/f = -4">f_y = -4y/f = -4</span>. Plane: <span class="m" data-tex="z = 2 - \tfrac32(x - 3) - 4(y - 2) = 14.5 - 1.5x - 4y">z = 2 - \tfrac32(x - 3) - 4(y - 2) = 14.5 - 1.5x - 4y</span>.</li>
+      <li><span class="m" data-tex="L(2.9, 2.05) = 2 - 1.5(-0.1) - 4(0.05) = 1.95">L(2.9, 2.05) = 2 - 1.5(-0.1) - 4(0.05) = 1.95</span>. Actual <span class="m" data-tex="\sqrt{29 - 8.41 - 16.81} = \sqrt{3.78} \approx 1.9442">\sqrt{29 - 8.41 - 16.81} = \sqrt{3.78} \approx 1.9442</span>.</li>
+      <li>Normal <span class="m" data-tex="\langle -f_x, -f_y, 1\rangle = \langle 1.5, 4, 1\rangle \parallel \langle 3, 8, 2\rangle">\langle -f_x, -f_y, 1\rangle = \langle 1.5, 4, 1\rangle \parallel \langle 3, 8, 2\rangle</span>: <span class="m" data-tex="(x, y, z) = (3, 2, 2) + t\,\langle 3, 8, 2\rangle">(x, y, z) = (3, 2, 2) + t\,\langle 3, 8, 2\rangle</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Writing the normal as <span class="m" data-tex="\langle f_x, f_y, 1\rangle">\langle f_x, f_y, 1\rangle</span> (a sign slip). Reading <span class="m" data-tex="z = f">z = f</span> as <span class="m" data-tex="f - z = 0">f - z = 0</span> gives the normal <span class="m" data-tex="\langle f_x, f_y, -1\rangle">\langle f_x, f_y, -1\rangle</span>, parallel to <span class="m" data-tex="\langle -f_x, -f_y, 1\rangle">\langle -f_x, -f_y, 1\rangle</span>.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: errors by differentials</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E3.</b> A cone's radius r = 5 cm and height h = 12 cm are each measured with up to 0.05 cm of error; <span class="m" data-tex="V = \tfrac13\pi r^2h">V = \tfrac13\pi r^2h</span>.</p>
+    <ol class="parts"><li>Write dV in terms of dr and dh.</li><li>Estimate the largest error in the volume.</li><li>What is the relative error, and which measurement matters more?</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li><span class="m" data-tex="dV = \tfrac23\pi r h\,dr + \tfrac13\pi r^2\,dh">dV = \tfrac23\pi r h\,dr + \tfrac13\pi r^2\,dh</span>.</li>
+      <li><span class="m" data-tex="|dV| \le \tfrac23\pi(5)(12)(0.05) + \tfrac13\pi(25)(0.05) = 2\pi + \tfrac{5}{12}\pi = \tfrac{7.25}{3}\pi \approx 7.592">|dV| \le \tfrac23\pi(5)(12)(0.05) + \tfrac13\pi(25)(0.05) = 2\pi + \tfrac{5}{12}\pi = \tfrac{7.25}{3}\pi \approx 7.592</span> cm³.</li>
+      <li><span class="m" data-tex="V = 100\pi \approx 314.16">V = 100\pi \approx 314.16</span> cm³ → relative error ≈ 2.42%. The r term is 82.8% of dV, so the radius measurement matters more.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Giving the errors signs so the two terms cancel. The 'largest' error adds the absolute values of the terms.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: partials by definition, differentiability</span><span class="chip lvl">★★★</span><span class="chip">about 10 min</span></p>
+    <p class="q"><b>E4.</b> <span class="m" data-tex="f(x, y) = \dfrac{2xy}{x^2 + y^2}">f(x, y) = \dfrac{2xy}{x^2 + y^2}</span> for <span class="m" data-tex="(x, y) \ne (0, 0)">(x, y) \ne (0, 0)</span>, <span class="m" data-tex="f(0, 0) = 0">f(0, 0) = 0</span>.</p>
+    <ol class="parts"><li>Find <span class="m" data-tex="f_x(0, 0)">f_x(0, 0)</span> and <span class="m" data-tex="f_y(0, 0)">f_y(0, 0)</span> from the definition.</li><li>Show f is not continuous at the origin.</li><li>Is f differentiable at the origin? Explain in words.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li><span class="m" data-tex="f(h, 0) = 0">f(h, 0) = 0</span>, so <span class="m" data-tex="f_x(0, 0) = \lim_{h\to0}(0 - 0)/h = 0">f_x(0, 0) = \lim_{h\to0}(0 - 0)/h = 0</span>; likewise <span class="m" data-tex="f_y(0, 0) = 0">f_y(0, 0) = 0</span>.</li>
+      <li>Along <span class="m" data-tex="y = x">y = x</span>, <span class="m" data-tex="f = 2x^2/(2x^2) = 1 \ne 0 = f(0, 0)">f = 2x^2/(2x^2) = 1 \ne 0 = f(0, 0)</span> → not continuous.</li>
+      <li>Differentiable functions are continuous, so f is not differentiable: the partials exist, yet the plane <span class="m" data-tex="z = 0">z = 0</span> misses the height 1 along the diagonal completely.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Writing 'the partials exist, so f is differentiable'. The test needs the partials to be continuous.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: horizontal tangent plane</span><span class="chip lvl">★★</span><span class="chip">about 7 min</span></p>
+    <p class="q"><b>E5.</b> <span class="m" data-tex="z = x^2 + xy + y^2 - 3x">z = x^2 + xy + y^2 - 3x</span>.</p>
+    <ol class="parts"><li>Find the tangent plane at (1, 1).</li><li>Find the point where the tangent plane is horizontal (including its z coordinate).</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li><span class="m" data-tex="f(1, 1) = 1 + 1 + 1 - 3 = 0">f(1, 1) = 1 + 1 + 1 - 3 = 0</span>, <span class="m" data-tex="f_x = 2x + y - 3 = 0">f_x = 2x + y - 3 = 0</span>, <span class="m" data-tex="f_y = x + 2y = 3">f_y = x + 2y = 3</span> → <span class="m" data-tex="z = 0 + 0(x - 1) + 3(y - 1) = 3y - 3">z = 0 + 0(x - 1) + 3(y - 1) = 3y - 3</span>.</li>
+      <li>Horizontal ⇔ <span class="m" data-tex="f_x = f_y = 0">f_x = f_y = 0</span>: <span class="m" data-tex="2x + y = 3">2x + y = 3</span>, <span class="m" data-tex="x + 2y = 0">x + 2y = 0</span> → <span class="m" data-tex="x = 2">x = 2</span>, <span class="m" data-tex="y = -1">y = -1</span>, <span class="m" data-tex="z = 4 - 2 + 1 - 6 = -3">z = 4 - 2 + 1 - 6 = -3</span>. The point (2, −1, −3).</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Giving (x, y) only and forgetting z. 'The point' means all three coordinates on the surface.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: verify a PDE</span><span class="chip lvl">★★</span><span class="chip">about 7 min</span></p>
+    <p class="q"><b>E6.</b> Show that <span class="m" data-tex="u(x, y) = \ln(x^2 + y^2)">u(x, y) = \ln(x^2 + y^2)</span> satisfies Laplace's equation <span class="m" data-tex="u_{xx} + u_{yy} = 0">u_{xx} + u_{yy} = 0</span>.</p>
+    <ol class="parts"><li>Find <span class="m" data-tex="u_x">u_x</span> and <span class="m" data-tex="u_{xx}">u_{xx}</span>.</li><li>Use symmetry to write <span class="m" data-tex="u_{yy}">u_{yy}</span>.</li><li>Add them to get 0.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li><span class="m" data-tex="u_x = \dfrac{2x}{x^2 + y^2}">u_x = \dfrac{2x}{x^2 + y^2}</span>; quotient rule: <span class="m" data-tex="u_{xx} = \dfrac{2(x^2 + y^2) - 2x \cdot 2x}{(x^2 + y^2)^2} = \dfrac{2y^2 - 2x^2}{(x^2 + y^2)^2}">u_{xx} = \dfrac{2(x^2 + y^2) - 2x \cdot 2x}{(x^2 + y^2)^2} = \dfrac{2y^2 - 2x^2}{(x^2 + y^2)^2}</span>.</li>
+      <li>Swap x and y: <span class="m" data-tex="u_{yy} = \dfrac{2x^2 - 2y^2}{(x^2 + y^2)^2}">u_{yy} = \dfrac{2x^2 - 2y^2}{(x^2 + y^2)^2}</span>.</li>
+      <li>The numerators cancel → <span class="m" data-tex="u_{xx} + u_{yy} = 0">u_{xx} + u_{yy} = 0</span> (away from the origin).</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Dropping the squared denominator in the quotient rule, or forgetting the 2x from differentiating <span class="m" data-tex="(x^2 + y^2)">(x^2 + y^2)</span> in x.</p></details></div>
+</section>
+
+<!-- MATLAB -->
+<section id="sm">
+  <h2 data-short="MATLAB practice"><span class="no">9</span>MATLAB practice</h2>
+  <p class="note">Copy the code below into MATLAB. The expected values were checked by doing the same calculation in Python (tools/ch07_numbers.py); MATLAB itself was not available here, so check the plots yourself.</p>
+  <div class="prob"><p class="q"><b>M1.</b> <b class="qt">Numerical partial derivatives</b> Estimate <span class="m" data-tex="f_x">f_x</span> and <span class="m" data-tex="f_y">f_y</span> at (1, 1) with central differences.</p>
+    <div class="codebox"><pre>f = @(x,y) 4 - x.^2 - 2*y.^2;
+h = 1e-5;
+fx = (f(1+h,1) - f(1-h,1)) / (2*h)     % slope in x
+fy = (f(1,1+h) - f(1,1-h)) / (2*h)     % slope in y</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">fx = -2.0000
+fy = -4.0000</p></details></div>
+  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">Drawing the tangent plane</b> Draw the surface with the tangent plane <span class="m" data-tex="z = 7 - 2x - 4y">z = 7 - 2x - 4y</span> and see them touch at (1, 1).</p>
+    <div class="codebox"><pre>f = @(x,y) 4 - x.^2 - 2*y.^2;
+L = @(x,y) 7 - 2*x - 4*y;                % tangent plane
+fsurf(f, [0 2 0 2]); hold on
+fsurf(L, [0.5 1.5 0.5 1.5], 'FaceAlpha', 0.4, 'EdgeColor', 'none')
+plot3(1, 1, f(1,1), 'ko', 'MarkerFaceColor', 'k'); view(-35, 25)
+touch = [L(1,1) f(1,1)]                  % must be equal</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">touch = 1  1</p></details></div>
+  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">The error goes like the step squared</b> Shrink the step s and watch <span class="m" data-tex="f - L">f - L</span> (<span class="m" data-tex="dx = s">dx = s</span>, <span class="m" data-tex="dy = 2s">dy = 2s</span>).</p>
+    <div class="codebox"><pre>f = @(x,y) 4 - x.^2 - 2*y.^2;
+L = @(x,y) 7 - 2*x - 4*y;
+for s = [0.1 0.01 0.001]
+    err = f(1+s, 1+2*s) - L(1+s, 1+2*s);
+    fprintf('s = %g: err = %.3e, err/s^2 = %.4f\n', s, err, err/s^2)
+end</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">s = 0.1: err = -9.000e-02, err/s^2 = -9.0000
+s = 0.01: err = -9.000e-04, err/s^2 = -9.0000
+s = 0.001: err = -9.000e-06, err/s^2 = -9.0000</p><p>The error ÷ s² stays at −9: <span class="m" data-tex="-(dx^2 + 2dy^2) = -(1 + 8)s^2">-(dx^2 + 2dy^2) = -(1 + 8)s^2</span>.</p></details></div>
+</section>
+
+<!-- summary -->
+<section id="sz">
+  <h2 data-short="Summary and dictionary"><span class="no">10</span>Summary and dictionary</h2>
+  <div class="tbl"><table>
+    <caption>At a glance</caption>
+    <thead><tr><th class="num">§</th><th>What to remember</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td><span class="m" data-tex="f_x">f_x</span> = slope of the slice with y fixed; <span class="m" data-tex="f_y">f_y</span> = slope of the slice with x fixed.</td></tr>
+      <tr><td class="num">2</td><td><span class="m" data-tex="f_{xy}">f_{xy}</span> = the twist; the four-corner formula is symmetric, so <span class="m" data-tex="f_{xy} = f_{yx}">f_{xy} = f_{yx}</span> (Clairaut).</td></tr>
+      <tr><td class="num">3</td><td>Tangent plane <span class="m" data-tex="z = f + f_x(x - a) + f_y(y - b)">z = f + f_x(x - a) + f_y(y - b)</span>, normal <span class="m" data-tex="\langle -f_x, -f_y, 1\rangle = \mathbf u \times \mathbf v">\langle -f_x, -f_y, 1\rangle = \mathbf u \times \mathbf v</span>.</td></tr>
+      <tr><td class="num">4</td><td><span class="m" data-tex="\Delta z \approx dz = f_x\,dx + f_y\,dy">\Delta z \approx dz = f_x\,dx + f_y\,dy</span>, error ~ step²: flat when zoomed in.</td></tr>
+      <tr><td class="num">5</td><td>Partials exist ≠ differentiable; continuous partials ⇒ differentiable.</td></tr>
+      <tr><td class="num">6</td><td>Worst-case error ≈ <span class="m" data-tex="|f_x||dx| + |f_y||dy|">|f_x||dx| + |f_y||dy|</span>; the large term is the measurement to improve.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl"><table>
+    <caption>Dictionary</caption>
+    <thead><tr><th>Term</th><th>Full name</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><span class="m" data-tex="f_x">f_x</span>, ∂f/∂x</td><td>partial derivative</td><td>the slope differentiating in one variable</td></tr>
+      <tr><td><span class="m" data-tex="f_{xx}">f_xx</span>, <span class="m" data-tex="f_{xy}">f_xy</span></td><td>second-order partials</td><td>bending and twist</td></tr>
+      <tr><td><span class="m" data-tex="f_{xy}">f_xy</span> = <span class="m" data-tex="f_{yx}">f_yx</span></td><td>Clairaut's theorem</td><td>the order of differentiation does not matter</td></tr>
+      <tr><td>tangent plane</td><td>tangent plane</td><td>the plane touching the surface at a point</td></tr>
+      <tr><td>n</td><td>normal vector</td><td>a vector perpendicular to the plane</td></tr>
+      <tr><td>L(x, y)</td><td>linearization</td><td>the height of the tangent plane</td></tr>
+      <tr><td>dz, Δz</td><td>differential, increment</td><td>change along the plane, actual change</td></tr>
+      <tr><td>differentiable</td><td>differentiability</td><td>flattens when zoomed in</td></tr>
+      <tr><td>dV/V</td><td>relative error</td><td>error as a fraction of the whole</td></tr>
+      <tr><td>PDE</td><td>partial differential equation</td><td>an equation with partial derivatives (heat, Laplace)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Next: chapter 8, the chain rule and the gradient. Pack the two partials into one vector ∇f and the slope in any direction comes out as ∇f · u; its direction is the steepest way up.</p>
+</section>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/plan.js"></script>
+<script src="assets/c3.js"></script>
+<script src="assets/c3d.js"></script>
+<script src="ch07.js"></script>
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MATH241 Ch 15 · Surface Integrals, Stokes, Divergence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/c3.css">
+</head>
+<body data-chapter="15" data-base="ch15-surface-stokes-divergence">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">MATH241 CALCULUS III · CHAPTER 15 · PART V · WEEK 15</p>
+  <h1>Surface Integrals, Stokes, Divergence</h1>
+  <p class="topic">Scalar surface integrals, oriented surfaces and flux ∬ F · n dS, computing flux, Stokes' theorem, the divergence theorem, the five fundamental theorems as one</p>
+  <p class="lead">Chapter 14's small squares now grow into <b>small patches on a curved surface</b> and <b>small boxes inside a solid</b>. First, surface integrals add values over a surface (the mass of a shell), and flux, the flow through a surface, is built from 'the amount through one small patch, <span class="m" data-tex="\mathbf F\cdot\mathbf n\,\Delta S">\mathbf F\cdot\mathbf n\,\Delta S</span>'. Then two cancellation pictures, exactly like chapter 14's, give the course's last two theorems: tiles on a surface cancelling on shared edges give Stokes' theorem, and boxes in a solid cancelling on shared faces give the divergence theorem. At the end the five fundamental theorems of calculus become one picture. In this chapter F is <span class="c-fa"><span class="ck"></span>red</span>, the normal n <span class="c-sig"><span class="ck"></span>blue</span>, <span class="m" data-tex="\mathbf r_u">\mathbf r_u</span> <span class="c-miss"><span class="ck"></span>orange</span>, <span class="m" data-tex="\mathbf r_v">\mathbf r_v</span> <span class="c-ok"><span class="ck"></span>green</span> and flux <span class="c-vio"><span class="ck"></span>violet</span>. Lines and dots called 'black' in the figures appear white in dark mode.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 214" role="img" aria-label="Chapter 15 map" style="font-family: var(--sans);">
+      <defs><marker id="m15a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">Chapter map (click a box to jump to its section)</text>
+      <text x="16" y="44" font-size="11.5" font-weight="700" fill="var(--sig)">Adding over a surface</text>
+      <a href="#s1"><rect x="16" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">∬ f dS</text><text x="101" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① Scalar surface integral</text></a>
+      <a href="#s2"><rect x="206" y="52" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="291" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">F·n ΔS</text><text x="291" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② Flux</text></a>
+      <a href="#s3"><rect x="396" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">⟨−<tspan font-style="italic">g</tspan><tspan dy="3.3" font-size="7.92" font-style="italic">x</tspan><tspan dy="-3.3">, −</tspan><tspan font-style="italic">g</tspan><tspan dy="3.3" font-size="7.92" font-style="italic">y</tspan><tspan dy="-3.3">, 1⟩ dA</tspan></text><text x="481" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ Computing flux</text></a>
+      <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--fa)">Two cancellation pictures</text>
+      <a href="#s4"><rect x="16" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">tiles cancel</text><text x="101" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ Stokes' theorem</text></a>
+      <a href="#s5"><rect x="206" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">boxes cancel</text><text x="291" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ Divergence theorem</text></a>
+      <a href="#s6"><rect x="594" y="96" width="170" height="62" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="679" y="120" font-size="11" text-anchor="middle" fill="var(--ink)">change inside = boundary</text><text x="679" y="144" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ Five theorems as one</text></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M186 81H204" marker-end="url(#m15a)"/><path d="M376 81H394" marker-end="url(#m15a)"/><path d="M186 173H204" marker-end="url(#m15a)"/><path d="M566 81H580V112H592" marker-end="url(#m15a)"/><path d="M376 173H580V142H592" marker-end="url(#m15a)"/><path d="M291 110V124H101V142" stroke-dasharray="3 3" marker-end="url(#m15a)"/></g>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="Scalar surface integrals"><span class="no">1</span>Scalar surface integrals</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>A thin hemispherical shell has a density that changes with height. How do you find the mass of the whole shell?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>S, r(u, v)</dt><dd>A surface and its parametrization (chapter 12): points (u, v) of the plane sent into space.</dd>
+    <dt>dS</dt><dd>A small piece of surface area, <span class="m" data-tex="|\mathbf r_u\times\mathbf r_v|\,du\,dv">|\mathbf r_u\times\mathbf r_v|\,du\,dv</span>; for a graph <span class="m" data-tex="z = g(x, y)">z = g(x, y)</span> it is <span class="m" data-tex="\sqrt{1 + g_x^2 + g_y^2}\,dA">\sqrt{1 + g_x^2 + g_y^2}\,dA</span>.</dd>
+    <dt>∬ f dS</dt><dd>Scalar surface integral: f × area added over the pieces.</dd>
+    <dt>φ, θ</dt><dd>The two angles of spherical coordinates (chapter 11): φ measured down from the z axis, θ the azimuth; on the unit sphere <span class="m" data-tex="dS = \sin\phi\,d\phi\,d\theta">dS = \sin\phi\,d\phi\,d\theta</span>.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Choose a density and change n. Each patch's colour is its density, and the readout's sum Σ δ ΔS approaches the exact value as n grows (δ = z: 3.178 at n = 6, exact π = 3.142).</li>
+      <li>The orange and green arrows are one patch's edges <span class="m" data-tex="\mathbf r_\phi\,\Delta\phi">\mathbf r_\phi\,\Delta\phi</span> and <span class="m" data-tex="\mathbf r_\theta\,\Delta\theta">\mathbf r_\theta\,\Delta\theta</span>; the length of their cross product is the patch's area.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i1d"><span>density</span>
+        <button type="button" data-v="one" aria-pressed="false">δ = 1 (area)</button>
+        <button type="button" data-v="z" aria-pressed="true">δ = z</button>
+        <button type="button" data-v="x2" aria-pressed="false">δ = x²</button>
+      </div>
+      <label>n <input type="range" id="i1n" min="2" max="16" step="1" value="6"><output id="o1n"></output></label>
+    </div>
+    <canvas id="cv1" aria-label="Hemisphere patches coloured by density, with the two edge vectors of one patch"></canvas>
+    <div class="read" id="r1" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\iint_S f\,dS = \iint_D f(\mathbf r(u,v))\,|\Co{\mathbf r_u}\times\Cg{\mathbf r_v}|\,du\,dv, \qquad z = g(x,y):\ dS = \sqrt{1 + g_x^2 + g_y^2}\,dA"></div>
+  <p class="say">In words: cut the surface into small pieces and add 'density × area' piece by piece. Each area is the length of the cross product of the two edge vectors, as in chapter 12, so the whole thing becomes a double integral over a plane region D. Shell masses, average temperatures over a surface and areas (f = 1) all take this form.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li>Unit hemisphere (<span class="m" data-tex="z \ge 0">z \ge 0</span>) with density δ = z: <span class="m" data-tex="\iint z\,dS = \int_0^{2\pi}\!\int_0^{\pi/2} \cos\phi\sin\phi\,d\phi\,d\theta = 2\pi\cdot\tfrac12 = \pi \approx 3.142">\iint z\,dS = \int_0^{2\pi}\!\int_0^{\pi/2} \cos\phi\sin\phi\,d\phi\,d\theta = 2\pi\cdot\tfrac12 = \pi \approx 3.142</span>. Its area is <span class="m" data-tex="2\pi \approx 6.283">2\pi \approx 6.283</span>, so the average height is <span class="m" data-tex="\pi/2\pi = 1/2">\pi/2\pi = 1/2</span>.</li>
+      <li>The area of the paraboloid <span class="m" data-tex="z = x^2 + y^2">z = x^2 + y^2</span>, <span class="m" data-tex="r \le 1">r \le 1</span>: <span class="m" data-tex="\int_0^{2\pi}\!\int_0^1 \sqrt{1 + 4r^2}\,r\,dr\,d\theta = \tfrac{\pi}{6}(5\sqrt5 - 1) \approx 5.330">\int_0^{2\pi}\!\int_0^1 \sqrt{1 + 4r^2}\,r\,dr\,d\theta = \tfrac{\pi}{6}(5\sqrt5 - 1) \approx 5.330</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §6.6</b> (surface integral of a scalar-valued function).</p>
+  <p class="key"><b>One line to remember.</b> ∬ f dS = f × area, piece by piece; an area piece is <span class="m" data-tex="|\mathbf r_u\times\mathbf r_v|\,du\,dv">|\mathbf r_u\times\mathbf r_v|\,du\,dv</span>.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="Flux"><span class="no">2</span>Flux: flow through a patch</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Water flows slantwise through a net. Is the volume crossing it per second fixed by the net's area and the flow speed alone?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>n</dt><dd>The surface's unit normal. An oriented surface has n chosen consistently on one side (outward for a closed surface).</dd>
+    <dt>∬ F·n dS</dt><dd>Flux: the amount of flow through the surface (volume per second if F is a velocity).</dd>
+    <dt><span class="m" data-tex="r_u">r_u</span> × <span class="m" data-tex="r_v">r_v</span></dt><dd>The patch's normal direction and area factor at once: <span class="m" data-tex="\mathbf n\,dS = (\mathbf r_u\times\mathbf r_v)\,du\,dv">\mathbf n\,dS = (\mathbf r_u\times\mathbf r_v)\,du\,dv</span>.</dd>
+    <dt>Möbius strip</dt><dd>A one-sided surface: n cannot be chosen consistently, so flux is not defined.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Flux derivation strip: the slanted prism, the normal component, a patch of a curved surface">
+    <div class="dstep"><span class="dn">1</span><canvas id="d2a" aria-label="The slanted prism filled by flow through a flat patch"></canvas>
+      <p class="dt">When a uniform flow F crosses a flat patch ΔS, the water passing in time Δt fills a slanted prism (red): base ΔS, height <span class="m" data-tex="(\mathbf F\cdot\mathbf n)\,\Delta t">(\mathbf F\cdot\mathbf n)\,\Delta t</span> (dashed blue).</p>
+      <div class="dm" data-tex="\frac{\Delta V}{\Delta t} = (\Cr{\mathbf F}\cdot\Cb{\mathbf n})\,\Delta S"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d2b" aria-label="F split into its normal part and the part along the patch"></canvas>
+      <p class="dt">Split F into the part along the normal (black) and the part sliding along the patch (grey): only the normal part gets through.</p>
+      <div class="dm" data-tex="\Cr{\mathbf F}\cdot\Cb{\mathbf n} = |\Cr{\mathbf F}|\cos\theta"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d2c" aria-label="A small patch of a curved surface with r_u, r_v and the normal"></canvas>
+      <p class="dt">A curved surface is flat on small patches: <span class="m" data-tex="\mathbf n\,\Delta S \approx (\mathbf r_u\times\mathbf r_v)\,\Delta u\,\Delta v">\mathbf n\,\Delta S \approx (\mathbf r_u\times\mathbf r_v)\,\Delta u\,\Delta v</span>. Adding all patches gives the flux.</p>
+      <div class="dm" data-tex="\Cv{\iint_S \mathbf F\cdot\mathbf n\,dS} = \iint_D \Cr{\mathbf F}\cdot(\Co{\mathbf r_u}\times\Cg{\mathbf r_v})\,du\,dv"></div></div>
+  </div>
+  <p class="derive-cap">The three pictures rotate together. View ①'s prism from the side to see its slant and its height <span class="m" data-tex="(\mathbf F\cdot\mathbf n)\,\Delta t">(\mathbf F\cdot\mathbf n)\,\Delta t</span>.</p>
+  <div class="eq" data-tex="\Cv{\iint_S \mathbf F\cdot\mathbf n\,dS} = \iint_D \Cr{\mathbf F}(\mathbf r(u,v))\cdot(\Co{\mathbf r_u}\times\Cg{\mathbf r_v})\,du\,dv, \qquad z = g(x,y):\ \mathbf n\,dS = \langle -g_x, -g_y, 1\rangle\,dA"></div>
+  <p class="say">In words: flux = the sum over patches of 'normal velocity × area'. A flow parallel to the patch gets nothing through (cos 90° = 0); a perpendicular one gets the most through. A curved surface is nearly flat on small patches, so the same idea works patch by patch, and <span class="m" data-tex="\mathbf r_u\times\mathbf r_v">\mathbf r_u\times\mathbf r_v</span> gives the normal direction and the area factor at once; for a graph surface with the upward normal it is <span class="m" data-tex="\langle -g_x, -g_y, 1\rangle\,dA">\langle -g_x, -g_y, 1\rangle\,dA</span>. Choosing the opposite n flips the sign of the flux.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p>Water at <span class="m" data-tex="\mathbf F = \langle 2, 0, 1\rangle">\mathbf F = \langle 2, 0, 1\rangle</span> m/s crosses a 3 m² net with unit normal <span class="m" data-tex="\mathbf n = \langle 0.6, 0, 0.8\rangle">\mathbf n = \langle 0.6, 0, 0.8\rangle</span>: <span class="m" data-tex="\mathbf F\cdot\mathbf n = 1.2 + 0.8 = 2.0">\mathbf F\cdot\mathbf n = 1.2 + 0.8 = 2.0</span> m/s → <span class="m" data-tex="2.0 \times 3 = 6">2.0 \times 3 = 6</span> m³ per second. The speed is <span class="m" data-tex="|\mathbf F| = \sqrt5 \approx 2.236">|\mathbf F| = \sqrt5 \approx 2.236</span> m/s, but the flow is slanted (θ ≈ 26.57° from the normal), so not all of it gets through.</p></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §6.6</b> (orientation of a surface, surface integral of a vector field).</p>
+  <p class="key"><b>One line to remember.</b> Flux = <span class="m" data-tex="\iint \mathbf F\cdot\mathbf n\,dS = \iint \mathbf F\cdot(\mathbf r_u\times\mathbf r_v)\,du\,dv">\iint \mathbf F\cdot\mathbf n\,dS = \iint \mathbf F\cdot(\mathbf r_u\times\mathbf r_v)\,du\,dv</span>: only the normal component gets through.</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="Computing flux"><span class="no">3</span>Computing flux</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>How is flux actually computed on surfaces such as spheres and paraboloids? When does symmetry help?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>sphere normal</dt><dd>The outward normal of a sphere of radius a is <span class="m" data-tex="\mathbf n = \tfrac1a\langle x, y, z\rangle">\mathbf n = \tfrac1a\langle x, y, z\rangle</span> (from the origin toward the point), with <span class="m" data-tex="dS = a^2\sin\phi\,d\phi\,d\theta">dS = a^2\sin\phi\,d\phi\,d\theta</span>.</dd>
+    <dt>graph surface</dt><dd><span class="m" data-tex="z = g(x, y)">z = g(x, y)</span> with the upward normal: <span class="m" data-tex="\mathbf n\,dS = \langle -g_x, -g_y, 1\rangle\,dA">\mathbf n\,dS = \langle -g_x, -g_y, 1\rangle\,dA</span>.</dd>
+    <dt>odd symmetry</dt><dd>Over a symmetric region, terms odd in x (or y) integrate to 0.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Choose a surface and a field. Patch colour: blue = flow along the normal (+), orange = flow against it (−). Blue arrows = n, red arrows = F.</li>
+      <li>The 'swirl' ⟨−y, x, 0⟩ gives flux 0 on both surfaces: the flow only circles along them. ⟨0, 0, 1⟩ on the sphere gives 0 too: what enters through the lower half leaves through the upper half.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i3s"><span>Surface</span>
+        <button type="button" data-v="sph" aria-pressed="false">unit sphere (outward)</button>
+        <button type="button" data-v="par" aria-pressed="true">paraboloid z = 4 − x² − y² (up)</button>
+      </div>
+      <div class="seg" id="i3f"><span>F</span>
+        <button type="button" data-v="rad" aria-pressed="false">⟨x, y, z⟩</button>
+        <button type="button" data-v="swap" aria-pressed="true">⟨y, x, z⟩</button>
+        <button type="button" data-v="up" aria-pressed="false">⟨0, 0, 1⟩</button>
+        <button type="button" data-v="swirl" aria-pressed="false">swirl ⟨−y, x, 0⟩</button>
+      </div>
+    </div>
+    <canvas id="cv3" aria-label="3D figure of a surface whose patches are coloured by the sign of F·n, with normal and field arrows"></canvas>
+    <div class="read" id="r3" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\mathbf n = \tfrac{1}{a}\langle x, y, z\rangle,\ \ dS = a^2\sin\phi\,d\phi\,d\theta \qquad\qquad \Cb{\mathbf n}\,dS = \langle -g_x, -g_y, 1\rangle\,dA"></div>
+  <p class="say">In words: on a sphere the normal is the position direction, so <span class="m" data-tex="\mathbf F\cdot\mathbf n">\mathbf F\cdot\mathbf n</span> simplifies; on a graph surface <span class="m" data-tex="\langle -g_x, -g_y, 1\rangle\,dA">\langle -g_x, -g_y, 1\rangle\,dA</span> does it in one line. Look for symmetry before computing: odd terms such as <span class="m" data-tex="xy">xy</span>, <span class="m" data-tex="x">x</span>, <span class="m" data-tex="y">y</span> vanish over a disk. The sign of the answer refers to the chosen normal (outward, upward).</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="\mathbf F = \langle x, y, z\rangle">\mathbf F = \langle x, y, z\rangle</span> through the unit sphere, outward: <span class="m" data-tex="\mathbf F\cdot\mathbf n = x^2 + y^2 + z^2 = 1">\mathbf F\cdot\mathbf n = x^2 + y^2 + z^2 = 1</span> → flux = the area <span class="m" data-tex="4\pi \approx 12.57">4\pi \approx 12.57</span>.</li>
+      <li><span class="m" data-tex="\mathbf F = \langle y, x, z\rangle">\mathbf F = \langle y, x, z\rangle</span> through the paraboloid <span class="m" data-tex="z = 4 - x^2 - y^2">z = 4 - x^2 - y^2</span> (<span class="m" data-tex="z \ge 0">z \ge 0</span>), upward: <span class="m" data-tex="\mathbf n\,dS = \langle 2x, 2y, 1\rangle\,dA">\mathbf n\,dS = \langle 2x, 2y, 1\rangle\,dA</span> → <span class="m" data-tex="\mathbf F\cdot\mathbf n\,dS = (4xy + 4 - r^2)\,dA">\mathbf F\cdot\mathbf n\,dS = (4xy + 4 - r^2)\,dA</span>. The <span class="m" data-tex="4xy">4xy</span> term is 0 by symmetry, and <span class="m" data-tex="\int_0^{2\pi}\!\int_0^2 (4 - r^2)\,r\,dr\,d\theta = 2\pi(8 - 4) = 8\pi \approx 25.13">\int_0^{2\pi}\!\int_0^2 (4 - r^2)\,r\,dr\,d\theta = 2\pi(8 - 4) = 8\pi \approx 25.13</span>.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §6.6</b> (flux integrals).</p>
+  <p class="key"><b>One line to remember.</b> Sphere: n = r/a; graph: n dS = ⟨−<span class="m" data-tex="g_x">g_x</span>, −<span class="m" data-tex="g_y">g_y</span>, 1⟩ dA. First look for terms that symmetry kills.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="Stokes&#x27; theorem"><span class="no">4</span>Stokes' theorem</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Chapter 14's Green's theorem was about plane regions. What if the boundary is a space curve with a curved surface spanning it?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>∂S</dt><dd>The boundary curve of the surface S.</dd>
+    <dt>right-hand orientation</dt><dd>With the right thumb along n, the fingers give the direction around the boundary.</dd>
+    <dt>tile</dt><dd>A small piece of the surface; small enough to be flat, so chapter 14's small-square result applies on it.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Stokes' theorem derivation strip: one tile's circulation, shared edges cancel, only the boundary remains">
+    <div class="dstep"><span class="dn">1</span><canvas id="d4a" aria-label="One tile on the surface with its circulation and normal"></canvas>
+      <p class="dt">One tile is a small flat loop: as in chapter 14, circulation ≈ circulation density × area, and in 3D that density is the curl component along the tile's normal.</p>
+      <div class="dm" data-tex="\oint_{\partial(\Delta S)}\mathbf F\cdot d\mathbf r \approx (\Cr{\nabla\times\mathbf F})\cdot\Cb{\mathbf n}\,\Delta S"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d4b" aria-label="Two neighbouring tiles crossing their shared edge in opposite directions"></canvas>
+      <p class="dt">Two neighbouring tiles cross their shared edge (grey) in opposite directions and cancel (the same picture as chapter 14 §2).</p>
+      <div class="dm" data-tex="\int_{e}\mathbf F\cdot d\mathbf r + \int_{-e}\mathbf F\cdot d\mathbf r = 0"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d4c" aria-label="All tiles: inner edges cancel and only the boundary curve remains"></canvas>
+      <p class="dt">Adding all the tiles, every inner edge cancels and only one trip around the boundary curve (red) remains.</p>
+      <div class="dm" data-tex="\Cr{\oint_{\partial S}\mathbf F\cdot d\mathbf r} = \iint_S (\nabla\times\mathbf F)\cdot\Cb{\mathbf n}\,dS"></div></div>
+  </div>
+  <div class="eq" data-tex="\Cr{\oint_{\partial S} \mathbf F\cdot d\mathbf r} = \iint_S (\nabla\times\mathbf F)\cdot\Cb{\mathbf n}\,dS"></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Change h: the surface <span class="m" data-tex="z = h(1 - x^2 - y^2)">z = h(1 - x^2 - y^2)</span> spanning the same boundary (the unit circle) bulges up or sinks (a flat disk at h = 0). Tile colour = <span class="m" data-tex="(\nabla\times\mathbf F)\cdot\mathbf n">(\nabla\times\mathbf F)\cdot\mathbf n</span> (blue +, orange −) for <span class="m" data-tex="\mathbf F = \langle -y, x, xz\rangle">\mathbf F = \langle -y, x, xz\rangle</span>.</li>
+      <li>The tile colours change with h, but the readout's total stays 2π = 6.283: the same boundary gives the same flux of curl.</li>
+    </ol></div>
+    <div class="ctl"><label>h <input type="range" id="i4h" min="-1" max="1.5" step="0.1" value="0.8"><output id="o4h"></output></label></div>
+    <canvas id="cv4" aria-label="Surfaces spanning the same boundary, with tiles coloured by curl·n"></canvas>
+    <div class="read" id="r4" aria-live="polite"></div>
+  </div>
+  <p class="say">In words: Stokes' theorem is 'Green's theorem on a curved surface'. One tile's circulation is the curl component along its normal × its area; shared edges between tiles cancel and only the surface's boundary remains. So every surface with the same boundary gives the same flux of curl, and you may pick the easiest one (often a flat disk). For a flat region in the xy-plane n = k, and it is exactly Green's theorem.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="\mathbf F = \langle -y, x, xz\rangle">\mathbf F = \langle -y, x, xz\rangle</span> with <span class="m" data-tex="\nabla\times\mathbf F = \langle 0, -z, 2\rangle">\nabla\times\mathbf F = \langle 0, -z, 2\rangle</span>. Boundary = the unit circle (<span class="m" data-tex="z = 0">z = 0</span>): <span class="m" data-tex="\oint \mathbf F\cdot d\mathbf r = \int_0^{2\pi}(\sin^2 t + \cos^2 t)\,dt = 2\pi \approx 6.283">\oint \mathbf F\cdot d\mathbf r = \int_0^{2\pi}(\sin^2 t + \cos^2 t)\,dt = 2\pi \approx 6.283</span>. The upper hemisphere gives <span class="m" data-tex="2\pi">2\pi</span> as well, and so does every surface <span class="m" data-tex="z = h(1 - r^2)">z = h(1 - r^2)</span>.</li>
+      <li>The circulation of <span class="m" data-tex="\mathbf F = \langle z, x, y\rangle">\mathbf F = \langle z, x, y\rangle</span> around the triangle with vertices (1, 0, 0), (0, 1, 0), (0, 0, 1): <span class="m" data-tex="\nabla\times\mathbf F = \langle 1, 1, 1\rangle">\nabla\times\mathbf F = \langle 1, 1, 1\rangle</span> and on the plane <span class="m" data-tex="z = 1 - x - y">z = 1 - x - y</span>, <span class="m" data-tex="\mathbf n\,dS = \langle 1, 1, 1\rangle\,dA">\mathbf n\,dS = \langle 1, 1, 1\rangle\,dA</span> → <span class="m" data-tex="\iint 3\,dA = 3\cdot\tfrac12 = 3/2">\iint 3\,dA = 3\cdot\tfrac12 = 3/2</span>. Going around the three edges directly also gives 1/2 + 1/2 + 1/2 = 3/2.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §6.7</b> (Stokes' theorem).</p>
+  <p class="key"><b>One line to remember.</b> Boundary circulation = the flux of curl through the surface; with the same boundary, any surface will do.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="Divergence theorem"><span class="no">5</span>The divergence theorem</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Can the total flow out of a closed surface such as a balloon be found by looking inside it instead of going over its whole skin?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>E, ∂E</dt><dd>A solid and its boundary surface (outward normal).</dd>
+    <dt>∯</dt><dd>The integral sign for a closed surface.</dd>
+    <dt>Gauss's law</dt><dd>The flux of the point-charge field <span class="m" data-tex="\mathbf r/|\mathbf r|^3">\mathbf r/|\mathbf r|^3</span> is 4π through any closed surface enclosing the charge.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Divergence-theorem derivation strip: one box's flux, shared faces cancel, only the outer faces remain">
+    <div class="dstep"><span class="dn">1</span><canvas id="d5a" aria-label="One small box and the flux through its six faces"></canvas>
+      <p class="dt">One small box: out minus in through the two x-faces ≈ <span class="m" data-tex="P_x\,\Delta V">P_x\,\Delta V</span>, the y-faces <span class="m" data-tex="Q_y\,\Delta V">Q_y\,\Delta V</span>, the z-faces <span class="m" data-tex="R_z\,\Delta V">R_z\,\Delta V</span> (the 3D version of chapter 14 §4).</p>
+      <div class="dm" data-tex="\oiint_{\partial(\Delta V)}\mathbf F\cdot\mathbf n\,dS \approx (\Co{P_x} + \Cg{Q_y} + \Cb{R_z})\,\Delta V"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d5b" aria-label="Two boxes sharing a face"></canvas>
+      <p class="dt">The face shared by two neighbouring boxes: one box's outflow is the other's inflow (opposite normals), so they cancel.</p>
+      <div class="dm" data-tex="\mathbf F\cdot\mathbf n + \mathbf F\cdot(-\mathbf n) = 0"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d5c" aria-label="Many boxes: only the flux through the outer faces remains"></canvas>
+      <p class="dt">Adding all the boxes, every inner face cancels and only the flux through the outer surface (violet) remains.</p>
+      <div class="dm" data-tex="\Cv{\oiint_{\partial E}\mathbf F\cdot\mathbf n\,dS} = \iiint_E \nabla\cdot\mathbf F\,dV"></div></div>
+  </div>
+  <div class="eq" data-tex="\Cv{\oiint_{\partial E} \mathbf F\cdot\mathbf n\,dS} = \iiint_E (\Co{P_x} + \Cg{Q_y} + \Cb{R_z})\,dV = \iiint_E \nabla\cdot\mathbf F\,dV"></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Increase n to cut the cube <span class="m" data-tex="[-1, 1]^3">[-1, 1]^3</span> into small boxes (144 inner shared faces at n = 4). Outer-face colour: blue = out, orange = in. The readout's outer flux and Σ div ΔV agree for every n.</li>
+      <li>⟨x², 0, 0⟩: 4 leaves through the right face and 4 enters through the left, total 0; inside, div = 2x is + on the right and − on the left and cancels too. Press 'small boxes' to see each box's div colour.</li>
+    </ol></div>
+    <div class="ctl">
+      <div class="seg" id="i5f"><span>F</span>
+        <button type="button" data-v="a" aria-pressed="true">⟨x, y², z⟩</button>
+        <button type="button" data-v="rad" aria-pressed="false">⟨x, y, z⟩</button>
+        <button type="button" data-v="swirl" aria-pressed="false">⟨−y, x, 0⟩</button>
+        <button type="button" data-v="xx" aria-pressed="false">⟨x², 0, 0⟩</button>
+      </div>
+      <div class="seg" id="i5m"><span>Show</span>
+        <button type="button" data-v="out" aria-pressed="true">outer faces</button>
+        <button type="button" data-v="box" aria-pressed="false">small boxes</button>
+      </div>
+      <label>n <input type="range" id="i5n" min="1" max="4" step="1" value="2"><output id="o5n"></output></label>
+    </div>
+    <canvas id="cv5" aria-label="A cube cut into small boxes, with the flux through its outer faces"></canvas>
+    <div class="read" id="r5" aria-live="polite"></div>
+  </div>
+  <p class="say">In words: the net outflow of one small box is divergence × volume, and the shared faces between boxes cancel, leaving only the flux through the outer skin. So the total out of a balloon = the sum of what is produced inside (div); with no sources inside (div = 0), whatever comes in goes out. A field undefined at a single point, such as a point charge, is handled by cutting that point out with a small sphere (Gauss's law).</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="\mathbf F = \langle x, y^2, z\rangle">\mathbf F = \langle x, y^2, z\rangle</span> on the cube <span class="m" data-tex="[-1, 1]^3">[-1, 1]^3</span>: <span class="m" data-tex="\nabla\cdot\mathbf F = 2 + 2y">\nabla\cdot\mathbf F = 2 + 2y</span> → <span class="m" data-tex="\iiint (2 + 2y)\,dV = 16">\iiint (2 + 2y)\,dV = 16</span> (the 2y part is 0 by symmetry). Face by face: x-faces 4 + 4, y-faces 4 − 4, z-faces 4 + 4 → 16.</li>
+      <li><span class="m" data-tex="\mathbf F = \langle x, y, z\rangle">\mathbf F = \langle x, y, z\rangle</span> on the unit ball: <span class="m" data-tex="\nabla\cdot\mathbf F = 3">\nabla\cdot\mathbf F = 3</span> → <span class="m" data-tex="3\cdot\tfrac43\pi = 4\pi \approx 12.57">3\cdot\tfrac43\pi = 4\pi \approx 12.57</span>, the value found directly in §3.</li>
+      <li>The point-charge field <span class="m" data-tex="\mathbf F = \mathbf r/|\mathbf r|^3">\mathbf F = \mathbf r/|\mathbf r|^3</span>: div = 0 away from the origin, and the flux through a sphere of radius a is 4π whatever a is. Any closed surface enclosing the origin gives 4π; one that does not gives 0.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §6.8</b> (the divergence theorem).</p>
+  <p class="key"><b>One line to remember.</b> The outward flux through a closed surface = the sum of the divergence inside, because shared faces cancel.</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="Five theorems as one"><span class="no">6</span>Five theorems as one</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>The fundamental theorem of calculus, the fundamental theorem for line integrals, Green, Stokes and the divergence theorem: are they five separate facts to memorize?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>Ω, ∂Ω</dt><dd>A region (segment, curve, plane region, surface, solid) and its boundary (endpoints, closed curve, closed surface).</dd>
+    <dt>derivative side</dt><dd>f′, ∇f, <span class="m" data-tex="Q_x - P_y">Q_x - P_y</span>, ∇ × F, ∇ · F: how fast things change inside the region.</dd>
+    <dt>generalized Stokes</dt><dd>The one-line formula <span class="m" data-tex="\int_\Omega d\omega = \int_{\partial\Omega}\omega">\int_\Omega d\omega = \int_{\partial\Omega}\omega</span> behind all five (written with differential forms in later courses).</dd>
+  </dl></div>
+  <div class="derive" aria-label="The five fundamental theorems of calculus side by side">
+    <div class="dstep"><span class="dn">1</span><canvas id="d6a" aria-label="A segment and its two endpoints: the fundamental theorem of calculus"></canvas>
+      <p class="dt">The segment [a, b]: adding f′ inside gives the difference of the values at the two boundary points (b counts +, a −).</p>
+      <div class="dm" data-tex="\int_a^b \Cb{f'(x)}\,dx = \Cr{f(b) - f(a)}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d6b" aria-label="A space curve and its two endpoints: the fundamental theorem for line integrals"></canvas>
+      <p class="dt">A curve C: adding ∇f along it gives the difference at its two endpoints.</p>
+      <div class="dm" data-tex="\int_C \Cb{\nabla f}\cdot d\mathbf r = \Cr{f(B) - f(A)}"></div></div>
+    <div class="dstep"><span class="dn">3</span><canvas id="d6c" aria-label="A plane region and its boundary curve: Green's theorem"></canvas>
+      <p class="dt">A plane region D: adding the circulation density gives the circulation of the boundary curve.</p>
+      <div class="dm" data-tex="\iint_D (\Cb{Q_x - P_y})\,dA = \Cr{\oint_{\partial D} P\,dx + Q\,dy}"></div></div>
+    <div class="dstep"><span class="dn">4</span><canvas id="d6d" aria-label="A surface and its boundary curve: Stokes' theorem"></canvas>
+      <p class="dt">A surface S: the flux of curl = the circulation of the boundary curve.</p>
+      <div class="dm" data-tex="\iint_S (\Cb{\nabla\times\mathbf F})\cdot\mathbf n\,dS = \Cr{\oint_{\partial S}\mathbf F\cdot d\mathbf r}"></div></div>
+    <div class="dstep last"><span class="dn">5</span><canvas id="d6e" aria-label="A solid and its boundary surface: the divergence theorem"></canvas>
+      <p class="dt">A solid E: adding the divergence gives the flux through the boundary surface.</p>
+      <div class="dm" data-tex="\iiint_E \Cb{\nabla\cdot\mathbf F}\,dV = \Cr{\oiint_{\partial E}\mathbf F\cdot\mathbf n\,dS}"></div></div>
+  </div>
+  <p class="derive-cap">Blue = the 'derivative' inside the region, red = the boundary. They all have the same shape: add up the change inside and only the boundary is left (inside, neighbours cancel). ②, ④ and ⑤ rotate together.</p>
+  <div class="eq" data-tex="\int_{\Omega} \Cb{d\omega} = \Cr{\int_{\partial\Omega} \omega}"></div>
+  <div class="tbl"><table>
+    <caption>The five theorems at a glance</caption>
+    <thead><tr><th>Theorem</th><th>Region Ω (dimension)</th><th>Boundary ∂Ω</th><th>'Derivative' inside</th></tr></thead>
+    <tbody>
+      <tr><td>Fundamental theorem of calculus</td><td>segment [a, b] (1)</td><td>two points a, b</td><td>f′</td></tr>
+      <tr><td>Fundamental theorem for line integrals (ch 13)</td><td>curve C (1)</td><td>endpoints A, B</td><td>∇f</td></tr>
+      <tr><td>Green (ch 14)</td><td>plane region D (2)</td><td>closed curve ∂D</td><td><span class="m" data-tex="Q_x">Q_x</span> − <span class="m" data-tex="P_y">P_y</span></td></tr>
+      <tr><td>Stokes</td><td>surface S (2)</td><td>closed curve ∂S</td><td>∇ × F</td></tr>
+      <tr><td>Divergence</td><td>solid E (3)</td><td>closed surface ∂E</td><td>∇ · F</td></tr>
+    </tbody>
+  </table></div>
+  <p class="say">In words: the five theorems are one sentence: 'add up all the change inside a region and only the values on its boundary remain.' The reason is the same each time: cut the region finely and every boundary shared by neighbouring pieces (a point, an edge, a face) is counted twice with opposite signs and cancels. As the region's dimension rises from 1 to 3, the 'derivative' becomes f′, curl and div. And 'a boundary has no boundary' (a closed surface has no boundary curve) is the picture behind curl(∇f) = 0 and div(curl F) = 0. In Maxwell's equations, Gauss's law moves between its integral and differential forms through the divergence theorem, and Faraday's law through Stokes' theorem.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p>On a closed surface S, <span class="m" data-tex="\oiint_S (\nabla\times\mathbf F)\cdot\mathbf n\,dS = 0">\oiint_S (\nabla\times\mathbf F)\cdot\mathbf n\,dS = 0</span> for any F. By the divergence theorem: <span class="m" data-tex="\iiint \nabla\cdot(\nabla\times\mathbf F)\,dV = 0">\iiint \nabla\cdot(\nabla\times\mathbf F)\,dV = 0</span>. By Stokes: cut S along a curve into two caps; their boundaries are the same curve run in opposite directions and cancel. Example: computing directly on the unit sphere with <span class="m" data-tex="\mathbf F = \langle -y, x, xz\rangle">\mathbf F = \langle -y, x, xz\rangle</span> also gives 0.</p></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §6.3</b> (fundamental theorem for line integrals), <b>§6.4</b> (Green), <b>§6.7</b> (Stokes), <b>§6.8</b> (divergence).</p>
+  <p class="key"><b>One line to remember.</b> Five theorems, one idea: the sum of the change inside = the values on the boundary, because shared boundaries cancel.</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="Problems"><span class="no">7</span>Problems</h2>
+  <div class="prob"><p class="q"><b>P1.</b> Find <span class="m" data-tex="\iint_S (x^2 + y^2)\,dS">\iint_S (x^2 + y^2)\,dS</span> over the unit sphere S.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>By symmetry <span class="m" data-tex="\iint x^2 = \iint y^2 = \iint z^2 = \tfrac13\iint (x^2 + y^2 + z^2)\,dS = \tfrac13\cdot 4\pi">\iint x^2 = \iint y^2 = \iint z^2 = \tfrac13\iint (x^2 + y^2 + z^2)\,dS = \tfrac13\cdot 4\pi</span>.</li><li><span class="m" data-tex="\iint (x^2 + y^2)\,dS = \tfrac{8\pi}{3} \approx 8.378">\iint (x^2 + y^2)\,dS = \tfrac{8\pi}{3} \approx 8.378</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P2.</b> Find the outward flux of <span class="m" data-tex="\mathbf F = \langle 0, 0, z\rangle">\mathbf F = \langle 0, 0, z\rangle</span> through the unit sphere directly and with the divergence theorem.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>Directly: <span class="m" data-tex="\mathbf F\cdot\mathbf n = z^2">\mathbf F\cdot\mathbf n = z^2</span> → <span class="m" data-tex="\iint z^2\,dS = 4\pi/3 \approx 4.189">\iint z^2\,dS = 4\pi/3 \approx 4.189</span> (the symmetry of P1).</li><li>Divergence: <span class="m" data-tex="\nabla\cdot\mathbf F = 1">\nabla\cdot\mathbf F = 1</span> → the volume <span class="m" data-tex="\tfrac43\pi">\tfrac43\pi</span>. They agree.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P3.</b> What is the outward flux of <span class="m" data-tex="\mathbf F = \langle x, y, 0\rangle">\mathbf F = \langle x, y, 0\rangle</span> through the side of the cylinder <span class="m" data-tex="x^2 + y^2 = 4">x^2 + y^2 = 4</span>, <span class="m" data-tex="0 \le z \le 3">0 \le z \le 3</span>?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>The side's outward normal is <span class="m" data-tex="\mathbf n = \langle x, y, 0\rangle/2">\mathbf n = \langle x, y, 0\rangle/2</span> → <span class="m" data-tex="\mathbf F\cdot\mathbf n = (x^2 + y^2)/2 = 2">\mathbf F\cdot\mathbf n = (x^2 + y^2)/2 = 2</span>.</li><li>Area <span class="m" data-tex="2\pi\cdot 2\cdot 3 = 12\pi">2\pi\cdot 2\cdot 3 = 12\pi</span> → flux <span class="m" data-tex="24\pi \approx 75.40">24\pi \approx 75.40</span>. (Top and bottom contribute 0 because F has no z component; check with divergence: div 2 × volume <span class="m" data-tex="12\pi">12\pi</span> = <span class="m" data-tex="24\pi">24\pi</span>.)</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P4.</b> Use Stokes' theorem to find the circulation of <span class="m" data-tex="\mathbf F = \langle -y, x, 0\rangle">\mathbf F = \langle -y, x, 0\rangle</span> around the boundary of the hemisphere <span class="m" data-tex="x^2 + y^2 + z^2 = 4">x^2 + y^2 + z^2 = 4</span>, <span class="m" data-tex="z \ge 0">z \ge 0</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="\nabla\times\mathbf F = \langle 0, 0, 2\rangle">\nabla\times\mathbf F = \langle 0, 0, 2\rangle</span>. The boundary is the circle <span class="m" data-tex="x^2 + y^2 = 4">x^2 + y^2 = 4</span>, so use the flat disk (n = k) instead of the hemisphere.</li><li><span class="m" data-tex="\iint 2\,dA = 2\cdot 4\pi = 8\pi \approx 25.13">\iint 2\,dA = 2\cdot 4\pi = 8\pi \approx 25.13</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P5.</b> What is the outward flux of <span class="m" data-tex="\mathbf F = \langle x^3, y^3, z^3\rangle">\mathbf F = \langle x^3, y^3, z^3\rangle</span> through the unit sphere?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="\nabla\cdot\mathbf F = 3(x^2 + y^2 + z^2) = 3\rho^2">\nabla\cdot\mathbf F = 3(x^2 + y^2 + z^2) = 3\rho^2</span>.</li><li>Spherical coordinates: <span class="m" data-tex="\int_0^{2\pi}\!\int_0^\pi\!\int_0^1 3\rho^2\,\rho^2\sin\phi\,d\rho\,d\phi\,d\theta = 3\cdot\tfrac15\cdot 2\cdot 2\pi = \tfrac{12\pi}{5} \approx 7.540">\int_0^{2\pi}\!\int_0^\pi\!\int_0^1 3\rho^2\,\rho^2\sin\phi\,d\rho\,d\phi\,d\theta = 3\cdot\tfrac15\cdot 2\cdot 2\pi = \tfrac{12\pi}{5} \approx 7.540</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P6.</b> What is the outward flux of <span class="m" data-tex="\mathbf F = \langle x, y, z\rangle">\mathbf F = \langle x, y, z\rangle</span> through the closed cylinder (<span class="m" data-tex="x^2 + y^2 \le 4">x^2 + y^2 \le 4</span>, <span class="m" data-tex="0 \le z \le 3">0 \le z \le 3</span>; side, top and bottom)?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="\nabla\cdot\mathbf F = 3">\nabla\cdot\mathbf F = 3</span>, volume <span class="m" data-tex="\pi\cdot 4\cdot 3 = 12\pi">\pi\cdot 4\cdot 3 = 12\pi</span>.</li><li>Flux = <span class="m" data-tex="36\pi \approx 113.1">36\pi \approx 113.1</span> (no need to integrate over the three pieces separately).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P7.</b> Which theorem is easiest for each? (a) <span class="m" data-tex="\oint_C \mathbf F\cdot d\mathbf r">\oint_C \mathbf F\cdot d\mathbf r</span> around a closed space curve C (b) the flux through a closed surface (c) <span class="m" data-tex="\int_C \nabla f\cdot d\mathbf r">\int_C \nabla f\cdot d\mathbf r</span> (d) <span class="m" data-tex="\oint P\,dx + Q\,dy">\oint P\,dx + Q\,dy</span> around a closed curve in the xy-plane</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>(a) Stokes (choose an easy surface spanning C) (b) divergence (c) the fundamental theorem for line integrals (endpoints only) (d) Green.</li></ol></details></div>
+</section>
+
+<!-- 8 -->
+<section id="sx">
+  <h2 data-short="Exam prep"><span class="no">8</span>Exam-style problems</h2>
+  <div class="tip"><p class="tag">WHAT EXAMS USUALLY ASK FROM THIS CHAPTER</p><ul class="plain">
+    <li>Scalar surface integrals: parametrize, use <span class="m" data-tex="|\mathbf r_u\times\mathbf r_v|">|\mathbf r_u\times\mathbf r_v|</span> or <span class="m" data-tex="\sqrt{1 + g_x^2 + g_y^2}">\sqrt{1 + g_x^2 + g_y^2}</span>, exploit symmetry.</li>
+    <li>Flux: fix the orientation (upward, outward); graphs use <span class="m" data-tex="\langle -g_x, -g_y, 1\rangle\,dA">\langle -g_x, -g_y, 1\rangle\,dA</span>, spheres <span class="m" data-tex="\mathbf n = \mathbf r/a">\mathbf n = \mathbf r/a</span>.</li>
+    <li>'Verify Stokes' theorem' (both sides), or swapping to an easier surface with the same boundary.</li>
+    <li>Flux through closed surfaces with the divergence theorem; for an open surface, add a lid and subtract the lid's share.</li>
+    <li>The point-charge field (Gauss's law), choosing which theorem to use, div(curl F) = 0.</li>
+  </ul></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: verify Stokes + an easier surface</span><span class="chip lvl">★★</span><span class="chip">about 12 min</span></p>
+    <p class="q"><b>E1.</b> <span class="m" data-tex="\mathbf F = \langle z, x, y\rangle">\mathbf F = \langle z, x, y\rangle</span>, S = the paraboloid <span class="m" data-tex="z = 1 - x^2 - y^2">z = 1 - x^2 - y^2</span> (<span class="m" data-tex="z \ge 0">z \ge 0</span>) with the upward normal.</p>
+    <ol class="parts"><li>Compute <span class="m" data-tex="\oint_{\partial S}\mathbf F\cdot d\mathbf r">\oint_{\partial S}\mathbf F\cdot d\mathbf r</span> along the boundary.</li><li>Compute <span class="m" data-tex="\iint_S (\nabla\times\mathbf F)\cdot\mathbf n\,dS">\iint_S (\nabla\times\mathbf F)\cdot\mathbf n\,dS</span>.</li><li>Redo (b) with the flat disk that has the same boundary.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) Boundary = the unit circle <span class="m" data-tex="(\cos t, \sin t, 0)">(\cos t, \sin t, 0)</span>: <span class="m" data-tex="\mathbf F = \langle 0, \cos t, \sin t\rangle">\mathbf F = \langle 0, \cos t, \sin t\rangle</span>, <span class="m" data-tex="d\mathbf r = \langle -\sin t, \cos t, 0\rangle\,dt">d\mathbf r = \langle -\sin t, \cos t, 0\rangle\,dt</span> → <span class="m" data-tex="\int_0^{2\pi}\cos^2 t\,dt = \pi \approx 3.142">\int_0^{2\pi}\cos^2 t\,dt = \pi \approx 3.142</span>.</li>
+      <li>(b) <span class="m" data-tex="\nabla\times\mathbf F = \langle 1, 1, 1\rangle">\nabla\times\mathbf F = \langle 1, 1, 1\rangle</span> and <span class="m" data-tex="\mathbf n\,dS = \langle 2x, 2y, 1\rangle\,dA">\mathbf n\,dS = \langle 2x, 2y, 1\rangle\,dA</span> → <span class="m" data-tex="\iint_{r \le 1} (2x + 2y + 1)\,dA = 0 + 0 + \pi = \pi">\iint_{r \le 1} (2x + 2y + 1)\,dA = 0 + 0 + \pi = \pi</span>.</li>
+      <li>(c) On the disk <span class="m" data-tex="\mathbf n = \mathbf k">\mathbf n = \mathbf k</span>: <span class="m" data-tex="(\nabla\times\mathbf F)\cdot\mathbf k = 1">(\nabla\times\mathbf F)\cdot\mathbf k = 1</span> → the disk's area, π. All three agree.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Writing the upward normal in (b) as <span class="m" data-tex="\langle -2x, -2y, 1\rangle">\langle -2x, -2y, 1\rangle</span>. With <span class="m" data-tex="g = 1 - r^2">g = 1 - r^2</span>, <span class="m" data-tex="-g_x = +2x">-g_x = +2x</span>.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: divergence theorem + one face</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E2.</b> <span class="m" data-tex="\mathbf F = \langle xy, yz, zx\rangle">\mathbf F = \langle xy, yz, zx\rangle</span>, E = the unit cube <span class="m" data-tex="[0, 1]^3">[0, 1]^3</span>.</p>
+    <ol class="parts"><li>Find <span class="m" data-tex="\nabla\cdot\mathbf F">\nabla\cdot\mathbf F</span>.</li><li>Find the total outward flux through the cube.</li><li>Find the flux through the face <span class="m" data-tex="x = 1">x = 1</span> alone, and the total of the other five faces.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) <span class="m" data-tex="\nabla\cdot\mathbf F = y + z + x">\nabla\cdot\mathbf F = y + z + x</span>.</li>
+      <li>(b) <span class="m" data-tex="\iiint (x + y + z)\,dV = \tfrac12 + \tfrac12 + \tfrac12 = 3/2">\iiint (x + y + z)\,dV = \tfrac12 + \tfrac12 + \tfrac12 = 3/2</span>.</li>
+      <li>(c) On <span class="m" data-tex="x = 1">x = 1</span>, <span class="m" data-tex="\mathbf F\cdot\mathbf i = xy = y">\mathbf F\cdot\mathbf i = xy = y</span> → <span class="m" data-tex="\int_0^1\!\int_0^1 y\,dy\,dz = 1/2">\int_0^1\!\int_0^1 y\,dy\,dz = 1/2</span>. The other five faces add up to 3/2 − 1/2 = 1.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Treating the cube as symmetric like <span class="m" data-tex="[-1, 1]^3">[-1, 1]^3</span> and answering 0 in (b); on <span class="m" data-tex="[0, 1]^3">[0, 1]^3</span>, x, y and z are all positive.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: close it with a lid and subtract</span><span class="chip lvl">★★★</span><span class="chip">about 12 min</span></p>
+    <p class="q"><b>E3.</b> Use the divergence theorem to find the upward flux of <span class="m" data-tex="\mathbf F = \langle y^2, x^2, z + 3\rangle">\mathbf F = \langle y^2, x^2, z + 3\rangle</span> through the paraboloid S: <span class="m" data-tex="z = 4 - x^2 - y^2">z = 4 - x^2 - y^2</span> (<span class="m" data-tex="z \ge 0">z \ge 0</span>).</p>
+    <ol class="parts"><li>S is not closed. What do you add to close it?</li><li>Find <span class="m" data-tex="\iiint \nabla\cdot\mathbf F\,dV">\iiint \nabla\cdot\mathbf F\,dV</span> inside.</li><li>Subtract the added piece's flux to get the answer.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) The floor disk D: <span class="m" data-tex="z = 0">z = 0</span>, <span class="m" data-tex="x^2 + y^2 \le 4">x^2 + y^2 \le 4</span>, with the outward (downward) normal <span class="m" data-tex="-\mathbf k">-\mathbf k</span>.</li>
+      <li>(b) <span class="m" data-tex="\nabla\cdot\mathbf F = 1">\nabla\cdot\mathbf F = 1</span> → the volume <span class="m" data-tex="\int_0^{2\pi}\!\int_0^2 (4 - r^2)\,r\,dr\,d\theta = 8\pi">\int_0^{2\pi}\!\int_0^2 (4 - r^2)\,r\,dr\,d\theta = 8\pi</span>.</li>
+      <li>(c) Floor: <span class="m" data-tex="\mathbf F\cdot(-\mathbf k) = -(0 + 3) = -3">\mathbf F\cdot(-\mathbf k) = -(0 + 3) = -3</span> → <span class="m" data-tex="-3\cdot 4\pi = -12\pi">-3\cdot 4\pi = -12\pi</span>. So the flux through S = <span class="m" data-tex="8\pi - (-12\pi) = 20\pi \approx 62.83">8\pi - (-12\pi) = 20\pi \approx 62.83</span>. A direct computation, <span class="m" data-tex="\iint (7 - r^2)\,dA">\iint (7 - r^2)\,dA</span>, also gives <span class="m" data-tex="20\pi">20\pi</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Taking the floor's normal as <span class="m" data-tex="+\mathbf k">+\mathbf k</span> and answering <span class="m" data-tex="8\pi - 12\pi = -4\pi">8\pi - 12\pi = -4\pi</span>. Every normal of a closed surface points outward.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: a space-curve line integral by Stokes</span><span class="chip lvl">★★</span><span class="chip">about 10 min</span></p>
+    <p class="q"><b>E4.</b> C is the intersection of the plane <span class="m" data-tex="z = 2 + x">z = 2 + x</span> with the cylinder <span class="m" data-tex="x^2 + y^2 = 1">x^2 + y^2 = 1</span>, counterclockwise seen from above. For <span class="m" data-tex="\mathbf F = \langle y^2, x, z^2\rangle">\mathbf F = \langle y^2, x, z^2\rangle</span>, evaluate <span class="m" data-tex="\oint_C \mathbf F\cdot d\mathbf r">\oint_C \mathbf F\cdot d\mathbf r</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li><span class="m" data-tex="\nabla\times\mathbf F = \langle 0 - 0, 0 - 0, 1 - 2y\rangle = \langle 0, 0, 1 - 2y\rangle">\nabla\times\mathbf F = \langle 0 - 0, 0 - 0, 1 - 2y\rangle = \langle 0, 0, 1 - 2y\rangle</span>.</li>
+      <li>S = the piece of the plane inside the cylinder, upward: <span class="m" data-tex="g = 2 + x">g = 2 + x</span>, so <span class="m" data-tex="\mathbf n\,dS = \langle -1, 0, 1\rangle\,dA">\mathbf n\,dS = \langle -1, 0, 1\rangle\,dA</span> → <span class="m" data-tex="(\nabla\times\mathbf F)\cdot\mathbf n\,dS = (1 - 2y)\,dA">(\nabla\times\mathbf F)\cdot\mathbf n\,dS = (1 - 2y)\,dA</span>.</li>
+      <li>Over the unit disk <span class="m" data-tex="\iint (1 - 2y)\,dA = \pi - 0 = \pi \approx 3.142">\iint (1 - 2y)\,dA = \pi - 0 = \pi \approx 3.142</span>. (Going around <span class="m" data-tex="\mathbf r(t) = \langle\cos t, \sin t, 2 + \cos t\rangle">\mathbf r(t) = \langle\cos t, \sin t, 2 + \cos t\rangle</span> directly also gives π.)</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Choosing the side of the cylinder as the surface: it is not a surface bounded by C (it is open downward). Take the piece of the plane spanning C.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: a point charge and Gauss's law</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E5.</b> <span class="m" data-tex="\mathbf F = \mathbf r/|\mathbf r|^3">\mathbf F = \mathbf r/|\mathbf r|^3</span> with <span class="m" data-tex="\mathbf r = \langle x, y, z\rangle \ne \mathbf 0">\mathbf r = \langle x, y, z\rangle \ne \mathbf 0</span>.</p>
+    <ol class="parts"><li>Show that <span class="m" data-tex="\nabla\cdot\mathbf F = 0">\nabla\cdot\mathbf F = 0</span> away from the origin.</li><li>Find the outward flux through a sphere of radius a directly.</li><li>What is the outward flux through the surface of the cube <span class="m" data-tex="[-1, 1]^3">[-1, 1]^3</span>? And through a closed surface that does not enclose the origin?</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>(a) <span class="m" data-tex="\partial_x (x/\rho^3) = 1/\rho^3 - 3x^2/\rho^5">\partial_x (x/\rho^3) = 1/\rho^3 - 3x^2/\rho^5</span> (<span class="m" data-tex="\rho = |\mathbf r|">\rho = |\mathbf r|</span>); adding the three gives <span class="m" data-tex="3/\rho^3 - 3\rho^2/\rho^5 = 0">3/\rho^3 - 3\rho^2/\rho^5 = 0</span>.</li>
+      <li>(b) On the sphere <span class="m" data-tex="\mathbf F\cdot\mathbf n = a/a^3 = 1/a^2">\mathbf F\cdot\mathbf n = a/a^3 = 1/a^2</span> and the area is <span class="m" data-tex="4\pi a^2">4\pi a^2</span> → flux 4π (independent of a), about 12.57.</li>
+      <li>(c) On the solid between the cube and a small sphere inside it, div = 0 → (cube flux) − (sphere flux) = 0 → the cube's flux is 4π. A surface not enclosing the origin has div = 0 everywhere inside, so the flux is 0.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Answering 'div = 0, so the flux is 0' in (c). F is undefined at the origin, so the divergence theorem cannot be applied directly to a solid that contains it.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: swap to a surface with the same boundary</span><span class="chip lvl">★★</span><span class="chip">about 7 min</span></p>
+    <p class="q"><b>E6.</b> S is the part of the sphere <span class="m" data-tex="x^2 + y^2 + z^2 = 4">x^2 + y^2 + z^2 = 4</span> with <span class="m" data-tex="z \ge 1">z \ge 1</span> (upward normal) and <span class="m" data-tex="\mathbf F = \langle xz, yz, xy\rangle">\mathbf F = \langle xz, yz, xy\rangle</span>. Evaluate <span class="m" data-tex="\iint_S (\nabla\times\mathbf F)\cdot\mathbf n\,dS">\iint_S (\nabla\times\mathbf F)\cdot\mathbf n\,dS</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol">
+      <li>Boundary: at <span class="m" data-tex="z = 1">z = 1</span>, <span class="m" data-tex="x^2 + y^2 = 3">x^2 + y^2 = 3</span>, a circle of radius <span class="m" data-tex="\sqrt3">\sqrt3</span>.</li>
+      <li>By Stokes, the line integral: <span class="m" data-tex="\mathbf r(t) = \langle\sqrt3\cos t, \sqrt3\sin t, 1\rangle">\mathbf r(t) = \langle\sqrt3\cos t, \sqrt3\sin t, 1\rangle</span>, <span class="m" data-tex="\mathbf F\cdot d\mathbf r = (-3\cos t\sin t + 3\sin t\cos t)\,dt = 0">\mathbf F\cdot d\mathbf r = (-3\cos t\sin t + 3\sin t\cos t)\,dt = 0</span> → the answer is 0.</li>
+      <li>Check: on the flat disk (<span class="m" data-tex="z = 1">z = 1</span>, n = k), the k component of <span class="m" data-tex="\nabla\times\mathbf F = \langle x - y, x - y, 0\rangle">\nabla\times\mathbf F = \langle x - y, x - y, 0\rangle</span> is 0, so again 0.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Using 2 (the sphere's radius) as the boundary circle's radius; the circle cut at height 1 has radius <span class="m" data-tex="\sqrt{4 - 1} = \sqrt3">\sqrt{4 - 1} = \sqrt3</span>.</p></details></div>
+</section>
+
+<!-- 9 -->
+<section id="sm">
+  <h2 data-short="MATLAB practice"><span class="no">9</span>MATLAB practice</h2>
+  <p class="note">UMD MATH 241 uses MATLAB in every section. Copy the code below into MATLAB. The expected values were checked by doing the same calculation in Python (tools/ch15_numbers.py); MATLAB itself was not available here, so check the plots yourself.</p>
+  <div class="prob"><p class="q"><b>M1.</b> <b class="qt">The mass of a hemispherical shell</b> Compute the mass and area of the unit hemisphere with density δ = z using integral2, and plot the surface coloured by density.</p>
+    <div class="codebox"><pre>mass = integral2(@(ph, th) cos(ph).*sin(ph), 0, pi/2, 0, 2*pi)   % δ = z, dS = sin φ dφ dθ
+area = integral2(@(ph, th) sin(ph), 0, pi/2, 0, 2*pi)
+[PH, TH] = meshgrid(linspace(0, pi/2, 20), linspace(0, 2*pi, 40));
+surf(sin(PH).*cos(TH), sin(PH).*sin(TH), cos(PH), cos(PH));      % colour = density
+axis equal; colorbar</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">mass = 3.1416
+area = 6.2832</p><p>Average density = mass/area = 0.5: the average height over the hemisphere is half the radius.</p></details></div>
+  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">Flux through a paraboloid</b> The §3 example: <span class="m" data-tex="\mathbf F = \langle y, x, z\rangle">\mathbf F = \langle y, x, z\rangle</span> through <span class="m" data-tex="z = 4 - x^2 - y^2">z = 4 - x^2 - y^2</span>, upward. Integrate <span class="m" data-tex="\mathbf F\cdot(\mathbf r_r\times\mathbf r_\theta)">\mathbf F\cdot(\mathbf r_r\times\mathbf r_\theta)</span> in polar coordinates.</p>
+    <div class="codebox"><pre>g = @(r, th) (4*r.^2.*cos(th).*sin(th) + 4 - r.^2).*r;   % F·(r_r × r_θ) with r_r × r_θ = r⟨2x, 2y, 1⟩
+flux = integral2(g, 0, 2, 0, 2*pi)
+flux_over_pi = flux/pi</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">flux = 25.1327
+flux_over_pi = 8.0000</p></details></div>
+  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">The divergence theorem on a cube</b> The §5 example <span class="m" data-tex="\mathbf F = \langle x, y^2, z\rangle">\mathbf F = \langle x, y^2, z\rangle</span> on <span class="m" data-tex="[-1, 1]^3">[-1, 1]^3</span>: compare the integral inside with the flux through the six faces.</p>
+    <div class="codebox"><pre>vol = integral3(@(x, y, z) 2 + 2*y, -1, 1, -1, 1, -1, 1)   % ∭ div F dV
+one = @(a, b) ones(size(a));
+A = integral2(one, -1, 1, -1, 1);                % one face's area, 4
+faces = (1 + 1)*A + (1 - 1)*A + (1 + 1)*A        % F·n on the x, y, z faces</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">vol = 16
+faces = 16</p><p>The y-faces cancel: <span class="m" data-tex="y^2 = 1">y^2 = 1</span> on both, with normals +1 and −1.</p></details></div>
+</section>
+
+<!-- 10 -->
+<section id="s9">
+  <h2 data-short="Summary and dictionary"><span class="no">10</span>Summary and dictionary</h2>
+  <div class="tbl"><table>
+    <caption>At a glance</caption>
+    <thead><tr><th class="num">§</th><th>What to remember</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td><span class="m" data-tex="\iint f\,dS">\iint f\,dS</span> = f × area per piece, <span class="m" data-tex="dS = |\mathbf r_u\times\mathbf r_v|\,du\,dv">dS = |\mathbf r_u\times\mathbf r_v|\,du\,dv</span>.</td></tr>
+      <tr><td class="num">2</td><td>Flux = <span class="m" data-tex="\iint \mathbf F\cdot\mathbf n\,dS = \iint \mathbf F\cdot(\mathbf r_u\times\mathbf r_v)\,du\,dv">\iint \mathbf F\cdot\mathbf n\,dS = \iint \mathbf F\cdot(\mathbf r_u\times\mathbf r_v)\,du\,dv</span>; only the normal part gets through.</td></tr>
+      <tr><td class="num">3</td><td>Sphere: n = r/a; graph: <span class="m" data-tex="\langle -g_x, -g_y, 1\rangle\,dA">\langle -g_x, -g_y, 1\rangle\,dA</span>; symmetry first.</td></tr>
+      <tr><td class="num">4</td><td>Stokes: boundary circulation = flux of curl; any surface with the same boundary.</td></tr>
+      <tr><td class="num">5</td><td>Divergence: outward flux of a closed surface = the sum of div inside; close an open surface with a lid and subtract.</td></tr>
+      <tr><td class="num">6</td><td>Five theorems = sum of change inside = boundary values (<span class="m" data-tex="\int_\Omega d\omega = \int_{\partial\Omega}\omega">\int_\Omega d\omega = \int_{\partial\Omega}\omega</span>).</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl"><table>
+    <caption>Dictionary</caption>
+    <thead><tr><th>Term</th><th>Full name</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>∬ f dS</td><td>surface integral of a scalar function</td><td>f added over a surface</td></tr>
+      <tr><td>dS</td><td>surface area element</td><td>a small piece of surface area</td></tr>
+      <tr><td>n</td><td>unit normal</td><td>the length-1 vector perpendicular to the surface</td></tr>
+      <tr><td>oriented surface</td><td>oriented surface</td><td>a surface with n chosen on one side</td></tr>
+      <tr><td>∬ F·n dS</td><td>flux (surface integral of a vector field)</td><td>the amount of flow through a surface</td></tr>
+      <tr><td>∂S, ∂E</td><td>boundary</td><td>a surface's boundary curve, a solid's boundary surface</td></tr>
+      <tr><td>∯</td><td>integral over a closed surface</td><td>an integral over a closed surface</td></tr>
+      <tr><td>Stokes' theorem</td><td>Stokes' theorem</td><td>boundary circulation = flux of curl</td></tr>
+      <tr><td>divergence theorem</td><td>divergence (Gauss's) theorem</td><td>outward flux = the sum of div inside</td></tr>
+      <tr><td>Möbius strip</td><td>Möbius strip</td><td>a one-sided surface</td></tr>
+      <tr><td>r/|r|³</td><td>inverse-square (point-charge) field</td><td>the point-charge field; flux 4π when enclosed</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">This completes the 15 chapters. Starting from chapter 1's 'three walks', derivatives (slopes, gradient, curl, div) and integrals (line, surface, volume) finally met in one statement: 'change inside = boundary'. To start again, go to chapter 1, Space and Vectors.</p>
+</section>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/plan.js"></script>
+<script src="assets/c3.js"></script>
+<script src="assets/c3d.js"></script>
+<script src="ch15.js"></script>
+</body>
+</html>

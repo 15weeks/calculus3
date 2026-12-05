@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MATH241 Ch 2 · Dot and Cross Products</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/c3.css">
+</head>
+<body data-chapter="2" data-base="ch02-dot-cross">
+<div class="page">
+<main>
+<header class="ch-head">
+  <p class="kicker">MATH241 CALCULUS III · CHAPTER 2 · PART I · WEEK 2</p>
+  <h1>Dot and Cross Products</h1>
+  <p class="topic">The two definitions of the dot product and the law of cosines, angles and orthogonality, projections, work, the cross product's area and direction, the component formula (shadow areas), torque, the volume of three vectors</p>
+  <p class="lead">There are two ways to multiply two vectors. The <b>dot product</b> returns a number and measures 'how much in the same direction' (cos θ). The <b>cross product</b> returns a vector and measures 'how much across' (sin θ) and 'which way'. This chapter derives both from pictures instead of memorizing them: the dot product comes from the law of cosines and chapter 1's distance formula measuring the same side, and the components of the cross product are the areas of the shadows a parallelogram casts on the three coordinate planes. As in chapter 1, x components are <span class="c-miss"><span class="ck"></span>orange</span>, y <span class="c-ok"><span class="ck"></span>green</span>, z <span class="c-sig"><span class="ck"></span>blue</span>; the first vector a is <span class="c-fa"><span class="ck"></span>red</span> and the second vector b <span class="c-vio"><span class="ck"></span>violet</span>. Lines and dots called 'black' in the figures appear white in dark mode.</p>
+  <div class="stage mapstage">
+    <svg viewBox="0 0 780 214" role="img" aria-label="Chapter 2 map" style="font-family: var(--sans);">
+      <defs><marker id="m2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
+      <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">Chapter map (click a box to jump to its section)</text>
+      <text x="16" y="44" font-size="11.5" font-weight="700" fill="var(--sig)">Dot product: how much in the same direction (a number)</text>
+      <a href="#s1"><rect x="16" y="52" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="101" y="76" font-size="11" text-anchor="middle" fill="var(--ink)"><tspan font-style="italic">a</tspan><tspan dy="3.3" font-size="7.92">1</tspan><tspan dy="-3.3" font-style="italic">b</tspan><tspan dy="3.3" font-size="7.92">1</tspan><tspan dy="-3.3"> + </tspan><tspan font-style="italic">a</tspan><tspan dy="3.3" font-size="7.92">2</tspan><tspan dy="-3.3" font-style="italic">b</tspan><tspan dy="3.3" font-size="7.92">2</tspan><tspan dy="-3.3"> + </tspan><tspan font-style="italic">a</tspan><tspan dy="3.3" font-size="7.92">3</tspan><tspan dy="-3.3" font-style="italic">b</tspan><tspan dy="3.3" font-size="7.92">3</tspan><tspan dy="-3.3"></tspan></text><text x="101" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① Two definitions</text></a>
+      <a href="#s2"><rect x="206" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">a · b = 0</text><text x="291" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② Angle, orthogonality</text></a>
+      <a href="#s3"><rect x="396" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">b = b∥ + b⊥</text><text x="481" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ Projection</text></a>
+      <a href="#s4"><rect x="586" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="671" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">W = F · D</text><text x="671" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ Work</text></a>
+      <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--fa)">Cross product: how much across, and which way (a vector)</text>
+      <a href="#s5"><rect x="16" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">|a||b| sin θ</text><text x="101" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ Area, direction</text></a>
+      <a href="#s6"><rect x="206" y="144" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="291" y="168" font-size="11" text-anchor="middle" fill="var(--ink)">shadow areas = components</text><text x="291" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ Component formula</text></a>
+      <a href="#s7"><rect x="396" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">τ = r × F</text><text x="481" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑦ Torque</text></a>
+      <a href="#s8"><rect x="586" y="144" width="170" height="58" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="671" y="168" font-size="11" text-anchor="middle" fill="var(--ink)">a · (b × c)</text><text x="671" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑧ Volume</text></a>
+      <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M186 81H204" marker-end="url(#m2a)"/><path d="M376 81H394" marker-end="url(#m2a)"/><path d="M566 81H584" marker-end="url(#m2a)"/><path d="M186 173H204" marker-end="url(#m2a)"/><path d="M376 173H394" marker-end="url(#m2a)"/><path d="M566 173H584" marker-end="url(#m2a)"/><path d="M481 110V124H764V173H758" stroke-dasharray="3 3" marker-end="url(#m2a)"/></g>
+      <text x="752" y="138" font-size="10.5" text-anchor="end" fill="var(--muted)">⑧ uses both</text>
+    </svg>
+  </div>
+</header>
+
+<!-- 1 -->
+<section id="s1">
+  <h2 data-short="Two definitions"><span class="no">1</span>The dot product: why two definitions agree</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>The dot product has two definitions: multiply and add the components, <span class="m" data-tex="a_1b_1 + a_2b_2 + a_3b_3">a_1b_1 + a_2b_2 + a_3b_3</span>, or use the lengths and the angle, <span class="m" data-tex="|\mathbf a||\mathbf b|\cos\theta">|\mathbf a||\mathbf b|\cos\theta</span>. Why do two formulas that look so different always give the same number?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>a · b</dt><dd>The dot product (scalar product): a product whose result is a single number (a scalar).</dd>
+    <dt>θ</dt><dd>The angle between two vectors drawn from the same point, <span class="m" data-tex="0 \le \theta \le \pi">0 \le \theta \le \pi</span> (0°–180°).</dd>
+    <dt>law of cosines</dt><dd>In a triangle, <span class="m" data-tex="c^2 = a^2 + b^2 - 2ab\cos C">c^2 = a^2 + b^2 - 2ab\cos C</span> (Pythagoras when C is 90°).</dd>
+  </dl></div>
+  <div class="derive" aria-label="Dot-product derivation strip: law of cosines, distance formula, comparison">
+    <div class="dstep"><span class="dn">1</span><canvas id="d1a" aria-label="The triangle of a, b and their difference, with the angle between them"></canvas>
+      <p class="dt">Make a triangle from a, b and <span class="m" data-tex="\mathbf a - \mathbf b">\mathbf a - \mathbf b</span> and measure the third side with the law of cosines (using the angle θ).</p>
+      <div class="dm" data-tex="\begin{aligned}|\mathbf a-\mathbf b|^2 &amp;= |\mathbf a|^2+|\mathbf b|^2 \\ &amp;\quad - 2\,|\mathbf a||\mathbf b|\cos\theta\end{aligned}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d1b" aria-label="The three walks of the third side"></canvas>
+      <p class="dt">Measure the same side with the distance formula (using components). Square the walks <span class="m" data-tex="a_i - b_i">a_i - b_i</span> and expand: <span class="m" data-tex="|\mathbf a|^2 + |\mathbf b|^2">|\mathbf a|^2 + |\mathbf b|^2</span> plus the product terms remain.</p>
+      <div class="dm" data-tex="\begin{aligned}|\mathbf a-\mathbf b|^2 &amp;= |\mathbf a|^2+|\mathbf b|^2 \\ &amp;\quad - 2(\Co{a_1b_1}+\Cg{a_2b_2} \\ &amp;\qquad +\Cb{a_3b_3})\end{aligned}"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d1c" aria-label="The shadow of b on a"></canvas>
+      <p class="dt">Compare the two lines: the leftover terms agree. The right side = the length of a × the length of b's shadow on a. Example: 5 = √10 × 1.581.</p>
+      <div class="dm" data-tex="\begin{aligned}&amp;\Co{a_1b_1}+\Cg{a_2b_2}+\Cb{a_3b_3} \\ &amp;= |\mathbf a|\,(|\mathbf b|\cos\theta)\end{aligned}"></div></div>
+  </div>
+  <p class="derive-cap">The three pictures rotate together. In ① red a, violet b and black <span class="m" data-tex="\mathbf a - \mathbf b">\mathbf a - \mathbf b</span> form the triangle; in ② the coloured walks are the components of <span class="m" data-tex="\mathbf a - \mathbf b">\mathbf a - \mathbf b</span>; in ③ the thick black segment is the shadow.</p>
+  <div class="eq" data-tex="\mathbf a\cdot\mathbf b = \Co{a_1b_1} + \Cg{a_2b_2} + \Cb{a_3b_3} = |\mathbf a|\,|\mathbf b|\cos\theta"></div>
+  <p class="say">In words: make a triangle from the two vectors and their difference <span class="m" data-tex="\mathbf a - \mathbf b">\mathbf a - \mathbf b</span>, then measure the third side twice: once with the law of cosines (using the angle) and once with chapter 1's distance formula (using components). It is the same length, so after cancelling <span class="m" data-tex="|\mathbf a|^2 + |\mathbf b|^2">|\mathbf a|^2 + |\mathbf b|^2</span> on both sides the leftover terms must agree: the sum of the component products = <span class="m" data-tex="|\mathbf a||\mathbf b|\cos\theta">|\mathbf a||\mathbf b|\cos\theta</span>. As ③ shows, the value is 'the length of a × the length of b's shadow on a'.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p>Chapter 1's vectors <span class="m" data-tex="\mathbf a = \langle 3, 1, 0\rangle">\mathbf a = \langle 3, 1, 0\rangle</span>, <span class="m" data-tex="\mathbf b = \langle 1, 2, 2\rangle">\mathbf b = \langle 1, 2, 2\rangle</span>: <span class="m" data-tex="\mathbf a\cdot\mathbf b = 3 + 2 + 0 = 5">\mathbf a\cdot\mathbf b = 3 + 2 + 0 = 5</span>, <span class="m" data-tex="|\mathbf a| = \sqrt{10} \approx 3.162">|\mathbf a| = \sqrt{10} \approx 3.162</span>, <span class="m" data-tex="|\mathbf b| = 3">|\mathbf b| = 3</span>, so <span class="m" data-tex="\cos\theta = 5/(3\sqrt{10}) \approx 0.527">\cos\theta = 5/(3\sqrt{10}) \approx 0.527</span> and <span class="m" data-tex="\theta \approx 58.19°">\theta \approx 58.19°</span>. Check with the law of cosines: <span class="m" data-tex="\mathbf a - \mathbf b = \langle 2, -1, -2\rangle">\mathbf a - \mathbf b = \langle 2, -1, -2\rangle</span>, <span class="m" data-tex="|\mathbf a - \mathbf b|^2 = 9 = 10 + 9 - 2 \cdot 5">|\mathbf a - \mathbf b|^2 = 9 = 10 + 9 - 2 \cdot 5</span>. Properties: <span class="m" data-tex="\mathbf a\cdot\mathbf b = \mathbf b\cdot\mathbf a">\mathbf a\cdot\mathbf b = \mathbf b\cdot\mathbf a</span>, <span class="m" data-tex="\mathbf a\cdot(\mathbf b + \mathbf c) = \mathbf a\cdot\mathbf b + \mathbf a\cdot\mathbf c">\mathbf a\cdot(\mathbf b + \mathbf c) = \mathbf a\cdot\mathbf b + \mathbf a\cdot\mathbf c</span>, <span class="m" data-tex="\mathbf a\cdot\mathbf a = |\mathbf a|^2">\mathbf a\cdot\mathbf a = |\mathbf a|^2</span>.</p></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §2.3</b> (The Dot Product).</p>
+  <p class="key"><b>One line to remember.</b> Dot product = sum of component products = <span class="m" data-tex="|\mathbf a||\mathbf b|\cos\theta">|\mathbf a||\mathbf b|\cos\theta</span>, because the law of cosines and the distance formula measure the same side.</p>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2 data-short="Angle, orthogonality"><span class="no">2</span>Angles and orthogonality</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>How can you tell two vectors are perpendicular without a protractor? What does the sign of the dot product tell you?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>orthogonal</dt><dd>Perpendicular: <span class="m" data-tex="\mathbf a\cdot\mathbf b = 0">\mathbf a\cdot\mathbf b = 0</span>. The zero vector counts as orthogonal to every vector.</dd>
+    <dt>acute, obtuse</dt><dd>θ &lt; 90° gives <span class="m" data-tex="\mathbf a\cdot\mathbf b &gt; 0">\mathbf a\cdot\mathbf b &gt; 0</span>; θ &gt; 90° gives <span class="m" data-tex="\mathbf a\cdot\mathbf b &lt; 0">\mathbf a\cdot\mathbf b &lt; 0</span>.</dd>
+    <dt>the plane perpendicular to a</dt><dd>All directions orthogonal to a: one plane through the origin (the start of chapter 3's plane equation).</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Drag the tip of the violet b back and forth through the grey plane, which holds every direction perpendicular to a (<span class="m" data-tex="\mathbf a\cdot\mathbf b = 0">\mathbf a\cdot\mathbf b = 0</span>). On a's side b's tip turns green; on the far side it turns orange.</li>
+      <li>The thick black segment is b's shadow on a's line; its signed length × |a| = the dot product.</li>
+    </ol></div>
+    <canvas id="cv2" aria-label="The angle between two vectors, the plane perpendicular to a, b's shadow and the sign of the dot product"></canvas>
+    <div class="read" id="r2" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\cos\theta = \frac{\mathbf a\cdot\mathbf b}{|\mathbf a|\,|\mathbf b|}, \qquad \mathbf a \perp \mathbf b \iff \mathbf a\cdot\mathbf b = 0"></div>
+  <p class="say">In words: lengths are always positive, so the sign of the dot product is the sign of cos θ. Positive = acute (facing the same way), 0 = a right angle, negative = obtuse (facing away). All directions perpendicular to a form a plane through the origin, and that plane cuts space into 'a's side' and 'the far side'.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="\langle 1, 2, -1\rangle\cdot\langle 3, -1, 1\rangle = 3 - 2 - 1 = 0">\langle 1, 2, -1\rangle\cdot\langle 3, -1, 1\rangle = 3 - 2 - 1 = 0</span>: the vectors are perpendicular.</li>
+      <li>A cube's diagonal ⟨1, 1, 1⟩ and an edge ⟨1, 0, 0⟩: <span class="m" data-tex="\cos\theta = 1/\sqrt 3">\cos\theta = 1/\sqrt 3</span> → θ ≈ 54.74°. With a face diagonal ⟨1, 1, 0⟩: <span class="m" data-tex="\cos\theta = 2/\sqrt 6">\cos\theta = 2/\sqrt 6</span> → θ ≈ 35.26°.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §2.3</b> (angle between vectors, orthogonal vectors).</p>
+  <p class="key"><b>One line to remember.</b> The sign tells the direction: + same side, 0 orthogonal, − far side.</p>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2 data-short="Projection"><span class="no">3</span>Projections and decomposition</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>How do you split b into a part along a and a part perpendicular to a?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>comp</dt><dd>Scalar projection <span class="m" data-tex="\text{comp}_{\mathbf a}\mathbf b">\text{comp}_{\mathbf a}\mathbf b</span>: the signed length of b's shadow.</dd>
+    <dt>proj</dt><dd>Vector projection <span class="m" data-tex="\text{proj}_{\mathbf a}\mathbf b">\text{proj}_{\mathbf a}\mathbf b</span>: the shadow as a vector along a (b∥).</dd>
+    <dt>b⊥</dt><dd>b − proj: the remainder perpendicular to a.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Drag the tips of a or b. Black = b∥ (the shadow along a), green = b⊥. Placed tip to tail they always rebuild b, meeting at a right angle.</li>
+      <li>Make the angle obtuse and the shadow falls on the far side of a (comp becomes negative).</li>
+    </ol></div>
+    <canvas id="cv3" aria-label="Splitting b into the part along a and the perpendicular part"></canvas>
+    <div class="read" id="r3" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\text{comp}_{\mathbf a}\mathbf b = \frac{\mathbf a\cdot\mathbf b}{|\mathbf a|}, \qquad \text{proj}_{\mathbf a}\mathbf b = \frac{\mathbf a\cdot\mathbf b}{|\mathbf a|^2}\,\mathbf a, \qquad \Cg{\mathbf b_\perp} = \mathbf b - \text{proj}_{\mathbf a}\mathbf b"></div>
+  <p class="say">In words: the shadow's length is <span class="m" data-tex="|\mathbf b|\cos\theta">|\mathbf b|\cos\theta</span>, and substituting <span class="m" data-tex="\cos\theta = \mathbf a\cdot\mathbf b/(|\mathbf a||\mathbf b|)">\cos\theta = \mathbf a\cdot\mathbf b/(|\mathbf a||\mathbf b|)</span> from §1 gives <span class="m" data-tex="\mathbf a\cdot\mathbf b/|\mathbf a|">\mathbf a\cdot\mathbf b/|\mathbf a|</span>. To give it a direction, multiply by the unit vector <span class="m" data-tex="\mathbf a/|\mathbf a|">\mathbf a/|\mathbf a|</span>. The rest, <span class="m" data-tex="\mathbf b - \text{proj}">\mathbf b - \text{proj}</span>, has zero dot product with a, so it is perpendicular: b = parallel part + perpendicular part (a right triangle, so <span class="m" data-tex="|\mathbf b|^2 = |\mathbf b_\parallel|^2 + |\mathbf b_\perp|^2">|\mathbf b|^2 = |\mathbf b_\parallel|^2 + |\mathbf b_\perp|^2</span>).</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p>Project <span class="m" data-tex="\mathbf b = \langle 1, 2, 2\rangle">\mathbf b = \langle 1, 2, 2\rangle</span> onto <span class="m" data-tex="\mathbf a = \langle 3, 1, 0\rangle">\mathbf a = \langle 3, 1, 0\rangle</span>: <span class="m" data-tex="\text{comp} = 5/\sqrt{10} \approx 1.581">\text{comp} = 5/\sqrt{10} \approx 1.581</span>, <span class="m" data-tex="\text{proj} = (5/10)\,\mathbf a = \langle 1.5, 0.5, 0\rangle">\text{proj} = (5/10)\,\mathbf a = \langle 1.5, 0.5, 0\rangle</span>, <span class="m" data-tex="\mathbf b_\perp = \langle -0.5, 1.5, 2\rangle">\mathbf b_\perp = \langle -0.5, 1.5, 2\rangle</span>. Check: <span class="m" data-tex="\mathbf b_\perp\cdot\mathbf a = -1.5 + 1.5 + 0 = 0">\mathbf b_\perp\cdot\mathbf a = -1.5 + 1.5 + 0 = 0</span>.</p></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §2.3</b> (projections).</p>
+  <p class="key"><b>One line to remember.</b> Shadow length = <span class="m" data-tex="\mathbf a\cdot\mathbf b/|\mathbf a|">\mathbf a\cdot\mathbf b/|\mathbf a|</span>; b = shadow vector + perpendicular remainder.</p>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2 data-short="Work"><span class="no">4</span>Work</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Pull a sled's rope at a slant and only part of the force moves the sled forward. How much 'work' does the force do?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>W</dt><dd>Work, measured in J (joules) = N·m.</dd>
+    <dt>D</dt><dd>Displacement: the vector from where the object starts to where it ends.</dd>
+    <dt>F cos θ</dt><dd>The force component along the motion (the shadow); the rest, F sin θ, tries to lift.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Take θ from 0° to 90°: the black forward component shrinks, and at 90° the work is 0.</li>
+      <li>With θ &gt; 90° the force resists the motion (a hand holding back a sled): the rectangle on the right drops below the axis and the work is negative.</li>
+      <li>The rectangle's area on the right = (force along D) × (distance) = the work.</li>
+    </ol></div>
+    <div class="ctl">
+      <label>θ <input type="range" id="i4t" min="0" max="180" step="5" value="30"><output id="o4t"></output></label>
+      <label>|F| <input type="range" id="i4f" min="10" max="100" step="5" value="50"><output id="o4f"></output></label>
+      <label>|D| <input type="range" id="i4d" min="1" max="20" step="1" value="10"><output id="o4d"></output></label>
+    </div>
+    <canvas id="cv4" aria-label="A sled pulled at a slant: the forward component of the force, and work as a rectangle's area"></canvas>
+    <div class="read" id="r4" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="W = \Cr{\mathbf F}\cdot\Cv{\mathbf D} = \big(|\Cr{\mathbf F}|\cos\theta\big)\,|\Cv{\mathbf D}| = \Co{F_1D_1} + \Cg{F_2D_2} + \Cb{F_3D_3}"></div>
+  <p class="say">In words: work = (force along the motion) × (distance moved). A force perpendicular to the motion (the part trying to lift the sled) does not push the object forward, so it does no work. That is 'the force's shadow × distance', the dot product. With θ &gt; 90° the force opposes the motion and the work is negative.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li>Pull with 50 N at 30° above the ground for 10 m: <span class="m" data-tex="W = 50 \cdot 10 \cdot \cos 30° \approx 433.0">W = 50 \cdot 10 \cdot \cos 30° \approx 433.0</span> J.</li>
+      <li>A constant force <span class="m" data-tex="\mathbf F = \langle 3, 4, 5\rangle">\mathbf F = \langle 3, 4, 5\rangle</span> N moves an object from P(2, 1, 0) to Q(4, 6, 2): <span class="m" data-tex="\mathbf D = \langle 2, 5, 2\rangle">\mathbf D = \langle 2, 5, 2\rangle</span> m, <span class="m" data-tex="W = 6 + 20 + 10 = 36">W = 6 + 20 + 10 = 36</span> J.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §2.3</b> (work).</p>
+  <p class="key"><b>One line to remember.</b> Work = the force's shadow × distance = <span class="m" data-tex="\mathbf F\cdot\mathbf D">\mathbf F\cdot\mathbf D</span>; a perpendicular force does no work.</p>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2 data-short="Area, direction"><span class="no">5</span>The cross product: area and direction</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>There are two directions perpendicular to both vectors. Which one does the cross product pick, and what does its length mean?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>a × b</dt><dd>The cross product (vector product): a product whose result is a vector (3D only).</dd>
+    <dt>right-hand rule</dt><dd>Curl the fingers of your right hand from a toward b; the thumb points along a × b.</dd>
+    <dt>parallelogram area</dt><dd>Base |a| × height |b| sin θ.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Drag the tips of a and b. The black arrow is always perpendicular to the parallelogram and its length = the area (drawn at half length).</li>
+      <li>Press 'b × a' and the arrow flips. The small curved arrow shows how the fingers curl (a → b).</li>
+      <li>Drag b parallel to a: the parallelogram flattens and the cross product becomes 0.</li>
+    </ol></div>
+    <div class="ctl"><div class="seg" id="i5o"><span>Order</span><button type="button" data-v="ab" aria-pressed="true">a × b</button><button type="button" data-v="ba" aria-pressed="false">b × a</button></div></div>
+    <canvas id="cv5" aria-label="Cross product: the parallelogram, the vector perpendicular to it, and the right-hand direction"></canvas>
+    <div class="read" id="r5" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="|\Cr{\mathbf a}\times\Cv{\mathbf b}| = |\mathbf a|\,|\mathbf b|\sin\theta = (\text{area}), \qquad \mathbf a\times\mathbf b \perp \mathbf a,\ \mathbf b, \qquad \mathbf b\times\mathbf a = -\,\mathbf a\times\mathbf b"></div>
+  <p class="say">In words: if the dot product measures 'how parallel' (cos), the cross product measures 'how much across' (sin). The parallelogram's height is <span class="m" data-tex="|\mathbf b|\sin\theta">|\mathbf b|\sin\theta</span>, so length = area. Of the two directions perpendicular to the plane, the right hand picks one; swap the order and you get the other. Parallel vectors (θ = 0) span zero area: <span class="m" data-tex="\mathbf a\times\mathbf a = \mathbf 0">\mathbf a\times\mathbf a = \mathbf 0</span>.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p><span class="m" data-tex="\mathbf a = \langle 3, 1, 0\rangle">\mathbf a = \langle 3, 1, 0\rangle</span>, <span class="m" data-tex="\mathbf b = \langle 1, 2, 2\rangle">\mathbf b = \langle 1, 2, 2\rangle</span>: <span class="m" data-tex="\mathbf a\times\mathbf b = \langle 2, -6, 5\rangle">\mathbf a\times\mathbf b = \langle 2, -6, 5\rangle</span> (the formula of §6), length <span class="m" data-tex="\sqrt{65} \approx 8.062">\sqrt{65} \approx 8.062</span> = <span class="m" data-tex="|\mathbf a||\mathbf b|\sin 58.19°">|\mathbf a||\mathbf b|\sin 58.19°</span>. Perpendicular check: <span class="m" data-tex="\langle 2, -6, 5\rangle\cdot\mathbf a = 6 - 6 + 0 = 0">\langle 2, -6, 5\rangle\cdot\mathbf a = 6 - 6 + 0 = 0</span>, <span class="m" data-tex="\langle 2, -6, 5\rangle\cdot\mathbf b = 2 - 12 + 10 = 0">\langle 2, -6, 5\rangle\cdot\mathbf b = 2 - 12 + 10 = 0</span>. Reversed, <span class="m" data-tex="\mathbf b\times\mathbf a = \langle -2, 6, -5\rangle">\mathbf b\times\mathbf a = \langle -2, 6, -5\rangle</span>.</p></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §2.4</b> (The Cross Product).</p>
+  <p class="key"><b>One line to remember.</b> a × b: length = the parallelogram's area, direction = the normal the right hand picks; swapping the order flips the sign.</p>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2 data-short="Component formula"><span class="no">6</span>Computing with components: shadow areas</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Where does the three-component formula for a × b come from? Can you see it in a picture instead of memorizing a determinant?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>area vector</dt><dd>Area vector: size = the area of a flat patch, direction = its normal (exactly what a × b is).</dd>
+    <dt><span class="m" data-tex="A_{xy}">A_xy</span>, <span class="m" data-tex="A_{yz}">A_yz</span>, <span class="m" data-tex="A_{zx}">A_zx</span></dt><dd>The signed areas of the patch's shadows on the xy, yz and zx coordinate planes.</dd>
+    <dt>determinant</dt><dd>2×2: <span class="m" data-tex="\begin{vmatrix} p &amp; q \\ r &amp; s \end{vmatrix} = ps - qr">\begin{vmatrix} p &amp; q \\ r &amp; s \end{vmatrix} = ps - qr</span> = the signed area of a plane parallelogram; a 3×3 one is expanded along its first row.</dd>
+    <dt>orientation</dt><dd>The turning sense a → b of a shadow: + if counterclockwise, − if clockwise.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Cross-product component derivation strip: the shadow principle, the floor shadow, all three shadows">
+    <div class="dstep"><span class="dn">1</span><canvas id="d6a" aria-label="A floating patch, its floor shadow and the normal's z component"></canvas>
+      <p class="dt">Light from straight above: shadow area = area × cos(angle between the normal and z). So the area vector's z component = the floor shadow's area.</p>
+      <div class="dm" data-tex="\Cb{n_z} = |\mathbf n|\cos\gamma = \Cb{A_{xy}}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d6b" aria-label="The floor shadow is a plane parallelogram"></canvas>
+      <p class="dt">The floor shadow is the plane parallelogram of <span class="m" data-tex="(a_1, a_2)">(a_1, a_2)</span> and <span class="m" data-tex="(b_1, b_2)">(b_1, b_2)</span>. Remove the grey pieces (four triangles, two small rectangles) from the 3×4 bounding rectangle: 12 − 5 − 2 = 5 = 2·3 − 1·1.</p>
+      <div class="dm" data-tex="\Cb{A_{xy}} = \Cb{a_1b_2 - a_2b_1}"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d6c" aria-label="The three shadows on the three coordinate planes"></canvas>
+      <p class="dt">Light from the side gives, for the same reason, x component = shadow on the yz wall and y component = shadow on the zx wall. The three shadow areas are the three components.</p>
+      <div class="dm" data-tex="\mathbf a\times\mathbf b = \langle \Co{A_{yz}}, \Cg{A_{zx}}, \Cb{A_{xy}} \rangle = \langle \Co{4}, \Cg{2}, \Cb{5} \rangle"></div></div>
+  </div>
+  <p class="derive-cap">Pictured: the patch of <span class="m" data-tex="\mathbf a = \langle 2, 1, -2\rangle">\mathbf a = \langle 2, 1, -2\rangle</span>, <span class="m" data-tex="\mathbf b = \langle 1, 3, -2\rangle">\mathbf b = \langle 1, 3, -2\rangle</span> floating in a room; it casts shadows on the floor (xy) and two walls (yz, zx). The three pictures rotate together.</p>
+  <div class="eq" data-tex="\mathbf a\times\mathbf b = \langle \Co{a_2b_3 - a_3b_2},\ \Cg{a_3b_1 - a_1b_3},\ \Cb{a_1b_2 - a_2b_1} \rangle = \begin{vmatrix} \mathbf i &amp; \mathbf j &amp; \mathbf k \\ a_1 &amp; a_2 &amp; a_3 \\ b_1 &amp; b_2 &amp; b_3 \end{vmatrix}"></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Drag the tips of a (red) and b (violet) to tilt the patch. The three shadow areas always equal the three components of a × b.</li>
+      <li>Make the patch level and both wall shadows flatten: the x and y components become 0 and the normal points along z.</li>
+    </ol></div>
+    <canvas id="cv6" aria-label="A parallelogram, its shadows on the three coordinate planes, and the components of its area vector"></canvas>
+    <div class="read" id="r6" aria-live="polite"></div>
+  </div>
+  <p class="say">In words: light a flat patch from any direction and the shadow's area = area × |cos(angle between the normal and the light)|. That is the same calculation as projecting the area vector onto an axis (§3), so each component of the area vector = the area of the shadow on the coordinate plane perpendicular to that axis. Each shadow is a plane parallelogram, measured by the 2×2 determinant <span class="m" data-tex="ps - qr">ps - qr</span> (what is left of the bounding rectangle after removing four corner triangles and two small rectangles). Squaring and adding the three components gives the square of the original area: Pythagoras for areas.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLE</p>
+    <p><span class="m" data-tex="\mathbf a = \langle 2, 1, -2\rangle">\mathbf a = \langle 2, 1, -2\rangle</span>, <span class="m" data-tex="\mathbf b = \langle 1, 3, -2\rangle">\mathbf b = \langle 1, 3, -2\rangle</span>: floor shadow <span class="m" data-tex="2 \cdot 3 - 1 \cdot 1 = 5">2 \cdot 3 - 1 \cdot 1 = 5</span>, yz wall <span class="m" data-tex="1 \cdot (-2) - (-2) \cdot 3 = 4">1 \cdot (-2) - (-2) \cdot 3 = 4</span>, zx wall <span class="m" data-tex="(-2) \cdot 1 - 2 \cdot (-2) = 2">(-2) \cdot 1 - 2 \cdot (-2) = 2</span>. So <span class="m" data-tex="\mathbf a\times\mathbf b = \langle 4, 2, 5\rangle">\mathbf a\times\mathbf b = \langle 4, 2, 5\rangle</span> with area <span class="m" data-tex="\sqrt{16 + 4 + 25} = \sqrt{45} \approx 6.708">\sqrt{16 + 4 + 25} = \sqrt{45} \approx 6.708</span>. For the basis vectors, <span class="m" data-tex="\mathbf i\times\mathbf j = \mathbf k">\mathbf i\times\mathbf j = \mathbf k</span>, <span class="m" data-tex="\mathbf j\times\mathbf k = \mathbf i">\mathbf j\times\mathbf k = \mathbf i</span>, <span class="m" data-tex="\mathbf k\times\mathbf i = \mathbf j">\mathbf k\times\mathbf i = \mathbf j</span> (reverse the order for −).</p></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §2.4</b> (determinants and the cross product).</p>
+  <p class="key"><b>One line to remember.</b> The components of a × b = the (signed) areas of the parallelogram's shadows on the three coordinate planes.</p>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2 data-short="Torque"><span class="no">7</span>Torque</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>Push the end of a wrench with the same force and, depending on the direction, the bolt turns easily or not at all. How do you measure the turning effect?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>τ</dt><dd>Torque, in N·m: a vector pointing along the axis of turning.</dd>
+    <dt>r</dt><dd>The vector from the axis (the bolt) to the point where the force acts (the wrench arm).</dd>
+    <dt><span class="m" data-tex="\tau_z">τ_z</span></dt><dd>The component of τ along the bolt's axis (z): the part that actually turns the bolt.</dd>
+  </dl></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Increase only <span class="m" data-tex="F_x">F_x</span> (pushing along the arm): however hard you push, the torque stays 0.</li>
+      <li><span class="m" data-tex="F_y">F_y</span> is horizontal and perpendicular to the arm: it makes the blue <span class="m" data-tex="\tau_z">τ_z</span> that turns the bolt. <span class="m" data-tex="F_z">F_z</span> (up or down) only makes the part that tries to bend the bolt (τ's y component).</li>
+      <li>Lengthen the arm |r| and the same force gives more torque (why a long wrench is easier).</li>
+    </ol></div>
+    <div class="ctl">
+      <label><span class="m" data-tex="F_x">F_x</span> <input type="range" id="i7x" min="-50" max="50" step="5" value="0"><output id="o7x"></output></label>
+      <label><span class="m" data-tex="F_y">F_y</span> <input type="range" id="i7y" min="-50" max="50" step="5" value="30"><output id="o7y"></output></label>
+      <label><span class="m" data-tex="F_z">F_z</span> <input type="range" id="i7z" min="-50" max="50" step="5" value="40"><output id="o7z"></output></label>
+      <label>|r| <input type="range" id="i7r" min="0.1" max="0.5" step="0.05" value="0.4"><output id="o7r"></output></label>
+    </div>
+    <canvas id="cv7" aria-label="Wrench and bolt: the arm r, the force F, the torque τ and the component that turns the bolt"></canvas>
+    <div class="read" id="r7" aria-live="polite"></div>
+  </div>
+  <div class="eq" data-tex="\boldsymbol\tau = \Cv{\mathbf r}\times\Cr{\mathbf F}, \qquad |\boldsymbol\tau| = |\Cv{\mathbf r}|\,|\Cr{\mathbf F}|\sin\theta, \qquad \Cb{\tau_z} = \boldsymbol\tau\cdot\mathbf k"></div>
+  <p class="say">In words: turning effect = arm length × the force perpendicular to the arm. Push along the arm (θ = 0) and it is 0 however hard you push. The direction follows the right-hand rule: curl your fingers the way it turns and the thumb gives τ. The bolt turns only by the component <span class="m" data-tex="\tau_z">τ_z</span> along its own axis; the remaining components try to bend it.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li>Push the end of a 0.25 m wrench with 40 N at 60° to the arm: <span class="m" data-tex="|\boldsymbol\tau| = 0.25 \cdot 40 \cdot \sin 60° \approx 8.660">|\boldsymbol\tau| = 0.25 \cdot 40 \cdot \sin 60° \approx 8.660</span> N·m.</li>
+      <li><span class="m" data-tex="\mathbf r = \langle 0.4, 0, 0\rangle">\mathbf r = \langle 0.4, 0, 0\rangle</span> m, <span class="m" data-tex="\mathbf F = \langle 0, 30, 40\rangle">\mathbf F = \langle 0, 30, 40\rangle</span> N (<span class="m" data-tex="|\mathbf F| = 50">|\mathbf F| = 50</span>, perpendicular to r): <span class="m" data-tex="\boldsymbol\tau = \langle 0, -16, 12\rangle">\boldsymbol\tau = \langle 0, -16, 12\rangle</span>, <span class="m" data-tex="|\boldsymbol\tau| = 20">|\boldsymbol\tau| = 20</span> N·m = 0.4 × 50. What turns the bolt (the z axis) is <span class="m" data-tex="\tau_z = 12">\tau_z = 12</span> N·m; the −16 tries to bend the bolt.</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §2.4</b> (torque).</p>
+  <p class="key"><b>One line to remember.</b> Torque = r × F: arm × perpendicular force, pointing along the axis; the bolt turns by the component along its axis.</p>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2 data-short="Volume"><span class="no">8</span>The volume of three vectors (triple product)</h2>
+  <div class="ask"><p class="tag">QUESTION</p><p>What is the volume of the slanted box (parallelepiped) made by three vectors? How can you tell whether three vectors lie in one plane?</p></div>
+  <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
+    <dt>parallelepiped</dt><dd>A slanted box whose edges are three vectors.</dd>
+    <dt>a · (b × c)</dt><dd>The scalar triple product: a signed volume, equal to a 3×3 determinant.</dd>
+    <dt>coplanar</dt><dd>Three vectors in one plane: the box is flat and its volume is 0.</dd>
+  </dl></div>
+  <div class="derive" aria-label="Volume derivation strip: base area, height, volume">
+    <div class="dstep"><span class="dn">1</span><canvas id="d8a" aria-label="The base spanned by b and c, and its normal"></canvas>
+      <p class="dt">Base = the parallelogram of b and c. As in §5 its area is <span class="m" data-tex="|\mathbf n|">|\mathbf n|</span>, and <span class="m" data-tex="\mathbf n = \mathbf b\times\mathbf c">\mathbf n = \mathbf b\times\mathbf c</span> is perpendicular to it. Example: n = ⟨0, 0, 6⟩, base 6.</p>
+      <div class="dm" data-tex="\text{base} = |\mathbf n|, \quad \mathbf n = \Cv{\mathbf b}\times\Cg{\mathbf c}"></div></div>
+    <div class="dstep"><span class="dn">2</span><canvas id="d8b" aria-label="The shadow of a along the normal is the height"></canvas>
+      <p class="dt">Height = the shadow of a along the normal (the projection of §3). Example: ⟨1, 1, 2⟩ · ⟨0, 0, 6⟩ / 6 = 2.</p>
+      <div class="dm" data-tex="h = \dfrac{|\Cr{\mathbf a}\cdot\mathbf n|}{|\mathbf n|}"></div></div>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d8c" aria-label="The whole parallelepiped and its volume"></canvas>
+      <p class="dt">Volume = base × height. <span class="m" data-tex="|\mathbf n|">|\mathbf n|</span> cancels, leaving dot and cross together. Example: 6 × 2 = 12.</p>
+      <div class="dm" data-tex="V = |\mathbf n|\,h = |\Cr{\mathbf a}\cdot(\Cv{\mathbf b}\times\Cg{\mathbf c})|"></div></div>
+  </div>
+  <p class="derive-cap">Pictured: <span class="m" data-tex="\mathbf b = \langle 2, 0, 0\rangle">\mathbf b = \langle 2, 0, 0\rangle</span> (violet) and <span class="m" data-tex="\mathbf c = \langle 1, 3, 0\rangle">\mathbf c = \langle 1, 3, 0\rangle</span> (green) on the floor and the slanted <span class="m" data-tex="\mathbf a = \langle 1, 1, 2\rangle">\mathbf a = \langle 1, 1, 2\rangle</span> (red). The three pictures rotate together.</p>
+  <div class="eq" data-tex="V = |\Cr{\mathbf a}\cdot(\Cv{\mathbf b}\times\Cg{\mathbf c})| = \left|\det\begin{pmatrix} a_1 &amp; a_2 &amp; a_3 \\ b_1 &amp; b_2 &amp; b_3 \\ c_1 &amp; c_2 &amp; c_3 \end{pmatrix}\right|"></div>
+  <div class="stage">
+    <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
+      <li>Drag the tip of the red a. Tilting the box keeps the volume as long as the height stays (moving parallel to the base changes nothing).</li>
+      <li>'Flat' puts a inside the base plane: volume 0 (coplanar). 'Below' puts a under the base and the sign turns −.</li>
+    </ol></div>
+    <div class="ctl"><div class="seg" id="i8p"><span>Choose a</span><button type="button" data-v="ex" aria-pressed="true">Example</button><button type="button" data-v="flat" aria-pressed="false">Flat</button><button type="button" data-v="down" aria-pressed="false">Below</button></div></div>
+    <canvas id="cv8" aria-label="The parallelepiped of three vectors and its signed volume"></canvas>
+    <div class="read" id="r8" aria-live="polite"></div>
+  </div>
+  <p class="say">In words: volume = base × height. The base is <span class="m" data-tex="|\mathbf b\times\mathbf c|">|\mathbf b\times\mathbf c|</span> (§5) and the height is the shadow of a on that normal (§3). Multiply and <span class="m" data-tex="|\mathbf b\times\mathbf c|">|\mathbf b\times\mathbf c|</span> cancels, leaving <span class="m" data-tex="|\mathbf a\cdot(\mathbf b\times\mathbf c)|">|\mathbf a\cdot(\mathbf b\times\mathbf c)|</span>. Without the absolute value a sign remains: + if a is on the normal's side, − if on the other side, and 0 if the three vectors lie in one plane and the box is flat.</p>
+  <div class="ex"><p class="tag">WORKED EXAMPLES</p>
+    <ol>
+      <li><span class="m" data-tex="\mathbf b = \langle 2, 0, 0\rangle">\mathbf b = \langle 2, 0, 0\rangle</span>, <span class="m" data-tex="\mathbf c = \langle 1, 3, 0\rangle">\mathbf c = \langle 1, 3, 0\rangle</span>, <span class="m" data-tex="\mathbf a = \langle 1, 1, 2\rangle">\mathbf a = \langle 1, 1, 2\rangle</span>: <span class="m" data-tex="\mathbf b\times\mathbf c = \langle 0, 0, 6\rangle">\mathbf b\times\mathbf c = \langle 0, 0, 6\rangle</span> → base 6, height <span class="m" data-tex="12/6 = 2">12/6 = 2</span>, volume <span class="m" data-tex="\mathbf a\cdot(\mathbf b\times\mathbf c) = 12">\mathbf a\cdot(\mathbf b\times\mathbf c) = 12</span>.</li>
+      <li>The determinant of <span class="m" data-tex="\mathbf u = \langle 1, 2, 3\rangle">\mathbf u = \langle 1, 2, 3\rangle</span>, <span class="m" data-tex="\mathbf v = \langle 2, 0, 1\rangle">\mathbf v = \langle 2, 0, 1\rangle</span>, <span class="m" data-tex="\mathbf w = \langle 4, 4, 7\rangle">\mathbf w = \langle 4, 4, 7\rangle</span> is 0: they are coplanar (indeed <span class="m" data-tex="\mathbf w = 2\mathbf u + \mathbf v">\mathbf w = 2\mathbf u + \mathbf v</span>).</li>
+    </ol></div>
+  <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §2.4</b> (triple scalar product).</p>
+  <p class="key"><b>One line to remember.</b> Volume = |a · (b × c)| = |det| = base × height; 0 means coplanar.</p>
+</section>
+
+<!-- 9 -->
+<section id="s9">
+  <h2 data-short="Problems"><span class="no">9</span>Problems</h2>
+  <div class="prob"><p class="q"><b>P1.</b> Find the dot product of <span class="m" data-tex="\mathbf a = \langle 2, -1, 3\rangle">\mathbf a = \langle 2, -1, 3\rangle</span> and <span class="m" data-tex="\mathbf b = \langle 1, 4, 2\rangle">\mathbf b = \langle 1, 4, 2\rangle</span> and the angle between them.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="\mathbf a\cdot\mathbf b = 2 - 4 + 6 = 4">\mathbf a\cdot\mathbf b = 2 - 4 + 6 = 4</span>.</li><li><span class="m" data-tex="|\mathbf a| = \sqrt{14} \approx 3.742">|\mathbf a| = \sqrt{14} \approx 3.742</span>, <span class="m" data-tex="|\mathbf b| = \sqrt{21} \approx 4.583">|\mathbf b| = \sqrt{21} \approx 4.583</span>.</li><li><span class="m" data-tex="\cos\theta = 4/\sqrt{294} \approx 0.233">\cos\theta = 4/\sqrt{294} \approx 0.233</span> → θ ≈ 76.51°.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P2.</b> For which k are <span class="m" data-tex="\langle k, 2, -1\rangle">\langle k, 2, -1\rangle</span> and <span class="m" data-tex="\langle 3, k, 4\rangle">\langle 3, k, 4\rangle</span> perpendicular?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>Dot product = 0: <span class="m" data-tex="3k + 2k - 4 = 0">3k + 2k - 4 = 0</span>.</li><li><span class="m" data-tex="k = 4/5 = 0.8">k = 4/5 = 0.8</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P3.</b> Split <span class="m" data-tex="\mathbf b = \langle 4, 1, 2\rangle">\mathbf b = \langle 4, 1, 2\rangle</span> into a part along <span class="m" data-tex="\mathbf a = \langle 2, 2, 1\rangle">\mathbf a = \langle 2, 2, 1\rangle</span> and a perpendicular part.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="\mathbf a\cdot\mathbf b = 8 + 2 + 2 = 12">\mathbf a\cdot\mathbf b = 8 + 2 + 2 = 12</span>, <span class="m" data-tex="|\mathbf a|^2 = 9">|\mathbf a|^2 = 9</span>, comp = 12/3 = 4.</li><li><span class="m" data-tex="\text{proj} = (12/9)\,\mathbf a = \langle 8/3, 8/3, 4/3\rangle \approx \langle 2.667, 2.667, 1.333\rangle">\text{proj} = (12/9)\,\mathbf a = \langle 8/3, 8/3, 4/3\rangle \approx \langle 2.667, 2.667, 1.333\rangle</span>.</li><li><span class="m" data-tex="\mathbf b_\perp = \langle 4/3, -5/3, 2/3\rangle">\mathbf b_\perp = \langle 4/3, -5/3, 2/3\rangle</span>. Check: <span class="m" data-tex="(8 - 10 + 2)/3 = 0">(8 - 10 + 2)/3 = 0</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P4.</b> A 20 N force at 40° to the horizontal drags a box 15 m. How much work does it do?</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="W = 20 \cdot 15 \cdot \cos 40° \approx 229.8">W = 20 \cdot 15 \cdot \cos 40° \approx 229.8</span> J.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P5.</b> Find the area of the triangle with vertices P(1, 0, 1), Q(3, 2, 1), R(1, 3, 4).</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="\overrightarrow{PQ} = \langle 2, 2, 0\rangle">\overrightarrow{PQ} = \langle 2, 2, 0\rangle</span>, <span class="m" data-tex="\overrightarrow{PR} = \langle 0, 3, 3\rangle">\overrightarrow{PR} = \langle 0, 3, 3\rangle</span>.</li><li><span class="m" data-tex="\overrightarrow{PQ}\times\overrightarrow{PR} = \langle 6, -6, 6\rangle">\overrightarrow{PQ}\times\overrightarrow{PR} = \langle 6, -6, 6\rangle</span>, length <span class="m" data-tex="6\sqrt 3 \approx 10.392">6\sqrt 3 \approx 10.392</span> (the parallelogram).</li><li>The triangle is half of it: <span class="m" data-tex="3\sqrt 3 \approx 5.196">3\sqrt 3 \approx 5.196</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P6.</b> Find a unit vector perpendicular to both ⟨1, 1, 0⟩ and ⟨0, 1, 1⟩.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>Cross product: ⟨1·1 − 0·1, 0·0 − 1·1, 1·1 − 1·0⟩ = ⟨1, −1, 1⟩.</li><li>Divide by the length <span class="m" data-tex="\sqrt 3">\sqrt 3</span>: <span class="m" data-tex="\pm\langle 1, -1, 1\rangle/\sqrt 3 \approx \pm\langle 0.577, -0.577, 0.577\rangle">\pm\langle 1, -1, 1\rangle/\sqrt 3 \approx \pm\langle 0.577, -0.577, 0.577\rangle</span> (both signs work).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P7.</b> Find the volume of the parallelepiped made by <span class="m" data-tex="\mathbf a = \langle 3, 0, 1\rangle">\mathbf a = \langle 3, 0, 1\rangle</span>, <span class="m" data-tex="\mathbf b = \langle 0, 2, 1\rangle">\mathbf b = \langle 0, 2, 1\rangle</span>, <span class="m" data-tex="\mathbf c = \langle 1, 1, 4\rangle">\mathbf c = \langle 1, 1, 4\rangle</span>.</p>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li>Expand along the first row: <span class="m" data-tex="3(2 \cdot 4 - 1 \cdot 1) - 0 + 1(0 \cdot 1 - 2 \cdot 1) = 21 - 2 = 19">3(2 \cdot 4 - 1 \cdot 1) - 0 + 1(0 \cdot 1 - 2 \cdot 1) = 21 - 2 = 19</span>.</li><li>Volume 19 (the sign is +, so a, b, c are in right-handed order).</li></ol></details></div>
+</section>
+
+<!-- 10 -->
+<section id="sx">
+  <h2 data-short="Exam prep"><span class="no">10</span>Exam-style problems</h2>
+  <div class="tip"><p class="tag">WHAT EXAMS USUALLY ASK</p><ul class="plain">
+    <li>Angles between vectors and the orthogonality test (<span class="m" data-tex="\mathbf a\cdot\mathbf b = 0">\mathbf a\cdot\mathbf b = 0</span>), including finding a parameter that makes vectors perpendicular.</li>
+    <li>Scalar and vector projections, splitting into parallel + perpendicular parts, work.</li>
+    <li>Area of a triangle or parallelogram from three points and the normal of their plane (cross product).</li>
+    <li>Volume and coplanarity with the triple product.</li>
+    <li>Showing properties: <span class="m" data-tex="|\mathbf a\times\mathbf b|^2 + (\mathbf a\cdot\mathbf b)^2 = |\mathbf a|^2|\mathbf b|^2">|\mathbf a\times\mathbf b|^2 + (\mathbf a\cdot\mathbf b)^2 = |\mathbf a|^2|\mathbf b|^2</span>, <span class="m" data-tex="\mathbf a\times\mathbf b">\mathbf a\times\mathbf b</span> is perpendicular to a and b, <span class="m" data-tex="\mathbf b\times\mathbf a = -\mathbf a\times\mathbf b">\mathbf b\times\mathbf a = -\mathbf a\times\mathbf b</span>.</li>
+  </ul></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: angle, area, normal</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E1.</b> For the triangle with vertices P(1, 2, 0), Q(3, 1, 2), R(2, 4, 1):</p>
+    <ol class="parts"><li>Find the angle at vertex P.</li><li>Find the area of the triangle.</li><li>Find a unit normal vector to the plane of the triangle.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol" type="a">
+      <li><span class="m" data-tex="\overrightarrow{PQ} = \langle 2, -1, 2\rangle">\overrightarrow{PQ} = \langle 2, -1, 2\rangle</span>, <span class="m" data-tex="\overrightarrow{PR} = \langle 1, 2, 1\rangle">\overrightarrow{PR} = \langle 1, 2, 1\rangle</span>; dot product <span class="m" data-tex="2 - 2 + 2 = 2">2 - 2 + 2 = 2</span>, lengths 3 and <span class="m" data-tex="\sqrt 6">\sqrt 6</span>. <span class="m" data-tex="\cos\angle P = 2/(3\sqrt 6) \approx 0.272">\cos\angle P = 2/(3\sqrt 6) \approx 0.272</span> → ∠P ≈ 74.21°.</li>
+      <li><span class="m" data-tex="\overrightarrow{PQ}\times\overrightarrow{PR} = \langle -5, 0, 5\rangle">\overrightarrow{PQ}\times\overrightarrow{PR} = \langle -5, 0, 5\rangle</span>, length <span class="m" data-tex="5\sqrt 2 \approx 7.071">5\sqrt 2 \approx 7.071</span> (the parallelogram). The triangle is half: <span class="m" data-tex="\approx 3.536">\approx 3.536</span>.</li>
+      <li><span class="m" data-tex="\pm\langle -1, 0, 1\rangle/\sqrt 2 \approx \pm\langle -0.707, 0, 0.707\rangle">\pm\langle -1, 0, 1\rangle/\sqrt 2 \approx \pm\langle -0.707, 0, 0.707\rangle</span> (either sign).</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Using the cross product's length as the triangle's area: that is the parallelogram's area, so multiply by ½.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: projection, decomposition, work</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+    <p class="q"><b>E2.</b> A force <span class="m" data-tex="\mathbf F = \langle 6, -3, 2\rangle">\mathbf F = \langle 6, -3, 2\rangle</span> N acts on an object moving in the direction of <span class="m" data-tex="\mathbf d = \langle 2, 2, 1\rangle">\mathbf d = \langle 2, 2, 1\rangle</span>.</p>
+    <ol class="parts"><li>Find the scalar projection of F onto d.</li><li>Write F as the sum of a vector parallel to d and a vector perpendicular to d.</li><li>How much work does F do while the object moves 9 m in the direction of d?</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol" type="a">
+      <li><span class="m" data-tex="\mathbf F\cdot\mathbf d = 12 - 6 + 2 = 8">\mathbf F\cdot\mathbf d = 12 - 6 + 2 = 8</span>, <span class="m" data-tex="|\mathbf d| = 3">|\mathbf d| = 3</span> → comp = 8/3 ≈ 2.667 N.</li>
+      <li>Parallel part <span class="m" data-tex="(8/9)\,\mathbf d = \langle 16/9, 16/9, 8/9\rangle \approx \langle 1.778, 1.778, 0.889\rangle">(8/9)\,\mathbf d = \langle 16/9, 16/9, 8/9\rangle \approx \langle 1.778, 1.778, 0.889\rangle</span>; perpendicular part <span class="m" data-tex="\mathbf F - \text{proj} = \langle 38/9, -43/9, 10/9\rangle \approx \langle 4.222, -4.778, 1.111\rangle">\mathbf F - \text{proj} = \langle 38/9, -43/9, 10/9\rangle \approx \langle 4.222, -4.778, 1.111\rangle</span>. Check: <span class="m" data-tex="(76 - 86 + 10)/9 = 0">(76 - 86 + 10)/9 = 0</span>.</li>
+      <li><span class="m" data-tex="\mathbf D = 9\,\mathbf d/|\mathbf d| = \langle 6, 6, 3\rangle">\mathbf D = 9\,\mathbf d/|\mathbf d| = \langle 6, 6, 3\rangle</span>, <span class="m" data-tex="W = \mathbf F\cdot\mathbf D = 36 - 18 + 6 = 24">W = \mathbf F\cdot\mathbf D = 36 - 18 + 6 = 24</span> J (= comp × 9 = 8/3 × 9).</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Dividing by <span class="m" data-tex="|\mathbf d|">|\mathbf d|</span> instead of <span class="m" data-tex="|\mathbf d|^2">|\mathbf d|^2</span> in the vector projection (the length comes out 3 times too big). Using d itself as the displacement is another: d is 3 m long, not 9 m.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: show that, then apply</span><span class="chip lvl">★★★</span><span class="chip">about 10 min</span></p>
+    <p class="q"><b>E3.</b> An identity linking the cross and dot products.</p>
+    <ol class="parts"><li>Show that <span class="m" data-tex="|\mathbf a\times\mathbf b|^2 + (\mathbf a\cdot\mathbf b)^2 = |\mathbf a|^2|\mathbf b|^2">|\mathbf a\times\mathbf b|^2 + (\mathbf a\cdot\mathbf b)^2 = |\mathbf a|^2|\mathbf b|^2</span>.</li><li>If <span class="m" data-tex="|\mathbf a| = 2">|\mathbf a| = 2</span>, <span class="m" data-tex="|\mathbf b| = 5">|\mathbf b| = 5</span> and <span class="m" data-tex="\mathbf a\cdot\mathbf b = 6">\mathbf a\cdot\mathbf b = 6</span>, find <span class="m" data-tex="|\mathbf a\times\mathbf b|">|\mathbf a\times\mathbf b|</span>.</li><li>Find the angle between a and b and check it against (b).</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol" type="a">
+      <li><span class="m" data-tex="|\mathbf a\times\mathbf b|^2 = |\mathbf a|^2|\mathbf b|^2\sin^2\theta">|\mathbf a\times\mathbf b|^2 = |\mathbf a|^2|\mathbf b|^2\sin^2\theta</span> and <span class="m" data-tex="(\mathbf a\cdot\mathbf b)^2 = |\mathbf a|^2|\mathbf b|^2\cos^2\theta">(\mathbf a\cdot\mathbf b)^2 = |\mathbf a|^2|\mathbf b|^2\cos^2\theta</span>; add them and use <span class="m" data-tex="\sin^2\theta + \cos^2\theta = 1">\sin^2\theta + \cos^2\theta = 1</span>.</li>
+      <li><span class="m" data-tex="|\mathbf a\times\mathbf b|^2 = 4 \cdot 25 - 36 = 64">|\mathbf a\times\mathbf b|^2 = 4 \cdot 25 - 36 = 64</span> → <span class="m" data-tex="|\mathbf a\times\mathbf b| = 8">|\mathbf a\times\mathbf b| = 8</span>.</li>
+      <li><span class="m" data-tex="\cos\theta = 6/10 = 0.6">\cos\theta = 6/10 = 0.6</span> → θ ≈ 53.13°; <span class="m" data-tex="2 \cdot 5 \cdot \sin\theta = 10 \cdot 0.8 = 8">2 \cdot 5 \cdot \sin\theta = 10 \cdot 0.8 = 8</span> ✓.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Dropping the squares and writing <span class="m" data-tex="|\mathbf a\times\mathbf b| + \mathbf a\cdot\mathbf b = |\mathbf a||\mathbf b|">|\mathbf a\times\mathbf b| + \mathbf a\cdot\mathbf b = |\mathbf a||\mathbf b|</span>: only the squares of sin and cos add to 1.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: triple product</span><span class="chip lvl">★★</span><span class="chip">about 7 min</span></p>
+    <p class="q"><b>E4.</b> For the vectors <span class="m" data-tex="\langle 1, 2, k\rangle">\langle 1, 2, k\rangle</span>, <span class="m" data-tex="\langle 0, 1, 3\rangle">\langle 0, 1, 3\rangle</span>, <span class="m" data-tex="\langle 2, 1, 1\rangle">\langle 2, 1, 1\rangle</span>:</p>
+    <ol class="parts"><li>Find k so that the three vectors are coplanar.</li><li>For k = 0, find the volume of the parallelepiped they span.</li><li>Explain in words why a zero triple product means coplanar.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol" type="a">
+      <li>Expand along the first row: <span class="m" data-tex="1(1 - 3) - 2(0 - 6) + k(0 - 2) = 10 - 2k">1(1 - 3) - 2(0 - 6) + k(0 - 2) = 10 - 2k</span>, which is 0 for k = 5.</li>
+      <li>k = 0: volume = |10| = 10.</li>
+      <li>The triple product = base × height (with a sign). If the base is not 0, a zero product means the height is 0: the third vector lies in the base plane.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Using 'cross product = 0' as the coplanarity test: that says two vectors are parallel; three vectors are coplanar when the triple product is 0.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: torque</span><span class="chip lvl">★★</span><span class="chip">about 6 min</span></p>
+    <p class="q"><b>E5.</b> A bolt sits at the origin and a wrench arm runs from the origin to (0.2, 0.2, 0) m. The force <span class="m" data-tex="\mathbf F = \langle -30, 30, 0\rangle">\mathbf F = \langle -30, 30, 0\rangle</span> N is applied at the end of the arm.</p>
+    <ol class="parts"><li>Find the torque vector and its magnitude.</li><li>Find the angle between r and F and check <span class="m" data-tex="|\boldsymbol\tau| = |\mathbf r||\mathbf F|\sin\theta">|\boldsymbol\tau| = |\mathbf r||\mathbf F|\sin\theta</span>.</li><li>Among forces of the same size, which direction gives the largest torque, and which gives 0?</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol" type="a">
+      <li><span class="m" data-tex="\boldsymbol\tau = \mathbf r\times\mathbf F = \langle 0, 0, 0.2 \cdot 30 - 0.2 \cdot (-30)\rangle = \langle 0, 0, 12\rangle">\boldsymbol\tau = \mathbf r\times\mathbf F = \langle 0, 0, 0.2 \cdot 30 - 0.2 \cdot (-30)\rangle = \langle 0, 0, 12\rangle</span>, magnitude 12 N·m (about the z axis, counterclockwise seen from above).</li>
+      <li><span class="m" data-tex="\mathbf r\cdot\mathbf F = -6 + 6 = 0">\mathbf r\cdot\mathbf F = -6 + 6 = 0</span> → θ = 90°. <span class="m" data-tex="|\mathbf r| = 0.2\sqrt 2 \approx 0.283">|\mathbf r| = 0.2\sqrt 2 \approx 0.283</span>, <span class="m" data-tex="|\mathbf F| = 30\sqrt 2 \approx 42.43">|\mathbf F| = 30\sqrt 2 \approx 42.43</span>, product = 12 ✓.</li>
+      <li>Perpendicular to r gives sin θ = 1, the maximum; along r (pushing or pulling) gives sin θ = 0 and no torque.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Computing <span class="m" data-tex="\mathbf F\times\mathbf r">\mathbf F\times\mathbf r</span>: the size is right but the direction (sign) flips. The order is always 'arm × force'.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: find, then use</span><span class="chip lvl">★★★</span><span class="chip">about 10 min</span></p>
+    <p class="q"><b>E6.</b> Let <span class="m" data-tex="\mathbf u = \langle 1, 1, 0\rangle">\mathbf u = \langle 1, 1, 0\rangle</span> and <span class="m" data-tex="\mathbf v = \langle 1, -1, 2\rangle">\mathbf v = \langle 1, -1, 2\rangle</span>.</p>
+    <ol class="parts"><li>Find a vector w of length 3 perpendicular to both u and v.</li><li>Find the volume of the parallelepiped spanned by u, v, w.</li><li>Explain without computing why the volume is <span class="m" data-tex="3\,|\mathbf u\times\mathbf v|">3\,|\mathbf u\times\mathbf v|</span>.</li></ol>
+    <details><summary>Show the solution</summary><ol class="stepsol" type="a">
+      <li><span class="m" data-tex="\mathbf u\times\mathbf v = \langle 2, -2, -2\rangle">\mathbf u\times\mathbf v = \langle 2, -2, -2\rangle</span> with length <span class="m" data-tex="2\sqrt 3 \approx 3.464">2\sqrt 3 \approx 3.464</span>. Rescale to length 3: <span class="m" data-tex="\mathbf w = \pm 3\langle 2, -2, -2\rangle/(2\sqrt 3) = \pm\langle \sqrt 3, -\sqrt 3, -\sqrt 3\rangle \approx \pm\langle 1.732, -1.732, -1.732\rangle">\mathbf w = \pm 3\langle 2, -2, -2\rangle/(2\sqrt 3) = \pm\langle \sqrt 3, -\sqrt 3, -\sqrt 3\rangle \approx \pm\langle 1.732, -1.732, -1.732\rangle</span>.</li>
+      <li><span class="m" data-tex="|\mathbf w\cdot(\mathbf u\times\mathbf v)| = 2\sqrt 3 + 2\sqrt 3 + 2\sqrt 3 = 6\sqrt 3 \approx 10.392">|\mathbf w\cdot(\mathbf u\times\mathbf v)| = 2\sqrt 3 + 2\sqrt 3 + 2\sqrt 3 = 6\sqrt 3 \approx 10.392</span>.</li>
+      <li>w is perpendicular to the base (u, v), so the height is |w| = 3 and the base is <span class="m" data-tex="|\mathbf u\times\mathbf v|">|\mathbf u\times\mathbf v|</span>.</li>
+    </ol><p class="pitfall"><b>Common mistake</b> Answering with <span class="m" data-tex="\mathbf u\times\mathbf v">\mathbf u\times\mathbf v</span> itself (its length is <span class="m" data-tex="2\sqrt 3">2\sqrt 3</span>, not 3). Keep only its direction, rescale, and remember both signs.</p></details></div>
+</section>
+
+<!-- 11 -->
+<section id="sm">
+  <h2 data-short="MATLAB practice"><span class="no">11</span>MATLAB practice</h2>
+  <p class="note">Copy the code below into MATLAB. The expected values were checked by doing the same calculation in Python (tools/ch02_numbers.py); MATLAB itself was not available here, so check the plots yourself.</p>
+  <div class="prob"><p class="q"><b>M1.</b> <b class="qt">Dot product and angle</b> Check P1 with dot and acosd.</p>
+    <div class="codebox"><pre>a = [2 -1 3];  b = [1 4 2];
+d = dot(a, b)                             % sum of component products
+theta = acosd(d / (norm(a) * norm(b)))    % angle in degrees
+quiver3(0,0,0, a(1),a(2),a(3), 0, 'r', 'LineWidth', 2); hold on
+quiver3(0,0,0, b(1),b(2),b(3), 0, 'm', 'LineWidth', 2)
+axis equal; grid on; view(-35, 22)</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">d = 4
+theta = 76.5095</p></details></div>
+  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">Projection and perpendicular part</b> Compute the split of P3 and check that it is perpendicular.</p>
+    <div class="codebox"><pre>a = [2 2 1];  b = [4 1 2];
+p = dot(a, b) / dot(a, a) * a        % shadow vector along a
+q = b - p                            % perpendicular part
+check = dot(q, a)                    % should be 0
+pyth = norm(b)^2 - norm(p)^2 - norm(q)^2   % Pythagoras check</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">p = 2.6667  2.6667  1.3333
+q = 1.3333  -1.6667  0.6667
+check ≈ 0   (round-off only, about 1e-15)
+pyth ≈ 0</p></details></div>
+  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">Area and volume</b> Find the triangle's area with cross (P5) and the parallelepiped's volume with det (P7).</p>
+    <div class="codebox"><pre>P = [1 0 1];  Q = [3 2 1];  R = [1 3 4];
+n = cross(Q - P, R - P)              % area vector
+area = norm(n) / 2                   % triangle area
+A = [3 0 1; 0 2 1; 1 1 4];           % rows = a, b, c
+V  = abs(det(A))                     % volume
+V2 = dot(A(1,:), cross(A(2,:), A(3,:)))   % same as a·(b×c)</pre></div>
+    <details><summary>Expected results</summary><p class="mlout">n = 6  -6  6
+area = 5.1962
+V = 19.0000
+V2 = 19</p></details></div>
+</section>
+
+<!-- 12 -->
+<section id="s10">
+  <h2 data-short="Summary and dictionary"><span class="no">12</span>Summary and dictionary</h2>
+  <div class="tbl"><table>
+    <caption>At a glance</caption>
+    <thead><tr><th class="num">§</th><th>What to remember</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td><span class="m" data-tex="\mathbf a\cdot\mathbf b = a_1b_1 + a_2b_2 + a_3b_3 = |\mathbf a||\mathbf b|\cos\theta">\mathbf a\cdot\mathbf b = a_1b_1 + a_2b_2 + a_3b_3 = |\mathbf a||\mathbf b|\cos\theta</span> (law of cosines = distance formula).</td></tr>
+      <tr><td class="num">2</td><td>Sign: + same side, 0 orthogonal, − far side.</td></tr>
+      <tr><td class="num">3</td><td>Shadow length <span class="m" data-tex="\mathbf a\cdot\mathbf b/|\mathbf a|">\mathbf a\cdot\mathbf b/|\mathbf a|</span>; b = shadow vector + perpendicular part.</td></tr>
+      <tr><td class="num">4</td><td>Work = <span class="m" data-tex="\mathbf F\cdot\mathbf D">\mathbf F\cdot\mathbf D</span>; a perpendicular force does no work.</td></tr>
+      <tr><td class="num">5</td><td><span class="m" data-tex="|\mathbf a\times\mathbf b|">|\mathbf a\times\mathbf b|</span> = parallelogram area, direction by the right hand; <span class="m" data-tex="\mathbf b\times\mathbf a = -\mathbf a\times\mathbf b">\mathbf b\times\mathbf a = -\mathbf a\times\mathbf b</span>.</td></tr>
+      <tr><td class="num">6</td><td>Components of a × b = shadow areas on the three coordinate planes (2×2 determinants).</td></tr>
+      <tr><td class="num">7</td><td><span class="m" data-tex="\boldsymbol\tau = \mathbf r\times\mathbf F">\boldsymbol\tau = \mathbf r\times\mathbf F</span>; the bolt turns by the component along its axis.</td></tr>
+      <tr><td class="num">8</td><td>Volume = <span class="m" data-tex="|\mathbf a\cdot(\mathbf b\times\mathbf c)|">|\mathbf a\cdot(\mathbf b\times\mathbf c)|</span> = |det|; 0 means coplanar.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl"><table>
+    <caption>Dictionary</caption>
+    <thead><tr><th>Term</th><th>Full name</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td>a · b</td><td>dot product, scalar product</td><td>how much in the same direction (a number)</td></tr>
+      <tr><td>θ</td><td>angle between vectors</td><td>the angle between two vectors from one point</td></tr>
+      <tr><td>orthogonal</td><td>orthogonal, perpendicular</td><td>dot product = 0</td></tr>
+      <tr><td>comp, proj</td><td>scalar / vector projection</td><td>the shadow's length / the shadow vector</td></tr>
+      <tr><td>W</td><td>work</td><td>the force's shadow × distance</td></tr>
+      <tr><td>a × b</td><td>cross product, vector product</td><td>the area vector (along the normal)</td></tr>
+      <tr><td>right-hand rule</td><td>right-hand rule</td><td>curl a toward b, the thumb's direction</td></tr>
+      <tr><td>det</td><td>determinant</td><td>signed area (2×2) and volume (3×3)</td></tr>
+      <tr><td>τ</td><td>torque</td><td>turning effect = r × F</td></tr>
+      <tr><td>a · (b × c)</td><td>scalar triple product</td><td>signed volume</td></tr>
+      <tr><td>coplanar</td><td>coplanar</td><td>in one plane (volume 0)</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Next: chapter 3, lines and planes. From two pictures, a line = a point plus a direction and a plane = a point plus a normal, this chapter's dot product (the perpendicularity test) and cross product (making normals) give every equation and distance formula.</p>
+</section>
+</main>
+</div>
+<script src="assets/katex/katex.min.js"></script>
+<script src="assets/plan.js"></script>
+<script src="assets/c3.js"></script>
+<script src="assets/c3d.js"></script>
+<script src="ch02.js"></script>
+</body>
+</html>
