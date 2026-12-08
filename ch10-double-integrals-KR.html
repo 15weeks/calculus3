@@ -43,7 +43,7 @@
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt>R = [a, b] × [c, d]</dt><dd>바닥 직사각형: <span class="m" data-tex="a \le x \le b">a \le x \le b</span>, <span class="m" data-tex="c \le y \le d">c \le y \le d</span>. 이 절의 예는 [0, 2] × [0, 2].</dd>
     <dt>ΔA = Δx Δy</dt><dd>기둥 하나의 바닥 넓이. x 방향을 m칸, y 방향을 n칸으로 나누면 <span class="m" data-tex="\Delta x = (b - a)/m">\Delta x = (b - a)/m</span>, <span class="m" data-tex="\Delta y = (d - c)/n">\Delta y = (d - c)/n</span>.</dd>
-    <dt>sample point</dt><dd>sample point <span class="m" data-tex="(x_{ij}^*, y_{ij}^*)">(x_{ij}^*, y_{ij}^*)</span>: 칸 안에서 높이 <span class="m" data-tex="f">f</span>를 읽는 곳 (중점, 모서리 …).</dd>
+    <dt>sample point</dt><dd>표본점 <span class="m" data-tex="(x_{ij}^*, y_{ij}^*)">(x_{ij}^*, y_{ij}^*)</span>: 칸 안에서 높이 <span class="m" data-tex="f">f</span>를 읽는 곳 (중점, 모서리 …).</dd>
     <dt>Riemann sum</dt><dd>기둥 부피의 합 <span class="m" data-tex="\sum\sum f\,\Delta A">\sum\sum f\,\Delta A</span>. 칸을 잘게 할수록 참 부피에 가까워집니다.</dd>
     <dt>∬_R f dA</dt><dd>double integral: 칸이 한없이 잘아질 때 Riemann 합의 limit.</dd>
   </dl></div>
@@ -79,7 +79,7 @@
   <div class="ask"><p class="tag">질문</p><p>기둥 m·n개를 하나씩 더하는 대신 한 줄씩 먼저 더하면 어떨까요? 그 '한 줄의 합'은 무엇의 넓이일까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt>A(x)</dt><dd>x를 고정하고 자른 단면 (slice)의 넓이 <span class="m" data-tex="A(x) = \int_c^d f(x, y)\,dy">A(x) = \int_c^d f(x, y)\,dy</span>.</dd>
-    <dt>iterated integral</dt><dd>iterated integral: 안쪽 integral을 먼저 (다른 변수는 상수로 두고), 그 결과를 바깥 변수로 integral.</dd>
+    <dt>iterated integral</dt><dd>반복적분: 안쪽 integral을 먼저 (다른 변수는 상수로 두고), 그 결과를 바깥 변수로 integral.</dd>
     <dt>Fubini</dt><dd>Fubini 정리: <span class="m" data-tex="f">f</span>가 R에서 연속이면 double integral = 어느 순서의 iterated integral이나 같은 값.</dd>
   </dl></div>
   <div class="derive" aria-label="Fubini 유도 띠: 기둥 전체, 한 줄의 기둥, 단면, 단면 쌓기">
