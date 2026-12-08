@@ -1,6 +1,6 @@
 /* 3장 직선과 평면: 그림 code (c3.js, c3d.js 다음에 읽는다)
    Chapter 3, Lines and Planes: figure code (loaded after c3.js and c3d.js)
-   색 약속 / colour code: 첫 직선·출발점 vector·첫 평면 = 빨강 (c.fa), 방향·법선·둘째 직선·둘째 평면 = 보라 (c.vio), 결과 (거리, 교선, 그림자) = 검정 (c.ink), 평면 면 = 파랑 (c.sig) */
+   색 약속 / colour code: 첫 직선·출발점 vector·첫 평면 = 빨강 (c.fa), 방향·normal·둘째 직선·둘째 평면 = 보라 (c.vio), 결과 (거리, line of intersection, 그림자) = 검정 (c.ink), 평면 면 = 파랑 (c.sig) */
 "use strict";
 
 const H3 = w => Math.round(Math.min(470, Math.max(300, w * 0.64)));   // 3D 그림 높이 / 3D figure height
@@ -187,7 +187,7 @@ function stubs(S, c, L = [4.2, 2.6, 3.2]) {
   function upd() {
     const R = rel(), head = `L₁: ${vtxt(L1.P)} + t ${vtxt(L1.v)} · L₂: ${vtxt(L2.P)} + s ${vtxt(L2.v)}\n`;
     let s;
-    if (R.kind === "same") s = tr("방향이 평행하고 점도 겹침: 같은 직선입니다.", "Parallel directions and a shared point: the same line.");
+    if (R.kind === "same") s = tr("방향이 평행하고 viscosity 겹침: 같은 직선입니다.", "Parallel directions and a shared point: the same line.");
     else if (R.kind === "par") s = tr(`v₁ × v₂ = 0 → 평행. 두 직선 사이 거리 ${fx(R.dist, 3)}`, `v₁ × v₂ = 0 → parallel; distance between the lines ${fx(R.dist, 3)}`);
     else if (R.kind === "meet") s = tr(`v₁ × v₂ = ${vtxt(R.m)} ≠ 0, 거리 0 → 만남: t = ${fx(R.t, 3)}, s = ${fx(R.s, 3)}, 교점 ${pt(R.A)}, 사이각 ${fx(R.ang, 2)}°`, `v₁ × v₂ = ${vtxt(R.m)} ≠ 0, distance 0 → intersecting: t = ${fx(R.t, 3)}, s = ${fx(R.s, 3)}, point ${pt(R.A)}, angle ${fx(R.ang, 2)}°`);
     else s = tr(`v₁ × v₂ = ${vtxt(R.m)} ≠ 0, 거리 ${fx(R.dist, 3)} > 0 → 꼬인 위치. 가장 가까운 점 ${pt(R.A)} (L₁), ${pt(R.B)} (L₂)`, `v₁ × v₂ = ${vtxt(R.m)} ≠ 0, distance ${fx(R.dist, 3)} > 0 → skew. Closest points ${pt(R.A)} (L₁), ${pt(R.B)} (L₂)`);
@@ -224,7 +224,7 @@ function stubs(S, c, L = [4.2, 2.6, 3.2]) {
   link3([fa, fb, fc]);
 })();
 
-/* ---------- §3 법선과 점으로 정한 평면 / a plane from a normal and a point ---------- */
+/* ---------- §3 normal과 점으로 정한 평면 / a plane from a normal and a point ---------- */
 (function () {
   let P0 = [1, 1, 1], n = [2, 1, 2];
   const f = fig3("cv3", H3, (S, c) => {
@@ -252,7 +252,7 @@ function stubs(S, c, L = [4.2, 2.6, 3.2]) {
   function upd() {
     const d = V3.dot(n, P0);
     setText("r3", tr(
-      `n = ${vtxt(n)} · P₀ = ${pt(P0)} → d = n · r₀ = ${fx(d, 2)}\n평면: ${eqStr(n, d)} (계수 = 법선의 성분)\n원점에서 평면까지 |d|/|n| = ${fx(Math.abs(d), 2)}/${fx(V3.len(n), 3)} = ${fx(Math.abs(d) / V3.len(n), 3)}`,
+      `n = ${vtxt(n)} · P₀ = ${pt(P0)} → d = n · r₀ = ${fx(d, 2)}\n평면: ${eqStr(n, d)} (coefficient = normal의 component)\n원점에서 평면까지 |d|/|n| = ${fx(Math.abs(d), 2)}/${fx(V3.len(n), 3)} = ${fx(Math.abs(d) / V3.len(n), 3)}`,
       `n = ${vtxt(n)} · P₀ = ${pt(P0)} → d = n · r₀ = ${fx(d, 2)}\nplane: ${eqStr(n, d)} (coefficients = the normal's components)\ndistance from the origin |d|/|n| = ${fx(Math.abs(d), 2)}/${fx(V3.len(n), 3)} = ${fx(Math.abs(d) / V3.len(n), 3)}`));
     f.repaint();
   }
@@ -293,7 +293,7 @@ function stubs(S, c, L = [4.2, 2.6, 3.2]) {
   upd();
 })();
 
-/* ---------- §5 두 평면: 각과 교선 / two planes: angle and intersection line ---------- */
+/* ---------- §5 두 평면: 각과 line of intersection / two planes: angle and intersection line ---------- */
 (function () {
   const n1 = [1, 1, 1], d1 = 1;
   const PRE = { ex: [1, -2, 3], perp: [1, -1, 0], par: [1, 1, 1] };
@@ -322,7 +322,7 @@ function stubs(S, c, L = [4.2, 2.6, 3.2]) {
     const A = arc3(S, c, G.M, a, b, 0.6, { bias: 0.5 });
     if (A) S.label(A.mid, "θ", { color: c.ink, size: 13, it: true, dx: -4, dy: 5 });
     S.point(G.M, { r: 4.5, fill: c.ink, bias: 0.6 });
-    const Lb = clipLine(G.M, G.u, 3.8); if (Lb) S.label(Lb[1], tr("교선", "line"), { color: c.ink, size: 12.5, w: "700" });
+    const Lb = clipLine(G.M, G.u, 3.8); if (Lb) S.label(Lb[1], tr("line of intersection", "line"), { color: c.ink, size: 12.5, w: "700" });
   }, { az: -35, el: 18, range: 3.9, center: [0.4, 0, 0.3] });
   function upd() {
     const G = geo(), e2 = eqStr(n2, d2);
@@ -420,7 +420,7 @@ function stubs(S, c, L = [4.2, 2.6, 3.2]) {
     let s;
     if (mode === "plane") {
       const val = V3.dot(n, P1) - d;
-      s = tr(`평면 x + 2y + 2z = 4, P₁ = ${pt(P1, 1)}\n(n · P₁ − d)/|n| = (${fx(V3.dot(n, P1), 2)} − 4)/3 = ${fx(val / 3, 3)} (부호 = 법선 쪽 +, 반대쪽 −) → 거리 D = ${fx(Math.abs(val) / 3, 3)}`,
+      s = tr(`평면 x + 2y + 2z = 4, P₁ = ${pt(P1, 1)}\n(n · P₁ − d)/|n| = (${fx(V3.dot(n, P1), 2)} − 4)/3 = ${fx(val / 3, 3)} (부호 = normal 쪽 +, 반대쪽 −) → 거리 D = ${fx(Math.abs(val) / 3, 3)}`,
         `plane x + 2y + 2z = 4, P₁ = ${pt(P1, 1)}\n(n · P₁ − d)/|n| = (${fx(V3.dot(n, P1), 2)} − 4)/3 = ${fx(val / 3, 3)} (sign: + on the normal's side, − on the other) → distance D = ${fx(Math.abs(val) / 3, 3)}`);
     } else if (mode === "line") {
       const cr = V3.cross(Q, v), foot = V3.mul(v, V3.dot(Q, v) / V3.dot(v, v));

@@ -1,6 +1,6 @@
 /* 4장 vector 함수와 운동: 그림 code (c3.js, c3d.js 다음에 읽는다)
    Chapter 4, Vector Functions and Motion: figure code (loaded after c3.js and c3d.js)
-   색 약속 / colour code: x 성분 = 주황 (c.miss), y = 초록 (c.ok), z = 파랑 (c.sig); 위치 r·곡선 = 검정 (c.ink),
+   색 약속 / colour code: x component = 주황 (c.miss), y = 초록 (c.ok), z = 파랑 (c.sig); 위치 r·곡선 = 검정 (c.ink),
    속도 r′ = v = 빨강 (c.fa), 가속도 a = 보라 (c.vio) / position r and curves = black, velocity = red, acceleration = violet */
 "use strict";
 
@@ -27,7 +27,7 @@ function rightMark(S, c, q, u, v, s, color) {
 }
 /* 곡선의 점들 / sample points of a curve */
 const samp = (r, a, b, n = 240) => Array.from({ length: n + 1 }, (_, i) => r(a + (b - a) * i / n));
-/* 수치 미분 (그림용) / numerical derivatives (for drawing) */
+/* 수치 derivative (그림용) / numerical derivatives (for drawing) */
 const d1 = (r, t, h = 1e-4) => { const p = r(t + h), q = r(t - h); return [0, 1, 2].map(k => (p[k] - q[k]) / (2 * h)); };
 /* 화면에 쓰는 vector / a vector as text */
 const vtx = (v, d = 3) => vecStr(v, d);
@@ -45,7 +45,7 @@ const CURVES = {
 };
 CURVES.trefoil.dr = t => d1(CURVES.trefoil.r, t);
 
-/* ---------- §1 곡선 추적기 / curve tracer ---------- */
+/* ---------- §1 곡선 tracker / curve tracer ---------- */
 (function () {
   let key = "helix", s = 0.12;   // s = 0..1 (곡선 범위 안의 비율 / fraction of the parameter range)
   const C = () => CURVES[key], tOf = () => C().a + (C().b - C().a) * s;
@@ -89,7 +89,7 @@ CURVES.trefoil.dr = t => d1(CURVES.trefoil.r, t);
   upd();
 })();
 
-/* ---------- §2 극한: 세 걸음이 함께 줄어든다 / limits: the three walks shrink together ---------- */
+/* ---------- §2 limit: 세 걸음이 함께 줄어든다 / limits: the three walks shrink together ---------- */
 (function () {
   const r = t => (Math.abs(t) < 1e-9 ? [1, 0, 1] : [Math.sin(t) / t, (1 - Math.cos(t)) / t, (Math.exp(t) - 1) / t]);
   const L = [1, 0, 1];
@@ -385,7 +385,7 @@ function sphereShell(S, c, alpha) {
     if (cur.tH > 0) { line(ctx, [[A.X(top[0]), A.Y(top[1])], [A.X(top[0]), A.Y(0)]], c.muted, 1, [2, 3]); txt(ctx, "H = " + fx(cur.H, 2) + " m", A.X(top[0]), A.Y(top[1]) - 14, { color: c.ink, size: 11.5, align: "center", halo: c.bg }); }
     dot(ctx, A.X(cur.R), A.Y(0), 4.5, c.ink); txt(ctx, "R = " + fx(cur.R, 2) + " m", A.X(cur.R) + 8, A.Y(0) - 8, { color: c.ink, size: 11.5, halo: c.bg });
     if (al !== 45) { const q = P(ref, ref.T * 0.93); txt(ctx, "45°", A.X(q[0]) + 6, A.Y(q[1]) - 4, { color: c.muted, size: 11, halo: c.bg }); }
-    // 지금 공의 속도와 성분 / the ball's velocity and its components now
+    // 지금 공의 속도와 component / the ball's velocity and its components now
     const t = cur.T * tf, p = P(cur, t), x = A.X(p[0]), y = A.Y(p[1]), k = 2.0 * s / 6, vyt = cur.vy - g * t;
     line(ctx, [[x, y], [x + cur.vx * k, y]], c.miss, 2.4); line(ctx, [[x + cur.vx * k, y], [x + cur.vx * k, y - vyt * k]], c.ok, 2.4);
     arrow(ctx, x, y, x + cur.vx * k, y - vyt * k, c.fa, 3, 11);

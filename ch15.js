@@ -1,6 +1,6 @@
-/* 15장 면적분, Stokes, Divergence 정리: 그림 code (c3.js, c3d.js 다음에 읽는다)
+/* 15장 surface integral, Stokes, Divergence 정리: 그림 code (c3.js, c3d.js 다음에 읽는다)
    Chapter 15, surface integrals, Stokes and the divergence theorem: figure code (loaded after c3.js and c3d.js)
-   색 약속 / colour code: F 빨강 c.fa, 법선 n 파랑 c.sig, r_u 주황 c.miss, r_v 초록 c.ok, flux 보라 c.vio, 경계 빨강,
+   색 약속 / colour code: F 빨강 c.fa, normal n 파랑 c.sig, r_u 주황 c.miss, r_v 초록 c.ok, flux 보라 c.vio, 경계 빨강,
    부호: + 파랑, − 주황 / sign: + blue, − orange */
 "use strict";
 
@@ -22,7 +22,7 @@ function ringArrows(S, c, R, z, k, color, lw = 3) {
   for (let i = 0; i < k; i++) { const t = TAU * (i + 0.3) / k; S.arrow([R * Math.cos(t), R * Math.sin(t), z], [R * Math.cos(t + 0.18), R * Math.sin(t + 0.18), z], { color, lw, head: 12, bias: 0.06 }); }
 }
 
-/* ---------- §1 반구 위 스칼라 적분 / scalar surface integral on a hemisphere ---------- */
+/* ---------- §1 반구 위 scalar integral / scalar surface integral on a hemisphere ---------- */
 (function () {
   let dens = "z", n = 6;
   const D = { one: () => 1, z: p => p[2], x2: p => p[0] * p[0] };
@@ -135,7 +135,7 @@ function ringArrows(S, c, R, z, k, color, lw = 3) {
       const Fv = F(P), FL2 = V3.len(Fv);
       if (FL2 > 1e-9) S.arrow(P, V3.add(P, V3.mul(Fv, Math.min(Sf.sc * 0.75, 0.2 * FL2) / FL2)), { color: c.fa, lw: 1.8, head: 7, bias: 0.06 });
     }
-    S.text2d(10, 18, "F = " + NMF[key] + tr(" · 파랑 = 법선 쪽 (+), 주황 = 반대 (−)", " · blue = along n (+), orange = against n (−)"), { color: c.ink, size: 12, halo: true });
+    S.text2d(10, 18, "F = " + NMF[key] + tr(" · 파랑 = normal 쪽 (+), 주황 = 반대 (−)", " · blue = along n (+), orange = against n (−)"), { color: c.ink, size: 12, halo: true });
   }, { az: -32, el: 22, range: 2.8, center: [0, 0, 1.7] });
   function upd() {
     const Sf = SURF[surf], F = FL[key], NU = 80, NV = 160, du = (Sf.ur[1] - Sf.ur[0]) / NU, dv = (Sf.vr[1] - Sf.vr[0]) / NV;
@@ -143,7 +143,7 @@ function ringArrows(S, c, R, z, k, color, lw = 3) {
     for (let i = 0; i < NU; i++) for (let j = 0; j < NV; j++) { const um = Sf.ur[0] + (i + 0.5) * du, vm = Sf.vr[0] + (j + 0.5) * dv; flux += V3.dot(F(Sf.R(um, vm)), Sf.N(um, vm)) * du * dv; }
     f.view.range = Sf.range; f.view.center = Sf.center;
     setText("r3", tr(
-      `${surf === "sph" ? "단위구, 바깥 법선" : "포물면 z = 4 − x² − y² (z ≥ 0), 위쪽 법선"} · F = ${NMF[key]}\nflux ∬ F·n dS ≈ ${fx(flux, 4)} (조각 ${NU} × ${NV}의 가운데점 합) · 정확한 값 ${EXS[surf][key]} = ${fx(EX[surf][key], 4)}`,
+      `${surf === "sph" ? "단위구, 바깥 normal" : "paraboloid z = 4 − x² − y² (z ≥ 0), 위쪽 normal"} · F = ${NMF[key]}\nflux ∬ F·n dS ≈ ${fx(flux, 4)} (조각 ${NU} × ${NV}의 가운데점 합) · 정확한 값 ${EXS[surf][key]} = ${fx(EX[surf][key], 4)}`,
       `${surf === "sph" ? "unit sphere, outward normal" : "paraboloid z = 4 − x² − y² (z ≥ 0), upward normal"} · F = ${NMF[key]}\nflux ∬ F·n dS ≈ ${fx(flux, 4)} (midpoint sum over ${NU} × ${NV} patches) · exact ${EXS[surf][key]} = ${fx(EX[surf][key], 4)}`));
     f.repaint();
   }
@@ -333,7 +333,7 @@ function ringArrows(S, c, R, z, k, color, lw = 3) {
 
 /* ---------- §6 다섯 정리 / the five theorems ---------- */
 (function () {
-  // ① 미적분의 기본 정리 (2D) / fundamental theorem of calculus (2D)
+  // ① calculus의 기본 정리 (2D) / fundamental theorem of calculus (2D)
   fig("d6a", HS, (ctx, w, h, c) => {
     const X = x => 18 + (w - 36) * x / 3.2, Y = y => h - 34 - (h - 60) * y / 1.6, fn = x => 0.25 + 0.12 * x + 0.09 * x * x, a = 0.6, b = 2.7;
     line(ctx, [[X(0), Y(0)], [X(3.2), Y(0)]], c.muted, 1);
@@ -346,7 +346,7 @@ function ringArrows(S, c, R, z, k, color, lw = 3) {
     txt(ctx, "f′", X((a + b) / 2), Y(0) - 9, { color: c.sig, size: 13, it: true, align: "center", w: "700" });
   });
   const opt = { az: -32, el: 24, range: 1.25, center: [0, 0, 0.35], hint: false };
-  // ② 선적분의 기본 정리 / fundamental theorem for line integrals
+  // ② line integral의 기본 정리 / fundamental theorem for line integrals
   const fb = fig3("d6b", HS, (S, c) => {
     const pts = Array.from({ length: 61 }, (_, i) => { const t = 0.2 + 3.6 * i / 60; return [0.9 * Math.cos(t), 0.9 * Math.sin(t), 0.25 * t - 0.1]; });
     S.curve(pts, { color: c.sig, lw: 3.4 });

@@ -1,4 +1,4 @@
-/* 14장 Green 정리, curl, divergence: 그림 code (c3.js, c3d.js 다음에 읽는다)
+/* 14장 Green's theorem, curl, divergence: 그림 code (c3.js, c3d.js 다음에 읽는다)
    Chapter 14, Green's theorem, curl and divergence: figure code (loaded after c3.js and c3d.js)
    색 약속 / colour code: P (x 성분) 주황 c.miss, Q (y 성분) 초록 c.ok, 순환·curl 빨강 c.fa, flux·divergence 보라 c.vio,
    + 넓이 파랑 c.sig, − 넓이 주황 c.miss, field 화살표 회색 c.muted */
@@ -122,7 +122,7 @@ function near2(T, pts, px, py, rad = 16) {
   upd();
 })();
 
-/* ---------- §2 Green 정리 유도 띠 / Green's theorem derivation strip ---------- */
+/* ---------- §2 Green's theorem 유도 띠 / Green's theorem derivation strip ---------- */
 (function () {
   // 한 사각형: 세계 좌표 [0, 1]², 변의 화살표는 조금 안쪽에 / one square in world [0, 1]²; edge arrows drawn slightly inset
   const sqEdges = (x0, y0, h, ins) => [
@@ -182,7 +182,7 @@ function near2(T, pts, px, py, rad = 16) {
     mix: { F: (x, y) => [y * y, 3 * x], curl: (x, y) => 3 - 2 * y, exact: 27 * Math.PI / 4, name: "⟨y², 3x⟩" }
   };
   let key = "rot", n = 8;
-  // 곧은 변의 선적분 (Simpson: 3차까지 정확) / line integral along a straight edge (Simpson: exact up to cubics)
+  // 곧은 변의 line integral (Simpson: 3차까지 정확) / line integral along a straight edge (Simpson: exact up to cubics)
   function edgeInt(F, ax, ay, bx, by) {
     const g = (X, Y) => { const v = F(X, Y); return v[0] * (bx - ax) + v[1] * (by - ay); };
     return (g(ax, ay) + 4 * g((ax + bx) / 2, (ay + by) / 2) + g(bx, by)) / 6;
@@ -540,7 +540,7 @@ function near2(T, pts, px, py, rad = 16) {
     if (Math.abs(d0 - R) < 0.05) s = tr("고리가 원점 (F가 정의되지 않는 점)을 지나 순환을 정할 수 없습니다.", "The loop passes through the origin, where F is undefined, so the circulation is not defined.");
     else {
       const [cir] = loopInt(F, C, R, 4000);
-      s = tr(`∮ F·dr = ${fx(cir, 3)} (${d0 < R ? "원점을 감쌈 → 2π" : "원점을 감싸지 않음 → 0"})\n고리 안 어디서나 curl = 0${d0 < R ? ", 단 원점에는 F가 없어 Green 정리를 쓸 수 없음" : " → Green 정리로 순환 0"}`,
+      s = tr(`∮ F·dr = ${fx(cir, 3)} (${d0 < R ? "원점을 감쌈 → 2π" : "원점을 감싸지 않음 → 0"})\n고리 안 어디서나 curl = 0${d0 < R ? ", 단 원점에는 F가 없어 Green's theorem을 쓸 수 없음" : " → Green's theorem으로 순환 0"}`,
         `∮ F·dr = ${fx(cir, 3)} (${d0 < R ? "encloses the origin → 2π" : "does not enclose the origin → 0"})\ncurl = 0 everywhere in the loop${d0 < R ? ", but F is missing at the origin, so Green's theorem does not apply" : " → Green's theorem gives circulation 0"}`);
     }
     setText("r7", s); paint(f);

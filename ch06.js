@@ -33,7 +33,7 @@ function isoSegs(G, ur, vr, n = 60) {
   return out;
 }
 
-/* ---------- §1 정의역과 출력 막대 / domain and the output stick ---------- */
+/* ---------- §1 domain과 출력 막대 / domain and the output stick ---------- */
 (function () {
   let mode = "hemi", P = [1, 2];
   const FN = {
@@ -49,7 +49,7 @@ function isoSegs(G, ur, vr, n = 60) {
       S.curve(ring, { color: c.sig, lw: 1.6, alpha: 0.85, bias: -39 });
       S.psurf((r, t) => [r * Math.cos(t), r * Math.sin(t), Math.sqrt(Math.max(0, 9 - r * r))], [0, 3], [0, 2 * Math.PI], { nu: 12, nv: 36, color: c.sig, alpha: 0.16, mesh: 0 });
       S.seg([0, 0, 0], [0, 0, 3], { color: c.sig, lw: 8, alpha: 0.3, bias: 2 });
-      S.label([0, 0, 3], tr("치역 [0, 3]", "range [0, 3]"), { color: c.sig, dx: -86, dy: 4, size: 11.5 });
+      S.label([0, 0, 3], tr("range [0, 3]", "range [0, 3]"), { color: c.sig, dx: -86, dy: 4, size: 11.5 });
     } else {
       const xs = lin(-1.9, 1.9, 60), par = xs.map(x => [x, x * x, 0]);
       const reg = par.concat([[1.9, 3.8, 0], [-1.9, 3.8, 0]]);
@@ -57,7 +57,7 @@ function isoSegs(G, ur, vr, n = 60) {
       S.curve(par, { color: c.sig, lw: 1.6, dash: [5, 4], alpha: 0.9, bias: -39 });
       S.surface((x, y) => Math.log(y - x * x), [-1.9, 1.9], [-0.2, 3.8], { n: 40, color: c.sig, alpha: 0.16, mesh: 0, zclip: [-3.2, 3.6], domain: (x, y) => y - x * x > 0.03 });
       S.seg([0, 0, -3.1], [0, 0, 3.6], { color: c.sig, lw: 8, alpha: 0.3, bias: 2 });
-      S.label([0, 0, 3.4], tr("치역: 모든 실수", "range: all reals"), { color: c.sig, dx: -110, dy: 4, size: 11.5 });
+      S.label([0, 0, 3.4], tr("range: 모든 실수", "range: all reals"), { color: c.sig, dx: -110, dy: 4, size: 11.5 });
     }
     const [x, y] = P, ok = F.dom(x, y);
     if (Math.abs(x) > 1e-9) S.arrow(O3, [x, 0, 0], { color: c.miss, lw: 2.4, head: 9 });
@@ -83,15 +83,15 @@ function isoSegs(G, ur, vr, n = 60) {
     let s;
     if (mode === "hemi") {
       const r2 = x * x + y * y;
-      s = ok ? tr(`입력 (${fx(x, 2)}, ${fx(y, 2)}): x² + y² = ${fx(r2, 4)} ≤ 9 → 정의됨\n출력 z = √(9 − ${fx(r2, 4)}) = ${fx(F.f(x, y), 3)}\n정의역: x² + y² ≤ 9 (반지름 3인 원판) · 치역: [0, 3]`,
+      s = ok ? tr(`입력 (${fx(x, 2)}, ${fx(y, 2)}): x² + y² = ${fx(r2, 4)} ≤ 9 → 정의됨\n출력 z = √(9 − ${fx(r2, 4)}) = ${fx(F.f(x, y), 3)}\n정의역: x² + y² ≤ 9 (반지름 3인 원판) · range: [0, 3]`,
         `input (${fx(x, 2)}, ${fx(y, 2)}): x² + y² = ${fx(r2, 4)} ≤ 9 → defined\noutput z = √(9 − ${fx(r2, 4)}) = ${fx(F.f(x, y), 3)}\ndomain: x² + y² ≤ 9 (disk of radius 3) · range: [0, 3]`)
-        : tr(`입력 (${fx(x, 2)}, ${fx(y, 2)}): x² + y² = ${fx(r2, 4)} > 9 → √ 안이 음수 → 정의되지 않음 (빨간 ✕)\n정의역: x² + y² ≤ 9 · 치역: [0, 3]`,
+        : tr(`입력 (${fx(x, 2)}, ${fx(y, 2)}): x² + y² = ${fx(r2, 4)} > 9 → √ 안이 음수 → 정의되지 않음 (빨간 ✕)\n정의역: x² + y² ≤ 9 · range: [0, 3]`,
           `input (${fx(x, 2)}, ${fx(y, 2)}): x² + y² = ${fx(r2, 4)} > 9 → negative under √ → undefined (red ✕)\ndomain: x² + y² ≤ 9 · range: [0, 3]`);
     } else {
       const d = y - x * x;
-      s = ok ? tr(`입력 (${fx(x, 2)}, ${fx(y, 2)}): y − x² = ${fx(d, 4)} > 0 → 정의됨\n출력 z = ln(${fx(d, 4)}) = ${fx(F.f(x, y), 3)}\n정의역: y > x² (포물선 위쪽, 점선 경계는 제외) · 치역: 모든 실수`,
+      s = ok ? tr(`입력 (${fx(x, 2)}, ${fx(y, 2)}): y − x² = ${fx(d, 4)} > 0 → 정의됨\n출력 z = ln(${fx(d, 4)}) = ${fx(F.f(x, y), 3)}\n정의역: y > x² (포물선 위쪽, 점선 경계는 제외) · range: 모든 실수`,
         `input (${fx(x, 2)}, ${fx(y, 2)}): y − x² = ${fx(d, 4)} > 0 → defined\noutput z = ln(${fx(d, 4)}) = ${fx(F.f(x, y), 3)}\ndomain: y > x² (above the parabola, dashed boundary excluded) · range: all reals`)
-        : tr(`입력 (${fx(x, 2)}, ${fx(y, 2)}): y − x² = ${fx(d, 4)} ≤ 0 → log 안이 0 이하 → 정의되지 않음 (빨간 ✕)\n정의역: y > x² · 치역: 모든 실수`,
+        : tr(`입력 (${fx(x, 2)}, ${fx(y, 2)}): y − x² = ${fx(d, 4)} ≤ 0 → log 안이 0 이하 → 정의되지 않음 (빨간 ✕)\n정의역: y > x² · range: 모든 실수`,
           `input (${fx(x, 2)}, ${fx(y, 2)}): y − x² = ${fx(d, 4)} ≤ 0 → log of a non-positive number → undefined (red ✕)\ndomain: y > x² · range: all reals`);
     }
     setText("r1", s); f.repaint();
@@ -137,9 +137,9 @@ function isoSegs(G, ur, vr, n = 60) {
       plane: tr("z = 6 − 2x − 3y: 1차식이라 평면. 축과 만나는 점 (3, 0, 0), (0, 2, 0), (0, 0, 6).", "z = 6 − 2x − 3y: first degree, so a plane; it meets the axes at (3, 0, 0), (0, 2, 0), (0, 0, 6)."),
       hemi: tr("z = √(9 − x² − y²): 구 x² + y² + z² = 9의 위쪽 반 (꼭대기 (0, 0, 3)).", "z = √(9 − x² − y²): the upper half of the sphere x² + y² + z² = 9 (top at (0, 0, 3))."),
       bowl: tr("z = (x² + y²)/3: 원점에서 가장 낮은 그릇 (§5의 elliptic paraboloid).", "z = (x² + y²)/3: a bowl lowest at the origin (the elliptic paraboloid of §5)."),
-      wave: tr("z = sin x cos y: 봉우리와 골짜기가 바둑판처럼 번갈아 나옵니다.", "z = sin x cos y: peaks and valleys alternate like a chessboard.")
+      wave: tr("z = sin x cos y: peak와 골짜기가 바둑판처럼 번갈아 나옵니다.", "z = sin x cos y: peaks and valleys alternate like a chessboard.")
     }[mode];
-    setText("r2", (full ? tr("모든 막대의 꼭대기 = 곡면 (그래프)\n", "the tops of all sticks = the surface (the graph)\n") : tr(`막대 ${N} × ${N} = ${n}개 (정의역 안의 것만), 꼭대기 = 점 (x, y, f(x, y))\n`, `${N} × ${N} = ${n} sticks (only those in the domain); tops = points (x, y, f(x, y))\n`)) + desc);
+    setText("r2", (full ? tr("모든 막대의 꼭대기 = 곡면 (그래프)\n", "the tops of all sticks = the surface (the graph)\n") : tr(`막대 ${N} × ${N} = ${n}개 (domain 안의 것만), 꼭대기 = 점 (x, y, f(x, y))\n`, `${N} × ${N} = ${n} sticks (only those in the domain); tops = points (x, y, f(x, y))\n`)) + desc);
     document.getElementById("b2s").setAttribute("aria-pressed", String(full));
     f.repaint();
   }
@@ -227,7 +227,7 @@ function isoSegs(G, ur, vr, n = 60) {
     setText("o3c", fx(cv, 2));
     let s;
     if (mode === "dome") s = cv < 4 ? tr(`c = ${fx(cv, 2)}: 4 − x² − y² = c → x² + y² = ${fx(4 - cv, 3)} → 반지름 ${fx(Math.sqrt(4 - cv), 3)}인 원`, `c = ${fx(cv, 2)}: 4 − x² − y² = c → x² + y² = ${fx(4 - cv, 3)} → a circle of radius ${fx(Math.sqrt(4 - cv), 3)}`) : tr("c = 4: 꼭대기 점 하나 (0, 0)", "c = 4: the single top point (0, 0)");
-    else if (mode === "hills") s = tr(`c = ${fx(cv, 2)}: 낮은 c에서는 두 봉우리를 함께 감싸는 고리, 높은 c에서는 봉우리마다 따로 닫힌 고리. 고리가 둘로 갈라지는 높이에 안장이 있습니다.`, `c = ${fx(cv, 2)}: at low c one loop surrounds both peaks; at high c each peak has its own closed loop. Where the loop splits in two there is a saddle.`);
+    else if (mode === "hills") s = tr(`c = ${fx(cv, 2)}: 낮은 c에서는 두 peak를 함께 감싸는 고리, 높은 c에서는 peak마다 따로 닫힌 고리. 고리가 둘로 갈라지는 높이에 안장이 있습니다.`, `c = ${fx(cv, 2)}: at low c one loop surrounds both peaks; at high c each peak has its own closed loop. Where the loop splits in two there is a saddle.`);
     else s = Math.abs(cv) < 0.01 ? tr("c = 0: y² − x² = 0 → 두 직선 y = ±x (안장점에서 교차)", "c = 0: y² − x² = 0 → the two lines y = ±x crossing at the saddle point")
       : cv > 0 ? tr(`c = ${fx(cv, 2)} > 0: y² − x² = ${fx(2 * cv, 2)} → y 방향으로 열린 쌍곡선`, `c = ${fx(cv, 2)} > 0: y² − x² = ${fx(2 * cv, 2)} → hyperbolas opening along y`)
         : tr(`c = ${fx(cv, 2)} < 0: x² − y² = ${fx(-2 * cv, 2)} → x 방향으로 열린 쌍곡선`, `c = ${fx(cv, 2)} < 0: x² − y² = ${fx(-2 * cv, 2)} → hyperbolas opening along x`);
@@ -351,7 +351,7 @@ function isoSegs(G, ur, vr, n = 60) {
       if (q === "h2") return ell(K * K / c2 - 1, "x", "y");
       if (q === "cone") return Math.abs(K) < 1e-9 ? tr("점 하나 (꼭짓점)", "a single point (the tip)") : tr("타원", "an ellipse");
       if (q === "ep") return K > 1e-9 ? tr("타원", "an ellipse") : Math.abs(K) <= 1e-9 ? tr("점 하나 (바닥점)", "a single point (the bottom)") : tr("단면 없음", "no trace");
-      if (q === "hp") return Math.abs(K) < 1e-9 ? tr("두 직선 (안장점에서 교차)", "two lines crossing at the saddle point") : K > 0 ? tr("y 방향으로 열린 쌍곡선", "a hyperbola opening along y") : tr("x 방향으로 열린 쌍곡선", "a hyperbola opening along x");
+      if (q === "hp") return Math.abs(K) < 1e-9 ? tr("두 직선 (saddle point에서 교차)", "two lines crossing at the saddle point") : K > 0 ? tr("y 방향으로 열린 쌍곡선", "a hyperbola opening along y") : tr("x 방향으로 열린 쌍곡선", "a hyperbola opening along x");
     }
     const sideA = tp === "x" ? a2 : b2, other = tp === "x" ? "y" : "x";
     if (q === "ell") return ell(1 - K * K / sideA, other, "z");
@@ -385,7 +385,7 @@ function isoSegs(G, ur, vr, n = 60) {
   upd();
 })();
 
-/* ---------- §6 원점으로 가는 길과 극한 / paths into the origin and limits ---------- */
+/* ---------- §6 원점으로 가는 길과 limit / paths into the origin and limits ---------- */
 (function () {
   let fn = "f1", path = "line", m = 1;
   const ZS = 2;   // z축 2배 (그림에만) / z axis ×2 (drawing only)
@@ -416,10 +416,10 @@ function isoSegs(G, ur, vr, n = 60) {
     const pn = path === "line" ? `y = ${fx(m, 1)}x` : `y = ${fx(m, 1)}x²`;
     const limv = (() => { const p = pathPt(1e-7); return g(p[0], p[1]); })();
     let verdict;
-    if (fn === "f1") verdict = tr("길마다 값이 다름 (직선에서 m/(1 + m²)) → 극한 없음", "the value depends on the path (m/(1 + m²) on lines) → no limit");
-    else if (fn === "f2") verdict = tr("어느 길이든 0 (|f| ≤ r) → 극한 0", "every path gives 0 (|f| ≤ r) → the limit is 0");
-    else verdict = tr("모든 직선에서 0이지만 y = m x²에서는 m/(1 + m²) → 극한 없음", "0 along every line, but m/(1 + m²) along y = m x² → no limit");
-    setText("r6", tr(`길 ${pn}: x = 1, 0.1, 0.01, 0.001에서 f = ${vals.map(v => fx(v, 4)).join(", ")}\n이 길을 따른 극한 ≈ ${fx(limv, 4)}\n${verdict}`,
+    if (fn === "f1") verdict = tr("길마다 값이 다름 (직선에서 m/(1 + m²)) → limit 없음", "the value depends on the path (m/(1 + m²) on lines) → no limit");
+    else if (fn === "f2") verdict = tr("어느 길이든 0 (|f| ≤ r) → limit 0", "every path gives 0 (|f| ≤ r) → the limit is 0");
+    else verdict = tr("모든 직선에서 0이지만 y = m x²에서는 m/(1 + m²) → limit 없음", "0 along every line, but m/(1 + m²) along y = m x² → no limit");
+    setText("r6", tr(`길 ${pn}: x = 1, 0.1, 0.01, 0.001에서 f = ${vals.map(v => fx(v, 4)).join(", ")}\n이 길을 따른 limit ≈ ${fx(limv, 4)}\n${verdict}`,
       `path ${pn}: f = ${vals.map(v => fx(v, 4)).join(", ")} at x = 1, 0.1, 0.01, 0.001\nlimit along this path ≈ ${fx(limv, 4)}\n${verdict}`));
     f.repaint();
   }

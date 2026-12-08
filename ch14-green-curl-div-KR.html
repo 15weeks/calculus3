@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>MATH241 14장 · Green 정리, curl, divergence</title>
+<title>MATH241 14장 · Green's theorem, curl, divergence</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/katex/katex.min.css">
@@ -14,16 +14,16 @@
 <main>
 <header class="ch-head">
   <p class="kicker">MATH241 CALCULUS III · 14장 · PART V · WEEK 14</p>
-  <h1>Green 정리, curl, divergence</h1>
-  <p class="topic">순환과 경계를 지나는 flux, Green 정리 (작은 사각형의 상쇄), 넓이 공식과 planimeter, flux 형태와 2D divergence, curl (회전), divergence (퍼짐), 항등식과 3D conservative 판정</p>
-  <p class="lead">13장에서는 곡선을 따라 일을 더했습니다. 이 장의 주인공은 <b>닫힌 곡선</b>입니다. 흐르는 물 위에 띄운 고무줄 고리를 떠올리세요: 물이 고리를 따라 얼마나 '돌리는지' (순환, circulation)와 고리를 뚫고 얼마나 '빠져나가는지' (flux). 고리 안쪽을 작은 사각형으로 잘게 나누면 이웃한 두 사각형의 공유 변에서 기여가 서로 지워지고 <b>바깥 경계만 남습니다</b>. 이 그림 하나가 Green 정리이고, 작은 사각형 하나의 순환과 flux를 넓이로 나눈 '밀도'가 각각 curl과 divergence입니다. 이 장에서 P (F의 x 성분)는 <span class="c-miss"><span class="ck"></span>주황</span>, Q (y 성분)는 <span class="c-ok"><span class="ck"></span>초록</span>, 순환과 curl은 <span class="c-fa"><span class="ck"></span>빨강</span>, flux와 divergence는 <span class="c-vio"><span class="ck"></span>보라</span>로 칠합니다. 그림에서 '검정'이라 부르는 선과 점은 어두운 화면에서는 흰색으로 보입니다.</p>
+  <h1>Green's theorem, curl, divergence</h1>
+  <p class="topic">순환과 경계를 지나는 flux, Green's theorem (작은 사각형의 상쇄), 넓이 공식과 planimeter, flux 형태와 2D divergence, curl (회전), divergence (퍼짐), 항등식과 3D conservative 판정</p>
+  <p class="lead">13장에서는 곡선을 따라 일을 더했습니다. 이 장의 주인공은 <b>닫힌 곡선</b>입니다. 흐르는 물 위에 띄운 고무줄 고리를 떠올리세요: 물이 고리를 따라 얼마나 '돌리는지' (순환, circulation)와 고리를 뚫고 얼마나 '빠져나가는지' (flux). 고리 안쪽을 작은 사각형으로 잘게 나누면 이웃한 두 사각형의 공유 변에서 기여가 서로 지워지고 <b>바깥 경계만 남습니다</b>. 이 그림 하나가 Green's theorem이고, 작은 사각형 하나의 순환과 flux를 넓이로 나눈 '밀도'가 각각 curl과 divergence입니다. 이 장에서 P (F의 x component)는 <span class="c-miss"><span class="ck"></span>주황</span>, Q (y 성분)는 <span class="c-ok"><span class="ck"></span>초록</span>, 순환과 curl은 <span class="c-fa"><span class="ck"></span>빨강</span>, flux와 divergence는 <span class="c-vio"><span class="ck"></span>보라</span>로 칠합니다. 그림에서 '검정'이라 부르는 선과 점은 어두운 화면에서는 흰색으로 보입니다.</p>
   <div class="stage mapstage">
     <svg viewBox="0 0 780 214" role="img" aria-label="14장 지도" style="font-family: var(--sans);">
       <defs><marker id="m14a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
       <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">14장 지도 (상자를 누르면 그 절로 갑니다)</text>
       <a href="#s1"><rect x="16" y="96" width="150" height="62" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="91" y="120" font-size="11" text-anchor="middle" fill="var(--muted)">∮ F·T ds, ∮ F·n ds</text><text x="91" y="144" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① 순환과 flux</text></a>
       <text x="186" y="44" font-size="11.5" font-weight="700" fill="var(--fa)">돌리기: 순환과 curl</text>
-      <a href="#s2"><rect x="186" y="52" width="180" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="276" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">작은 사각형이 지워짐</text><text x="276" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② Green 정리</text></a>
+      <a href="#s2"><rect x="186" y="52" width="180" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="276" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">작은 사각형이 지워짐</text><text x="276" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② Green's theorem</text></a>
       <a href="#s3"><rect x="386" y="52" width="180" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="476" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">½∮ x dy − y dx</text><text x="476" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ 넓이 공식</text></a>
       <a href="#s5"><rect x="586" y="52" width="180" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="676" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">물레방아</text><text x="676" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ curl</text></a>
       <text x="186" y="136" font-size="11.5" font-weight="700" fill="var(--vio)">빠져나가기: flux와 divergence</text>
@@ -40,15 +40,15 @@
   <h2 data-short="순환과 flux"><span class="no">1</span>순환과 flux (2D)</h2>
   <div class="ask"><p class="tag">질문</p><p>흐르는 물 위에 고무줄 고리를 띄웠습니다. 물살이 고리를 따라 얼마나 '돌리고', 고리를 뚫고 얼마나 '빠져나가는지'를 숫자 둘로 어떻게 잴까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
-    <dt>F = ⟨P, Q⟩</dt><dd>평면의 vector field. P = x 성분 (주황), Q = y 성분 (초록).</dd>
+    <dt>F = ⟨P, Q⟩</dt><dd>평면의 vector field. P = x component (주황), Q = y component (초록).</dd>
     <dt>양의 방향</dt><dd>닫힌 곡선을 반시계로 돌아 영역이 늘 왼쪽에 있게 하는 방향.</dd>
     <dt>T, n</dt><dd>곡선 방향의 unit tangent와 바깥쪽 unit normal. 반시계로 돌 때 n은 T를 시계 방향으로 90° 돌린 것: <span class="m" data-tex="\mathbf T = \langle a, b\rangle">\mathbf T = \langle a, b\rangle</span> → <span class="m" data-tex="\mathbf n = \langle b, -a\rangle">\mathbf n = \langle b, -a\rangle</span>.</dd>
-    <dt>circulation</dt><dd>순환 <span class="m" data-tex="\oint \mathbf F\cdot\mathbf T\,ds">\oint \mathbf F\cdot\mathbf T\,ds</span>: 곡선을 따라가는 성분 (빨강)을 한 바퀴 더한 것.</dd>
-    <dt>flux</dt><dd><span class="m" data-tex="\oint \mathbf F\cdot\mathbf n\,ds">\oint \mathbf F\cdot\mathbf n\,ds</span>: 곡선을 뚫고 바깥으로 나가는 성분 (보라)을 한 바퀴 더한 것.</dd>
+    <dt>circulation</dt><dd>순환 <span class="m" data-tex="\oint \mathbf F\cdot\mathbf T\,ds">\oint \mathbf F\cdot\mathbf T\,ds</span>: 곡선을 따라가는 component (빨강)를 한 바퀴 더한 것.</dd>
+    <dt>flux</dt><dd><span class="m" data-tex="\oint \mathbf F\cdot\mathbf n\,ds">\oint \mathbf F\cdot\mathbf n\,ds</span>: 곡선을 뚫고 바깥으로 나가는 component (보라)를 한 바퀴 더한 것.</dd>
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
-      <li>field를 고르고, 원의 중심 (검은 점)이나 원 둘레를 끌어 보세요. 원 위 화살표: 빨강 = 곡선을 따라가는 성분 F·T, 보라 = 바깥으로 나가는 성분 F·n.</li>
+      <li>field를 고르고, 원의 중심 (검은 점)이나 원 둘레를 끌어 보세요. 원 위 화살표: 빨강 = 곡선을 따라가는 component F·T, 보라 = 바깥으로 나가는 component F·n.</li>
       <li>'회전'에서는 빨강만, '샘'에서는 보라만 남습니다. '나선'은 둘 다: 반지름 1이면 중심이 어디든 순환 6.283, flux 3.142.</li>
       <li>'고르지 않음' ⟨x², xy⟩에서는 원을 옮기면 두 값이 바뀝니다: 위로 옮길수록 순환이, 오른쪽으로 옮길수록 flux가 커집니다 (이유는 §5–6).</li>
     </ol></div>
@@ -62,28 +62,28 @@
       </div>
       <label>반지름 <input type="range" id="i1r" min="0.4" max="1.6" step="0.1" value="1"><output id="o1r"></output></label>
     </div>
-    <canvas id="cv1" aria-label="vector field 속의 원: 곡선을 따라가는 성분과 바깥으로 나가는 성분"></canvas>
+    <canvas id="cv1" aria-label="vector field 속의 원: 곡선을 따라가는 component와 바깥으로 나가는 component"></canvas>
     <div class="read" id="r1" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\Cr{\oint_C \mathbf F\cdot\mathbf T\,ds} = \oint_C \Co{P}\,dx + \Cg{Q}\,dy, \qquad \Cv{\oint_C \mathbf F\cdot\mathbf n\,ds} = \oint_C \Co{P}\,dy - \Cg{Q}\,dx"></div>
-  <p class="say">말로 하면: 곡선의 작은 조각은 <span class="m" data-tex="d\mathbf r = \langle dx, dy\rangle = \mathbf T\,ds">d\mathbf r = \langle dx, dy\rangle = \mathbf T\,ds</span>입니다. 그래서 따라가는 성분을 더하면 <span class="m" data-tex="P\,dx + Q\,dy">P\,dx + Q\,dy</span>. 바깥 법선 쪽은 그 조각을 시계 방향으로 90° 돌린 <span class="m" data-tex="\mathbf n\,ds = \langle dy, -dx\rangle">\mathbf n\,ds = \langle dy, -dx\rangle</span>라서 나가는 성분은 <span class="m" data-tex="P\,dy - Q\,dx">P\,dy - Q\,dx</span>. 순환이 양수면 field가 고리를 반시계로 돌리고, flux가 양수면 안에서 밖으로 순수하게 흘러 나갑니다.</p>
+  <p class="say">쉽게 말하면: 곡선의 작은 조각은 <span class="m" data-tex="d\mathbf r = \langle dx, dy\rangle = \mathbf T\,ds">d\mathbf r = \langle dx, dy\rangle = \mathbf T\,ds</span>입니다. 그래서 따라가는 component를 더하면 <span class="m" data-tex="P\,dx + Q\,dy">P\,dx + Q\,dy</span>. 바깥 normal 쪽은 그 조각을 시계 방향으로 90° 돌린 <span class="m" data-tex="\mathbf n\,ds = \langle dy, -dx\rangle">\mathbf n\,ds = \langle dy, -dx\rangle</span>라서 나가는 component는 <span class="m" data-tex="P\,dy - Q\,dx">P\,dy - Q\,dx</span>. 순환이 양수면 field가 고리를 반시계로 돌리고, flux가 양수면 안에서 밖으로 순수하게 흘러 나갑니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <p>단위원 <span class="m" data-tex="\mathbf r(t) = \langle\cos t, \sin t\rangle">\mathbf r(t) = \langle\cos t, \sin t\rangle</span>: <span class="m" data-tex="\mathbf T = \langle -\sin t, \cos t\rangle">\mathbf T = \langle -\sin t, \cos t\rangle</span>, <span class="m" data-tex="\mathbf n = \langle \cos t, \sin t\rangle">\mathbf n = \langle \cos t, \sin t\rangle</span>, <span class="m" data-tex="ds = dt">ds = dt</span>. 회전 field ⟨−y, x⟩는 <span class="m" data-tex="\mathbf F\cdot\mathbf T = \sin^2 t + \cos^2 t = 1">\mathbf F\cdot\mathbf T = \sin^2 t + \cos^2 t = 1</span> → 순환 <span class="m" data-tex="2\pi \approx 6.283">2\pi \approx 6.283</span>, <span class="m" data-tex="\mathbf F\cdot\mathbf n = 0">\mathbf F\cdot\mathbf n = 0</span> → flux 0. 샘 field ⟨x, y⟩는 거꾸로: 순환 0, flux <span class="m" data-tex="2\pi">2\pi</span>.</p></div>
   <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §6.4</b> (circulation form, flux form).</p>
-  <p class="key"><b>기억할 한 줄.</b> 순환 = 따라가는 성분의 합 (<span class="m" data-tex="P\,dx + Q\,dy">P\,dx + Q\,dy</span>), flux = 뚫고 나가는 성분의 합 (<span class="m" data-tex="P\,dy - Q\,dx">P\,dy - Q\,dx</span>).</p>
+  <p class="key"><b>기억할 한 줄.</b> 순환 = 따라가는 component의 합 (<span class="m" data-tex="P\,dx + Q\,dy">P\,dx + Q\,dy</span>), flux = 뚫고 나가는 component의 합 (<span class="m" data-tex="P\,dy - Q\,dx">P\,dy - Q\,dx</span>).</p>
 </section>
 
 <!-- 2 -->
 <section id="s2">
-  <h2 data-short="Green 정리"><span class="no">2</span>Green 정리: 작은 사각형의 상쇄</h2>
+  <h2 data-short="Green&#x27;s theorem"><span class="no">2</span>Green's theorem: 작은 사각형의 상쇄</h2>
   <div class="ask"><p class="tag">질문</p><p>곡선 하나의 순환을 재려면 곡선을 한 바퀴 돌아야 합니다. 영역 안쪽의 정보만으로 같은 값을 구할 수 있을까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt>D, C = ∂D</dt><dd>영역 D와 그 경계 곡선 C (양의 방향).</dd>
-    <dt><span class="m" data-tex="P_y">P_y</span>, <span class="m" data-tex="Q_x">Q_x</span></dt><dd>편미분 <span class="m" data-tex="\partial P/\partial y">\partial P/\partial y</span>, <span class="m" data-tex="\partial Q/\partial x">\partial Q/\partial x</span> (7장): P가 위로 갈수록, Q가 오른쪽으로 갈수록 얼마나 바뀌나.</dd>
+    <dt><span class="m" data-tex="P_y">P_y</span>, <span class="m" data-tex="Q_x">Q_x</span></dt><dd>partial derivative <span class="m" data-tex="\partial P/\partial y">\partial P/\partial y</span>, <span class="m" data-tex="\partial Q/\partial x">\partial Q/\partial x</span> (7장): P가 위로 갈수록, Q가 오른쪽으로 갈수록 얼마나 바뀌나.</dd>
     <dt>ΔA = h²</dt><dd>한 변이 h인 작은 사각형 하나의 넓이.</dd>
     <dt>2D curl</dt><dd><span class="m" data-tex="Q_x - P_y">Q_x - P_y</span>: 작은 사각형의 순환 ÷ 넓이 (순환 밀도).</dd>
   </dl></div>
-  <div class="derive" aria-label="Green 정리 유도 띠: 아래·위 변, 오른쪽·왼쪽 변, 공유 변의 상쇄, 경계만 남음">
+  <div class="derive" aria-label="Green's theorem 유도 띠: 아래·위 변, 오른쪽·왼쪽 변, 공유 변의 상쇄, 경계만 남음">
     <div class="dstep"><span class="dn">1</span><canvas id="d2a" aria-label="작은 사각형의 아래 변과 위 변"></canvas>
       <p class="dt">아래 변은 오른쪽으로 <span class="m" data-tex="P(x, y)\,h">P(x, y)\,h</span>, 위 변은 왼쪽으로 <span class="m" data-tex="-P(x, y + h)\,h">-P(x, y + h)\,h</span>. 합은 P가 위로 가며 줄어든 만큼.</p>
       <div class="dm" data-tex="\Co{\begin{gathered}[P(x,y) - P(x,y{+}h)]\,h \\ \approx -P_y\,h^2\end{gathered}}"></div></div>
@@ -115,11 +115,11 @@
     <canvas id="cv2" aria-label="반지름 1.5인 원 안의 작은 사각형들과 그 변의 순환 화살표"></canvas>
     <div class="read" id="r2" aria-live="polite"></div>
   </div>
-  <p class="say">말로 하면: 작은 사각형 하나를 돌면 아래·위 변에서 'P가 위로 가며 얼마나 줄었나', 오른쪽·왼쪽 변에서 'Q가 오른쪽으로 가며 얼마나 늘었나'가 남아 <span class="m" data-tex="(Q_x - P_y)\,\Delta A">(Q_x - P_y)\,\Delta A</span>가 됩니다. 사각형을 모두 더하면 안쪽 변은 두 번, 반대 방향으로 지나니 지워지고 바깥 경계 한 바퀴만 남습니다. 그래서 경계의 순환 = 안쪽 순환 밀도의 합.</p>
+  <p class="say">쉽게 말하면: 작은 사각형 하나를 돌면 아래·위 변에서 'P가 위로 가며 얼마나 줄었나', 오른쪽·왼쪽 변에서 'Q가 오른쪽으로 가며 얼마나 늘었나'가 남아 <span class="m" data-tex="(Q_x - P_y)\,\Delta A">(Q_x - P_y)\,\Delta A</span>가 됩니다. 사각형을 모두 더하면 안쪽 변은 두 번, 반대 방향으로 지나니 지워지고 바깥 경계 한 바퀴만 남습니다. 그래서 경계의 순환 = 안쪽 순환 밀도의 합.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="\mathbf F = \langle xy, x^2\rangle">\mathbf F = \langle xy, x^2\rangle</span>, D = 단위 정사각형 <span class="m" data-tex="[0, 1]^2">[0, 1]^2</span>. 오른쪽: <span class="m" data-tex="Q_x - P_y = 2x - x = x">Q_x - P_y = 2x - x = x</span>, <span class="m" data-tex="\iint_D x\,dA = 1/2">\iint_D x\,dA = 1/2</span>. 왼쪽 (변마다): 아래 (<span class="m" data-tex="y = 0">y = 0</span>) 0, 오른쪽 (<span class="m" data-tex="x = 1">x = 1</span>) <span class="m" data-tex="\int_0^1 1\,dy = 1">\int_0^1 1\,dy = 1</span>, 위 (<span class="m" data-tex="y = 1">y = 1</span>, x는 1 → 0) <span class="m" data-tex="\int_1^0 x\,dx = -1/2">\int_1^0 x\,dx = -1/2</span>, 왼쪽 (<span class="m" data-tex="x = 0">x = 0</span>) 0 → 합 1/2. 같습니다.</li>
-      <li><span class="m" data-tex="\mathbf F = \langle -y^3, x^3\rangle">\mathbf F = \langle -y^3, x^3\rangle</span>, 단위원: <span class="m" data-tex="Q_x - P_y = 3x^2 + 3y^2 = 3r^2">Q_x - P_y = 3x^2 + 3y^2 = 3r^2</span>이고 극좌표로 <span class="m" data-tex="\int_0^{2\pi}\!\int_0^1 3r^2\,r\,dr\,d\theta = 3\pi/2 \approx 4.712">\int_0^{2\pi}\!\int_0^1 3r^2\,r\,dr\,d\theta = 3\pi/2 \approx 4.712</span>. 선적분 <span class="m" data-tex="\int_0^{2\pi} (\sin^4 t + \cos^4 t)\,dt">\int_0^{2\pi} (\sin^4 t + \cos^4 t)\,dt</span>도 <span class="m" data-tex="3\pi/2">3\pi/2</span>.</li>
+      <li><span class="m" data-tex="\mathbf F = \langle -y^3, x^3\rangle">\mathbf F = \langle -y^3, x^3\rangle</span>, 단위원: <span class="m" data-tex="Q_x - P_y = 3x^2 + 3y^2 = 3r^2">Q_x - P_y = 3x^2 + 3y^2 = 3r^2</span>이고 polar coordinates로 <span class="m" data-tex="\int_0^{2\pi}\!\int_0^1 3r^2\,r\,dr\,d\theta = 3\pi/2 \approx 4.712">\int_0^{2\pi}\!\int_0^1 3r^2\,r\,dr\,d\theta = 3\pi/2 \approx 4.712</span>. line integral <span class="m" data-tex="\int_0^{2\pi} (\sin^4 t + \cos^4 t)\,dt">\int_0^{2\pi} (\sin^4 t + \cos^4 t)\,dt</span>도 <span class="m" data-tex="3\pi/2">3\pi/2</span>.</li>
     </ol></div>
   <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §6.4</b> (Green's theorem, circulation form).</p>
   <p class="key"><b>기억할 한 줄.</b> 경계의 순환 = 안쪽 <span class="m" data-tex="Q_x - P_y">Q_x - P_y</span>의 합. 공유 변이 지워지기 때문.</p>
@@ -130,10 +130,10 @@
   <h2 data-short="넓이 공식"><span class="no">3</span>넓이 공식과 planimeter</h2>
   <div class="ask"><p class="tag">질문</p><p>울타리를 한 바퀴 걸으며 좌표만 적었습니다. 그 안의 넓이를 계산할 수 있을까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
-    <dt>넓이 공식</dt><dd><span class="m" data-tex="A = \tfrac12\oint_C x\,dy - y\,dx">A = \tfrac12\oint_C x\,dy - y\,dx</span>: Green 정리에 curl이 1인 field를 넣은 것.</dd>
+    <dt>넓이 공식</dt><dd><span class="m" data-tex="A = \tfrac12\oint_C x\,dy - y\,dx">A = \tfrac12\oint_C x\,dy - y\,dx</span>: Green's theorem에 curl이 1인 field를 넣은 것.</dd>
     <dt>shoelace</dt><dd>꼭짓점 좌표로 다각형 넓이를 구하는 식 (신발끈처럼 엇갈려 곱함).</dd>
     <dt>부호 있는 넓이</dt><dd>반시계로 도는 삼각형은 +, 시계로 도는 삼각형은 −로 셈.</dd>
-    <dt>planimeter</dt><dd>경계를 따라 그리기만 하면 넓이를 읽어 주는 기계 (Green 정리를 기계로 한 것).</dd>
+    <dt>planimeter</dt><dd>경계를 따라 그리기만 하면 넓이를 읽어 주는 기계 (Green's theorem을 기계로 한 것).</dd>
   </dl></div>
   <div class="derive" aria-label="넓이 공식 유도 띠: curl이 1인 field, 변 하나의 삼각형, 부채꼴 삼각형의 합">
     <div class="dstep"><span class="dn">1</span><canvas id="d3a" aria-label="curl이 1인 회전 field와 다각형"></canvas>
@@ -162,11 +162,11 @@
     <canvas id="cv3" aria-label="다각형과 원점에서 그린 부호 있는 삼각형 부채"></canvas>
     <div class="read" id="r3" aria-live="polite"></div>
   </div>
-  <p class="say">말로 하면: 넓이를 재려면 curl이 1인 아무 field나 Green 정리에 넣으면 됩니다. 다각형에서는 변마다 원점과 이은 삼각형의 부호 있는 넓이를 더하는 것과 같고, 이것이 shoelace 공식입니다. 밖으로 삐져나온 삼각형 조각은 한 번은 +, 한 번은 −로 세어져 지워집니다. planimeter는 이 적분을 바퀴 하나로 기계적으로 합니다.</p>
+  <p class="say">쉽게 말하면: 넓이를 재려면 curl이 1인 아무 field나 Green's theorem에 넣으면 됩니다. 다각형에서는 변마다 원점과 이은 삼각형의 부호 있는 넓이를 더하는 것과 같고, 이것이 shoelace 공식입니다. 밖으로 삐져나온 삼각형 조각은 한 번은 +, 한 번은 −로 세어져 지워집니다. planimeter는 이 integral을 바퀴 하나로 기계적으로 합니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li>기운 정사각형 (1, 0), (4, 1), (3, 4), (0, 3): 항 <span class="m" data-tex="x_i y_{i+1} - x_{i+1} y_i">x_i y_{i+1} - x_{i+1} y_i</span> = 1, 13, 9, −3 → 합 20 → 넓이 10 (변 vector ⟨3, 1⟩의 길이 <span class="m" data-tex="\sqrt{10}">\sqrt{10}</span>의 제곱). 마지막 항 −3이 원점 쪽으로 삐져나온 시계 방향 삼각형입니다.</li>
-      <li>타원 <span class="m" data-tex="x = 3\cos t">x = 3\cos t</span>, <span class="m" data-tex="y = 2\sin t">y = 2\sin t</span>: <span class="m" data-tex="\tfrac12\int_0^{2\pi} (3\cos t\cdot 2\cos t + 2\sin t\cdot 3\sin t)\,dt = \tfrac12\cdot 6\cdot 2\pi = 6\pi \approx 18.85">\tfrac12\int_0^{2\pi} (3\cos t\cdot 2\cos t + 2\sin t\cdot 3\sin t)\,dt = \tfrac12\cdot 6\cdot 2\pi = 6\pi \approx 18.85</span>, 곧 <span class="m" data-tex="\pi ab">\pi ab</span>.</li>
+      <li>타원 <span class="m" data-tex="x = 3\cos t">x = 3\cos t</span>, <span class="m" data-tex="y = 2\sin t">y = 2\sin t</span>: <span class="m" data-tex="\tfrac12\int_0^{2\pi} (3\cos t\cdot 2\cos t + 2\sin t\cdot 3\sin t)\,dt = \tfrac12\cdot 6\cdot 2\pi = 6\pi \approx 18.85">\tfrac12\int_0^{2\pi} (3\cos t\cdot 2\cos t + 2\sin t\cdot 3\sin t)\,dt = \tfrac12\cdot 6\cdot 2\pi = 6\pi \approx 18.85</span>, 즉 <span class="m" data-tex="\pi ab">\pi ab</span>.</li>
     </ol></div>
   <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §6.4</b> (area calculations with Green's theorem).</p>
   <p class="key"><b>기억할 한 줄.</b> 넓이 = <span class="m" data-tex="\tfrac12\oint (x\,dy - y\,dx)">\tfrac12\oint (x\,dy - y\,dx)</span>. 다각형이면 shoelace: 변마다 부호 있는 삼각형 하나.</p>
@@ -175,7 +175,7 @@
 <!-- 4 -->
 <section id="s4">
   <h2 data-short="flux 형태"><span class="no">4</span>flux 형태와 divergence (2D)</h2>
-  <div class="ask"><p class="tag">질문</p><p>Green 정리는 순환에 관한 것이었습니다. 곡선을 뚫고 나가는 flux에도 같은 이야기가 있을까요?</p></div>
+  <div class="ask"><p class="tag">질문</p><p>Green's theorem은 순환에 관한 것이었습니다. 곡선을 뚫고 나가는 flux에도 같은 이야기가 있을까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt><span class="m" data-tex="P_x">P_x</span>, <span class="m" data-tex="Q_y">Q_y</span></dt><dd>P가 오른쪽으로, Q가 위로 갈수록 얼마나 바뀌나.</dd>
     <dt>∇</dt><dd>nabla (del): <span class="m" data-tex="\langle \partial/\partial x, \partial/\partial y, \partial/\partial z\rangle">\langle \partial/\partial x, \partial/\partial y, \partial/\partial z\rangle</span>를 vector처럼 쓰는 기호.</dd>
@@ -193,7 +193,7 @@
       <div class="dm" data-tex="\Cv{\oint_C P\,dy - Q\,dx} = \iint_D (\Co{P_x} + \Cg{Q_y})\,dA"></div></div>
   </div>
   <div class="eq" data-tex="\Cv{\oint_C \mathbf F\cdot\mathbf n\,ds} = \iint_D \left(\Co{\frac{\partial P}{\partial x}} + \Cg{\frac{\partial Q}{\partial y}}\right) dA = \iint_D \nabla\cdot\mathbf F\,dA"></div>
-  <p class="say">말로 하면: §2와 같은 그림인데 화살표가 변을 따라가는 대신 변을 뚫고 지나갑니다. 작은 사각형 하나의 순수 유출 = <span class="m" data-tex="(P_x + Q_y)\,\Delta A">(P_x + Q_y)\,\Delta A</span>이고, 공유 변에서는 '나감 = 이웃의 들어옴'이라 지워집니다. 그래서 바깥으로 나가는 총 flux = 안쪽 divergence의 합 (2D divergence 정리). 순환 형태에 <span class="m" data-tex="\langle -Q, P\rangle">\langle -Q, P\rangle</span>를 넣어도 같은 식이 나옵니다.</p>
+  <p class="say">쉽게 말하면: §2와 같은 그림인데 화살표가 변을 따라가는 대신 변을 뚫고 지나갑니다. 작은 사각형 하나의 순수 유출 = <span class="m" data-tex="(P_x + Q_y)\,\Delta A">(P_x + Q_y)\,\Delta A</span>이고, 공유 변에서는 '나감 = 이웃의 들어옴'이라 지워집니다. 그래서 바깥으로 나가는 총 flux = 안쪽 divergence의 합 (2D divergence 정리). 순환 형태에 <span class="m" data-tex="\langle -Q, P\rangle">\langle -Q, P\rangle</span>를 넣어도 같은 식이 나옵니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li>샘 ⟨x, y⟩, 단위원: <span class="m" data-tex="P_x + Q_y = 2">P_x + Q_y = 2</span> → <span class="m" data-tex="2\cdot\pi = 2\pi \approx 6.283">2\cdot\pi = 2\pi \approx 6.283</span>, §1에서 직접 구한 flux와 같습니다.</li>
@@ -210,7 +210,7 @@
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt>2D curl</dt><dd><span class="m" data-tex="Q_x - P_y">Q_x - P_y</span> (§2). 물레방아는 각속도 <span class="m" data-tex="\tfrac12(Q_x - P_y)">\tfrac12(Q_x - P_y)</span>로 돕니다 (+ = 반시계).</dd>
     <dt>∇ × F</dt><dd>3D curl <span class="m" data-tex="\langle R_y - Q_z,\ P_z - R_x,\ Q_x - P_y\rangle">\langle R_y - Q_z,\ P_z - R_x,\ Q_x - P_y\rangle</span>. 축이 n인 물레방아는 <span class="m" data-tex="\tfrac12(\nabla\times\mathbf F)\cdot\mathbf n">\tfrac12(\nabla\times\mathbf F)\cdot\mathbf n</span>으로 돕니다.</dd>
-    <dt>R</dt><dd>3D field의 z 성분 (파랑).</dd>
+    <dt>R</dt><dd>3D field의 z component (파랑).</dd>
     <dt>irrotational</dt><dd>curl = 0인 field: 작은 물레방아가 어디서도 돌지 않는 흐름.</dd>
   </dl></div>
   <div class="stage">
@@ -248,7 +248,7 @@
     <div class="read" id="r5b" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\Cr{\nabla\times\mathbf F} = \left\langle \Cb{R_y} - \Cg{Q_z},\ \Co{P_z} - \Cb{R_x},\ \Cg{Q_x} - \Co{P_y} \right\rangle, \qquad \omega = \tfrac12\,(\Cr{\nabla\times\mathbf F})\cdot\mathbf n"></div>
-  <p class="say">말로 하면: curl은 '작은 고리 하나의 순환 ÷ 넓이'입니다. 2D에서는 <span class="m" data-tex="Q_x - P_y">Q_x - P_y</span> 숫자 하나이고, 3D에서는 고리를 어느 쪽으로 세우느냐에 따라 값이 달라 vector가 됩니다: 축이 n인 고리의 순환 밀도 = <span class="m" data-tex="(\nabla\times\mathbf F)\cdot\mathbf n">(\nabla\times\mathbf F)\cdot\mathbf n</span>. vector의 방향은 가장 세게 돌리는 축, 크기는 그 세기이고, 물레방아는 그 절반의 각속도로 돕니다. 세 성분은 '세 좌표평면마다의 2D curl'이라 외우기 쉽습니다: z 성분 = xy-평면의 <span class="m" data-tex="Q_x - P_y">Q_x - P_y</span>.</p>
+  <p class="say">쉽게 말하면: curl은 '작은 고리 하나의 순환 ÷ 넓이'입니다. 2D에서는 <span class="m" data-tex="Q_x - P_y">Q_x - P_y</span> 숫자 하나이고, 3D에서는 고리를 어느 쪽으로 세우느냐에 따라 값이 달라 vector가 됩니다: 축이 n인 고리의 순환 밀도 = <span class="m" data-tex="(\nabla\times\mathbf F)\cdot\mathbf n">(\nabla\times\mathbf F)\cdot\mathbf n</span>. vector의 방향은 가장 세게 돌리는 축, 크기는 그 세기이고, 물레방아는 그 절반의 각속도로 돕니다. 세 component는 '세 좌표평면마다의 2D curl'이라 외우기 쉽습니다: z component = xy-평면의 <span class="m" data-tex="Q_x - P_y">Q_x - P_y</span>.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <p><span class="m" data-tex="\mathbf F = \langle xy, yz, zx\rangle">\mathbf F = \langle xy, yz, zx\rangle</span>: <span class="m" data-tex="\nabla\times\mathbf F = \langle 0 - y,\ 0 - z,\ 0 - x\rangle = \langle -y, -z, -x\rangle">\nabla\times\mathbf F = \langle 0 - y,\ 0 - z,\ 0 - x\rangle = \langle -y, -z, -x\rangle</span>, 점 (1, 2, 3)에서 <span class="m" data-tex="\langle -2, -3, -1\rangle">\langle -2, -3, -1\rangle</span>. 2D 예: '밀림' ⟨y, 0⟩은 <span class="m" data-tex="Q_x - P_y = 0 - 1 = -1">Q_x - P_y = 0 - 1 = -1</span> → 물레방아는 시계 방향으로 초당 0.5 rad.</p></div>
   <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §6.5</b> (curl).</p>
@@ -283,7 +283,7 @@
     <div class="read" id="r6" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\Cv{\nabla\cdot\mathbf F} = \Co{\frac{\partial P}{\partial x}} + \Cg{\frac{\partial Q}{\partial y}} + \Cb{\frac{\partial R}{\partial z}}, \qquad \frac{1}{A}\,\frac{dA}{dt} = \Cv{\nabla\cdot\mathbf F}"></div>
-  <p class="say">말로 하면: divergence는 '한 점에서 흐름이 얼마나 퍼져 나가나'입니다. 아주 작은 얼룩의 넓이 (3D면 부피)가 늘어나는 비율이 바로 div. div가 0이면 얼룩은 돌거나 늘어나거나 찌그러져도 넓이는 그대로입니다 (물 같은 비압축 유체). 3D에서는 z 방향 몫 <span class="m" data-tex="R_z">R_z</span>가 하나 더 붙습니다.</p>
+  <p class="say">쉽게 말하면: divergence는 '한 점에서 흐름이 얼마나 퍼져 나가나'입니다. 아주 작은 얼룩의 넓이 (3D면 부피)가 늘어나는 비율이 바로 div. div가 0이면 얼룩은 돌거나 늘어나거나 찌그러져도 넓이는 그대로입니다 (물 같은 비압축 유체). 3D에서는 z 방향 몫 <span class="m" data-tex="R_z">R_z</span>가 하나 더 붙습니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <p><span class="m" data-tex="\mathbf F = \langle xy, yz, zx\rangle">\mathbf F = \langle xy, yz, zx\rangle</span>: <span class="m" data-tex="\nabla\cdot\mathbf F = y + z + x">\nabla\cdot\mathbf F = y + z + x</span>, 점 (1, 2, 3)에서 6. 샘 ⟨x, y⟩/2는 div = 1이라 얼룩의 넓이가 시간 1마다 <span class="m" data-tex="e \approx 2.718">e \approx 2.718</span>배, 빨림 −⟨x, y⟩/2는 <span class="m" data-tex="1/e \approx 0.368">1/e \approx 0.368</span>배가 됩니다.</p></div>
   <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §6.5</b> (divergence).</p>
@@ -308,7 +308,7 @@
     <div class="read" id="r7" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\nabla\times(\nabla f) = \mathbf 0, \qquad \nabla\cdot(\nabla\times\mathbf F) = 0, \qquad \nabla\times\mathbf F = \mathbf 0 \ \text{on}\ \mathbb R^3 \iff \mathbf F = \nabla f"></div>
-  <p class="say">말로 하면: gradient field는 언덕을 내려가는 방향이라 돌 수 없습니다. 혼합 편미분이 같아서 (Clairaut) curl의 세 성분이 모두 0. 거꾸로 ℝ³처럼 구멍 없는 영역에서는 curl = 0이면 모든 고리의 순환이 0이 되어 (15장 Stokes 정리) potential이 생깁니다. 구멍이 있으면 (소용돌이는 원점이 빠짐) 구멍을 감는 고리는 다른 이야기입니다. 또 하나의 항등식 div(curl F) = 0은 '회전만으로는 샘이 생기지 않는다'는 뜻입니다.</p>
+  <p class="say">쉽게 말하면: gradient field는 언덕을 내려가는 방향이라 돌 수 없습니다. 혼합 partial derivative가 같아서 (Clairaut) curl의 세 component가 모두 0. 거꾸로 ℝ³처럼 구멍 없는 영역에서는 curl = 0이면 모든 고리의 순환이 0이 되어 (15장 Stokes' theorem) potential이 생깁니다. 구멍이 있으면 (소용돌이는 원점이 빠짐) 구멍을 감는 고리는 다른 이야기입니다. 또 하나의 항등식 div(curl F) = 0은 '회전만으로는 샘이 생기지 않는다'는 뜻입니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="\mathbf F = \langle 2xy + z,\ x^2,\ x\rangle">\mathbf F = \langle 2xy + z,\ x^2,\ x\rangle</span>: curl = ⟨0 − 0, 1 − 1, 2x − 2x⟩ = 0, ℝ³ 전체에서 정의 → conservative.</li>
@@ -322,7 +322,7 @@
 <!-- 8 -->
 <section id="s8">
   <h2 data-short="연습 문제"><span class="no">8</span>연습 문제</h2>
-  <div class="prob"><p class="q"><b>P1.</b> Green 정리로 <span class="m" data-tex="\oint_C 3y\,dx + 5x\,dy">\oint_C 3y\,dx + 5x\,dy</span>를 구하세요. C는 반지름 2인 원 (반시계).</p>
+  <div class="prob"><p class="q"><b>P1.</b> Green's theorem으로 <span class="m" data-tex="\oint_C 3y\,dx + 5x\,dy">\oint_C 3y\,dx + 5x\,dy</span>를 구하세요. C는 반지름 2인 원 (반시계).</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="Q_x - P_y = 5 - 3 = 2">Q_x - P_y = 5 - 3 = 2</span>.</li><li><span class="m" data-tex="\iint_D 2\,dA = 2\cdot\pi\cdot 2^2 = 8\pi \approx 25.13">\iint_D 2\,dA = 2\cdot\pi\cdot 2^2 = 8\pi \approx 25.13</span>.</li></ol></details></div>
   <div class="prob"><p class="q"><b>P2.</b> 넓이 공식으로 타원 <span class="m" data-tex="x^2/16 + y^2/9 = 1">x^2/16 + y^2/9 = 1</span>의 넓이를 구하세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="x = 4\cos t">x = 4\cos t</span>, <span class="m" data-tex="y = 3\sin t">y = 3\sin t</span>, <span class="m" data-tex="0 \le t \le 2\pi">0 \le t \le 2\pi</span>.</li><li><span class="m" data-tex="\tfrac12\int_0^{2\pi} (12\cos^2 t + 12\sin^2 t)\,dt = 12\pi \approx 37.70">\tfrac12\int_0^{2\pi} (12\cos^2 t + 12\sin^2 t)\,dt = 12\pi \approx 37.70</span>.</li></ol></details></div>
@@ -334,39 +334,39 @@
     <details><summary>풀이 보기</summary><ol class="stepsol"><li>curl = ⟨x − x, y − y, z − z⟩ = 0이고 ℝ³ 전체에서 정의 → conservative.</li><li><span class="m" data-tex="f = xyz + z^2">f = xyz + z^2</span> (검산: <span class="m" data-tex="\nabla f = \langle yz, xz, xy + 2z\rangle">\nabla f = \langle yz, xz, xy + 2z\rangle</span>).</li></ol></details></div>
   <div class="prob"><p class="q"><b>P6.</b> flux 형태로 <span class="m" data-tex="\mathbf F = \langle x^3, y^3\rangle">\mathbf F = \langle x^3, y^3\rangle</span>이 반지름 2인 원을 뚫고 나가는 flux를 구하세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="\nabla\cdot\mathbf F = 3x^2 + 3y^2 = 3r^2">\nabla\cdot\mathbf F = 3x^2 + 3y^2 = 3r^2</span>.</li><li><span class="m" data-tex="\int_0^{2\pi}\!\int_0^2 3r^2\,r\,dr\,d\theta = 2\pi\cdot 3\cdot 16/4 = 24\pi \approx 75.40">\int_0^{2\pi}\!\int_0^2 3r^2\,r\,dr\,d\theta = 2\pi\cdot 3\cdot 16/4 = 24\pi \approx 75.40</span>.</li></ol></details></div>
-  <div class="prob"><p class="q"><b>P7.</b> 단위원 C에서 <span class="m" data-tex="\oint_C \frac{-y\,dx + x\,dy}{x^2 + y^2} = 2\pi">\oint_C \frac{-y\,dx + x\,dy}{x^2 + y^2} = 2\pi</span>인데, 이 field의 curl은 0입니다. Green 정리에 어긋나나요?</p>
-    <details><summary>풀이 보기</summary><ol class="stepsol"><li>아니요. Green 정리는 P, Q가 D 전체 (안쪽 모든 점)에서 매끄러워야 쓸 수 있는데, 이 field는 원점에서 정의되지 않습니다.</li><li>원점을 감싸지 않는 고리에서는 Green이 그대로 적용되어 순환이 0입니다 (§7 그림).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P7.</b> 단위원 C에서 <span class="m" data-tex="\oint_C \frac{-y\,dx + x\,dy}{x^2 + y^2} = 2\pi">\oint_C \frac{-y\,dx + x\,dy}{x^2 + y^2} = 2\pi</span>인데, 이 field의 curl은 0입니다. Green's theorem에 어긋나나요?</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li>아니요. Green's theorem은 P, Q가 D 전체 (안쪽 모든 점)에서 매끄러워야 쓸 수 있는데, 이 field는 원점에서 정의되지 않습니다.</li><li>원점을 감싸지 않는 고리에서는 Green이 그대로 적용되어 순환이 0입니다 (§7 그림).</li></ol></details></div>
 </section>
 
 <!-- 9 -->
 <section id="sx">
   <h2 data-short="시험 대비"><span class="no">9</span>시험 대비 문제</h2>
   <div class="tip"><p class="tag">이 장에서 시험에 잘 나오는 것</p><ul class="plain">
-    <li>Green 정리로 닫힌 곡선의 선적분 계산: 영역 그리기 → <span class="m" data-tex="Q_x - P_y">Q_x - P_y</span> → 이중적분. 두 쪽 중 쉬운 쪽을 고르는 문제.</li>
-    <li>'Green 정리를 확인하라': 선적분 (변·곡선마다 매개화)과 이중적분을 둘 다 계산.</li>
+    <li>Green's theorem으로 닫힌 곡선의 line integral 계산: 영역 그리기 → <span class="m" data-tex="Q_x - P_y">Q_x - P_y</span> → double integral. 두 쪽 중 쉬운 쪽을 고르는 문제.</li>
+    <li>'Green's theorem을 확인하라': line integral (변·곡선마다 parametrization)과 double integral을 둘 다 계산.</li>
     <li>넓이를 <span class="m" data-tex="\tfrac12\oint x\,dy - y\,dx">\tfrac12\oint x\,dy - y\,dx</span>로: 타원, astroid 같은 매개 곡선.</li>
-    <li>curl과 divergence 계산, conservative 판정, potential 찾기와 선적분의 기본 정리.</li>
+    <li>curl과 divergence 계산, conservative 판정, potential 찾기와 line integral의 기본 정리.</li>
     <li>구멍 있는 영역 (안쪽 경계는 시계 방향)과 항등식 문제 ('curl G가 될 수 있나').</li>
   </ul></div>
-  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: Green 정리로 계산</span><span class="chip lvl">★★</span><span class="chip">약 10분</span></p>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: Green's theorem으로 계산</span><span class="chip lvl">★★</span><span class="chip">약 10분</span></p>
     <p class="q"><b>E1.</b> C는 곡선 <span class="m" data-tex="y = x^2">y = x^2</span>과 직선 <span class="m" data-tex="y = 2x">y = 2x</span>로 둘러싸인 영역 D의 경계 (양의 방향)입니다. <span class="m" data-tex="\oint_C y^2\,dx + 3xy\,dy">\oint_C y^2\,dx + 3xy\,dy</span>를 구하세요.</p>
-    <ol class="parts"><li>D를 그리고 C를 도는 순서를 쓰세요.</li><li><span class="m" data-tex="Q_x - P_y">Q_x - P_y</span>를 구하세요.</li><li>Green 정리로 값을 구하세요.</li></ol>
+    <ol class="parts"><li>D를 그리고 C를 도는 순서를 쓰세요.</li><li><span class="m" data-tex="Q_x - P_y">Q_x - P_y</span>를 구하세요.</li><li>Green's theorem으로 값을 구하세요.</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li>(a) 두 곡선은 <span class="m" data-tex="x^2 = 2x">x^2 = 2x</span>에서 만남: (0, 0)과 (2, 4). <span class="m" data-tex="0 \le x \le 2">0 \le x \le 2</span>에서 직선이 위. 반시계: 포물선을 따라 (0, 0) → (2, 4), 직선을 따라 돌아옴.</li>
       <li>(b) <span class="m" data-tex="P = y^2">P = y^2</span>, <span class="m" data-tex="Q = 3xy">Q = 3xy</span>: <span class="m" data-tex="Q_x - P_y = 3y - 2y = y">Q_x - P_y = 3y - 2y = y</span>.</li>
       <li>(c) <span class="m" data-tex="\int_0^2\!\int_{x^2}^{2x} y\,dy\,dx = \int_0^2 \tfrac12(4x^2 - x^4)\,dx = \tfrac12\left(\tfrac{32}{3} - \tfrac{32}{5}\right) = \tfrac{32}{15} \approx 2.133">\int_0^2\!\int_{x^2}^{2x} y\,dy\,dx = \int_0^2 \tfrac12(4x^2 - x^4)\,dx = \tfrac12\left(\tfrac{32}{3} - \tfrac{32}{5}\right) = \tfrac{32}{15} \approx 2.133</span>.</li>
       <li>확인: 포물선 조각 <span class="m" data-tex="\int_0^2 7t^4\,dt = 224/5">\int_0^2 7t^4\,dt = 224/5</span>, 직선 조각 <span class="m" data-tex="-128/3">-128/3</span>, 합 <span class="m" data-tex="32/15">32/15</span>.</li>
     </ol><p class="pitfall"><b>자주 하는 실수</b> y의 범위를 거꾸로 (<span class="m" data-tex="2x">2x</span>부터 <span class="m" data-tex="x^2">x^2</span>까지) 적어 부호가 바뀌는 것. 먼저 어느 곡선이 위인지 그림으로 확인하세요.</p></details></div>
-  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: Green 정리 확인 (양쪽 계산)</span><span class="chip lvl">★★</span><span class="chip">약 12분</span></p>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: Green's theorem 확인 (양쪽 계산)</span><span class="chip lvl">★★</span><span class="chip">약 12분</span></p>
     <p class="q"><b>E2.</b> <span class="m" data-tex="\mathbf F = \langle x^2 y, -xy^2\rangle">\mathbf F = \langle x^2 y, -xy^2\rangle</span>, C = 단위원 (반시계), D = 단위 원판.</p>
-    <ol class="parts"><li>선적분 <span class="m" data-tex="\oint_C \mathbf F\cdot d\mathbf r">\oint_C \mathbf F\cdot d\mathbf r</span>를 직접 계산하세요.</li><li><span class="m" data-tex="\iint_D (Q_x - P_y)\,dA">\iint_D (Q_x - P_y)\,dA</span>를 계산하세요.</li><li>답이 음수인 이유를 field의 모양으로 설명하세요.</li></ol>
+    <ol class="parts"><li>line integral <span class="m" data-tex="\oint_C \mathbf F\cdot d\mathbf r">\oint_C \mathbf F\cdot d\mathbf r</span>를 직접 계산하세요.</li><li><span class="m" data-tex="\iint_D (Q_x - P_y)\,dA">\iint_D (Q_x - P_y)\,dA</span>를 계산하세요.</li><li>답이 음수인 이유를 field의 모양으로 설명하세요.</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li>(a) <span class="m" data-tex="x = \cos t">x = \cos t</span>, <span class="m" data-tex="y = \sin t">y = \sin t</span>: <span class="m" data-tex="P\,dx + Q\,dy = -2\cos^2 t\sin^2 t\,dt = -\tfrac12\sin^2 2t\,dt">P\,dx + Q\,dy = -2\cos^2 t\sin^2 t\,dt = -\tfrac12\sin^2 2t\,dt</span> → <span class="m" data-tex="\int_0^{2\pi} = -\tfrac12\pi = -\pi/2 \approx -1.571">\int_0^{2\pi} = -\tfrac12\pi = -\pi/2 \approx -1.571</span>.</li>
       <li>(b) <span class="m" data-tex="Q_x - P_y = -y^2 - x^2 = -r^2">Q_x - P_y = -y^2 - x^2 = -r^2</span> → <span class="m" data-tex="\int_0^{2\pi}\!\int_0^1 -r^2\,r\,dr\,d\theta = -2\pi\cdot\tfrac14 = -\pi/2">\int_0^{2\pi}\!\int_0^1 -r^2\,r\,dr\,d\theta = -2\pi\cdot\tfrac14 = -\pi/2</span>. 같습니다.</li>
       <li>(c) curl <span class="m" data-tex="= -(x^2 + y^2) \le 0">= -(x^2 + y^2) \le 0</span>: 원점 밖 어디서나 작은 물레방아가 시계 방향으로 돕니다. 그 밀도를 더한 것이 반시계 순환이므로 음수.</li>
     </ol><p class="pitfall"><b>자주 하는 실수</b> (a)에서 <span class="m" data-tex="dx = -\sin t\,dt">dx = -\sin t\,dt</span>의 − 부호를 빠뜨리는 것. 그러면 두 쪽이 맞지 않습니다.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 경계로 넓이 구하기</span><span class="chip lvl">★</span><span class="chip">약 6분</span></p>
-    <p class="q"><b>E3.</b> astroid <span class="m" data-tex="\mathbf r(t) = \langle\cos^3 t, \sin^3 t\rangle">\mathbf r(t) = \langle\cos^3 t, \sin^3 t\rangle</span>, <span class="m" data-tex="0 \le t \le 2\pi">0 \le t \le 2\pi</span>가 둘러싼 넓이를 Green 정리로 구하세요. 단위 원판 넓이의 몇 %인가요?</p>
+    <p class="q"><b>E3.</b> astroid <span class="m" data-tex="\mathbf r(t) = \langle\cos^3 t, \sin^3 t\rangle">\mathbf r(t) = \langle\cos^3 t, \sin^3 t\rangle</span>, <span class="m" data-tex="0 \le t \le 2\pi">0 \le t \le 2\pi</span>가 둘러싼 넓이를 Green's theorem으로 구하세요. 단위 원판 넓이의 몇 %인가요?</p>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li><span class="m" data-tex="A = \tfrac12\oint x\,dy - y\,dx">A = \tfrac12\oint x\,dy - y\,dx</span>, <span class="m" data-tex="dx = -3\cos^2 t\sin t\,dt">dx = -3\cos^2 t\sin t\,dt</span>, <span class="m" data-tex="dy = 3\sin^2 t\cos t\,dt">dy = 3\sin^2 t\cos t\,dt</span>.</li>
       <li><span class="m" data-tex="x\,dy - y\,dx = 3\cos^2 t\sin^2 t(\cos^2 t + \sin^2 t)\,dt = \tfrac34\sin^2 2t\,dt">x\,dy - y\,dx = 3\cos^2 t\sin^2 t(\cos^2 t + \sin^2 t)\,dt = \tfrac34\sin^2 2t\,dt</span>.</li>
@@ -379,12 +379,12 @@
       <li>(a) <span class="m" data-tex="\langle R_y - Q_z,\ P_z - R_x,\ Q_x - P_y\rangle = \langle 0 - 0,\ 2x - 2x,\ 2y - 2y\rangle = \mathbf 0">\langle R_y - Q_z,\ P_z - R_x,\ Q_x - P_y\rangle = \langle 0 - 0,\ 2x - 2x,\ 2y - 2y\rangle = \mathbf 0</span>, ℝ³ 전체에서 정의.</li>
       <li>(b) <span class="m" data-tex="f = x^2 z + xy^2 + g(y, z)">f = x^2 z + xy^2 + g(y, z)</span>; <span class="m" data-tex="f_y = 2xy + g_y">f_y = 2xy + g_y</span> → <span class="m" data-tex="g_y = 0">g_y = 0</span>; <span class="m" data-tex="f_z = x^2 + g_z = x^2 + 3z^2">f_z = x^2 + g_z = x^2 + 3z^2</span> → <span class="m" data-tex="g = z^3">g = z^3</span>. <span class="m" data-tex="f = x^2 z + xy^2 + z^3">f = x^2 z + xy^2 + z^3</span>.</li>
       <li>(c) 시작 (1, 0, 0), 끝 (−1, 0, 1): <span class="m" data-tex="f(-1, 0, 1) - f(1, 0, 0) = 2 - 0 = 2">f(-1, 0, 1) - f(1, 0, 0) = 2 - 0 = 2</span>. helix를 직접 적분해도 2.</li>
-    </ol><p class="pitfall"><b>자주 하는 실수</b> (c)에서 helix를 직접 매개화해 긴 적분을 하는 것. potential이 있으면 끝점 두 개만 넣으면 됩니다.</p></details></div>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> (c)에서 helix를 직접 매개화해 긴 integral을 하는 것. potential이 있으면 끝점 두 개만 넣으면 됩니다.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 쉬운 쪽 고르기, 구멍 있는 영역</span><span class="chip lvl">★★★</span><span class="chip">약 12분</span></p>
     <p class="q"><b>E5.</b> C는 고리 모양 영역 <span class="m" data-tex="1 \le x^2 + y^2 \le 4">1 \le x^2 + y^2 \le 4</span>의 경계 (양의 방향)입니다. <span class="m" data-tex="\oint_C (e^{x^2} - y^3)\,dx + (x^3 + \cos y)\,dy">\oint_C (e^{x^2} - y^3)\,dx + (x^3 + \cos y)\,dy</span>를 구하세요.</p>
     <ol class="parts"><li>직접 계산이 어려운 이유와, Green으로 바꾸면 무엇이 사라지는지 쓰세요.</li><li>C의 두 원은 각각 어느 방향인가요?</li><li>값을 구하세요.</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
-      <li>(a) <span class="m" data-tex="e^{x^2}">e^{x^2}</span>은 원 위에서 깔끔한 적분이 없습니다. 그런데 <span class="m" data-tex="e^{x^2}">e^{x^2}</span>은 x만, <span class="m" data-tex="\cos y">\cos y</span>는 y만의 함수라 <span class="m" data-tex="P_y">P_y</span>, <span class="m" data-tex="Q_x">Q_x</span>에서 사라집니다: <span class="m" data-tex="Q_x - P_y = 3x^2 + 3y^2">Q_x - P_y = 3x^2 + 3y^2</span>.</li>
+      <li>(a) <span class="m" data-tex="e^{x^2}">e^{x^2}</span>은 원 위에서 깔끔한 integral이 없습니다. 그런데 <span class="m" data-tex="e^{x^2}">e^{x^2}</span>은 x만, <span class="m" data-tex="\cos y">\cos y</span>는 y만의 함수라 <span class="m" data-tex="P_y">P_y</span>, <span class="m" data-tex="Q_x">Q_x</span>에서 사라집니다: <span class="m" data-tex="Q_x - P_y = 3x^2 + 3y^2">Q_x - P_y = 3x^2 + 3y^2</span>.</li>
       <li>(b) 영역이 왼쪽에 있도록: 바깥 원은 반시계, 안쪽 원은 시계 방향.</li>
       <li>(c) <span class="m" data-tex="\int_0^{2\pi}\!\int_1^2 3r^2\,r\,dr\,d\theta = 2\pi\cdot\tfrac34(16 - 1) = \tfrac{45\pi}{2} \approx 70.69">\int_0^{2\pi}\!\int_1^2 3r^2\,r\,dr\,d\theta = 2\pi\cdot\tfrac34(16 - 1) = \tfrac{45\pi}{2} \approx 70.69</span> (= 바깥 원판 <span class="m" data-tex="24\pi">24\pi</span> − 안쪽 원판 <span class="m" data-tex="3\pi/2">3\pi/2</span>).</li>
     </ol><p class="pitfall"><b>자주 하는 실수</b> 안쪽 원도 반시계로 돌아 <span class="m" data-tex="24\pi + 3\pi/2 = 51\pi/2 \approx 80.11">24\pi + 3\pi/2 = 51\pi/2 \approx 80.11</span>로 답하는 것. 구멍의 경계는 시계 방향입니다.</p></details></div>
@@ -395,36 +395,36 @@
       <li>(a) <span class="m" data-tex="\nabla\times\mathbf F = \langle -2y - xy,\ x - 0,\ yz - 0\rangle = \langle -2y - xy, x, yz\rangle">\nabla\times\mathbf F = \langle -2y - xy,\ x - 0,\ yz - 0\rangle = \langle -2y - xy, x, yz\rangle</span>, (1, 1, 1)에서 <span class="m" data-tex="\langle -3, 1, 1\rangle">\langle -3, 1, 1\rangle</span>. <span class="m" data-tex="\nabla\cdot\mathbf F = z + xz">\nabla\cdot\mathbf F = z + xz</span>, (1, 1, 1)에서 2.</li>
       <li>(b) 아니요: curl이 0이 아닙니다 (예: (1, 1, 1)에서).</li>
       <li>(c) 만약 <span class="m" data-tex="\mathbf G = \nabla\times\mathbf H">\mathbf G = \nabla\times\mathbf H</span>라면 <span class="m" data-tex="\nabla\cdot\mathbf G = \nabla\cdot(\nabla\times\mathbf H) = 0">\nabla\cdot\mathbf G = \nabla\cdot(\nabla\times\mathbf H) = 0</span>이어야 하지만 <span class="m" data-tex="\nabla\cdot\mathbf G = y + z + x \ne 0">\nabla\cdot\mathbf G = y + z + x \ne 0</span>. 모순.</li>
-    </ol><p class="pitfall"><b>자주 하는 실수</b> curl의 둘째 성분을 <span class="m" data-tex="R_x - P_z">R_x - P_z</span>로 써서 부호가 뒤집히는 것. 순서는 <span class="m" data-tex="P_z - R_x">P_z - R_x</span> (x → y → z를 돌아가며).</p></details></div>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> curl의 둘째 component를 <span class="m" data-tex="R_x - P_z">R_x - P_z</span>로 써서 부호가 뒤집히는 것. 순서는 <span class="m" data-tex="P_z - R_x">P_z - R_x</span> (x → y → z를 돌아가며).</p></details></div>
 </section>
 
 <!-- 10 -->
 <section id="sm">
   <h2 data-short="MATLAB 실습"><span class="no">10</span>MATLAB 실습</h2>
-  <p class="note">UMD MATH 241은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. 기대값은 같은 계산을 Python (tools/ch14_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
+  <p class="note">UMD MATH 241은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. expected value는 같은 계산을 Python (tools/ch14_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
   <div class="prob"><p class="q"><b>M1.</b> <b class="qt">격자에서 curl과 divergence</b> 나선 field ⟨x/2 − y, x + y/2⟩를 quiver로 그리고, curl과 divergence 함수로 격자의 값을 구합니다.</p>
     <div class="codebox"><pre>[X, Y] = meshgrid(-2:0.25:2);
 P = 0.5*X - Y;  Q = X + 0.5*Y;          % 나선 field / spiral field
-cz = curl(X, Y, P, Q);                   % curl의 z 성분 / z component of the curl
+cz = curl(X, Y, P, Q);                   % curl의 z component / z component of the curl
 dv = divergence(X, Y, P, Q);
 quiver(X, Y, P, Q); axis equal
 curl_range = [min(cz(:)) max(cz(:))]
 div_range  = [min(dv(:)) max(dv(:))]</pre></div>
-    <details><summary>기대값</summary><p class="mlout">curl_range = 2 2
+    <details><summary>expected value</summary><p class="mlout">curl_range = 2 2
 div_range  = 1 1</p><p>1차 field라 격자의 차분이 정확합니다: 어디서나 curl 2, divergence 1. 물레방아는 초당 1 rad로 돕니다.</p></details></div>
-  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">Green 정리 양변 확인</b> <span class="m" data-tex="\mathbf F = \langle -y^3, x^3\rangle">\mathbf F = \langle -y^3, x^3\rangle</span>, 단위원: 선적분과 극좌표 이중적분을 비교합니다.</p>
+  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">Green's theorem 양변 확인</b> <span class="m" data-tex="\mathbf F = \langle -y^3, x^3\rangle">\mathbf F = \langle -y^3, x^3\rangle</span>, 단위원: line integral과 polar coordinates double integral을 비교합니다.</p>
     <div class="codebox"><pre>t = linspace(0, 2*pi, 2001);
 x = cos(t);  y = sin(t);
-L = trapz(t, (-y.^3).*(-sin(t)) + (x.^3).*cos(t))   % 선적분 P dx + Q dy / line integral
-D = integral2(@(r, th) 3*r.^2.*r, 0, 1, 0, 2*pi)    % (Q_x - P_y) dA, 극좌표 / in polar</pre></div>
-    <details><summary>기대값</summary><p class="mlout">L = 4.7124
+L = trapz(t, (-y.^3).*(-sin(t)) + (x.^3).*cos(t))   % line integral P dx + Q dy / line integral
+D = integral2(@(r, th) 3*r.^2.*r, 0, 1, 0, 2*pi)    % (Q_x - P_y) dA, polar coordinates / in polar</pre></div>
+    <details><summary>expected value</summary><p class="mlout">L = 4.7124
 D = 4.7124   (= 3π/2)</p></details></div>
   <div class="prob"><p class="q"><b>M3.</b> <b class="qt">shoelace와 polyarea</b> §3의 기운 정사각형 넓이를 두 가지로 구합니다.</p>
     <div class="codebox"><pre>x = [1 4 3 0];  y = [0 1 4 3];
 A1 = polyarea(x, y)
 A2 = 0.5*sum(x.*circshift(y, -1) - circshift(x, -1).*y)   % shoelace
 fill(x, y, [0.8 0.9 1]); axis equal</pre></div>
-    <details><summary>기대값</summary><p class="mlout">A1 = 10
+    <details><summary>expected value</summary><p class="mlout">A1 = 10
 A2 = 10</p><p>꼭짓점 순서를 거꾸로 (시계 방향) 주면 A2는 −10이 됩니다 (부호 있는 넓이). polyarea는 늘 양수를 줍니다.</p></details></div>
 </section>
 
@@ -454,7 +454,7 @@ A2 = 10</p><p>꼭짓점 순서를 거꾸로 (시계 방향) 주면 A2는 −10�
       <tr><td><span class="m" data-tex="Q_x">Q_x</span> − <span class="m" data-tex="P_y">P_y</span></td><td>2D curl (scalar curl)</td><td>순환 밀도</td></tr>
       <tr><td>∇ × F</td><td>curl</td><td>작은 고리의 순환 밀도 vector</td></tr>
       <tr><td>∇ · F</td><td>divergence</td><td>flux 밀도, 퍼짐의 비율</td></tr>
-      <tr><td>∇</td><td>nabla, del</td><td>편미분 vector 기호</td></tr>
+      <tr><td>∇</td><td>nabla, del</td><td>partial derivative vector 기호</td></tr>
       <tr><td>shoelace</td><td>shoelace (surveyor's) formula</td><td>꼭짓점으로 다각형 넓이</td></tr>
       <tr><td>planimeter</td><td>planimeter</td><td>경계를 그려 넓이를 재는 기계</td></tr>
       <tr><td>irrotational</td><td>irrotational field</td><td>curl = 0인 흐름</td></tr>
@@ -463,7 +463,7 @@ A2 = 10</p><p>꼭짓점 순서를 거꾸로 (시계 방향) 주면 A2는 −10�
       <tr><td>simply connected</td><td>simply connected region</td><td>구멍 없는 영역</td></tr>
     </tbody>
   </table></div>
-  <p class="note">다음 장: 15장 면적분, Stokes, Divergence 정리. 이 장의 작은 사각형을 곡면 위의 타일과 입체 속의 작은 상자로 넓히면, 미적분의 기본 정리 다섯 개가 한 그림이 됩니다.</p>
+  <p class="note">다음 장: 15장 surface integral, Stokes, Divergence 정리. 이 장의 작은 사각형을 곡면 위의 타일과 입체 속의 작은 상자로 넓히면, calculus의 기본 정리 다섯 개가 한 그림이 됩니다.</p>
 </section>
 </main>
 </div>

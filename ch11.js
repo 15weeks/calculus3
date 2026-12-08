@@ -1,4 +1,4 @@
-/* 11장 삼중적분과 질량 중심: 그림 code (c3.js, c3d.js 다음에 읽는다)
+/* 11장 triple integral과 질량 중심: 그림 code (c3.js, c3d.js 다음에 읽는다)
    Chapter 11, Triple Integrals and Mass: figure code (loaded after c3.js and c3d.js)
    색 약속 / colour code: 조각의 세 변 = 주황 (x, Δr, Δρ) · 초록 (y, rΔθ, ρΔφ) · 파랑 (z, Δz, ρ sin φ Δθ); 확대 인자 (r, ρ² sin φ)·판 = 빨강 (c.fa); 질량 = 보라 (c.vio) */
 "use strict";
@@ -65,7 +65,7 @@ const sph = (r, p, t) => [r * Math.sin(p) * Math.cos(t), r * Math.sin(p) * Math.
   upd();
 })();
 
-/* ---------- §2 사면체: 선분 → 판 → 입체 / the tetrahedron: segment → slab → solid ---------- */
+/* ---------- §2 tetrahedron: 선분 → 판 → 입체 / the tetrahedron: segment → slab → solid ---------- */
 (function () {
   let ord = "zyx", u = 0.35, v = 0.4;
   const A = [1, 0, 0], B = [0, 2, 0], C = [0, 0, 2];
@@ -102,7 +102,7 @@ const sph = (r, p, t) => [r * Math.sin(p) * Math.cos(t), r * Math.sin(p) * Math.
   upd();
 })();
 
-/* ---------- §3 원기둥 좌표의 작은 조각 / a small cylindrical piece ---------- */
+/* ---------- §3 cylindrical coordinates의 작은 조각 / a small cylindrical piece ---------- */
 (function () {
   let R = 1.5, TH = 0.6, Z = 0.8, s = 1;
   const f = fig3("cv3", H3, (S, c) => {
@@ -142,7 +142,7 @@ const sph = (r, p, t) => [r * Math.sin(p) * Math.cos(t), r * Math.sin(p) * Math.
   upd();
 })();
 
-/* ---------- §4 구 좌표 조각 유도 띠 / spherical-piece derivation strip ---------- */
+/* ---------- §4 spherical coordinates 조각 유도 띠 / spherical-piece derivation strip ---------- */
 (function () {
   const R0 = 2, P0 = 50 * DEG, T0 = 35 * DEG, dR = 0.45, dP = 16 * DEG, dT = 24 * DEG;
   const P = sph(R0, P0, T0);
@@ -275,7 +275,7 @@ const sph = (r, p, t) => [r * Math.sin(p) * Math.cos(t), r * Math.sin(p) * Math.
     tri: { a: 0, b: 2, lo: () => 0, hi: x => 2 - x, win: [[-0.6, 2.7], [-0.5, 2.6]] },
     para: { a: -2, b: 2, lo: () => 0, hi: x => 4 - x * x, win: [[-2.6, 2.6], [-0.5, 4.4]] }
   };
-  // 밀도와 y 방향 정확한 적분 / densities and their exact y-integrals
+  // 밀도와 y 방향 정확한 integral / densities and their exact y-integrals
   const DEN = {
     one: { f: () => 1, I0: (x, p, q) => q - p, I1: (x, p, q) => (q * q - p * p) / 2 },
     y: { f: (x, y) => 1 + y, I0: (x, p, q) => (q - p) + (q * q - p * p) / 2, I1: (x, p, q) => (q * q - p * p) / 2 + (q ** 3 - p ** 3) / 3 },

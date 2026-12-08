@@ -1,6 +1,6 @@
-/* 10장 이중적분: 그림 code (c3.js, c3d.js 다음에 읽는다)
+/* 10장 double integral: 그림 code (c3.js, c3d.js 다음에 읽는다)
    Chapter 10, Double Integrals: figure code (loaded after c3.js and c3d.js)
-   색 약속 / colour code: x 방향 폭 = 주황 (c.miss), y 방향 폭 = 초록 (c.ok), 높이 f = 파랑 (c.sig), 단면 넓이·극좌표의 r = 빨강 (c.fa), 결과 = 검정 (c.ink) */
+   색 약속 / colour code: x 방향 폭 = 주황 (c.miss), y 방향 폭 = 초록 (c.ok), 높이 f = 파랑 (c.sig), 단면 넓이·polar coordinates의 r = 빨강 (c.fa), 결과 = 검정 (c.ink) */
 "use strict";
 
 const H3 = w => Math.round(Math.min(470, Math.max(300, w * 0.64)));   // 3D 그림 높이 / 3D figure height
@@ -45,7 +45,7 @@ function sliceY(y0, k = 24) { return [[0, y0, 0]].concat(lin(0, 2, k).map(x => [
     s *= hx * hy;
     const nm = { mid: tr("중점", "midpoint"), ll: tr("왼쪽 아래 모서리", "lower-left corner"), ur: tr("오른쪽 위 모서리", "upper-right corner") }[samp];
     setText("r1", tr(
-      `m × n = ${m} × ${n} = ${m * n}칸 · Δx = ${fx(hx, 4)}, Δy = ${fx(hy, 4)}, ΔA = ${fx(hx * hy, 4)} · 표본점 = ${nm} (빨간 점)\n합 Σ f ΔA = ${fx(s, 5)} · 참 부피 12 · 오차 ${s >= 12 ? "+" : "−"}${fx(Math.abs(s - 12), 5)}`,
+      `m × n = ${m} × ${n} = ${m * n}칸 · Δx = ${fx(hx, 4)}, Δy = ${fx(hy, 4)}, ΔA = ${fx(hx * hy, 4)} · sample point = ${nm} (빨간 점)\n합 Σ f ΔA = ${fx(s, 5)} · 참 부피 12 · 오차 ${s >= 12 ? "+" : "−"}${fx(Math.abs(s - 12), 5)}`,
       `m × n = ${m} × ${n} = ${m * n} cells · Δx = ${fx(hx, 4)}, Δy = ${fx(hy, 4)}, ΔA = ${fx(hx * hy, 4)} · sample = ${nm} (red dots)\nsum Σ f ΔA = ${fx(s, 5)} · true volume 12 · error ${s >= 12 ? "+" : "−"}${fx(Math.abs(s - 12), 5)}`));
     f.repaint();
   }
@@ -170,7 +170,7 @@ function sliceY(y0, k = 24) { return [[0, y0, 0]].concat(lin(0, 2, k).map(x => [
     const top = lin(r.a, r.b, 120).map(x => [X(x), Y(r.g2(x))]), bot = lin(r.b, r.a, 120).map(x => [X(x), Y(r.g1(x))]);
     poly2(ctx, top.concat(bot), alphac(c.sig, 0.16), c.ink, 1.6);
     txt(ctx, "D", X((r.a + r.b) / 2) - (reg === 2 ? 30 : 6), Y((r.g1((r.a + r.b) / 2) + r.g2((r.a + r.b) / 2)) / 2) + 5, { color: c.sig, size: 15, w: "700", it: true });
-    // 경계 곡선 (이름표) / boundary curves (labels)
+    // 경계 곡선 (label) / boundary curves (labels)
     r.curves.forEach(cv => {
       let pts;
       if (cv.circle) pts = lin(-0.15, Math.PI / 2 + 0.15, 60).map(a => [X(cv.circle * Math.cos(a)), Y(cv.circle * Math.sin(a))]);
@@ -204,7 +204,7 @@ function sliceY(y0, k = 24) { return [[0, y0, 0]].concat(lin(0, 2, k).map(x => [
       const xv = r.a + t * (r.b - r.a);
       s = tr(`세로 띠 x = ${fx(xv, 3)}: y는 ${fx(r.g1(xv), 3)}에서 ${fx(r.g2(xv), 3)}까지 (아래 경계 y = ${r.gname[0]}, 위 경계 y = ${r.gname[1]})\ntype I: D = {${r.I}}\n∬ f dA = ${r.intI}`,
         `vertical strip x = ${fx(xv, 3)}: y runs from ${fx(r.g1(xv), 3)} to ${fx(r.g2(xv), 3)} (lower edge y = ${r.gname[0]}, upper edge y = ${r.gname[1]})\ntype I: D = {${r.I}}\n∬ f dA = ${r.intI}`);
-      if (reg === 2) s += tr(`\n⚠ 아래 경계가 x = 1에서 y = −√x → y = x − 2로 바뀝니다 (지금 ${xv <= 1 ? "y = −√x" : "y = x − 2"}): type I은 적분 두 개`, `\n⚠ the lower edge switches at x = 1 from y = −√x to y = x − 2 (now ${xv <= 1 ? "y = −√x" : "y = x − 2"}): type I needs two integrals`);
+      if (reg === 2) s += tr(`\n⚠ 아래 경계가 x = 1에서 y = −√x → y = x − 2로 바뀝니다 (지금 ${xv <= 1 ? "y = −√x" : "y = x − 2"}): type I은 integral 두 개`, `\n⚠ the lower edge switches at x = 1 from y = −√x to y = x − 2 (now ${xv <= 1 ? "y = −√x" : "y = x − 2"}): type I needs two integrals`);
     } else {
       const yv = r.c + t * (r.d - r.c);
       s = tr(`가로 띠 y = ${fx(yv, 3)}: x는 ${fx(r.h1(yv), 3)}에서 ${fx(r.h2(yv), 3)}까지 (왼쪽 x = ${r.hname[0]}, 오른쪽 x = ${r.hname[1]})\ntype II: D = {${r.II}}\n∬ f dA = ${r.intII}`,
@@ -260,7 +260,7 @@ function sliceY(y0, k = 24) { return [[0, y0, 0]].concat(lin(0, 2, k).map(x => [
   upd();
 })();
 
-/* ---------- §5 극좌표 넓이 유도 띠 (2D) / polar-area derivation strip (2D) ---------- */
+/* ---------- §5 polar coordinates 넓이 유도 띠 (2D) / polar-area derivation strip (2D) ---------- */
 (function () {
   const D2R = Math.PI / 180;
   const sector = (ctx, X, Y, r0, r1, a0, a1, fill, stroke, lw = 1.4) => {
@@ -322,7 +322,7 @@ function sliceY(y0, k = 24) { return [[0, y0, 0]].concat(lin(0, 2, k).map(x => [
   });
 })();
 
-/* ---------- §5 극좌표로 구한 부피: 고리 모양 기둥 / polar volumes: ring-shaped columns ---------- */
+/* ---------- §5 polar coordinates로 구한 부피: 고리 모양 기둥 / polar volumes: ring-shaped columns ---------- */
 (function () {
   let kind = "para", n = 4;
   const K = {

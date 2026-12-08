@@ -15,23 +15,23 @@
 <header class="ch-head">
   <p class="kicker">MATH241 CALCULUS III · 4장 · PART II · WEEK 4</p>
   <h1>Vector 함수와 운동</h1>
-  <p class="topic">공간 곡선과 vector 함수, 극한과 연속, 미분 = tangent vector, 미분 규칙, 적분, 속도·속력·가속도, 포물체 운동</p>
-  <p class="lead">1장의 vector는 한 번의 이동이었습니다. 이 장의 vector 함수는 <b>시간 t마다 위치 하나를 주는 함수</b>, 곧 움직이는 점의 길입니다. 미분은 새 개념이 아닙니다: 1장의 '끝 − 시작'을 아주 짧은 시간 h 동안 하고 (할선 vector) h로 나눈 것의 극한이고, 그 결과가 곡선에 닿는 tangent vector = 속도입니다. 적분은 거꾸로, 작은 이동 v Δt를 머리-꼬리로 이어 붙인 것입니다. 끝에서는 중력 하나만으로 포물선이 나오는 것을 두 번의 적분으로 봅니다. 색: x·y·z 성분은 1장처럼 <span class="c-miss"><span class="ck"></span>주황</span>·<span class="c-ok"><span class="ck"></span>초록</span>·<span class="c-sig"><span class="ck"></span>파랑</span>, 위치 r은 검정, 속도 r′ = v는 <span class="c-fa"><span class="ck"></span>빨강</span>, 가속도 a는 <span class="c-vio"><span class="ck"></span>보라</span>. 그림에서 '검정'이라 부르는 선과 점은 어두운 화면에서는 흰색으로 보입니다.</p>
+  <p class="topic">공간 곡선과 vector 함수, limit과 연속, derivative = tangent vector, derivative 규칙, integral, 속도·속력·가속도, 포물체 운동</p>
+  <p class="lead">1장의 vector는 한 번의 이동이었습니다. 이 장의 vector 함수는 <b>시간 t마다 위치 하나를 주는 함수</b>, 즉 움직이는 점의 길입니다. derivative는 새 개념이 아닙니다: 1장의 '끝 − 시작'을 아주 짧은 시간 h 동안 하고 (할선 vector) h로 나눈 것의 limit이고, 그 결과가 곡선에 닿는 tangent vector = 속도입니다. integral은 거꾸로, 작은 이동 v Δt를 머리-꼬리로 이어 붙인 것입니다. 끝에서는 중력 하나만으로 포물선이 나오는 것을 두 번의 integral로 봅니다. 색: x·y·z component는 1장처럼 <span class="c-miss"><span class="ck"></span>주황</span>·<span class="c-ok"><span class="ck"></span>초록</span>·<span class="c-sig"><span class="ck"></span>파랑</span>, 위치 r은 검정, 속도 r′ = v는 <span class="c-fa"><span class="ck"></span>빨강</span>, 가속도 a는 <span class="c-vio"><span class="ck"></span>보라</span>. 그림에서 '검정'이라 부르는 선과 점은 어두운 화면에서는 흰색으로 보입니다.</p>
   <div class="stage mapstage">
     <svg viewBox="0 0 780 214" role="img" aria-label="4장 지도" style="font-family: var(--sans);">
       <defs><marker id="m4a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
       <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">4장 지도 (상자를 누르면 그 절로 갑니다)</text>
-      <text x="16" y="44" font-size="11.5" font-weight="700" fill="var(--sig)">곡선과 미분</text>
+      <text x="16" y="44" font-size="11.5" font-weight="700" fill="var(--sig)">곡선과 derivative</text>
       <a href="#s1"><rect x="16" y="52" width="174" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="103" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">r(t) = ⟨x(t), y(t), z(t)⟩</text><text x="103" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① 움직이는 점의 길</text></a>
-      <a href="#s2"><rect x="206" y="52" width="174" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="293" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">성분마다</text><text x="293" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② 극한과 연속</text></a>
-      <a href="#s3"><rect x="396" y="52" width="174" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="483" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">Δr / h → r′(t)</text><text x="483" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ 미분 = tangent</text></a>
-      <a href="#s4"><rect x="586" y="52" width="174" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="673" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">|r| = c ⇒ r ⟂ r′</text><text x="673" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ 미분 규칙</text></a>
-      <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--fa)">적분과 운동</text>
-      <a href="#s5"><rect x="16" y="144" width="174" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="103" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">Σ v Δt → ∫ v dt</text><text x="103" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ 적분</text></a>
+      <a href="#s2"><rect x="206" y="52" width="174" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="293" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">component마다</text><text x="293" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② limit과 연속</text></a>
+      <a href="#s3"><rect x="396" y="52" width="174" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="483" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">Δr / h → r′(t)</text><text x="483" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ derivative = tangent</text></a>
+      <a href="#s4"><rect x="586" y="52" width="174" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="673" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">|r| = c ⇒ r ⟂ r′</text><text x="673" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ derivative 규칙</text></a>
+      <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--fa)">integral과 운동</text>
+      <a href="#s5"><rect x="16" y="144" width="174" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="103" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">Σ v Δt → ∫ v dt</text><text x="103" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ integral</text></a>
       <a href="#s6"><rect x="206" y="144" width="174" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="293" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">v = r′, a = r″</text><text x="293" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ 속도, 가속도</text></a>
       <a href="#s7"><rect x="396" y="144" width="174" height="58" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="483" y="168" font-size="11" text-anchor="middle" fill="var(--ink)">a = ⟨0, −g⟩</text><text x="483" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑦ 포물체</text></a>
       <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M190 81H204" marker-end="url(#m4a)"/><path d="M380 81H394" marker-end="url(#m4a)"/><path d="M570 81H584" marker-end="url(#m4a)"/><path d="M190 173H204" marker-end="url(#m4a)"/><path d="M380 173H394" marker-end="url(#m4a)"/><path d="M483 110V126H175V142" stroke-dasharray="3 3" marker-end="url(#m4a)"/></g>
-      <text x="250" y="122" font-size="10.5" fill="var(--muted)">거꾸로: 미분 ↔ 적분</text>
+      <text x="250" y="122" font-size="10.5" fill="var(--muted)">거꾸로: derivative ↔ integral</text>
     </svg>
   </div>
 </header>
@@ -42,8 +42,8 @@
   <div class="ask"><p class="tag">질문</p><p><span class="m" data-tex="y = f(x)">y = f(x)</span> 같은 식 하나로는 나선이나 매듭 같은 공간 곡선을 쓸 수 없습니다. 무엇이 있으면 공간 곡선을 쓸 수 있을까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt>vector 함수</dt><dd>vector-valued function <span class="m" data-tex="\mathbf r(t)">\mathbf r(t)</span>: 숫자 t 하나를 넣으면 vector (위치) 하나가 나오는 함수.</dd>
-    <dt>component functions</dt><dd>성분 함수 <span class="m" data-tex="x(t), y(t), z(t)">x(t), y(t), z(t)</span>: 위치의 세 좌표를 따로 본 보통 함수.</dd>
-    <dt>parameter t</dt><dd>매개변수: 시간처럼 읽는 변수. 같은 곡선을 다른 빠르기로 지나는 매개화가 여러 개 있을 수 있습니다.</dd>
+    <dt>component functions</dt><dd>component 함수 <span class="m" data-tex="x(t), y(t), z(t)">x(t), y(t), z(t)</span>: 위치의 세 좌표를 따로 본 보통 함수.</dd>
+    <dt>parameter t</dt><dd>parameter: 시간처럼 읽는 변수. 같은 곡선을 다른 빠르기로 지나는 parametrization이 여러 개 있을 수 있습니다.</dd>
     <dt>space curve, helix</dt><dd>공간 곡선 = 점 <span class="m" data-tex="\mathbf r(t)">\mathbf r(t)</span>의 자취. helix (나선) = 원을 돌면서 일정하게 올라가는 곡선.</dd>
   </dl></div>
   <div class="stage">
@@ -64,12 +64,12 @@
     </div>
     <div class="row2">
       <canvas id="cv1" aria-label="공간 곡선 위를 움직이는 점과 위치 vector"></canvas>
-      <canvas id="cv1g" aria-label="세 성분 함수 x(t), y(t), z(t)의 그래프와 지금 시각"></canvas>
+      <canvas id="cv1g" aria-label="세 component 함수 x(t), y(t), z(t)의 그래프와 지금 시각"></canvas>
     </div>
     <div class="read" id="r1" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\mathbf r(t) = \langle \Co{x(t)},\ \Cg{y(t)},\ \Cb{z(t)} \rangle = \Co{x(t)}\,\mathbf i + \Cg{y(t)}\,\mathbf j + \Cb{z(t)}\,\mathbf k \qquad \text{e.g.}\ \ \mathbf r(t) = \langle \Co{2\cos t},\ \Cg{2\sin t},\ \Cb{0.5\,t} \rangle"></div>
-  <p class="say">말로 하면: t 하나를 넣으면 숫자 세 개 (위치)가 나옵니다. 오른쪽 세 그래프는 그 움직임을 'x만', 'y만', 'z만' 따로 본 것이고, 세 값을 한꺼번에 읽은 점이 왼쪽 곡선 위를 지나갑니다. 곡선은 점이 지나간 자취일 뿐이라, 같은 길을 다른 빠르기로 지나는 매개화가 여럿 있습니다 (예: t 대신 2t를 넣으면 두 배 빠르게 같은 길).</p>
+  <p class="say">쉽게 말하면: t 하나를 넣으면 숫자 세 개 (위치)가 나옵니다. 오른쪽 세 그래프는 그 움직임을 'x만', 'y만', 'z만' 따로 본 것이고, 세 값을 한꺼번에 읽은 점이 왼쪽 곡선 위를 지나갑니다. 곡선은 점이 지나간 자취일 뿐이라, 같은 길을 다른 빠르기로 지나는 parametrization이 여럿 있습니다 (예: t 대신 2t를 넣으면 두 배 빠르게 같은 길).</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li>원기둥 <span class="m" data-tex="x^2 + y^2 = 1">x^2 + y^2 = 1</span>과 평면 <span class="m" data-tex="y + z = 2">y + z = 2</span>가 만나는 곡선: 원기둥 식은 <span class="m" data-tex="x = \cos t">x = \cos t</span>, <span class="m" data-tex="y = \sin t">y = \sin t</span>로 저절로 맞고, 평면에서 <span class="m" data-tex="z = 2 - y = 2 - \sin t">z = 2 - y = 2 - \sin t</span>. 그래서 <span class="m" data-tex="\mathbf r(t) = \langle \cos t, \sin t, 2 - \sin t\rangle">\mathbf r(t) = \langle \cos t, \sin t, 2 - \sin t\rangle</span> (기울어진 타원). <span class="m" data-tex="t = \pi/2">t = \pi/2</span>에서 가장 낮은 점 (0, 1, 1), <span class="m" data-tex="t = 3\pi/2">t = 3\pi/2</span>에서 가장 높은 점 (0, −1, 3).</li>
@@ -81,55 +81,55 @@
 
 <!-- 2 -->
 <section id="s2">
-  <h2 data-short="극한과 연속"><span class="no">2</span>극한과 연속: 성분마다</h2>
-  <div class="ask"><p class="tag">질문</p><p><span class="m" data-tex="\mathbf r(t)">\mathbf r(t)</span>가 점 <span class="m" data-tex="\mathbf L">\mathbf L</span>에 '가까워진다'는 것을 어떻게 잴까요? 성분마다 따로 봐도 될까요?</p></div>
+  <h2 data-short="Limit과 연속"><span class="no">2</span>Limit과 연속: component마다</h2>
+  <div class="ask"><p class="tag">질문</p><p><span class="m" data-tex="\mathbf r(t)">\mathbf r(t)</span>가 점 <span class="m" data-tex="\mathbf L">\mathbf L</span>에 '가까워진다'는 것을 어떻게 잴까요? component마다 따로 봐도 될까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
-    <dt>극한</dt><dd><span class="m" data-tex="\lim_{t\to a}\mathbf r(t) = \mathbf L">\lim_{t\to a}\mathbf r(t) = \mathbf L</span>: t가 a에 다가가면 거리 <span class="m" data-tex="|\mathbf r(t) - \mathbf L|">|\mathbf r(t) - \mathbf L|</span>이 0으로 간다.</dd>
-    <dt>continuous</dt><dd>연속: <span class="m" data-tex="\mathbf r(a)">\mathbf r(a)</span>가 있고 극한과 같다 (끊긴 곳이 없음).</dd>
-    <dt>Δx, Δy, Δz</dt><dd><span class="m" data-tex="\mathbf L">\mathbf L</span>에서 <span class="m" data-tex="\mathbf r(t)">\mathbf r(t)</span>까지의 세 걸음 (1장의 성분).</dd>
+    <dt>limit</dt><dd><span class="m" data-tex="\lim_{t\to a}\mathbf r(t) = \mathbf L">\lim_{t\to a}\mathbf r(t) = \mathbf L</span>: t가 a에 다가가면 거리 <span class="m" data-tex="|\mathbf r(t) - \mathbf L|">|\mathbf r(t) - \mathbf L|</span>이 0으로 간다.</dd>
+    <dt>continuous</dt><dd>연속: <span class="m" data-tex="\mathbf r(a)">\mathbf r(a)</span>가 있고 limit과 같다 (끊긴 곳이 없음).</dd>
+    <dt>Δx, Δy, Δz</dt><dd><span class="m" data-tex="\mathbf L">\mathbf L</span>에서 <span class="m" data-tex="\mathbf r(t)">\mathbf r(t)</span>까지의 세 걸음 (1장의 component).</dd>
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
       <li>'0으로 다가가기'를 누르세요. 빨간 점 <span class="m" data-tex="\mathbf r(t)">\mathbf r(t)</span>가 구멍 (빈 원) <span class="m" data-tex="\mathbf L = (1, 0, 1)">\mathbf L = (1, 0, 1)</span>로 다가가고, 세 색 걸음이 모두 줄어듭니다.</li>
-      <li>t를 음수로 하면 반대쪽에서 다가옵니다. <span class="m" data-tex="t = 0">t = 0</span>에서는 세 성분 모두 0/0이라 정의되지 않지만 극한은 있습니다.</li>
+      <li>t를 음수로 하면 반대쪽에서 다가옵니다. <span class="m" data-tex="t = 0">t = 0</span>에서는 세 component 모두 0/0이라 정의되지 않지만 limit은 있습니다.</li>
     </ol></div>
     <div class="ctl">
       <label>t <input type="range" id="i2t" min="-1.5" max="1.5" step="0.01" value="0.5"><output id="o2t"></output></label>
       <button type="button" id="b2a">0으로 다가가기</button>
     </div>
-    <canvas id="cv2" aria-label="t가 0에 다가갈 때 r(t)가 극한점 L로 다가가는 그림과 세 성분 걸음"></canvas>
+    <canvas id="cv2" aria-label="t가 0에 다가갈 때 r(t)가 limit point L로 다가가는 그림과 세 component 걸음"></canvas>
     <div class="read" id="r2" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\begin{aligned} \lim_{t\to a}\mathbf r(t) &amp;= \Big\langle \lim_{t\to a}\Co{x(t)},\ \lim_{t\to a}\Cg{y(t)},\ \lim_{t\to a}\Cb{z(t)} \Big\rangle \\ \max(\Co{|\Delta x|}, \Cg{|\Delta y|}, \Cb{|\Delta z|}) \;&amp;\le\; |\mathbf r(t) - \mathbf L| \;\le\; \Co{|\Delta x|} + \Cg{|\Delta y|} + \Cb{|\Delta z|} \end{aligned}"></div>
-  <p class="say">말로 하면: <span class="m" data-tex="\mathbf r(t)">\mathbf r(t)</span>와 <span class="m" data-tex="\mathbf L">\mathbf L</span> 사이의 거리는 1장의 거리 공식, 세 걸음으로 만든 것입니다. 아래 줄 오른쪽: 세 걸음이 모두 0으로 가면 거리도 0으로 갑니다. 왼쪽: 거리가 0으로 가면 어느 걸음도 거리보다 길 수 없으니 셋 다 0으로 갑니다. 그래서 'vector의 극한'과 '성분마다의 극한'은 같은 말이고, 연속도 '세 성분이 모두 연속'과 같습니다.</p>
+  <p class="say">쉽게 말하면: <span class="m" data-tex="\mathbf r(t)">\mathbf r(t)</span>와 <span class="m" data-tex="\mathbf L">\mathbf L</span> 사이의 거리는 1장의 거리 공식, 세 걸음으로 만든 것입니다. 아래 줄 오른쪽: 세 걸음이 모두 0으로 가면 거리도 0으로 갑니다. 왼쪽: 거리가 0으로 가면 어느 걸음도 거리보다 길 수 없으니 셋 다 0으로 갑니다. 그래서 'vector의 limit'과 'component마다의 limit'은 같은 말이고, 연속도 '세 component가 모두 연속'과 같습니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
-    <p><span class="m" data-tex="\mathbf r(t) = \left\langle \frac{\sin t}{t}, \frac{1 - \cos t}{t}, \frac{e^t - 1}{t}\right\rangle">\mathbf r(t) = \left\langle \frac{\sin t}{t}, \frac{1 - \cos t}{t}, \frac{e^t - 1}{t}\right\rangle</span>는 <span class="m" data-tex="t = 0">t = 0</span>에서 세 성분 모두 0/0이지만, 성분마다의 극한 1, 0, 1이 있어서 <span class="m" data-tex="\lim_{t\to 0}\mathbf r(t) = \langle 1, 0, 1\rangle">\lim_{t\to 0}\mathbf r(t) = \langle 1, 0, 1\rangle</span>. <span class="m" data-tex="t = 0.1">t = 0.1</span>에서 <span class="m" data-tex="\mathbf r \approx \langle 0.9983, 0.0500, 1.0517\rangle">\mathbf r \approx \langle 0.9983, 0.0500, 1.0517\rangle</span>, 거리 0.0719; <span class="m" data-tex="t = 0.01">t = 0.01</span>에서 거리 0.0071. <span class="m" data-tex="\mathbf r(0) = \langle 1, 0, 1\rangle">\mathbf r(0) = \langle 1, 0, 1\rangle</span>로 정해 주면 연속이 됩니다.</p></div>
+    <p><span class="m" data-tex="\mathbf r(t) = \left\langle \frac{\sin t}{t}, \frac{1 - \cos t}{t}, \frac{e^t - 1}{t}\right\rangle">\mathbf r(t) = \left\langle \frac{\sin t}{t}, \frac{1 - \cos t}{t}, \frac{e^t - 1}{t}\right\rangle</span>는 <span class="m" data-tex="t = 0">t = 0</span>에서 세 component 모두 0/0이지만, component마다의 limit 1, 0, 1이 있어서 <span class="m" data-tex="\lim_{t\to 0}\mathbf r(t) = \langle 1, 0, 1\rangle">\lim_{t\to 0}\mathbf r(t) = \langle 1, 0, 1\rangle</span>. <span class="m" data-tex="t = 0.1">t = 0.1</span>에서 <span class="m" data-tex="\mathbf r \approx \langle 0.9983, 0.0500, 1.0517\rangle">\mathbf r \approx \langle 0.9983, 0.0500, 1.0517\rangle</span>, 거리 0.0719; <span class="m" data-tex="t = 0.01">t = 0.01</span>에서 거리 0.0071. <span class="m" data-tex="\mathbf r(0) = \langle 1, 0, 1\rangle">\mathbf r(0) = \langle 1, 0, 1\rangle</span>로 정해 주면 연속이 됩니다.</p></div>
   <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §3.1</b> (limits and continuity of a vector-valued function).</p>
-  <p class="key"><b>기억할 한 줄.</b> vector의 극한·연속 = 세 성분의 극한·연속. 거리는 세 걸음으로 묶여 있다.</p>
+  <p class="key"><b>기억할 한 줄.</b> vector의 limit·연속 = 세 component의 limit·연속. 거리는 세 걸음으로 묶여 있다.</p>
 </section>
 
 <!-- 3 -->
 <section id="s3">
-  <h2 data-short="미분 = tangent"><span class="no">3</span>미분 = tangent vector</h2>
+  <h2 data-short="Derivative = tangent"><span class="no">3</span>Derivative = tangent vector</h2>
   <div class="ask"><p class="tag">질문</p><p>곡선 위의 점이 '지금 이 순간 어느 쪽으로, 얼마나 빨리' 움직이는지를 vector 하나로 쓸 수 있을까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt>secant vector</dt><dd>할선 vector <span class="m" data-tex="\Delta\mathbf r = \mathbf r(t + h) - \mathbf r(t)">\Delta\mathbf r = \mathbf r(t + h) - \mathbf r(t)</span>: 짧은 시간 h 동안의 이동 (1장의 '끝 − 시작').</dd>
-    <dt>r′(t)</dt><dd>derivative: <span class="m" data-tex="\Delta\mathbf r / h">\Delta\mathbf r / h</span>의 <span class="m" data-tex="h \to 0">h \to 0</span> 극한. 곡선에 닿는 방향의 tangent vector.</dd>
-    <dt>tangent line</dt><dd>접선: 점 <span class="m" data-tex="\mathbf r(t_0)">\mathbf r(t_0)</span>를 지나고 방향이 <span class="m" data-tex="\mathbf r'(t_0)">\mathbf r'(t_0)</span>인 직선 (3장의 '점 + 방향').</dd>
+    <dt>r′(t)</dt><dd>derivative: <span class="m" data-tex="\Delta\mathbf r / h">\Delta\mathbf r / h</span>의 <span class="m" data-tex="h \to 0">h \to 0</span> limit. 곡선에 닿는 방향의 tangent vector.</dd>
+    <dt>tangent line</dt><dd>tangent line: 점 <span class="m" data-tex="\mathbf r(t_0)">\mathbf r(t_0)</span>를 지나고 방향이 <span class="m" data-tex="\mathbf r'(t_0)">\mathbf r'(t_0)</span>인 직선 (3장의 '점 + 방향').</dd>
     <dt>smooth</dt><dd><span class="m" data-tex="\mathbf r'">\mathbf r'</span>이 연속이고 0이 아님: 모서리 없이 매끄럽게 움직임.</dd>
   </dl></div>
-  <div class="derive" aria-label="미분 유도 띠: 할선 vector, h로 나누기, h를 0으로">
+  <div class="derive" aria-label="derivative 유도 띠: 할선 vector, h로 나누기, h를 0으로">
     <div class="dstep"><span class="dn">1</span><canvas id="d3a" aria-label="두 시각의 위치와 그 사이의 할선 vector"></canvas>
       <p class="dt">시간 h 동안의 이동 = 끝 − 시작. 1장처럼 세 걸음 <span class="m" data-tex="\Co{\Delta x}, \Cg{\Delta y}, \Cb{\Delta z}">\Co{\Delta x}, \Cg{\Delta y}, \Cb{\Delta z}</span>로 쪼개집니다 (그림은 h = 1).</p>
       <div class="dm" data-tex="\Cr{\Delta\mathbf r} = \mathbf r(t + h) - \mathbf r(t) = \langle \Co{\Delta x}, \Cg{\Delta y}, \Cb{\Delta z} \rangle"></div></div>
     <div class="dstep"><span class="dn">2</span><canvas id="d3b" aria-label="h = 1과 h = 0.5일 때의 평균 속도 vector"></canvas>
       <p class="dt">h로 나누면 '시간당 이동' = 평균 속도. 방향은 할선과 같고, 걸음마다 h로 나눕니다. h가 줄면 화살표가 곡선 쪽으로 눕습니다.</p>
       <div class="dm" data-tex="\frac{\Cr{\Delta\mathbf r}}{h} = \Big\langle \Co{\tfrac{\Delta x}{h}}, \Cg{\tfrac{\Delta y}{h}}, \Cb{\tfrac{\Delta z}{h}} \Big\rangle"></div></div>
-    <div class="dstep last"><span class="dn">3</span><canvas id="d3c" aria-label="h를 0으로 보낸 극한: tangent vector와 접선"></canvas>
-      <p class="dt"><span class="m" data-tex="h \to 0">h \to 0</span>: 할선 방향이 곡선에 닿는 방향으로 수렴. 성분마다 나눴으니 극한도 성분마다 = 보통 미분 세 개.</p>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d3c" aria-label="h를 0으로 보낸 limit: tangent vector와 tangent line"></canvas>
+      <p class="dt"><span class="m" data-tex="h \to 0">h \to 0</span>: 할선 방향이 곡선에 닿는 방향으로 convergence. component마다 나눴으니 limit도 component마다 = 보통 derivative 세 개.</p>
       <div class="dm" data-tex="\Cr{\mathbf r'(t)} = \lim_{h\to 0}\frac{\Delta\mathbf r}{h} = \langle \Co{x'(t)}, \Cg{y'(t)}, \Cb{z'(t)} \rangle"></div></div>
   </div>
-  <p class="derive-cap">세 그림은 함께 돕니다 (helix, <span class="m" data-tex="t = \pi/3">t = \pi/3</span>). ②의 연한 화살표는 h = 1, 진한 것은 h = 0.5; ③의 점선은 접선.</p>
+  <p class="derive-cap">세 그림은 함께 돕니다 (helix, <span class="m" data-tex="t = \pi/3">t = \pi/3</span>). ②의 연한 화살표는 h = 1, 진한 것은 h = 0.5; ③의 점선은 tangent line.</p>
   <div class="eq" data-tex="\Cr{\mathbf r'(t)} = \lim_{h\to 0}\frac{\mathbf r(t + h) - \mathbf r(t)}{h} = \langle \Co{x'(t)},\ \Cg{y'(t)},\ \Cb{z'(t)} \rangle, \qquad \mathbf L(s) = \mathbf r(t_0) + s\,\Cr{\mathbf r'(t_0)}"></div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
@@ -147,19 +147,19 @@
     <canvas id="cv3" aria-label="할선 vector를 h로 나눈 것이 h가 줄며 tangent vector에 다가가는 그림"></canvas>
     <div class="read" id="r3" aria-live="polite"></div>
   </div>
-  <p class="say">말로 하면: 1장의 vector '끝 − 시작'을 아주 짧은 시간 h 동안 하면 할선 vector, h로 나누면 '시간당 얼마나, 어느 쪽으로'. h를 줄이면 그 방향이 곡선에 닿는 방향으로 다가가고 길이는 순간의 빠르기로 다가갑니다. 걸음마다 따로 나누고 따로 극한을 잡으니, 미분도 성분마다 하는 보통 미분 세 개입니다.</p>
+  <p class="say">쉽게 말하면: 1장의 vector '끝 − 시작'을 아주 짧은 시간 h 동안 하면 할선 vector, h로 나누면 '시간당 얼마나, 어느 쪽으로'. h를 줄이면 그 방향이 곡선에 닿는 방향으로 다가가고 길이는 순간의 빠르기로 다가갑니다. 걸음마다 따로 나누고 따로 limit을 잡으니, derivative도 component마다 하는 보통 derivative 세 개입니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
-    <p>helix <span class="m" data-tex="\mathbf r(t) = \langle 2\cos t, 2\sin t, 0.5t\rangle">\mathbf r(t) = \langle 2\cos t, 2\sin t, 0.5t\rangle</span> → <span class="m" data-tex="\mathbf r'(t) = \langle -2\sin t, 2\cos t, 0.5\rangle">\mathbf r'(t) = \langle -2\sin t, 2\cos t, 0.5\rangle</span>. <span class="m" data-tex="t_0 = \pi/3">t_0 = \pi/3</span>에서 <span class="m" data-tex="\mathbf r = (1, 1.732, 0.524)">\mathbf r = (1, 1.732, 0.524)</span>, <span class="m" data-tex="\mathbf r' = \langle -1.732, 1, 0.5\rangle">\mathbf r' = \langle -1.732, 1, 0.5\rangle</span>, 길이 <span class="m" data-tex="\sqrt{3 + 1 + 0.25} = \sqrt{4.25} \approx 2.062">\sqrt{3 + 1 + 0.25} = \sqrt{4.25} \approx 2.062</span>. 할선으로 다가가기: <span class="m" data-tex="h = 0.5">h = 0.5</span>이면 <span class="m" data-tex="\Delta\mathbf r/h = \langle -1.906, 0.535, 0.5\rangle">\Delta\mathbf r/h = \langle -1.906, 0.535, 0.5\rangle</span> (<span class="m" data-tex="\mathbf r'">\mathbf r'</span>과 0.497 차이), <span class="m" data-tex="h = 0.1">h = 0.1</span>이면 <span class="m" data-tex="\langle -1.779, 0.912, 0.5\rangle">\langle -1.779, 0.912, 0.5\rangle</span> (0.100 차이): 차이가 h에 비례해 줄어듭니다. 접선: <span class="m" data-tex="(1 - 1.732s,\ 1.732 + s,\ 0.524 + 0.5s)">(1 - 1.732s,\ 1.732 + s,\ 0.524 + 0.5s)</span>.</p></div>
+    <p>helix <span class="m" data-tex="\mathbf r(t) = \langle 2\cos t, 2\sin t, 0.5t\rangle">\mathbf r(t) = \langle 2\cos t, 2\sin t, 0.5t\rangle</span> → <span class="m" data-tex="\mathbf r'(t) = \langle -2\sin t, 2\cos t, 0.5\rangle">\mathbf r'(t) = \langle -2\sin t, 2\cos t, 0.5\rangle</span>. <span class="m" data-tex="t_0 = \pi/3">t_0 = \pi/3</span>에서 <span class="m" data-tex="\mathbf r = (1, 1.732, 0.524)">\mathbf r = (1, 1.732, 0.524)</span>, <span class="m" data-tex="\mathbf r' = \langle -1.732, 1, 0.5\rangle">\mathbf r' = \langle -1.732, 1, 0.5\rangle</span>, 길이 <span class="m" data-tex="\sqrt{3 + 1 + 0.25} = \sqrt{4.25} \approx 2.062">\sqrt{3 + 1 + 0.25} = \sqrt{4.25} \approx 2.062</span>. 할선으로 다가가기: <span class="m" data-tex="h = 0.5">h = 0.5</span>이면 <span class="m" data-tex="\Delta\mathbf r/h = \langle -1.906, 0.535, 0.5\rangle">\Delta\mathbf r/h = \langle -1.906, 0.535, 0.5\rangle</span> (<span class="m" data-tex="\mathbf r'">\mathbf r'</span>과 0.497 차이), <span class="m" data-tex="h = 0.1">h = 0.1</span>이면 <span class="m" data-tex="\langle -1.779, 0.912, 0.5\rangle">\langle -1.779, 0.912, 0.5\rangle</span> (0.100 차이): 차이가 h에 비례해 줄어듭니다. tangent line: <span class="m" data-tex="(1 - 1.732s,\ 1.732 + s,\ 0.524 + 0.5s)">(1 - 1.732s,\ 1.732 + s,\ 0.524 + 0.5s)</span>.</p></div>
   <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §3.2</b> (derivatives of vector-valued functions, tangent vectors).</p>
-  <p class="key"><b>기억할 한 줄.</b> <span class="m" data-tex="\mathbf r'(t)">\mathbf r'(t)</span> = 할선 vector ÷ h의 극한 = 곡선에 닿는 vector. 계산은 성분마다 미분.</p>
+  <p class="key"><b>기억할 한 줄.</b> <span class="m" data-tex="\mathbf r'(t)">\mathbf r'(t)</span> = 할선 vector ÷ h의 limit = 곡선에 닿는 vector. 계산은 component마다 derivative.</p>
 </section>
 
 <!-- 4 -->
 <section id="s4">
-  <h2 data-short="미분 규칙"><span class="no">4</span>미분 규칙</h2>
-  <div class="ask"><p class="tag">질문</p><p>dot product와 cross product의 미분은 어떻게 할까요? 길이가 일정한 vector의 미분은 왜 늘 원래 vector와 수직일까요?</p></div>
+  <h2 data-short="Derivative 규칙"><span class="no">4</span>Derivative 규칙</h2>
+  <div class="ask"><p class="tag">질문</p><p>dot product와 cross product의 derivative는 어떻게 할까요? 길이가 일정한 vector의 derivative는 왜 늘 원래 vector와 수직일까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
-    <dt>product rules</dt><dd>곱의 미분: 한 번은 앞 것을, 한 번은 뒤 것을 미분해 더한다. cross product는 순서를 지킨다 (<span class="m" data-tex="\mathbf u \times \mathbf v = -\mathbf v \times \mathbf u">\mathbf u \times \mathbf v = -\mathbf v \times \mathbf u</span>).</dd>
+    <dt>product rules</dt><dd>곱의 derivative: 한 번은 앞 것을, 한 번은 뒤 것을 미분해 더한다. cross product는 순서를 지킨다 (<span class="m" data-tex="\mathbf u \times \mathbf v = -\mathbf v \times \mathbf u">\mathbf u \times \mathbf v = -\mathbf v \times \mathbf u</span>).</dd>
     <dt>chain rule</dt><dd><span class="m" data-tex="\mathbf r(f(t))">\mathbf r(f(t))</span>: 같은 길을 다른 시계로 지나기. 빠르기가 <span class="m" data-tex="f'(t)">f'(t)</span>배.</dd>
     <dt>⟂</dt><dd>수직 (dot product = 0, 2장).</dd>
   </dl></div>
@@ -169,9 +169,9 @@
       <p class="dt">곡선이 반지름 2인 구 위에 있으면 위치 vector의 길이는 늘 2: 자기 자신과의 dot product가 일정.</p>
       <div class="dm" data-tex="\mathbf r\cdot\mathbf r = |\mathbf r|^2 = 4"></div></div>
     <div class="dstep"><span class="dn">2</span><canvas id="d4b" aria-label="한 점에서의 위치 vector r과 속도 r′"></canvas>
-      <p class="dt">양변을 t로 미분. 왼쪽은 dot product의 곱의 미분, 오른쪽 상수의 미분은 0.</p>
+      <p class="dt">양변을 t로 derivative. 왼쪽은 dot product의 곱의 derivative, 오른쪽 상수의 derivative는 0.</p>
       <div class="dm" data-tex="\Cr{\mathbf r'}\cdot\mathbf r + \mathbf r\cdot\Cr{\mathbf r'} = 0"></div></div>
-    <div class="dstep last"><span class="dn">3</span><canvas id="d4c" aria-label="r과 r′이 이루는 직각과 그 점의 접평면"></canvas>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d4c" aria-label="r과 r′이 이루는 직각과 그 점의 tangent plane"></canvas>
       <p class="dt">두 항은 같은 값 (dot product는 순서 무관) → <span class="m" data-tex="2\,\mathbf r\cdot\mathbf r' = 0">2\,\mathbf r\cdot\mathbf r' = 0</span>. 그러므로 수직: 점은 구에 닿는 방향으로만 움직입니다.</p>
       <div class="dm" data-tex="2\,\mathbf r\cdot\Cr{\mathbf r'} = 0 \;\Rightarrow\; \mathbf r \perp \Cr{\mathbf r'}"></div></div>
   </div>
@@ -191,21 +191,21 @@
     <canvas id="cv4" aria-label="구 위를 움직이는 점의 위치 vector와 속도, 그리고 둘의 dot product"></canvas>
     <div class="read" id="r4" aria-live="polite"></div>
   </div>
-  <p class="say">말로 하면: <span class="m" data-tex="\mathbf u\cdot\mathbf v = u_1v_1 + u_2v_2 + u_3v_3">\mathbf u\cdot\mathbf v = u_1v_1 + u_2v_2 + u_3v_3</span>는 보통 곱 세 개의 합이니, 항마다 1변수 곱의 미분을 쓰면 dot product의 규칙이 그대로 나옵니다. cross product도 같고, 순서만 지키면 됩니다. 길이가 일정하다는 사실 하나에 이 규칙을 쓰면 '속도는 위치 vector와 수직'이 나옵니다. 같은 논리를 속도에 쓰면 6절의 '속력이 일정하면 가속도는 속도와 수직'이 됩니다.</p>
+  <p class="say">쉽게 말하면: <span class="m" data-tex="\mathbf u\cdot\mathbf v = u_1v_1 + u_2v_2 + u_3v_3">\mathbf u\cdot\mathbf v = u_1v_1 + u_2v_2 + u_3v_3</span>는 보통 곱 세 개의 합이니, 항마다 1변수 곱의 derivative를 쓰면 dot product의 규칙이 그대로 나옵니다. cross product도 같고, 순서만 지키면 됩니다. 길이가 일정하다는 사실 하나에 이 규칙을 쓰면 '속도는 위치 vector와 수직'이 나옵니다. 같은 논리를 속도에 쓰면 6절의 '속력이 일정하면 가속도는 속도와 수직'이 됩니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
-    <p><span class="m" data-tex="\mathbf u = \langle 1, t, t^2\rangle">\mathbf u = \langle 1, t, t^2\rangle</span>, <span class="m" data-tex="\mathbf v = \langle t, 2, -1\rangle">\mathbf v = \langle t, 2, -1\rangle</span>: 직접 하면 <span class="m" data-tex="\mathbf u\cdot\mathbf v = t + 2t - t^2 = 3t - t^2">\mathbf u\cdot\mathbf v = t + 2t - t^2 = 3t - t^2</span>, 미분 <span class="m" data-tex="3 - 2t">3 - 2t</span>. 규칙으로 하면 <span class="m" data-tex="\mathbf u'\cdot\mathbf v + \mathbf u\cdot\mathbf v' = \langle 0, 1, 2t\rangle\cdot\langle t, 2, -1\rangle + \langle 1, t, t^2\rangle\cdot\langle 1, 0, 0\rangle = (2 - 2t) + 1 = 3 - 2t">\mathbf u'\cdot\mathbf v + \mathbf u\cdot\mathbf v' = \langle 0, 1, 2t\rangle\cdot\langle t, 2, -1\rangle + \langle 1, t, t^2\rangle\cdot\langle 1, 0, 0\rangle = (2 - 2t) + 1 = 3 - 2t</span>. 같습니다 (<span class="m" data-tex="t = 1">t = 1</span>에서 1). helix는 <span class="m" data-tex="\mathbf r\cdot\mathbf r' = t/4 \ne 0">\mathbf r\cdot\mathbf r' = t/4 \ne 0</span>: 원점에서 멀어지므로 수직이 아닙니다.</p></div>
+    <p><span class="m" data-tex="\mathbf u = \langle 1, t, t^2\rangle">\mathbf u = \langle 1, t, t^2\rangle</span>, <span class="m" data-tex="\mathbf v = \langle t, 2, -1\rangle">\mathbf v = \langle t, 2, -1\rangle</span>: 직접 하면 <span class="m" data-tex="\mathbf u\cdot\mathbf v = t + 2t - t^2 = 3t - t^2">\mathbf u\cdot\mathbf v = t + 2t - t^2 = 3t - t^2</span>, derivative <span class="m" data-tex="3 - 2t">3 - 2t</span>. 규칙으로 하면 <span class="m" data-tex="\mathbf u'\cdot\mathbf v + \mathbf u\cdot\mathbf v' = \langle 0, 1, 2t\rangle\cdot\langle t, 2, -1\rangle + \langle 1, t, t^2\rangle\cdot\langle 1, 0, 0\rangle = (2 - 2t) + 1 = 3 - 2t">\mathbf u'\cdot\mathbf v + \mathbf u\cdot\mathbf v' = \langle 0, 1, 2t\rangle\cdot\langle t, 2, -1\rangle + \langle 1, t, t^2\rangle\cdot\langle 1, 0, 0\rangle = (2 - 2t) + 1 = 3 - 2t</span>. 같습니다 (<span class="m" data-tex="t = 1">t = 1</span>에서 1). helix는 <span class="m" data-tex="\mathbf r\cdot\mathbf r' = t/4 \ne 0">\mathbf r\cdot\mathbf r' = t/4 \ne 0</span>: 원점에서 멀어지므로 수직이 아닙니다.</p></div>
   <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §3.2</b> (properties of the derivative of vector-valued functions).</p>
-  <p class="key"><b>기억할 한 줄.</b> 곱의 미분은 성분의 곱의 미분 그대로. <span class="m" data-tex="|\mathbf r| =">|\mathbf r| =</span> 일정 ⇒ <span class="m" data-tex="\mathbf r \perp \mathbf r'">\mathbf r \perp \mathbf r'</span>.</p>
+  <p class="key"><b>기억할 한 줄.</b> 곱의 derivative는 component의 곱의 derivative 그대로. <span class="m" data-tex="|\mathbf r| =">|\mathbf r| =</span> 일정 ⇒ <span class="m" data-tex="\mathbf r \perp \mathbf r'">\mathbf r \perp \mathbf r'</span>.</p>
 </section>
 
 <!-- 5 -->
 <section id="s5">
-  <h2 data-short="적분"><span class="no">5</span>적분: 속도에서 위치로</h2>
+  <h2 data-short="Integral"><span class="no">5</span>Integral: 속도에서 위치로</h2>
   <div class="ask"><p class="tag">질문</p><p>속도 <span class="m" data-tex="\mathbf v(t)">\mathbf v(t)</span>와 출발점만 알면 위치를 되찾을 수 있을까요? 작은 이동들을 어떻게 더할까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
-    <dt>∫ v dt</dt><dd>vector 함수의 적분: 성분마다 적분.</dd>
+    <dt>∫ v dt</dt><dd>vector 함수의 integral: component마다 integral.</dd>
     <dt>Σ v(tᵢ) Δt</dt><dd>Riemann 합: 짧은 시간마다의 작은 이동 v Δt를 머리-꼬리로 이은 것 (1장 §5의 덧셈).</dd>
-    <dt>initial condition</dt><dd>초기 조건 <span class="m" data-tex="\mathbf r(0)">\mathbf r(0)</span>: 적분 상수를 정하는 출발점.</dd>
+    <dt>initial condition</dt><dd>초기 조건 <span class="m" data-tex="\mathbf r(0)">\mathbf r(0)</span>: integral 상수를 정하는 출발점.</dd>
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
@@ -217,7 +217,7 @@
     <div class="read" id="r5" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\int_a^b \mathbf v(t)\,dt = \Big\langle \int_a^b \Co{v_1}\,dt,\ \int_a^b \Cg{v_2}\,dt,\ \int_a^b \Cb{v_3}\,dt \Big\rangle, \qquad \mathbf r(t) = \mathbf r(0) + \int_0^t \Cr{\mathbf v(u)}\,du \;\approx\; \mathbf r(0) + \sum_{i} \Cr{\mathbf v(t_i)}\,\Delta t"></div>
-  <p class="say">말로 하면: 짧은 시간 Δt 동안 속도는 거의 변하지 않으니 이동은 약 <span class="m" data-tex="\mathbf v\,\Delta t">\mathbf v\,\Delta t</span>. 그 작은 화살표들을 머리-꼬리로 이으면 (1장의 vector 덧셈) 전체 이동이고, Δt → 0이면 꺾은선이 실제 길이 되고 합이 적분이 됩니다. 미분이 '위치 → 속도'였다면 적분은 '속도 → 위치'. 성분마다 더하니 적분도 성분마다 합니다.</p>
+  <p class="say">쉽게 말하면: 짧은 시간 Δt 동안 속도는 거의 변하지 않으니 이동은 약 <span class="m" data-tex="\mathbf v\,\Delta t">\mathbf v\,\Delta t</span>. 그 작은 화살표들을 머리-꼬리로 이으면 (1장의 vector 덧셈) 전체 이동이고, Δt → 0이면 꺾은선이 실제 길이 되고 합이 integral이 됩니다. derivative가 '위치 → 속도'였다면 integral은 '속도 → 위치'. component마다 더하니 integral도 component마다 합니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="\int_0^\pi \langle \cos t, \sin t, 1\rangle\,dt = \langle \sin t, -\cos t, t\rangle\Big|_0^\pi = \langle 0, 2, \pi\rangle">\int_0^\pi \langle \cos t, \sin t, 1\rangle\,dt = \langle \sin t, -\cos t, t\rangle\Big|_0^\pi = \langle 0, 2, \pi\rangle</span>.</li>
@@ -225,7 +225,7 @@
       <li>그림의 helix 3/4 바퀴 (속도 <span class="m" data-tex="\langle -2\sin t, 2\cos t, 0.5\rangle">\langle -2\sin t, 2\cos t, 0.5\rangle</span>, 출발 (2, 0, 0), 끝 (0, −2, 2.356)): 머리-꼬리 합의 끝점 오차는 n = 6에서 1.120, 12에서 0.557, 24에서 0.278.</li>
     </ol></div>
   <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §3.2</b> (integrals of vector-valued functions).</p>
-  <p class="key"><b>기억할 한 줄.</b> 위치 = 출발점 + 작은 이동 v Δt의 머리-꼬리 합의 극한 = <span class="m" data-tex="\mathbf r(0) + \int_0^t \mathbf v\,du">\mathbf r(0) + \int_0^t \mathbf v\,du</span>.</p>
+  <p class="key"><b>기억할 한 줄.</b> 위치 = 출발점 + 작은 이동 v Δt의 머리-꼬리 합의 limit = <span class="m" data-tex="\mathbf r(0) + \int_0^t \mathbf v\,du">\mathbf r(0) + \int_0^t \mathbf v\,du</span>.</p>
 </section>
 
 <!-- 6 -->
@@ -255,10 +255,10 @@
     <div class="read" id="r6" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\Cr{\mathbf v} = \mathbf r', \qquad \text{speed} = |\Cr{\mathbf v}|, \qquad \Cv{\mathbf a} = \Cr{\mathbf v}' = \mathbf r'', \qquad |\Cr{\mathbf v}| = c \;\Rightarrow\; \Cr{\mathbf v}\cdot\Cv{\mathbf a} = 0, \qquad \mathbf F = m\,\Cv{\mathbf a}"></div>
-  <p class="say">말로 하면: 속도는 위치의 미분, 속력은 그 길이, 가속도는 속도의 미분입니다. 속력이 일정하면 §4의 규칙 ('길이 일정 ⇒ 수직')을 <span class="m" data-tex="\mathbf v">\mathbf v</span>에 쓰면 <span class="m" data-tex="\mathbf v\perp\mathbf a">\mathbf v\perp\mathbf a</span>: 가속도는 방향만 돌립니다 (원운동의 구심 가속도). 빨라지거나 느려지면 <span class="m" data-tex="\mathbf a">\mathbf a</span>에 <span class="m" data-tex="\mathbf v">\mathbf v</span> 방향 몫이 생깁니다.</p>
+  <p class="say">쉽게 말하면: 속도는 위치의 derivative, 속력은 그 길이, 가속도는 속도의 derivative입니다. 속력이 일정하면 §4의 규칙 ('길이 일정 ⇒ 수직')을 <span class="m" data-tex="\mathbf v">\mathbf v</span>에 쓰면 <span class="m" data-tex="\mathbf v\perp\mathbf a">\mathbf v\perp\mathbf a</span>: 가속도는 방향만 돌립니다 (원운동의 구심 가속도). 빨라지거나 느려지면 <span class="m" data-tex="\mathbf a">\mathbf a</span>에 <span class="m" data-tex="\mathbf v">\mathbf v</span> 방향 몫이 생깁니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
-      <li>helix <span class="m" data-tex="\mathbf r = \langle 2\cos t, 2\sin t, 0.5t\rangle">\mathbf r = \langle 2\cos t, 2\sin t, 0.5t\rangle</span>: <span class="m" data-tex="\mathbf v = \langle -2\sin t, 2\cos t, 0.5\rangle">\mathbf v = \langle -2\sin t, 2\cos t, 0.5\rangle</span>, 속력 <span class="m" data-tex="\sqrt{4.25} \approx 2.062">\sqrt{4.25} \approx 2.062</span> (늘 같음), <span class="m" data-tex="\mathbf a = \langle -2\cos t, -2\sin t, 0\rangle">\mathbf a = \langle -2\cos t, -2\sin t, 0\rangle</span>, <span class="m" data-tex="|\mathbf a| = 2">|\mathbf a| = 2</span>, <span class="m" data-tex="\mathbf v\cdot\mathbf a = 0">\mathbf v\cdot\mathbf a = 0</span>. <span class="m" data-tex="\mathbf a">\mathbf a</span>는 <span class="m" data-tex="-(x, y, 0)">-(x, y, 0)</span> 방향, 곧 수평으로 z축을 향합니다. 질량 0.5 kg이면 필요한 힘은 <span class="m" data-tex="|\mathbf F| = 0.5 \times 2 = 1">|\mathbf F| = 0.5 \times 2 = 1</span> N, 축 쪽으로.</li>
+      <li>helix <span class="m" data-tex="\mathbf r = \langle 2\cos t, 2\sin t, 0.5t\rangle">\mathbf r = \langle 2\cos t, 2\sin t, 0.5t\rangle</span>: <span class="m" data-tex="\mathbf v = \langle -2\sin t, 2\cos t, 0.5\rangle">\mathbf v = \langle -2\sin t, 2\cos t, 0.5\rangle</span>, 속력 <span class="m" data-tex="\sqrt{4.25} \approx 2.062">\sqrt{4.25} \approx 2.062</span> (늘 같음), <span class="m" data-tex="\mathbf a = \langle -2\cos t, -2\sin t, 0\rangle">\mathbf a = \langle -2\cos t, -2\sin t, 0\rangle</span>, <span class="m" data-tex="|\mathbf a| = 2">|\mathbf a| = 2</span>, <span class="m" data-tex="\mathbf v\cdot\mathbf a = 0">\mathbf v\cdot\mathbf a = 0</span>. <span class="m" data-tex="\mathbf a">\mathbf a</span>는 <span class="m" data-tex="-(x, y, 0)">-(x, y, 0)</span> 방향, 즉 수평으로 z축을 향합니다. 질량 0.5 kg이면 필요한 힘은 <span class="m" data-tex="|\mathbf F| = 0.5 \times 2 = 1">|\mathbf F| = 0.5 \times 2 = 1</span> N, 축 쪽으로.</li>
       <li>같은 helix를 <span class="m" data-tex="u = 0.12t^2">u = 0.12t^2</span>로 빨라지며 지나면: <span class="m" data-tex="t = 2">t = 2</span>에서 속력 0.990, <span class="m" data-tex="|\mathbf a| = 0.676">|\mathbf a| = 0.676</span>, <span class="m" data-tex="\mathbf v">\mathbf v</span>와 <span class="m" data-tex="\mathbf a">\mathbf a</span> 사이 43.0°; <span class="m" data-tex="t = 4">t = 4</span>에서 속력 1.979, <span class="m" data-tex="|\mathbf a| = 1.909">|\mathbf a| = 1.909</span>, 75.0°. 90°보다 작으니 빨라지는 중.</li>
     </ol></div>
   <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §3.4</b> (Motion in Space: velocity, acceleration, Newton's second law).</p>
@@ -278,11 +278,11 @@
     <div class="dstep"><span class="dn">1</span><canvas id="d7a" aria-label="길 위 어디서나 같은 아래쪽 가속도"></canvas>
       <p class="dt">가속도는 어디서나 같습니다: 아래로 g.</p>
       <div class="dm" data-tex="\Cv{\mathbf a} = \langle 0, -g \rangle"></div></div>
-    <div class="dstep"><span class="dn">2</span><canvas id="d7b" aria-label="속도 vector와 그 가로·세로 성분"></canvas>
-      <p class="dt">한 번 적분 (§5) + 처음 속도: 가로 성분은 그대로, 세로 성분은 1초에 g씩 줄어 꼭대기에서 0, 그다음 음수.</p>
+    <div class="dstep"><span class="dn">2</span><canvas id="d7b" aria-label="속도 vector와 그 가로·세로 component"></canvas>
+      <p class="dt">한 번 integral (§5) + 처음 속도: 가로 component는 그대로, 세로 component는 1초에 g씩 줄어 꼭대기에서 0, 그다음 음수.</p>
       <div class="dm" data-tex="\Cr{\mathbf v}(t) = \langle \Co{v_0\cos\alpha},\ \Cg{v_0\sin\alpha - g t} \rangle"></div></div>
     <div class="dstep last"><span class="dn">3</span><canvas id="d7c" aria-label="같은 시간 간격의 위치: 가로 간격은 같고 세로는 포물선"></canvas>
-      <p class="dt">또 적분: 가로는 t에 비례 (같은 시간 간격 = 같은 가로 간격), 세로는 <span class="m" data-tex="t^2">t^2</span>이 든 포물선.</p>
+      <p class="dt">또 integral: 가로는 t에 비례 (같은 시간 간격 = 같은 가로 간격), 세로는 <span class="m" data-tex="t^2">t^2</span>이 든 포물선.</p>
       <div class="dm" data-tex="\mathbf r(t) = \langle \Co{v_0 t\cos\alpha},\ \Cg{v_0 t\sin\alpha - \tfrac12 g t^2} \rangle"></div></div>
   </div>
   <p class="derive-cap">그림: <span class="m" data-tex="v_0 = 20">v_0 = 20</span> m/s, <span class="m" data-tex="\alpha = 60°">\alpha = 60°</span>, 가로·세로 같은 축척 (점 사이 0.5 s).</p>
@@ -290,7 +290,7 @@
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
       <li>각도를 바꿔 보세요. 점선은 45°의 길: 높이 <span class="m" data-tex="h_0 = 0">h_0 = 0</span>이면 45°가 가장 멀리 갑니다. 30°와 60°의 거리가 같은지도 보세요.</li>
-      <li>▶로 공을 날리면 주황 (가로) 성분은 그대로, 초록 (세로) 성분만 줄었다가 뒤집힙니다. 보라 가속도는 늘 같습니다.</li>
+      <li>▶로 공을 날리면 주황 (가로) component는 그대로, 초록 (세로) component만 줄었다가 뒤집힙니다. 보라 가속도는 늘 같습니다.</li>
     </ol></div>
     <div class="ctl">
       <label>α <input type="range" id="i7a" min="5" max="85" step="1" value="30"><output id="o7a"></output></label>
@@ -298,10 +298,10 @@
       <label><span class="m" data-tex="h_0">h₀</span> <input type="range" id="i7h" min="0" max="10" step="0.5" value="0"><output id="o7h"></output></label>
       <button type="button" id="b7p">▶</button>
     </div>
-    <canvas id="cv7" aria-label="각도, 속력, 높이를 바꾸는 포물체의 궤적과 속도 성분"></canvas>
+    <canvas id="cv7" aria-label="각도, 속력, 높이를 바꾸는 포물체의 trajectory와 속도 component"></canvas>
     <div class="read" id="r7" aria-live="polite"></div>
   </div>
-  <p class="say">말로 하면: 가속도가 일정하니 적분이 쉽습니다. 한 번 적분하면 속도 = 처음 속도 + (−g)t: 가로 몫은 그대로, 세로 몫만 줄어듭니다. 한 번 더 적분하면 위치: 가로는 t에 비례, 세로는 <span class="m" data-tex="t^2">t^2</span>을 품은 포물선. 세로 위치가 다시 0이 되는 <span class="m" data-tex="T">T</span>에 땅에 닿고, 그동안 가로로 <span class="m" data-tex="v_0\cos\alpha \cdot T">v_0\cos\alpha \cdot T</span>만큼 갑니다. <span class="m" data-tex="\sin 2\alpha">\sin 2\alpha</span>는 <span class="m" data-tex="2\alpha = 90°">2\alpha = 90°</span>에서 가장 크니 45°가 최대이고, <span class="m" data-tex="\sin 60° = \sin 120°">\sin 60° = \sin 120°</span>라서 30°와 60°는 같은 곳에 떨어집니다.</p>
+  <p class="say">쉽게 말하면: 가속도가 일정하니 integral이 쉽습니다. 한 번 적분하면 속도 = 처음 속도 + (−g)t: 가로 몫은 그대로, 세로 몫만 줄어듭니다. 한 번 더 적분하면 위치: 가로는 t에 비례, 세로는 <span class="m" data-tex="t^2">t^2</span>을 품은 포물선. 세로 위치가 다시 0이 되는 <span class="m" data-tex="T">T</span>에 땅에 닿고, 그동안 가로로 <span class="m" data-tex="v_0\cos\alpha \cdot T">v_0\cos\alpha \cdot T</span>만큼 갑니다. <span class="m" data-tex="\sin 2\alpha">\sin 2\alpha</span>는 <span class="m" data-tex="2\alpha = 90°">2\alpha = 90°</span>에서 가장 크니 45°가 최대이고, <span class="m" data-tex="\sin 60° = \sin 120°">\sin 60° = \sin 120°</span>라서 30°와 60°는 같은 곳에 떨어집니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <p><span class="m" data-tex="v_0 = 20">v_0 = 20</span> m/s, <span class="m" data-tex="\alpha = 30°">\alpha = 30°</span>: <span class="m" data-tex="\mathbf v(t) = \langle 17.32, 10 - 9.8t\rangle">\mathbf v(t) = \langle 17.32, 10 - 9.8t\rangle</span>. 날아간 시간 <span class="m" data-tex="T = 2 \cdot 10 / 9.8 \approx 2.041">T = 2 \cdot 10 / 9.8 \approx 2.041</span> s, 거리 <span class="m" data-tex="R = 400 \sin 60° / 9.8 \approx 35.35">R = 400 \sin 60° / 9.8 \approx 35.35</span> m, 최고 높이 <span class="m" data-tex="H = 10^2 / 19.6 \approx 5.10">H = 10^2 / 19.6 \approx 5.10</span> m (t ≈ 1.02 s). <span class="m" data-tex="t = 1">t = 1</span> s에는 위치 (17.32, 5.10), 속도 ⟨17.32, 0.20⟩: 거의 꼭대기. 60°로 던지면 거리는 같은 35.35 m, 높이 15.31 m, 시간 3.535 s; 45°면 최대 거리 40.82 m.</p></div>
   <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §3.4</b> (projectile motion).</p>
@@ -311,18 +311,18 @@
 <!-- 8 -->
 <section id="s8">
   <h2 data-short="연습 문제"><span class="no">8</span>연습 문제</h2>
-  <div class="prob"><p class="q"><b>P1.</b> <span class="m" data-tex="\mathbf r(t) = \langle t, t^2, t^3\rangle">\mathbf r(t) = \langle t, t^2, t^3\rangle</span> (twisted cubic)의 <span class="m" data-tex="\mathbf r'(t)">\mathbf r'(t)</span>와 <span class="m" data-tex="t = 1">t = 1</span>에서의 접선을 구하세요.</p>
-    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="\mathbf r'(t) = \langle 1, 2t, 3t^2\rangle">\mathbf r'(t) = \langle 1, 2t, 3t^2\rangle</span>.</li><li><span class="m" data-tex="\mathbf r(1) = (1, 1, 1)">\mathbf r(1) = (1, 1, 1)</span>, <span class="m" data-tex="\mathbf r'(1) = \langle 1, 2, 3\rangle">\mathbf r'(1) = \langle 1, 2, 3\rangle</span>.</li><li>접선: <span class="m" data-tex="(1 + s,\ 1 + 2s,\ 1 + 3s)">(1 + s,\ 1 + 2s,\ 1 + 3s)</span>.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P1.</b> <span class="m" data-tex="\mathbf r(t) = \langle t, t^2, t^3\rangle">\mathbf r(t) = \langle t, t^2, t^3\rangle</span> (twisted cubic)의 <span class="m" data-tex="\mathbf r'(t)">\mathbf r'(t)</span>와 <span class="m" data-tex="t = 1">t = 1</span>에서의 tangent line을 구하세요.</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="\mathbf r'(t) = \langle 1, 2t, 3t^2\rangle">\mathbf r'(t) = \langle 1, 2t, 3t^2\rangle</span>.</li><li><span class="m" data-tex="\mathbf r(1) = (1, 1, 1)">\mathbf r(1) = (1, 1, 1)</span>, <span class="m" data-tex="\mathbf r'(1) = \langle 1, 2, 3\rangle">\mathbf r'(1) = \langle 1, 2, 3\rangle</span>.</li><li>tangent line: <span class="m" data-tex="(1 + s,\ 1 + 2s,\ 1 + 3s)">(1 + s,\ 1 + 2s,\ 1 + 3s)</span>.</li></ol></details></div>
   <div class="prob"><p class="q"><b>P2.</b> <span class="m" data-tex="\lim_{t\to 0}\left\langle \frac{e^t - 1}{t},\ \frac{\sqrt{1 + t} - 1}{t},\ \frac{\sin 2t}{t}\right\rangle">\lim_{t\to 0}\left\langle \frac{e^t - 1}{t},\ \frac{\sqrt{1 + t} - 1}{t},\ \frac{\sin 2t}{t}\right\rangle</span>를 구하세요.</p>
-    <details><summary>풀이 보기</summary><ol class="stepsol"><li>성분마다: 첫째는 <span class="m" data-tex="e^t">e^t</span>의 <span class="m" data-tex="t = 0">t = 0</span> 미분 = 1.</li><li>둘째는 분자·분모에 <span class="m" data-tex="\sqrt{1 + t} + 1">\sqrt{1 + t} + 1</span>을 곱해 <span class="m" data-tex="\frac{1}{\sqrt{1 + t} + 1} \to \tfrac12">\frac{1}{\sqrt{1 + t} + 1} \to \tfrac12</span>.</li><li>셋째는 <span class="m" data-tex="2 \cdot \frac{\sin 2t}{2t} \to 2">2 \cdot \frac{\sin 2t}{2t} \to 2</span>. 답 <span class="m" data-tex="\langle 1, \tfrac12, 2\rangle">\langle 1, \tfrac12, 2\rangle</span>.</li></ol></details></div>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li>component마다: 첫째는 <span class="m" data-tex="e^t">e^t</span>의 <span class="m" data-tex="t = 0">t = 0</span> derivative = 1.</li><li>둘째는 분자·분모에 <span class="m" data-tex="\sqrt{1 + t} + 1">\sqrt{1 + t} + 1</span>을 곱해 <span class="m" data-tex="\frac{1}{\sqrt{1 + t} + 1} \to \tfrac12">\frac{1}{\sqrt{1 + t} + 1} \to \tfrac12</span>.</li><li>셋째는 <span class="m" data-tex="2 \cdot \frac{\sin 2t}{2t} \to 2">2 \cdot \frac{\sin 2t}{2t} \to 2</span>. 답 <span class="m" data-tex="\langle 1, \tfrac12, 2\rangle">\langle 1, \tfrac12, 2\rangle</span>.</li></ol></details></div>
   <div class="prob"><p class="q"><b>P3.</b> 원기둥 <span class="m" data-tex="x^2 + y^2 = 4">x^2 + y^2 = 4</span>와 평면 <span class="m" data-tex="z = x + 1">z = x + 1</span>이 만나는 곡선을 vector 함수로 쓰고, 가장 높은 점과 가장 낮은 점을 구하세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="x = 2\cos t">x = 2\cos t</span>, <span class="m" data-tex="y = 2\sin t">y = 2\sin t</span> (원기둥), <span class="m" data-tex="z = x + 1 = 1 + 2\cos t">z = x + 1 = 1 + 2\cos t</span> (평면): <span class="m" data-tex="\mathbf r(t) = \langle 2\cos t, 2\sin t, 1 + 2\cos t\rangle">\mathbf r(t) = \langle 2\cos t, 2\sin t, 1 + 2\cos t\rangle</span>.</li><li>z가 가장 큰 <span class="m" data-tex="t = 0">t = 0</span>: (2, 0, 3); 가장 작은 <span class="m" data-tex="t = \pi">t = \pi</span>: (−2, 0, −1).</li></ol></details></div>
   <div class="prob"><p class="q"><b>P4.</b> <span class="m" data-tex="\mathbf r(t) = \langle \cos t, \sin t, t\rangle">\mathbf r(t) = \langle \cos t, \sin t, t\rangle</span>에 대해 <span class="m" data-tex="\frac{d}{dt}[\mathbf r \times \mathbf r'] = \mathbf r \times \mathbf r''">\frac{d}{dt}[\mathbf r \times \mathbf r'] = \mathbf r \times \mathbf r''</span>임을 보이고, <span class="m" data-tex="t = \pi/2">t = \pi/2</span>에서 값을 구하세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li>cross product 규칙: <span class="m" data-tex="\mathbf r' \times \mathbf r' + \mathbf r \times \mathbf r''">\mathbf r' \times \mathbf r' + \mathbf r \times \mathbf r''</span>, 첫 항은 자기 자신과의 cross product라 <span class="m" data-tex="\mathbf 0">\mathbf 0</span>.</li><li><span class="m" data-tex="t = \pi/2">t = \pi/2</span>: <span class="m" data-tex="\mathbf r = \langle 0, 1, \pi/2\rangle">\mathbf r = \langle 0, 1, \pi/2\rangle</span>, <span class="m" data-tex="\mathbf r'' = \langle -\cos t, -\sin t, 0\rangle = \langle 0, -1, 0\rangle">\mathbf r'' = \langle -\cos t, -\sin t, 0\rangle = \langle 0, -1, 0\rangle</span>.</li><li><span class="m" data-tex="\mathbf r \times \mathbf r'' = \langle 1\cdot 0 - \tfrac{\pi}{2}(-1),\ \tfrac{\pi}{2}\cdot 0 - 0\cdot 0,\ 0\cdot(-1) - 1\cdot 0\rangle = \langle \pi/2, 0, 0\rangle \approx \langle 1.571, 0, 0\rangle">\mathbf r \times \mathbf r'' = \langle 1\cdot 0 - \tfrac{\pi}{2}(-1),\ \tfrac{\pi}{2}\cdot 0 - 0\cdot 0,\ 0\cdot(-1) - 1\cdot 0\rangle = \langle \pi/2, 0, 0\rangle \approx \langle 1.571, 0, 0\rangle</span>.</li></ol></details></div>
   <div class="prob"><p class="q"><b>P5.</b> <span class="m" data-tex="\mathbf v(t) = \langle 2t, \cos t, e^{-t}\rangle">\mathbf v(t) = \langle 2t, \cos t, e^{-t}\rangle</span>, <span class="m" data-tex="\mathbf r(0) = \langle 0, 1, 1\rangle">\mathbf r(0) = \langle 0, 1, 1\rangle</span>일 때 <span class="m" data-tex="\mathbf r(t)">\mathbf r(t)</span>와 <span class="m" data-tex="\mathbf r(\pi)">\mathbf r(\pi)</span>는?</p>
-    <details><summary>풀이 보기</summary><ol class="stepsol"><li>성분마다 적분: <span class="m" data-tex="\langle t^2, \sin t, -e^{-t}\rangle + \mathbf C">\langle t^2, \sin t, -e^{-t}\rangle + \mathbf C</span>.</li><li><span class="m" data-tex="t = 0">t = 0</span>: <span class="m" data-tex="\langle 0, 0, -1\rangle + \mathbf C = \langle 0, 1, 1\rangle">\langle 0, 0, -1\rangle + \mathbf C = \langle 0, 1, 1\rangle</span> → <span class="m" data-tex="\mathbf C = \langle 0, 1, 2\rangle">\mathbf C = \langle 0, 1, 2\rangle</span>, <span class="m" data-tex="\mathbf r(t) = \langle t^2, 1 + \sin t, 2 - e^{-t}\rangle">\mathbf r(t) = \langle t^2, 1 + \sin t, 2 - e^{-t}\rangle</span>.</li><li><span class="m" data-tex="\mathbf r(\pi) = (\pi^2, 1, 2 - e^{-\pi}) \approx (9.870, 1, 1.957)">\mathbf r(\pi) = (\pi^2, 1, 2 - e^{-\pi}) \approx (9.870, 1, 1.957)</span>.</li></ol></details></div>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li>component마다 integral: <span class="m" data-tex="\langle t^2, \sin t, -e^{-t}\rangle + \mathbf C">\langle t^2, \sin t, -e^{-t}\rangle + \mathbf C</span>.</li><li><span class="m" data-tex="t = 0">t = 0</span>: <span class="m" data-tex="\langle 0, 0, -1\rangle + \mathbf C = \langle 0, 1, 1\rangle">\langle 0, 0, -1\rangle + \mathbf C = \langle 0, 1, 1\rangle</span> → <span class="m" data-tex="\mathbf C = \langle 0, 1, 2\rangle">\mathbf C = \langle 0, 1, 2\rangle</span>, <span class="m" data-tex="\mathbf r(t) = \langle t^2, 1 + \sin t, 2 - e^{-t}\rangle">\mathbf r(t) = \langle t^2, 1 + \sin t, 2 - e^{-t}\rangle</span>.</li><li><span class="m" data-tex="\mathbf r(\pi) = (\pi^2, 1, 2 - e^{-\pi}) \approx (9.870, 1, 1.957)">\mathbf r(\pi) = (\pi^2, 1, 2 - e^{-\pi}) \approx (9.870, 1, 1.957)</span>.</li></ol></details></div>
   <div class="prob"><p class="q"><b>P6.</b> <span class="m" data-tex="\mathbf r(t) = \langle t, t^2, \tfrac23 t^3\rangle">\mathbf r(t) = \langle t, t^2, \tfrac23 t^3\rangle</span>의 속력이 <span class="m" data-tex="1 + 2t^2">1 + 2t^2</span>임을 보이고, <span class="m" data-tex="t = 1">t = 1</span>에서 속도, 가속도, 그리고 빨라지는 중인지 판단하세요.</p>
-    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="\mathbf v = \langle 1, 2t, 2t^2\rangle">\mathbf v = \langle 1, 2t, 2t^2\rangle</span>, <span class="m" data-tex="|\mathbf v|^2 = 1 + 4t^2 + 4t^4 = (1 + 2t^2)^2">|\mathbf v|^2 = 1 + 4t^2 + 4t^4 = (1 + 2t^2)^2</span> → 속력 <span class="m" data-tex="1 + 2t^2">1 + 2t^2</span>.</li><li><span class="m" data-tex="t = 1">t = 1</span>: <span class="m" data-tex="\mathbf v = \langle 1, 2, 2\rangle">\mathbf v = \langle 1, 2, 2\rangle</span> (속력 3), <span class="m" data-tex="\mathbf a = \langle 0, 2, 4t\rangle = \langle 0, 2, 4\rangle">\mathbf a = \langle 0, 2, 4t\rangle = \langle 0, 2, 4\rangle</span>, <span class="m" data-tex="|\mathbf a| = \sqrt{20} \approx 4.472">|\mathbf a| = \sqrt{20} \approx 4.472</span>.</li><li><span class="m" data-tex="\mathbf v\cdot\mathbf a = 0 + 4 + 8 = 12 &gt; 0">\mathbf v\cdot\mathbf a = 0 + 4 + 8 = 12 &gt; 0</span>: 빨라지는 중 (속력의 미분 <span class="m" data-tex="4t = 4 = 12/3">4t = 4 = 12/3</span>).</li></ol></details></div>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="\mathbf v = \langle 1, 2t, 2t^2\rangle">\mathbf v = \langle 1, 2t, 2t^2\rangle</span>, <span class="m" data-tex="|\mathbf v|^2 = 1 + 4t^2 + 4t^4 = (1 + 2t^2)^2">|\mathbf v|^2 = 1 + 4t^2 + 4t^4 = (1 + 2t^2)^2</span> → 속력 <span class="m" data-tex="1 + 2t^2">1 + 2t^2</span>.</li><li><span class="m" data-tex="t = 1">t = 1</span>: <span class="m" data-tex="\mathbf v = \langle 1, 2, 2\rangle">\mathbf v = \langle 1, 2, 2\rangle</span> (속력 3), <span class="m" data-tex="\mathbf a = \langle 0, 2, 4t\rangle = \langle 0, 2, 4\rangle">\mathbf a = \langle 0, 2, 4t\rangle = \langle 0, 2, 4\rangle</span>, <span class="m" data-tex="|\mathbf a| = \sqrt{20} \approx 4.472">|\mathbf a| = \sqrt{20} \approx 4.472</span>.</li><li><span class="m" data-tex="\mathbf v\cdot\mathbf a = 0 + 4 + 8 = 12 &gt; 0">\mathbf v\cdot\mathbf a = 0 + 4 + 8 = 12 &gt; 0</span>: 빨라지는 중 (속력의 derivative <span class="m" data-tex="4t = 4 = 12/3">4t = 4 = 12/3</span>).</li></ol></details></div>
   <div class="prob"><p class="q"><b>P7.</b> 높이 1.5 m에서 15 m/s, 40°로 공을 던집니다. 언제, 얼마나 멀리 떨어지고, 가장 높이 몇 m까지 오르나요? (g = 9.8 m/s²)</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="v_x = 15\cos 40° \approx 11.49">v_x = 15\cos 40° \approx 11.49</span>, <span class="m" data-tex="v_{y0} = 15\sin 40° \approx 9.642">v_{y0} = 15\sin 40° \approx 9.642</span> m/s.</li><li><span class="m" data-tex="1.5 + 9.642t - 4.9t^2 = 0">1.5 + 9.642t - 4.9t^2 = 0</span>의 양의 근: <span class="m" data-tex="t \approx 2.113">t \approx 2.113</span> s. 거리 <span class="m" data-tex="11.49 \times 2.113 \approx 24.28">11.49 \times 2.113 \approx 24.28</span> m.</li><li>최고 높이 <span class="m" data-tex="1.5 + 9.642^2/19.6 \approx 6.24">1.5 + 9.642^2/19.6 \approx 6.24</span> m.</li></ol></details></div>
 </section>
@@ -331,38 +331,38 @@
 <section id="sx">
   <h2 data-short="시험 대비"><span class="no">9</span>시험 대비 문제</h2>
   <div class="tip"><p class="tag">시험에 잘 나오는 것</p><ul class="plain">
-    <li>두 곡면이 만나는 곡선을 vector 함수로 쓰고, 한 점에서 접선 구하기.</li>
+    <li>두 곡면이 만나는 곡선을 vector 함수로 쓰고, 한 점에서 tangent line 구하기.</li>
     <li>가속도 (또는 속도)와 처음 조건에서 두 번 적분해 위치 찾기.</li>
     <li>속도·속력·가속도 계산, 그리고 '…임을 보여라' (각이 일정함, <span class="m" data-tex="\mathbf v \perp \mathbf a">\mathbf v \perp \mathbf a</span> 등).</li>
     <li>포물체: 날아간 시간·거리·높이, 또는 목표를 맞히는 처음 속력·각도.</li>
     <li>두 곡선이 만나는 점에서의 각 (tangent vector의 dot product).</li>
   </ul></div>
-  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 교선 매개화 + 접선</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
-    <p class="q"><b>E1.</b> 포물면 <span class="m" data-tex="z = x^2 + y^2">z = x^2 + y^2</span>과 평면 <span class="m" data-tex="z = 2x + 3">z = 2x + 3</span>이 만나는 곡선 C.</p>
-    <ol class="parts"><li>C를 vector 함수로 쓰세요.</li><li><span class="m" data-tex="t = \pi/2">t = \pi/2</span>에 해당하는 점에서 접선을 구하세요.</li><li>C에서 가장 높은 점과 가장 낮은 점은?</li></ol>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: line of intersection parametrization + tangent line</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
+    <p class="q"><b>E1.</b> paraboloid <span class="m" data-tex="z = x^2 + y^2">z = x^2 + y^2</span>과 평면 <span class="m" data-tex="z = 2x + 3">z = 2x + 3</span>이 만나는 곡선 C.</p>
+    <ol class="parts"><li>C를 vector 함수로 쓰세요.</li><li><span class="m" data-tex="t = \pi/2">t = \pi/2</span>에 해당하는 점에서 tangent line을 구하세요.</li><li>C에서 가장 높은 점과 가장 낮은 점은?</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li>z를 지우면 <span class="m" data-tex="x^2 + y^2 = 2x + 3">x^2 + y^2 = 2x + 3</span> → 완전제곱 <span class="m" data-tex="(x - 1)^2 + y^2 = 4">(x - 1)^2 + y^2 = 4</span>: 바닥 그림자는 중심 (1, 0), 반지름 2인 원.</li>
       <li>(a) <span class="m" data-tex="x = 1 + 2\cos t">x = 1 + 2\cos t</span>, <span class="m" data-tex="y = 2\sin t">y = 2\sin t</span>, 평면에서 <span class="m" data-tex="z = 2x + 3 = 5 + 4\cos t">z = 2x + 3 = 5 + 4\cos t</span>: <span class="m" data-tex="\mathbf r(t) = \langle 1 + 2\cos t, 2\sin t, 5 + 4\cos t\rangle">\mathbf r(t) = \langle 1 + 2\cos t, 2\sin t, 5 + 4\cos t\rangle</span>, <span class="m" data-tex="0 \le t \le 2\pi">0 \le t \le 2\pi</span>.</li>
-      <li>(b) <span class="m" data-tex="\mathbf r(\pi/2) = (1, 2, 5)">\mathbf r(\pi/2) = (1, 2, 5)</span>, <span class="m" data-tex="\mathbf r'(t) = \langle -2\sin t, 2\cos t, -4\sin t\rangle">\mathbf r'(t) = \langle -2\sin t, 2\cos t, -4\sin t\rangle</span> → <span class="m" data-tex="\mathbf r'(\pi/2) = \langle -2, 0, -4\rangle">\mathbf r'(\pi/2) = \langle -2, 0, -4\rangle</span>. 접선 <span class="m" data-tex="(1 - 2s,\ 2,\ 5 - 4s)">(1 - 2s,\ 2,\ 5 - 4s)</span>. 확인: <span class="m" data-tex="1 + 4 = 5">1 + 4 = 5</span>이 두 식을 모두 만족.</li>
+      <li>(b) <span class="m" data-tex="\mathbf r(\pi/2) = (1, 2, 5)">\mathbf r(\pi/2) = (1, 2, 5)</span>, <span class="m" data-tex="\mathbf r'(t) = \langle -2\sin t, 2\cos t, -4\sin t\rangle">\mathbf r'(t) = \langle -2\sin t, 2\cos t, -4\sin t\rangle</span> → <span class="m" data-tex="\mathbf r'(\pi/2) = \langle -2, 0, -4\rangle">\mathbf r'(\pi/2) = \langle -2, 0, -4\rangle</span>. tangent line <span class="m" data-tex="(1 - 2s,\ 2,\ 5 - 4s)">(1 - 2s,\ 2,\ 5 - 4s)</span>. 확인: <span class="m" data-tex="1 + 4 = 5">1 + 4 = 5</span>이 두 식을 모두 만족.</li>
       <li>(c) <span class="m" data-tex="z = 5 + 4\cos t">z = 5 + 4\cos t</span>: 가장 높은 점 <span class="m" data-tex="t = 0">t = 0</span>에서 (3, 0, 9), 가장 낮은 점 <span class="m" data-tex="t = \pi">t = \pi</span>에서 (−1, 0, 1).</li>
     </ol><p class="pitfall"><b>자주 하는 실수</b> 완전제곱을 하지 않고 <span class="m" data-tex="x = 2\cos t">x = 2\cos t</span>로 두는 것: 원의 중심이 (1, 0)이라 <span class="m" data-tex="x = 1 + 2\cos t">x = 1 + 2\cos t</span>여야 합니다.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 가속도 → 위치</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
     <p class="q"><b>E2.</b> 입자의 가속도가 <span class="m" data-tex="\mathbf a(t) = \langle 6t, 2, 12t^2\rangle">\mathbf a(t) = \langle 6t, 2, 12t^2\rangle</span>, <span class="m" data-tex="\mathbf v(0) = \langle 1, 0, -1\rangle">\mathbf v(0) = \langle 1, 0, -1\rangle</span>, <span class="m" data-tex="\mathbf r(0) = \langle 0, 1, 0\rangle">\mathbf r(0) = \langle 0, 1, 0\rangle</span>입니다.</p>
     <ol class="parts"><li><span class="m" data-tex="\mathbf v(t)">\mathbf v(t)</span>를 구하세요.</li><li><span class="m" data-tex="\mathbf r(t)">\mathbf r(t)</span>를 구하세요.</li><li><span class="m" data-tex="t = 1">t = 1</span>에서 위치와 속력은?</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
-      <li>(a) 성분마다 적분 + <span class="m" data-tex="\mathbf v(0)">\mathbf v(0)</span>: <span class="m" data-tex="\mathbf v(t) = \langle 3t^2 + 1, 2t, 4t^3 - 1\rangle">\mathbf v(t) = \langle 3t^2 + 1, 2t, 4t^3 - 1\rangle</span>.</li>
-      <li>(b) 또 적분 + <span class="m" data-tex="\mathbf r(0)">\mathbf r(0)</span>: <span class="m" data-tex="\mathbf r(t) = \langle t^3 + t, 1 + t^2, t^4 - t\rangle">\mathbf r(t) = \langle t^3 + t, 1 + t^2, t^4 - t\rangle</span>.</li>
+      <li>(a) component마다 integral + <span class="m" data-tex="\mathbf v(0)">\mathbf v(0)</span>: <span class="m" data-tex="\mathbf v(t) = \langle 3t^2 + 1, 2t, 4t^3 - 1\rangle">\mathbf v(t) = \langle 3t^2 + 1, 2t, 4t^3 - 1\rangle</span>.</li>
+      <li>(b) 또 integral + <span class="m" data-tex="\mathbf r(0)">\mathbf r(0)</span>: <span class="m" data-tex="\mathbf r(t) = \langle t^3 + t, 1 + t^2, t^4 - t\rangle">\mathbf r(t) = \langle t^3 + t, 1 + t^2, t^4 - t\rangle</span>.</li>
       <li>(c) <span class="m" data-tex="\mathbf r(1) = (2, 2, 0)">\mathbf r(1) = (2, 2, 0)</span>, <span class="m" data-tex="\mathbf v(1) = \langle 4, 2, 3\rangle">\mathbf v(1) = \langle 4, 2, 3\rangle</span>, 속력 <span class="m" data-tex="\sqrt{16 + 4 + 9} = \sqrt{29} \approx 5.385">\sqrt{16 + 4 + 9} = \sqrt{29} \approx 5.385</span>.</li>
-    </ol><p class="pitfall"><b>자주 하는 실수</b> 적분 상수를 한 번만 넣거나, 위치 적분에 <span class="m" data-tex="\mathbf v(0)">\mathbf v(0)</span>를 쓰는 것. 적분마다 그 단계의 처음 조건을 씁니다.</p></details></div>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> integral 상수를 한 번만 넣거나, 위치 integral에 <span class="m" data-tex="\mathbf v(0)">\mathbf v(0)</span>를 쓰는 것. integral마다 그 단계의 처음 조건을 씁니다.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 보여라 + 계산</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
     <p class="q"><b>E3.</b> 원뿔 나선 <span class="m" data-tex="\mathbf r(t) = \langle e^t\cos t, e^t\sin t, e^t\rangle">\mathbf r(t) = \langle e^t\cos t, e^t\sin t, e^t\rangle</span>.</p>
     <ol class="parts"><li>속력이 <span class="m" data-tex="\sqrt3\,e^t">\sqrt3\,e^t</span>임을 보이세요.</li><li><span class="m" data-tex="\mathbf r(t)">\mathbf r(t)</span>와 <span class="m" data-tex="\mathbf v(t)">\mathbf v(t)</span> 사이의 각이 t와 상관없이 일정함을 보이고 그 각을 구하세요.</li><li><span class="m" data-tex="\mathbf a(0)">\mathbf a(0)</span>을 구하세요.</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
-      <li>곱의 미분: <span class="m" data-tex="\mathbf v = e^t\langle \cos t - \sin t, \sin t + \cos t, 1\rangle">\mathbf v = e^t\langle \cos t - \sin t, \sin t + \cos t, 1\rangle</span>.</li>
+      <li>곱의 derivative: <span class="m" data-tex="\mathbf v = e^t\langle \cos t - \sin t, \sin t + \cos t, 1\rangle">\mathbf v = e^t\langle \cos t - \sin t, \sin t + \cos t, 1\rangle</span>.</li>
       <li>(a) <span class="m" data-tex="(\cos t - \sin t)^2 + (\sin t + \cos t)^2 = 2">(\cos t - \sin t)^2 + (\sin t + \cos t)^2 = 2</span>이므로 <span class="m" data-tex="|\mathbf v|^2 = 3e^{2t}">|\mathbf v|^2 = 3e^{2t}</span>, 속력 <span class="m" data-tex="\sqrt3\,e^t">\sqrt3\,e^t</span>.</li>
       <li>(b) <span class="m" data-tex="\mathbf r\cdot\mathbf v = e^{2t}(1 + 1) = 2e^{2t}">\mathbf r\cdot\mathbf v = e^{2t}(1 + 1) = 2e^{2t}</span>, <span class="m" data-tex="|\mathbf r| = \sqrt2\,e^t">|\mathbf r| = \sqrt2\,e^t</span> → <span class="m" data-tex="\cos\theta = \frac{2e^{2t}}{\sqrt2\,e^t\cdot\sqrt3\,e^t} = \frac{2}{\sqrt6}">\cos\theta = \frac{2e^{2t}}{\sqrt2\,e^t\cdot\sqrt3\,e^t} = \frac{2}{\sqrt6}</span>: t가 지워져 일정, <span class="m" data-tex="\theta \approx 35.26°">\theta \approx 35.26°</span>.</li>
       <li>(c) <span class="m" data-tex="\mathbf a = e^t\langle -2\sin t, 2\cos t, 1\rangle">\mathbf a = e^t\langle -2\sin t, 2\cos t, 1\rangle</span> → <span class="m" data-tex="\mathbf a(0) = \langle 0, 2, 1\rangle">\mathbf a(0) = \langle 0, 2, 1\rangle</span>.</li>
-    </ol><p class="pitfall"><b>자주 하는 실수</b> <span class="m" data-tex="e^t\cos t">e^t\cos t</span>를 미분할 때 곱의 미분을 잊어 <span class="m" data-tex="-e^t\sin t">-e^t\sin t</span>만 쓰는 것.</p></details></div>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> <span class="m" data-tex="e^t\cos t">e^t\cos t</span>를 미분할 때 곱의 derivative를 잊어 <span class="m" data-tex="-e^t\sin t">-e^t\sin t</span>만 쓰는 것.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 포물체 목표 맞히기</span><span class="chip lvl">★★★</span><span class="chip">약 12분</span></p>
     <p class="q"><b>E4.</b> 땅에서 35°로 찬 공이 30 m 떨어진 벽의 높이 4 m 지점을 맞힙니다 (g = 9.8 m/s², 공기 저항 무시).</p>
     <ol class="parts"><li>처음 속력 <span class="m" data-tex="v_0">v_0</span>는?</li><li>벽까지 걸린 시간은?</li><li>벽에 닿을 때 공은 올라가는 중인가요, 내려가는 중인가요?</li></ol>
@@ -377,7 +377,7 @@
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li>원점은 <span class="m" data-tex="t = 0">t = 0</span>, <span class="m" data-tex="s = 0">s = 0</span>. tangent vector: <span class="m" data-tex="\mathbf r_1'(0) = \langle 1, 0, 0\rangle">\mathbf r_1'(0) = \langle 1, 0, 0\rangle</span>, <span class="m" data-tex="\mathbf r_2'(0) = \langle \cos 0, 2\cos 0, 1\rangle = \langle 1, 2, 1\rangle">\mathbf r_2'(0) = \langle \cos 0, 2\cos 0, 1\rangle = \langle 1, 2, 1\rangle</span>.</li>
       <li><span class="m" data-tex="\cos\theta = \frac{1}{1\cdot\sqrt6}">\cos\theta = \frac{1}{1\cdot\sqrt6}</span> → <span class="m" data-tex="\theta \approx 65.91°">\theta \approx 65.91°</span>.</li>
-    </ol><p class="pitfall"><b>자주 하는 실수</b> 두 곡선에 같은 매개변수 값을 넣어야 한다고 생각하는 것: 각 곡선에서 그 점을 주는 값을 따로 찾습니다.</p></details></div>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> 두 곡선에 같은 parameter 값을 넣어야 한다고 생각하는 것: 각 곡선에서 그 점을 주는 값을 따로 찾습니다.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 원운동 보여라 + 응용</span><span class="chip lvl">★★</span><span class="chip">약 6분</span></p>
     <p class="q"><b>E6.</b> <span class="m" data-tex="\mathbf r(t) = \langle R\cos\omega t, R\sin\omega t, 0\rangle">\mathbf r(t) = \langle R\cos\omega t, R\sin\omega t, 0\rangle</span> (반지름 R, 일정한 각속도 ω).</p>
     <ol class="parts"><li><span class="m" data-tex="\mathbf a = -\omega^2\mathbf r">\mathbf a = -\omega^2\mathbf r</span>임을 보이세요 (가속도는 중심을 향함).</li><li><span class="m" data-tex="|\mathbf a| = |\mathbf v|^2/R">|\mathbf a| = |\mathbf v|^2/R</span>임을 보이세요.</li><li>반지름 45 m인 회전 교차로를 15 m/s로 도는 차의 가속도 크기는?</li></ol>
@@ -391,7 +391,7 @@
 <!-- 10 -->
 <section id="sm">
   <h2 data-short="MATLAB 실습"><span class="no">10</span>MATLAB 실습</h2>
-  <p class="note">UMD MATH 241은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. 기대값은 같은 계산을 Python (tools/ch04_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
+  <p class="note">UMD MATH 241은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. expected value는 같은 계산을 Python (tools/ch04_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
   <div class="prob"><p class="q"><b>M1.</b> <b class="qt">곡선과 tangent vector</b> fplot3로 helix를 그리고, 중심 차분으로 <span class="m" data-tex="\mathbf r'(\pi/3)">\mathbf r'(\pi/3)</span>을 계산해 tangent vector를 덧그립니다.</p>
     <div class="codebox"><pre>r  = @(t) [2*cos(t), 2*sin(t), 0.5*t];          % helix (행 vector) / helix (row vector)
 fplot3(@(t) 2*cos(t), @(t) 2*sin(t), @(t) 0.5*t, [0 4*pi], 'LineWidth', 2); hold on
@@ -401,7 +401,7 @@ speed = norm(dr)
 p = r(t0);
 quiver3(p(1),p(2),p(3), dr(1),dr(2),dr(3), 0, 'r', 'LineWidth', 2)   % tangent vector / tangent vector
 axis equal; grid on; xlabel x; ylabel y; zlabel z; view(-30, 25)</pre></div>
-    <details><summary>기대값</summary><p class="mlout">dr = -1.7321  1.0000  0.5000
+    <details><summary>expected value</summary><p class="mlout">dr = -1.7321  1.0000  0.5000
 speed = 2.0616</p></details></div>
   <div class="prob"><p class="q"><b>M2.</b> <b class="qt">머리-꼬리 합으로 위치 되찾기</b> §5의 helix 3/4 바퀴를 n걸음의 합으로 따라가 끝점 오차를 봅니다.</p>
     <div class="codebox"><pre>v = @(t) [-2*sin(t), 2*cos(t), 0.5];
@@ -414,10 +414,10 @@ for n = [10 100 1000]
   err = norm(p - [0 -2 3*pi/4]);
   fprintf('n = %4d   end = (%7.4f, %7.4f, %7.4f)   error = %.4f\n', n, p, err);
 end</pre></div>
-    <details><summary>기대값</summary><p class="mlout">n =   10   end = (-0.4341, -1.4916,  2.3562)   error = 0.6685
+    <details><summary>expected value</summary><p class="mlout">n =   10   end = (-0.4341, -1.4916,  2.3562)   error = 0.6685
 n =  100   end = (-0.0468, -1.9525,  2.3562)   error = 0.0666
 n = 1000   end = (-0.0047, -1.9953,  2.3562)   error = 0.0067</p><p>오차가 n에 반비례합니다 (10배 → 1/10).</p></details></div>
-  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">포물체와 가장 먼 각도</b> 20 m/s, 30°의 T, R, H를 구하고 궤적을 그린 뒤, 1°–89°에서 거리가 가장 먼 각을 찾습니다.</p>
+  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">포물체와 가장 먼 각도</b> 20 m/s, 30°의 T, R, H를 구하고 trajectory를 그린 뒤, 1°–89°에서 거리가 가장 먼 각을 찾습니다.</p>
     <div class="codebox"><pre>v0 = 20;  al = 30;  g = 9.8;
 T = 2*v0*sind(al)/g
 R = v0^2*sind(2*al)/g
@@ -426,7 +426,7 @@ t = linspace(0, T, 200);
 plot(v0*cosd(al)*t, v0*sind(al)*t - g*t.^2/2, 'LineWidth', 2); axis equal; grid on
 A  = 1:89;  RA = v0^2*sind(2*A)/g;                % 각도마다 거리 / range for each angle
 [Rmax, k] = max(RA);  best = A(k)</pre></div>
-    <details><summary>기대값</summary><p class="mlout">T = 2.0408
+    <details><summary>expected value</summary><p class="mlout">T = 2.0408
 R = 35.3480
 H = 5.1020
 Rmax = 40.8163, best = 45</p></details></div>
@@ -439,13 +439,13 @@ Rmax = 40.8163, best = 45</p></details></div>
     <caption>한눈에</caption>
     <thead><tr><th class="num">§</th><th>기억할 것</th></tr></thead>
     <tbody>
-      <tr><td class="num">1</td><td>vector 함수 = 시간마다 위치 하나; 곡선은 그 자취, 매개화는 여러 가지.</td></tr>
-      <tr><td class="num">2</td><td>극한·연속은 성분마다 (거리가 세 걸음으로 묶여 있다).</td></tr>
-      <tr><td class="num">3</td><td><span class="m" data-tex="\mathbf r'(t)">\mathbf r'(t)</span> = 할선 ÷ h의 극한 = tangent vector; 성분마다 미분.</td></tr>
-      <tr><td class="num">4</td><td>곱의 미분은 성분 그대로, cross는 순서 유지; <span class="m" data-tex="|\mathbf r|">|\mathbf r|</span> 일정 ⇒ <span class="m" data-tex="\mathbf r \perp \mathbf r'">\mathbf r \perp \mathbf r'</span>.</td></tr>
+      <tr><td class="num">1</td><td>vector 함수 = 시간마다 위치 하나; 곡선은 그 자취, parametrization은 여러 가지.</td></tr>
+      <tr><td class="num">2</td><td>limit·연속은 component마다 (거리가 세 걸음으로 묶여 있다).</td></tr>
+      <tr><td class="num">3</td><td><span class="m" data-tex="\mathbf r'(t)">\mathbf r'(t)</span> = 할선 ÷ h의 limit = tangent vector; component마다 derivative.</td></tr>
+      <tr><td class="num">4</td><td>곱의 derivative는 component 그대로, cross는 순서 유지; <span class="m" data-tex="|\mathbf r|">|\mathbf r|</span> 일정 ⇒ <span class="m" data-tex="\mathbf r \perp \mathbf r'">\mathbf r \perp \mathbf r'</span>.</td></tr>
       <tr><td class="num">5</td><td>위치 = 출발점 + <span class="m" data-tex="\int \mathbf v\,dt">\int \mathbf v\,dt</span> (작은 이동의 머리-꼬리 합).</td></tr>
       <tr><td class="num">6</td><td><span class="m" data-tex="\mathbf v = \mathbf r'">\mathbf v = \mathbf r'</span>, <span class="m" data-tex="\mathbf a = \mathbf r''">\mathbf a = \mathbf r''</span>; 속력 일정 ⇒ <span class="m" data-tex="\mathbf a \perp \mathbf v">\mathbf a \perp \mathbf v</span>.</td></tr>
-      <tr><td class="num">7</td><td>⟨0, −g⟩를 두 번 적분 → 포물선; <span class="m" data-tex="R = v_0^2\sin 2\alpha / g">R = v_0^2\sin 2\alpha / g</span>, 45°가 최대.</td></tr>
+      <tr><td class="num">7</td><td>⟨0, −g⟩를 두 번 integral → 포물선; <span class="m" data-tex="R = v_0^2\sin 2\alpha / g">R = v_0^2\sin 2\alpha / g</span>, 45°가 최대.</td></tr>
     </tbody>
   </table></div>
   <div class="tbl"><table>
@@ -466,7 +466,7 @@ Rmax = 40.8163, best = 45</p></details></div>
       <tr><td>T, R, H</td><td>time of flight, range, maximum height</td><td>포물체의 세 숫자</td></tr>
     </tbody>
   </table></div>
-  <p class="note">다음 장: 5장 호의 길이와 curvature. 이 장의 '작은 이동 더하기'로 곡선의 길이를 재고, tangent vector가 도는 빠르기로 곡선이 얼마나 휘는지 (curvature)를 정의합니다.</p>
+  <p class="note">다음 장: 5장 arc length와 curvature. 이 장의 '작은 이동 더하기'로 곡선의 길이를 재고, tangent vector가 도는 빠르기로 곡선이 얼마나 휘는지 (curvature)를 정의합니다.</p>
 </section>
 </main>
 </div>

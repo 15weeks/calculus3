@@ -16,7 +16,7 @@
   <p class="kicker">MATH241 CALCULUS III · 12장 · PART IV · WEEK 12</p>
   <h1>변수 변환과 곡면 넓이</h1>
   <p class="topic">변환 T(u, v)와 휘어진 격자, Jacobian = 넓이 배율, 변수 변환 공식, 평행사변형·타원 영역, 3D Jacobian, 매개 곡면, 곡면 넓이 |<span class="m" data-tex="r_u">r_u</span> × <span class="m" data-tex="r_v">r_v</span>|</p>
-  <p class="lead">10장의 극좌표에서 <span class="m" data-tex="dA = r\,dr\,d\theta">dA = r\,dr\,d\theta</span>의 <span class="m" data-tex="r">r</span>은 '작은 극좌표 조각이 몇 배로 넓어지는가'였습니다. 이 장은 그 생각을 모든 변환으로 넓힙니다. 핵심 그림은 하나입니다: (u, v) 평면의 작은 사각형은 변환 뒤에 두 vector <span class="m" data-tex="\mathbf T_u\Delta u">\mathbf T_u\Delta u</span>와 <span class="m" data-tex="\mathbf T_v\Delta v">\mathbf T_v\Delta v</span>가 만드는 평행사변형이 되고, 그 넓이가 <span class="m" data-tex="|J|\,\Delta u\,\Delta v">|J|\,\Delta u\,\Delta v</span>입니다 (2장의 cross product 넓이). 같은 그림을 3D 곡면 위에 놓으면 곡면 넓이 공식 <span class="m" data-tex="|\mathbf r_u \times \mathbf r_v|\,du\,dv">|\mathbf r_u \times \mathbf r_v|\,du\,dv</span>가 나옵니다. 이 장에서 u 방향 변은 <span class="c-fa"><span class="ck"></span>빨강</span>, v 방향 변은 <span class="c-vio"><span class="ck"></span>보라</span>, 세 번째 방향은 <span class="c-ok"><span class="ck"></span>초록</span>이고, 성분은 1장처럼 x <span class="c-miss"><span class="ck"></span>주황</span>, y 초록, z <span class="c-sig"><span class="ck"></span>파랑</span>입니다. 그림에서 '검정'이라 부르는 선과 점은 어두운 화면에서는 흰색으로 보입니다.</p>
+  <p class="lead">10장의 polar coordinates에서 <span class="m" data-tex="dA = r\,dr\,d\theta">dA = r\,dr\,d\theta</span>의 <span class="m" data-tex="r">r</span>은 '작은 polar coordinates 조각이 몇 배로 넓어지는가'였습니다. 이 장은 그 생각을 모든 변환으로 넓힙니다. 핵심 그림은 하나입니다: (u, v) 평면의 작은 사각형은 변환 뒤에 두 vector <span class="m" data-tex="\mathbf T_u\Delta u">\mathbf T_u\Delta u</span>와 <span class="m" data-tex="\mathbf T_v\Delta v">\mathbf T_v\Delta v</span>가 만드는 평행사변형이 되고, 그 넓이가 <span class="m" data-tex="|J|\,\Delta u\,\Delta v">|J|\,\Delta u\,\Delta v</span>입니다 (2장의 cross product 넓이). 같은 그림을 3D 곡면 위에 놓으면 곡면 넓이 공식 <span class="m" data-tex="|\mathbf r_u \times \mathbf r_v|\,du\,dv">|\mathbf r_u \times \mathbf r_v|\,du\,dv</span>가 나옵니다. 이 장에서 u 방향 변은 <span class="c-fa"><span class="ck"></span>빨강</span>, v 방향 변은 <span class="c-vio"><span class="ck"></span>보라</span>, 세 번째 방향은 <span class="c-ok"><span class="ck"></span>초록</span>이고, component는 1장처럼 x <span class="c-miss"><span class="ck"></span>주황</span>, y 초록, z <span class="c-sig"><span class="ck"></span>파랑</span>입니다. 그림에서 '검정'이라 부르는 선과 점은 어두운 화면에서는 흰색으로 보입니다.</p>
   <div class="stage mapstage">
     <svg viewBox="0 0 780 214" role="img" aria-label="12장 지도" style="font-family: var(--sans);">
       <defs><marker id="m12a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
@@ -39,7 +39,7 @@
 <!-- 1 -->
 <section id="s1">
   <h2 data-short="격자가 휜다"><span class="no">1</span>변환: 격자가 휘어진다</h2>
-  <div class="ask"><p class="tag">질문</p><p>극좌표 <span class="m" data-tex="(r, \theta)">(r, \theta)</span>에서는 반듯한 사각형 격자가 xy 평면의 부채꼴 격자가 됩니다. 일반적인 변환 <span class="m" data-tex="(u, v) \mapsto (x, y)">(u, v) \mapsto (x, y)</span>는 격자를 어떻게 바꿀까요?</p></div>
+  <div class="ask"><p class="tag">질문</p><p>polar coordinates <span class="m" data-tex="(r, \theta)">(r, \theta)</span>에서는 반듯한 사각형 격자가 xy 평면의 부채꼴 격자가 됩니다. 일반적인 변환 <span class="m" data-tex="(u, v) \mapsto (x, y)">(u, v) \mapsto (x, y)</span>는 격자를 어떻게 바꿀까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt>transformation</dt><dd>두 숫자 u, v를 두 숫자 x, y로 보내는 함수 <span class="m" data-tex="T(u, v) = (x(u, v), y(u, v))">T(u, v) = (x(u, v), y(u, v))</span>.</dd>
     <dt>image</dt><dd>(u, v) 평면의 영역 S가 옮겨 간 곳 전체 <span class="m" data-tex="R = T(S)">R = T(S)</span>.</dd>
@@ -49,12 +49,12 @@
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
       <li>'변환 보기'를 누르면 (u, v) 평면의 반듯한 격자 (t = 0)가 xy 평면의 상 (t = 1)으로 바뀌는 과정이 보입니다. t slider로 멈춰 보세요.</li>
-      <li>파랗게 칠한 칸 하나를 따라가세요. 극좌표에서는 바깥쪽 칸일수록 넓어지고, 제곱 사상에서는 칸이 비스듬히 휘면서 커집니다.</li>
+      <li>파랗게 칠한 칸 하나를 따라가세요. polar coordinates에서는 바깥쪽 칸일수록 넓어지고, 제곱 사상에서는 칸이 비스듬히 휘면서 커집니다.</li>
       <li>아래 칸의 '배율'이 다음 절의 Jacobian입니다.</li>
     </ol></div>
     <div class="ctl">
       <div class="seg" id="i1m"><span>변환</span>
-        <button type="button" data-v="polar" aria-pressed="true">극좌표</button>
+        <button type="button" data-v="polar" aria-pressed="true">polar coordinates</button>
         <button type="button" data-v="square" aria-pressed="false">제곱</button>
         <button type="button" data-v="linear" aria-pressed="false">선형</button>
         <button type="button" data-v="hyper" aria-pressed="false">쌍곡선</button>
@@ -66,9 +66,9 @@
     <div class="read" id="r1" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="T(u, v) = \big(\Co{x(u, v)},\ \Cg{y(u, v)}\big): \qquad (r\cos\theta,\ r\sin\theta), \qquad (u^2 - v^2,\ 2uv), \qquad \Big(\tfrac{2u + v}{3},\ \tfrac{u + 2v}{3}\Big)"></div>
-  <p class="say">말로 하면: 변환은 (u, v) 평면이라는 고무판을 늘이고 휘어 xy 평면에 붙이는 일입니다. 반듯한 격자선 (<span class="m" data-tex="v">v</span> 일정은 빨강, <span class="m" data-tex="u">u</span> 일정은 보라)은 곡선이 되지만, 아주 작은 칸 하나만 보면 거의 평행사변형입니다. 그 평행사변형의 넓이가 다음 절의 Jacobian입니다.</p>
+  <p class="say">쉽게 말하면: 변환은 (u, v) 평면이라는 고무판을 늘이고 휘어 xy 평면에 붙이는 일입니다. 반듯한 격자선 (<span class="m" data-tex="v">v</span> 일정은 빨강, <span class="m" data-tex="u">u</span> 일정은 보라)은 곡선이 되지만, 아주 작은 칸 하나만 보면 거의 평행사변형입니다. 그 평행사변형의 넓이가 다음 절의 Jacobian입니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
-    <p>극좌표: <span class="m" data-tex="(r, \theta) = (2, \pi/2)">(r, \theta) = (2, \pi/2)</span> → <span class="m" data-tex="(x, y) = (0, 2)">(x, y) = (0, 2)</span>. 제곱 사상 <span class="m" data-tex="x = u^2 - v^2">x = u^2 - v^2</span>, <span class="m" data-tex="y = 2uv">y = 2uv</span>: <span class="m" data-tex="T(1, 0.5) = (1 - 0.25,\ 2 \cdot 1 \cdot 0.5) = (0.75, 1)">T(1, 0.5) = (1 - 0.25,\ 2 \cdot 1 \cdot 0.5) = (0.75, 1)</span>. <span class="m" data-tex="v = 0.5">v = 0.5</span>로 고정하면 <span class="m" data-tex="x = u^2 - 0.25">x = u^2 - 0.25</span>, <span class="m" data-tex="y = u">y = u</span>, 곧 <span class="m" data-tex="x = y^2 - 0.25">x = y^2 - 0.25</span>: 빨간 격자선 하나는 오른쪽으로 열린 포물선입니다.</p></div>
+    <p>polar coordinates: <span class="m" data-tex="(r, \theta) = (2, \pi/2)">(r, \theta) = (2, \pi/2)</span> → <span class="m" data-tex="(x, y) = (0, 2)">(x, y) = (0, 2)</span>. 제곱 사상 <span class="m" data-tex="x = u^2 - v^2">x = u^2 - v^2</span>, <span class="m" data-tex="y = 2uv">y = 2uv</span>: <span class="m" data-tex="T(1, 0.5) = (1 - 0.25,\ 2 \cdot 1 \cdot 0.5) = (0.75, 1)">T(1, 0.5) = (1 - 0.25,\ 2 \cdot 1 \cdot 0.5) = (0.75, 1)</span>. <span class="m" data-tex="v = 0.5">v = 0.5</span>로 고정하면 <span class="m" data-tex="x = u^2 - 0.25">x = u^2 - 0.25</span>, <span class="m" data-tex="y = u">y = u</span>, 즉 <span class="m" data-tex="x = y^2 - 0.25">x = y^2 - 0.25</span>: 빨간 격자선 하나는 오른쪽으로 열린 포물선입니다.</p></div>
   <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §5.7</b> (planar transformations).</p>
   <p class="key"><b>기억할 한 줄.</b> 변환은 격자를 휘지만, 작은 칸 하나는 거의 평행사변형.</p>
 </section>
@@ -76,10 +76,10 @@
 <!-- 2 -->
 <section id="s2">
   <h2 data-short="Jacobian"><span class="no">2</span>Jacobian: 넓이 배율</h2>
-  <div class="ask"><p class="tag">질문</p><p>작은 사각형 <span class="m" data-tex="\Delta u \times \Delta v">\Delta u \times \Delta v</span>는 변환 뒤에 넓이가 얼마가 될까요? 왜 행렬식 (determinant)이 나올까요?</p></div>
+  <div class="ask"><p class="tag">질문</p><p>작은 사각형 <span class="m" data-tex="\Delta u \times \Delta v">\Delta u \times \Delta v</span>는 변환 뒤에 넓이가 얼마가 될까요? 왜 determinant가 나올까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
-    <dt><span class="m" data-tex="T_u">T_u</span>, <span class="m" data-tex="T_v">T_v</span></dt><dd>편미분 vector <span class="m" data-tex="\mathbf T_u = \langle x_u, y_u\rangle">\mathbf T_u = \langle x_u, y_u\rangle</span> (u만 조금 바꿀 때 점이 움직이는 방향과 빠르기)와 <span class="m" data-tex="\mathbf T_v = \langle x_v, y_v\rangle">\mathbf T_v = \langle x_v, y_v\rangle</span>.</dd>
-    <dt>J</dt><dd>Jacobian <span class="m" data-tex="J = \frac{\partial(x, y)}{\partial(u, v)} = x_u y_v - x_v y_u">J = \frac{\partial(x, y)}{\partial(u, v)} = x_u y_v - x_v y_u</span>, 두 편미분 vector로 만든 행렬의 행렬식. <span class="m" data-tex="|J|">|J|</span> = 넓이 배율.</dd>
+    <dt><span class="m" data-tex="T_u">T_u</span>, <span class="m" data-tex="T_v">T_v</span></dt><dd>partial derivative vector <span class="m" data-tex="\mathbf T_u = \langle x_u, y_u\rangle">\mathbf T_u = \langle x_u, y_u\rangle</span> (u만 조금 바꿀 때 점이 움직이는 방향과 빠르기)와 <span class="m" data-tex="\mathbf T_v = \langle x_v, y_v\rangle">\mathbf T_v = \langle x_v, y_v\rangle</span>.</dd>
+    <dt>J</dt><dd>Jacobian <span class="m" data-tex="J = \frac{\partial(x, y)}{\partial(u, v)} = x_u y_v - x_v y_u">J = \frac{\partial(x, y)}{\partial(u, v)} = x_u y_v - x_v y_u</span>, 두 partial derivative vector로 만든 matrix의 determinant. <span class="m" data-tex="|J|">|J|</span> = 넓이 배율.</dd>
     <dt>선형 근사</dt><dd>작은 범위에서 <span class="m" data-tex="T(u_0 + \Delta u, v_0 + \Delta v) \approx T(u_0, v_0) + \mathbf T_u\Delta u + \mathbf T_v\Delta v">T(u_0 + \Delta u, v_0 + \Delta v) \approx T(u_0, v_0) + \mathbf T_u\Delta u + \mathbf T_v\Delta v</span> (7장).</dd>
   </dl></div>
   <div class="derive" aria-label="Jacobian 유도 띠: 작은 사각형, 휜 칸과 두 변 vector, 평행사변형의 넓이">
@@ -90,7 +90,7 @@
       <p class="dt">T로 옮기면 칸이 휘지만 두 변은 거의 직선: u 쪽 변 ≈ <span class="m" data-tex="\mathbf T_u\Delta u">\mathbf T_u\Delta u</span>, v 쪽 변 ≈ <span class="m" data-tex="\mathbf T_v\Delta v">\mathbf T_v\Delta v</span> (선형 근사). 제곱 사상에서 <span class="m" data-tex="\mathbf T_u = \langle 2, 1\rangle">\mathbf T_u = \langle 2, 1\rangle</span>, <span class="m" data-tex="\mathbf T_v = \langle -1, 2\rangle">\mathbf T_v = \langle -1, 2\rangle</span>.</p>
       <div class="dm" data-tex="\Cr{\mathbf T_u\Delta u} = \langle \Co{x_u}, \Cg{y_u}\rangle\Delta u, \quad \Cv{\mathbf T_v\Delta v} = \langle \Co{x_v}, \Cg{y_v}\rangle\Delta v"></div></div>
     <div class="dstep last"><span class="dn">3</span><canvas id="d2c" aria-label="두 변 vector가 만드는 평행사변형"></canvas>
-      <p class="dt">평행사변형의 넓이 = cross product의 크기 (2장; z 성분만 남음) = 행렬식의 절댓값. 여기서 <span class="m" data-tex="|2 \cdot 2 - (-1) \cdot 1| = 5">|2 \cdot 2 - (-1) \cdot 1| = 5</span>배.</p>
+      <p class="dt">평행사변형의 넓이 = cross product의 크기 (2장; z component만 남음) = determinant의 절댓값. 여기서 <span class="m" data-tex="|2 \cdot 2 - (-1) \cdot 1| = 5">|2 \cdot 2 - (-1) \cdot 1| = 5</span>배.</p>
       <div class="dm" data-tex="\Delta A \approx |\Co{x_u}\Cg{y_v} - \Co{x_v}\Cg{y_u}|\,\Cr{\Delta u}\,\Cv{\Delta v} = |J|\,\Delta u\,\Delta v"></div></div>
   </div>
   <p class="derive-cap">③의 점선은 진짜 휜 칸입니다. Δ가 작을수록 평행사변형과 겹쳐집니다 (아래 그림에서 Δ를 줄여 보세요).</p>
@@ -99,12 +99,12 @@
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
       <li>왼쪽 (u, v) 평면의 칸을 끌어 옮겨 보세요. 오른쪽의 휜 칸과 평행사변형 (점선)이 따라 움직입니다.</li>
       <li>Δ를 0.4에서 0.05로 줄이면 '진짜 넓이 ÷ <span class="m" data-tex="|J|\Delta u\Delta v">|J|\Delta u\Delta v</span>'가 1로 다가갑니다.</li>
-      <li>극좌표로 바꾸면 <span class="m" data-tex="|J| = r">|J| = r</span>: 칸을 원점에서 멀리 옮길수록 배율이 커집니다.</li>
+      <li>polar coordinates로 바꾸면 <span class="m" data-tex="|J| = r">|J| = r</span>: 칸을 원점에서 멀리 옮길수록 배율이 커집니다.</li>
     </ol></div>
     <div class="ctl">
       <div class="seg" id="i2m"><span>변환</span>
         <button type="button" data-v="square" aria-pressed="true">제곱</button>
-        <button type="button" data-v="polar" aria-pressed="false">극좌표</button>
+        <button type="button" data-v="polar" aria-pressed="false">polar coordinates</button>
         <button type="button" data-v="linear" aria-pressed="false">선형</button>
         <button type="button" data-v="hyper" aria-pressed="false">쌍곡선</button>
       </div>
@@ -113,20 +113,20 @@
     <canvas id="cv2" aria-label="(u, v) 칸과 그 상, 평행사변형 근사와 넓이 비율"></canvas>
     <div class="read" id="r2" aria-live="polite"></div>
   </div>
-  <p class="say">말로 하면: 변환은 작은 범위에서 1차식 (행렬 하나)처럼 움직이고, 행렬이 넓이를 몇 배로 바꾸는지가 행렬식의 절댓값입니다. 그래서 <span class="m" data-tex="|J|">|J|</span>는 '그 자리에서의 넓이 배율'입니다. 극좌표에서는 <span class="m" data-tex="J = r">J = r</span>: 원점에서 멀수록 같은 <span class="m" data-tex="\Delta r\,\Delta\theta">\Delta r\,\Delta\theta</span> 칸이 넓어집니다 (10장).</p>
+  <p class="say">쉽게 말하면: 변환은 작은 범위에서 1차식 (matrix 하나)처럼 움직이고, matrix가 넓이를 몇 배로 바꾸는지가 determinant의 절댓값입니다. 그래서 <span class="m" data-tex="|J|">|J|</span>는 '그 자리에서의 넓이 배율'입니다. polar coordinates에서는 <span class="m" data-tex="J = r">J = r</span>: 원점에서 멀수록 같은 <span class="m" data-tex="\Delta r\,\Delta\theta">\Delta r\,\Delta\theta</span> 칸이 넓어집니다 (10장).</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <p>제곱 사상 <span class="m" data-tex="x = u^2 - v^2">x = u^2 - v^2</span>, <span class="m" data-tex="y = 2uv">y = 2uv</span>: <span class="m" data-tex="x_u = 2u">x_u = 2u</span>, <span class="m" data-tex="x_v = -2v">x_v = -2v</span>, <span class="m" data-tex="y_u = 2v">y_u = 2v</span>, <span class="m" data-tex="y_v = 2u">y_v = 2u</span> → <span class="m" data-tex="J = 4u^2 + 4v^2">J = 4u^2 + 4v^2</span>. <span class="m" data-tex="(1, 0.5)">(1, 0.5)</span>에서 <span class="m" data-tex="J = 5">J = 5</span>: 작은 칸이 5배 넓어집니다. <span class="m" data-tex="[1, 1 + \Delta] \times [0.5, 0.5 + \Delta]">[1, 1 + \Delta] \times [0.5, 0.5 + \Delta]</span>의 진짜 상 넓이를 <span class="m" data-tex="5\Delta^2">5\Delta^2</span>와 비교하면 비율이 Δ = 0.4, 0.2, 0.1, 0.05에서 1.565, 1.261, 1.125, 1.061: Δ를 반으로 줄이면 1을 넘는 부분도 대략 반으로 줄어 1로 갑니다.</p></div>
   <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §5.7</b> (Jacobians).</p>
-  <p class="key"><b>기억할 한 줄.</b> <span class="m" data-tex="|J| = |x_u y_v - x_v y_u|">|J| = |x_u y_v - x_v y_u|</span> = 작은 칸의 넓이 배율 (두 편미분 vector가 만드는 평행사변형).</p>
+  <p class="key"><b>기억할 한 줄.</b> <span class="m" data-tex="|J| = |x_u y_v - x_v y_u|">|J| = |x_u y_v - x_v y_u|</span> = 작은 칸의 넓이 배율 (두 partial derivative vector가 만드는 평행사변형).</p>
 </section>
 
 <!-- 3 -->
 <section id="s3">
   <h2 data-short="변환 공식"><span class="no">3</span>변수 변환 공식</h2>
-  <div class="ask"><p class="tag">질문</p><p>xy 평면에서 다루기 힘든 영역도 알맞은 u, v를 고르면 사각형이 됩니다. 그때 적분은 어떻게 바뀔까요?</p></div>
+  <div class="ask"><p class="tag">질문</p><p>xy 평면에서 다루기 힘든 영역도 알맞은 u, v를 고르면 사각형이 됩니다. 그때 integral은 어떻게 바뀔까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt>S, R</dt><dd>(u, v) 평면의 영역 S와 그 상 <span class="m" data-tex="R = T(S)">R = T(S)</span> (xy 평면).</dd>
-    <dt>|J|</dt><dd>넓이 배율. 적분 안에서는 (u, v) 칸 하나의 '진짜 넓이'로 바꿔 주는 무게입니다.</dd>
+    <dt>|J|</dt><dd>넓이 배율. integral 안에서는 (u, v) 칸 하나의 '진짜 넓이'로 바꿔 주는 무게입니다.</dd>
     <dt>substitution</dt><dd>1변수 치환 <span class="m" data-tex="\int f(g(t))\,g'(t)\,dt">\int f(g(t))\,g'(t)\,dt</span>의 2변수 판. <span class="m" data-tex="g'">g'</span>의 자리를 <span class="m" data-tex="|J|">|J|</span>가 맡습니다.</dd>
   </dl></div>
   <div class="derive" aria-label="변수 변환 공식 유도 띠: xy의 Riemann 합, 칸마다 |J|ΔuΔv, (u, v) 칸으로 다시 세기">
@@ -137,13 +137,13 @@
       <p class="dt">휜 칸 하나 = (u, v) 사각형 칸 하나의 상이니 <span class="m" data-tex="\Delta A_i \approx |J|\,\Delta u\,\Delta v">\Delta A_i \approx |J|\,\Delta u\,\Delta v</span> (색 = <span class="m" data-tex="|J| = \frac{1}{2v}">|J| = \frac{1}{2v}</span>).</p>
       <div class="dm" data-tex="\Cv{\Delta A_i} \approx \Cv{|J(u_i, v_i)|\,\Delta u\,\Delta v}"></div></div>
     <div class="dstep last"><span class="dn">3</span><canvas id="d3c" aria-label="(u, v) 칸의 f(T)·|J| 값"></canvas>
-      <p class="dt">같은 합을 (u, v) 칸으로 세면 사각형 위의 적분이 됩니다 (색 = <span class="m" data-tex="f(T) \cdot |J| = \frac{u}{2v}">f(T) \cdot |J| = \frac{u}{2v}</span>).</p>
+      <p class="dt">같은 합을 (u, v) 칸으로 세면 사각형 위의 integral이 됩니다 (색 = <span class="m" data-tex="f(T) \cdot |J| = \frac{u}{2v}">f(T) \cdot |J| = \frac{u}{2v}</span>).</p>
       <div class="dm" data-tex="\iint_R f\,dA = \iint_S \Cr{f(T(u, v))}\,\Cv{|J|}\,du\,dv"></div></div>
   </div>
   <div class="ctl"><label>칸 수 n <input type="range" id="i3n" min="2" max="24" step="1" value="6"><output id="o3n"></output></label></div>
   <div class="read" id="r3" aria-live="polite"></div>
   <div class="eq" data-tex="\iint_R \Cr{f(x, y)}\,dA = \iint_S \Cr{f\big(x(u, v),\, y(u, v)\big)}\,\Cv{\left|\frac{\partial(x, y)}{\partial(u, v)}\right|}\,du\,dv"></div>
-  <p class="say">말로 하면: 같은 넓이를 다른 눈금으로 셉니다. (u, v) 칸 하나는 xy 평면에서 넓이가 <span class="m" data-tex="|J|\,\Delta u\,\Delta v">|J|\,\Delta u\,\Delta v</span>이니, u와 v로 적분할 때는 칸마다 <span class="m" data-tex="|J|">|J|</span>를 곱해 '진짜 넓이'로 바꿔 주면 됩니다. 1변수 치환의 <span class="m" data-tex="dx = g'(t)\,dt">dx = g'(t)\,dt</span>와 같은 생각입니다.</p>
+  <p class="say">쉽게 말하면: 같은 넓이를 다른 눈금으로 셉니다. (u, v) 칸 하나는 xy 평면에서 넓이가 <span class="m" data-tex="|J|\,\Delta u\,\Delta v">|J|\,\Delta u\,\Delta v</span>이니, u와 v로 적분할 때는 칸마다 <span class="m" data-tex="|J|">|J|</span>를 곱해 '진짜 넓이'로 바꿔 주면 됩니다. 1변수 치환의 <span class="m" data-tex="dx = g'(t)\,dt">dx = g'(t)\,dt</span>와 같은 생각입니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <p>영역 R: 첫째 사분면에서 쌍곡선 <span class="m" data-tex="xy = 1">xy = 1</span>, <span class="m" data-tex="xy = 3">xy = 3</span>과 직선 <span class="m" data-tex="y = x">y = x</span>, <span class="m" data-tex="y = 4x">y = 4x</span> 사이. <span class="m" data-tex="u = xy">u = xy</span>, <span class="m" data-tex="v = y/x">v = y/x</span>로 두면 R은 사각형 <span class="m" data-tex="1 \le u \le 3">1 \le u \le 3</span>, <span class="m" data-tex="1 \le v \le 4">1 \le v \le 4</span>가 됩니다. 거꾸로 풀면 <span class="m" data-tex="x = \sqrt{u/v}">x = \sqrt{u/v}</span>, <span class="m" data-tex="y = \sqrt{uv}">y = \sqrt{uv}</span>, <span class="m" data-tex="J = \frac{1}{2v}">J = \frac{1}{2v}</span>. 그러면 <span class="m" data-tex="\iint_R xy\,dA = \int_1^4\!\int_1^3 u \cdot \frac{1}{2v}\,du\,dv = 4 \cdot \frac{1}{2}\ln 4 = \ln 16 \approx 2.773">\iint_R xy\,dA = \int_1^4\!\int_1^3 u \cdot \frac{1}{2v}\,du\,dv = 4 \cdot \frac{1}{2}\ln 4 = \ln 16 \approx 2.773</span>, 넓이는 <span class="m" data-tex="\iint_S \frac{1}{2v}\,du\,dv = \ln 4 \approx 1.386">\iint_S \frac{1}{2v}\,du\,dv = \ln 4 \approx 1.386</span>. xy에서 직접 적분해도 같은 값이 나옵니다 (tools/ch12_numbers.py).</p></div>
   <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §5.7</b> (change of variables for double integrals).</p>
@@ -153,7 +153,7 @@
 <!-- 4 -->
 <section id="s4">
   <h2 data-short="예: 평행사변형, 타원"><span class="no">4</span>예: 평행사변형과 타원 영역</h2>
-  <div class="ask"><p class="tag">질문</p><p>기울어진 평행사변형이나 타원 위의 적분을 정사각형·원판 위의 적분으로 바꾸려면 u, v를 어떻게 고를까요?</p></div>
+  <div class="ask"><p class="tag">질문</p><p>기울어진 평행사변형이나 타원 위의 integral을 정사각형·원판 위의 integral로 바꾸려면 u, v를 어떻게 고를까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt>경계의 식</dt><dd>평행사변형의 두 쌍의 평행선 <span class="m" data-tex="2x - y = 0, 3">2x - y = 0, 3</span>과 <span class="m" data-tex="2y - x = 0, 3">2y - x = 0, 3</span>이 그대로 u와 v의 범위가 됩니다.</dd>
     <dt>linear map</dt><dd><span class="m" data-tex="J">J</span>가 상수: 모든 칸이 같은 배율로 커지거나 작아집니다.</dd>
@@ -176,7 +176,7 @@
     <div class="read" id="r4" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="u = \Cr{2x - y},\ v = \Cv{2y - x} \;\Rightarrow\; x = \tfrac{2u + v}{3},\ y = \tfrac{u + 2v}{3},\ J = \tfrac{1}{3}; \qquad x = au,\ y = bv \;\Rightarrow\; J = ab"></div>
-  <p class="say">말로 하면: 경계를 이루는 식을 그대로 새 변수로 삼으면 영역이 사각형이 됩니다. 선형 변환은 <span class="m" data-tex="J">J</span>가 상수라 '넓이 = (u, v) 넓이 × |J|'로 끝나고, 타원은 원판을 늘인 것이라 넓이가 원판의 <span class="m" data-tex="ab">ab</span>배, 곧 <span class="m" data-tex="\pi ab">\pi ab</span>입니다. 주의: <span class="m" data-tex="u, v">u, v</span>를 x, y의 식으로 정했으면 J를 구하기 전에 x, y를 u, v로 풀어야 합니다 (또는 <span class="m" data-tex="\frac{\partial(x,y)}{\partial(u,v)} = 1 / \frac{\partial(u,v)}{\partial(x,y)}">\frac{\partial(x,y)}{\partial(u,v)} = 1 / \frac{\partial(u,v)}{\partial(x,y)}</span>).</p>
+  <p class="say">쉽게 말하면: 경계를 이루는 식을 그대로 새 변수로 삼으면 영역이 사각형이 됩니다. linear transformation은 <span class="m" data-tex="J">J</span>가 상수라 '넓이 = (u, v) 넓이 × |J|'로 끝나고, 타원은 원판을 늘인 것이라 넓이가 원판의 <span class="m" data-tex="ab">ab</span>배, 즉 <span class="m" data-tex="\pi ab">\pi ab</span>입니다. 주의: <span class="m" data-tex="u, v">u, v</span>를 x, y의 식으로 정했으면 J를 구하기 전에 x, y를 u, v로 풀어야 합니다 (또는 <span class="m" data-tex="\frac{\partial(x,y)}{\partial(u,v)} = 1 / \frac{\partial(u,v)}{\partial(x,y)}">\frac{\partial(x,y)}{\partial(u,v)} = 1 / \frac{\partial(u,v)}{\partial(x,y)}</span>).</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li>평행사변형 R (꼭짓점 (0, 0), (2, 1), (3, 3), (1, 2)): <span class="m" data-tex="u = 2x - y">u = 2x - y</span>, <span class="m" data-tex="v = 2y - x">v = 2y - x</span>이면 <span class="m" data-tex="0 \le u \le 3">0 \le u \le 3</span>, <span class="m" data-tex="0 \le v \le 3">0 \le v \le 3</span>이고 <span class="m" data-tex="J = \frac{1}{3}">J = \frac{1}{3}</span> (거꾸로 <span class="m" data-tex="\frac{\partial(u,v)}{\partial(x,y)} = 2 \cdot 2 - (-1)(-1) = 3">\frac{\partial(u,v)}{\partial(x,y)} = 2 \cdot 2 - (-1)(-1) = 3</span>). <span class="m" data-tex="x + y = u + v">x + y = u + v</span>이므로 <span class="m" data-tex="\iint_R (x + y)\,dA = \int_0^3\!\int_0^3 (u + v) \cdot \frac{1}{3}\,du\,dv = 9">\iint_R (x + y)\,dA = \int_0^3\!\int_0^3 (u + v) \cdot \frac{1}{3}\,du\,dv = 9</span>, 넓이 <span class="m" data-tex="= 9 \cdot \frac{1}{3} = 3">= 9 \cdot \frac{1}{3} = 3</span> (꼭짓점으로 잰 넓이와 같음).</li>
@@ -188,16 +188,16 @@
 
 <!-- 5 -->
 <section id="s5">
-  <h2 data-short="3D Jacobian"><span class="no">5</span>3D Jacobian: 원기둥·구 좌표 다시 보기</h2>
-  <div class="ask"><p class="tag">질문</p><p>11장의 <span class="m" data-tex="dV = \rho^2\sin\phi\,d\rho\,d\phi\,d\theta">dV = \rho^2\sin\phi\,d\rho\,d\phi\,d\theta</span>를 3×3 행렬식으로 다시 얻을 수 있을까요?</p></div>
+  <h2 data-short="3D Jacobian"><span class="no">5</span>3D Jacobian: cylindrical·spherical coordinates 다시 보기</h2>
+  <div class="ask"><p class="tag">질문</p><p>11장의 <span class="m" data-tex="dV = \rho^2\sin\phi\,d\rho\,d\phi\,d\theta">dV = \rho^2\sin\phi\,d\rho\,d\phi\,d\theta</span>를 3×3 determinant로 다시 얻을 수 있을까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
-    <dt>3D Jacobian</dt><dd><span class="m" data-tex="\frac{\partial(x, y, z)}{\partial(u, v, w)}">\frac{\partial(x, y, z)}{\partial(u, v, w)}</span>: 세 편미분 vector가 만드는 평행육면체의 부피 배율 (2장의 triple product).</dd>
-    <dt>(ρ, φ, θ)</dt><dd>구 좌표: 원점까지 거리, z축에서 내려온 각, 바닥에서 도는 각.</dd>
-    <dt>(r, θ, z)</dt><dd>원기둥 좌표: 바닥의 극좌표 + 높이. <span class="m" data-tex="J = r">J = r</span>.</dd>
+    <dt>3D Jacobian</dt><dd><span class="m" data-tex="\frac{\partial(x, y, z)}{\partial(u, v, w)}">\frac{\partial(x, y, z)}{\partial(u, v, w)}</span>: 세 partial derivative vector가 만드는 parallelepiped의 부피 배율 (2장의 triple product).</dd>
+    <dt>(ρ, φ, θ)</dt><dd>spherical coordinates: 원점까지 거리, z축에서 내려온 각, 바닥에서 도는 각.</dd>
+    <dt>(r, θ, z)</dt><dd>cylindrical coordinates: 바닥의 polar coordinates + 높이. <span class="m" data-tex="J = r">J = r</span>.</dd>
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
-      <li>구 좌표의 작은 칸 (휜 상자)과 그 모서리의 세 vector <span class="m" data-tex="\mathbf T_\rho\Delta\rho">\mathbf T_\rho\Delta\rho</span> (빨강), <span class="m" data-tex="\mathbf T_\phi\Delta\phi">\mathbf T_\phi\Delta\phi</span> (보라), <span class="m" data-tex="\mathbf T_\theta\Delta\theta">\mathbf T_\theta\Delta\theta</span> (초록)를 보세요. 세 vector는 서로 수직입니다.</li>
+      <li>spherical coordinates의 작은 칸 (휜 상자)과 그 모서리의 세 vector <span class="m" data-tex="\mathbf T_\rho\Delta\rho">\mathbf T_\rho\Delta\rho</span> (빨강), <span class="m" data-tex="\mathbf T_\phi\Delta\phi">\mathbf T_\phi\Delta\phi</span> (보라), <span class="m" data-tex="\mathbf T_\theta\Delta\theta">\mathbf T_\theta\Delta\theta</span> (초록)를 보세요. 세 vector는 서로 수직입니다.</li>
       <li>φ를 0이나 180° 쪽으로 보내면 초록 변이 짧아집니다: <span class="m" data-tex="\sin\phi">\sin\phi</span> 때문에 극 근처의 칸은 가늘어집니다.</li>
     </ol></div>
     <div class="ctl">
@@ -210,15 +210,15 @@
       <label>θ <input type="range" id="i5t" min="0" max="330" step="15" value="45"><output id="o5t"></output></label>
       <label>Δ <input type="range" id="i5d" min="0.1" max="0.5" step="0.05" value="0.3"><output id="o5d"></output></label>
     </div>
-    <canvas id="cv5" aria-label="구 좌표와 원기둥 좌표의 작은 칸과 세 모서리 vector"></canvas>
+    <canvas id="cv5" aria-label="spherical coordinates와 cylindrical coordinates의 작은 칸과 세 모서리 vector"></canvas>
     <div class="read" id="r5" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\frac{\partial(x, y, z)}{\partial(\rho, \phi, \theta)} = \det\big[\,\Cr{\mathbf T_\rho}\ \ \Cv{\mathbf T_\phi}\ \ \Cg{\mathbf T_\theta}\,\big] = \rho^2\sin\phi, \qquad |\Cr{\mathbf T_\rho}| = 1,\ \ |\Cv{\mathbf T_\phi}| = \rho,\ \ |\Cg{\mathbf T_\theta}| = \rho\sin\phi"></div>
-  <p class="say">말로 하면: 3D에서도 작은 상자는 세 편미분 vector가 만드는 평행육면체가 되고, 그 부피가 3×3 행렬식의 절댓값입니다. 구 좌표의 세 vector는 서로 수직이라 부피가 길이의 곱 <span class="m" data-tex="1 \cdot \rho \cdot \rho\sin\phi">1 \cdot \rho \cdot \rho\sin\phi</span>, 곧 11장의 쐐기 그림과 같은 답입니다. 원기둥 좌표에서는 <span class="m" data-tex="1 \cdot r \cdot 1 = r">1 \cdot r \cdot 1 = r</span>.</p>
+  <p class="say">쉽게 말하면: 3D에서도 작은 상자는 세 partial derivative vector가 만드는 parallelepiped가 되고, 그 부피가 3×3 determinant의 절댓값입니다. spherical coordinates의 세 vector는 서로 수직이라 부피가 길이의 곱 <span class="m" data-tex="1 \cdot \rho \cdot \rho\sin\phi">1 \cdot \rho \cdot \rho\sin\phi</span>, 즉 11장의 쐐기 그림과 같은 답입니다. cylindrical coordinates에서는 <span class="m" data-tex="1 \cdot r \cdot 1 = r">1 \cdot r \cdot 1 = r</span>.</p>
   <div class="ex"><p class="tag">계산 예제</p>
-    <p><span class="m" data-tex="(\rho, \phi, \theta) = (2, \pi/3, \pi/4)">(\rho, \phi, \theta) = (2, \pi/3, \pi/4)</span>, Δ = 0.3: 세 변 0.3, <span class="m" data-tex="\rho\Delta\phi = 0.6">\rho\Delta\phi = 0.6</span>, <span class="m" data-tex="\rho\sin\phi\,\Delta\theta \approx 0.520">\rho\sin\phi\,\Delta\theta \approx 0.520</span> → 부피 ≈ 0.0935 = <span class="m" data-tex="\rho^2\sin\phi \cdot \Delta^3">\rho^2\sin\phi \cdot \Delta^3</span> = 3.464 × 0.027. 이 배율 덕분에 단위 공 B에서 <span class="m" data-tex="\iiint_B e^{(x^2 + y^2 + z^2)^{3/2}}\,dV = \int_0^{2\pi}\!\int_0^\pi\!\int_0^1 e^{\rho^3}\rho^2\sin\phi\,d\rho\,d\phi\,d\theta = 2\pi \cdot 2 \cdot \frac{e - 1}{3} \approx 7.198">\iiint_B e^{(x^2 + y^2 + z^2)^{3/2}}\,dV = \int_0^{2\pi}\!\int_0^\pi\!\int_0^1 e^{\rho^3}\rho^2\sin\phi\,d\rho\,d\phi\,d\theta = 2\pi \cdot 2 \cdot \frac{e - 1}{3} \approx 7.198</span>: xyz로는 손댈 수 없는 적분이 한 줄로 끝납니다.</p></div>
+    <p><span class="m" data-tex="(\rho, \phi, \theta) = (2, \pi/3, \pi/4)">(\rho, \phi, \theta) = (2, \pi/3, \pi/4)</span>, Δ = 0.3: 세 변 0.3, <span class="m" data-tex="\rho\Delta\phi = 0.6">\rho\Delta\phi = 0.6</span>, <span class="m" data-tex="\rho\sin\phi\,\Delta\theta \approx 0.520">\rho\sin\phi\,\Delta\theta \approx 0.520</span> → 부피 ≈ 0.0935 = <span class="m" data-tex="\rho^2\sin\phi \cdot \Delta^3">\rho^2\sin\phi \cdot \Delta^3</span> = 3.464 × 0.027. 이 배율 덕분에 단위 공 B에서 <span class="m" data-tex="\iiint_B e^{(x^2 + y^2 + z^2)^{3/2}}\,dV = \int_0^{2\pi}\!\int_0^\pi\!\int_0^1 e^{\rho^3}\rho^2\sin\phi\,d\rho\,d\phi\,d\theta = 2\pi \cdot 2 \cdot \frac{e - 1}{3} \approx 7.198">\iiint_B e^{(x^2 + y^2 + z^2)^{3/2}}\,dV = \int_0^{2\pi}\!\int_0^\pi\!\int_0^1 e^{\rho^3}\rho^2\sin\phi\,d\rho\,d\phi\,d\theta = 2\pi \cdot 2 \cdot \frac{e - 1}{3} \approx 7.198</span>: xyz로는 손댈 수 없는 integral이 한 줄로 끝납니다.</p></div>
   <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §5.7</b> (Jacobians in three variables), <b>§5.5</b>.</p>
-  <p class="key"><b>기억할 한 줄.</b> 3D Jacobian = 세 편미분 vector의 평행육면체 부피 배율. 구: <span class="m" data-tex="\rho^2\sin\phi">\rho^2\sin\phi</span>, 원기둥: <span class="m" data-tex="r">r</span>.</p>
+  <p class="key"><b>기억할 한 줄.</b> 3D Jacobian = 세 partial derivative vector의 parallelepiped 부피 배율. 구: <span class="m" data-tex="\rho^2\sin\phi">\rho^2\sin\phi</span>, 원기둥: <span class="m" data-tex="r">r</span>.</p>
 </section>
 
 <!-- 6 -->
@@ -228,13 +228,13 @@
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt>parametric surface</dt><dd><span class="m" data-tex="\mathbf r(u, v) = \langle x(u, v), y(u, v), z(u, v)\rangle">\mathbf r(u, v) = \langle x(u, v), y(u, v), z(u, v)\rangle</span>: (u, v)가 평면 영역 D를 돌면 곡면을 그립니다.</dd>
     <dt><span class="m" data-tex="r_u">r_u</span>, <span class="m" data-tex="r_v">r_v</span></dt><dd>v를 고정한 곡선 (빨강)과 u를 고정한 곡선 (보라)의 tangent vector.</dd>
-    <dt>법선</dt><dd><span class="m" data-tex="\mathbf r_u \times \mathbf r_v">\mathbf r_u \times \mathbf r_v</span>: 두 tangent vector에 수직 → 곡면의 법선, tangent plane을 정합니다 (3장).</dd>
+    <dt>normal</dt><dd><span class="m" data-tex="\mathbf r_u \times \mathbf r_v">\mathbf r_u \times \mathbf r_v</span>: 두 tangent vector에 수직 → 곡면의 normal, tangent plane을 정합니다 (3장).</dd>
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
       <li>곡면을 고르고 u, v slider로 점을 옮기세요. 빨간 곡선 위에서는 u만, 보라 곡선 위에서는 v만 변합니다.</li>
-      <li>검은 화살표 = 법선 <span class="m" data-tex="\mathbf r_u \times \mathbf r_v">\mathbf r_u \times \mathbf r_v</span> (길이 1로 줄여 그림). 옅은 평행사변형이 그 점의 tangent plane 조각입니다.</li>
-      <li>구에서 u (= φ)를 0으로 보내면 <span class="m" data-tex="\mathbf r_\theta">\mathbf r_\theta</span>가 0이 됩니다: 북극에서는 매개화가 찌그러집니다.</li>
+      <li>검은 화살표 = normal <span class="m" data-tex="\mathbf r_u \times \mathbf r_v">\mathbf r_u \times \mathbf r_v</span> (길이 1로 줄여 그림). 옅은 평행사변형이 그 점의 tangent plane 조각입니다.</li>
+      <li>구에서 u (= φ)를 0으로 보내면 <span class="m" data-tex="\mathbf r_\theta">\mathbf r_\theta</span>가 0이 됩니다: 북극에서는 parametrization이 찌그러집니다.</li>
     </ol></div>
     <div class="ctl">
       <div class="seg" id="i6s"><span>곡면</span>
@@ -247,15 +247,15 @@
       <label>u <input type="range" id="i6u" min="0" max="1" step="0.02" value="0.34"><output id="o6u"></output></label>
       <label>v <input type="range" id="i6v" min="0" max="1" step="0.02" value="0.12"><output id="o6v"></output></label>
     </div>
-    <canvas id="cv6" aria-label="매개 곡면의 u·v 격자선, 점, 두 tangent vector와 법선"></canvas>
+    <canvas id="cv6" aria-label="매개 곡면의 u·v 격자선, 점, 두 tangent vector와 normal"></canvas>
     <div class="read" id="r6" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\mathbf r(u, v) = \langle \Co{x(u, v)},\ \Cg{y(u, v)},\ \Cb{z(u, v)}\rangle, \qquad \Cr{\mathbf r_u} = \frac{\partial\mathbf r}{\partial u}, \quad \Cv{\mathbf r_v} = \frac{\partial\mathbf r}{\partial v}, \quad \mathbf n = \Cr{\mathbf r_u}\times\Cv{\mathbf r_v}"></div>
-  <p class="say">말로 하면: 지도와 지구본의 관계입니다. (u, v)는 지도 위의 위도·경도 같은 두 숫자, <span class="m" data-tex="\mathbf r(u, v)">\mathbf r(u, v)</span>는 지구본 위의 점입니다. 지도의 격자선이 곡면 위의 곡선이 되고, 그 두 곡선의 tangent vector가 곡면의 tangent plane을 펼칩니다.</p>
+  <p class="say">쉽게 말하면: 지도와 지구본의 관계입니다. (u, v)는 지도 위의 위도·경도 같은 두 숫자, <span class="m" data-tex="\mathbf r(u, v)">\mathbf r(u, v)</span>는 지구본 위의 점입니다. 지도의 격자선이 곡면 위의 곡선이 되고, 그 두 곡선의 tangent vector가 곡면의 tangent plane을 펼칩니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
-    <p>반지름 2인 구 <span class="m" data-tex="\mathbf r(\phi, \theta) = \langle 2\sin\phi\cos\theta,\ 2\sin\phi\sin\theta,\ 2\cos\phi\rangle">\mathbf r(\phi, \theta) = \langle 2\sin\phi\cos\theta,\ 2\sin\phi\sin\theta,\ 2\cos\phi\rangle</span>, <span class="m" data-tex="(\phi, \theta) = (\pi/3, \pi/4)">(\phi, \theta) = (\pi/3, \pi/4)</span>: 점 ≈ (1.225, 1.225, 1). <span class="m" data-tex="\mathbf r_\phi \approx \langle 0.707, 0.707, -1.732\rangle">\mathbf r_\phi \approx \langle 0.707, 0.707, -1.732\rangle</span>, <span class="m" data-tex="\mathbf r_\theta \approx \langle -1.225, 1.225, 0\rangle">\mathbf r_\theta \approx \langle -1.225, 1.225, 0\rangle</span>, <span class="m" data-tex="\mathbf r_\phi \times \mathbf r_\theta \approx \langle 2.121, 2.121, 1.732\rangle">\mathbf r_\phi \times \mathbf r_\theta \approx \langle 2.121, 2.121, 1.732\rangle</span>, 크기 <span class="m" data-tex="4\sin\phi \approx 3.464">4\sin\phi \approx 3.464</span>. 법선이 위치 vector와 나란하므로 (구의 법선은 바깥쪽) tangent plane은 <span class="m" data-tex="1.225x + 1.225y + z = 4">1.225x + 1.225y + z = 4</span>입니다 (<span class="m" data-tex="1.225 = \sqrt{6}/2">1.225 = \sqrt{6}/2</span>).</p></div>
+    <p>반지름 2인 구 <span class="m" data-tex="\mathbf r(\phi, \theta) = \langle 2\sin\phi\cos\theta,\ 2\sin\phi\sin\theta,\ 2\cos\phi\rangle">\mathbf r(\phi, \theta) = \langle 2\sin\phi\cos\theta,\ 2\sin\phi\sin\theta,\ 2\cos\phi\rangle</span>, <span class="m" data-tex="(\phi, \theta) = (\pi/3, \pi/4)">(\phi, \theta) = (\pi/3, \pi/4)</span>: 점 ≈ (1.225, 1.225, 1). <span class="m" data-tex="\mathbf r_\phi \approx \langle 0.707, 0.707, -1.732\rangle">\mathbf r_\phi \approx \langle 0.707, 0.707, -1.732\rangle</span>, <span class="m" data-tex="\mathbf r_\theta \approx \langle -1.225, 1.225, 0\rangle">\mathbf r_\theta \approx \langle -1.225, 1.225, 0\rangle</span>, <span class="m" data-tex="\mathbf r_\phi \times \mathbf r_\theta \approx \langle 2.121, 2.121, 1.732\rangle">\mathbf r_\phi \times \mathbf r_\theta \approx \langle 2.121, 2.121, 1.732\rangle</span>, 크기 <span class="m" data-tex="4\sin\phi \approx 3.464">4\sin\phi \approx 3.464</span>. normal이 위치 vector와 나란하므로 (구의 normal은 바깥쪽) tangent plane은 <span class="m" data-tex="1.225x + 1.225y + z = 4">1.225x + 1.225y + z = 4</span>입니다 (<span class="m" data-tex="1.225 = \sqrt{6}/2">1.225 = \sqrt{6}/2</span>).</p></div>
   <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §6.6</b> (parametric surfaces).</p>
-  <p class="key"><b>기억할 한 줄.</b> 곡면 = 매개변수 둘의 vector 함수 <span class="m" data-tex="\mathbf r(u, v)">\mathbf r(u, v)</span>. 법선 = <span class="m" data-tex="\mathbf r_u \times \mathbf r_v">\mathbf r_u \times \mathbf r_v</span>.</p>
+  <p class="key"><b>기억할 한 줄.</b> 곡면 = parameter 둘의 vector 함수 <span class="m" data-tex="\mathbf r(u, v)">\mathbf r(u, v)</span>. normal = <span class="m" data-tex="\mathbf r_u \times \mathbf r_v">\mathbf r_u \times \mathbf r_v</span>.</p>
 </section>
 
 <!-- 7 -->
@@ -263,7 +263,7 @@
   <h2 data-short="곡면 넓이"><span class="no">7</span>곡면 넓이</h2>
   <div class="ask"><p class="tag">질문</p><p>휘어진 곡면의 넓이는 어떻게 잴까요? 작은 평평한 조각으로 덮으면 무엇을 더하게 될까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
-    <dt>dS</dt><dd>넓이 원소 (area element) <span class="m" data-tex="dS = |\mathbf r_u \times \mathbf r_v|\,du\,dv">dS = |\mathbf r_u \times \mathbf r_v|\,du\,dv</span>: 작은 곡면 조각의 넓이 (15장 면적분에 다시 나옵니다).</dd>
+    <dt>dS</dt><dd>넓이 원소 (area element) <span class="m" data-tex="dS = |\mathbf r_u \times \mathbf r_v|\,du\,dv">dS = |\mathbf r_u \times \mathbf r_v|\,du\,dv</span>: 작은 곡면 조각의 넓이 (15장 surface integral에 다시 나옵니다).</dd>
     <dt>그래프 곡면</dt><dd><span class="m" data-tex="z = f(x, y)">z = f(x, y)</span>를 <span class="m" data-tex="\mathbf r = \langle x, y, f(x, y)\rangle">\mathbf r = \langle x, y, f(x, y)\rangle</span>로 보면 <span class="m" data-tex="|\mathbf r_x \times \mathbf r_y| = \sqrt{1 + f_x^2 + f_y^2}">|\mathbf r_x \times \mathbf r_y| = \sqrt{1 + f_x^2 + f_y^2}</span>.</dd>
     <dt>면 조각</dt><dd>격자의 네 점을 이은 평평한 조각. 잘게 나눌수록 넓이의 합이 곡면 넓이로 다가갑니다.</dd>
   </dl></div>
@@ -274,26 +274,26 @@
     <div class="dstep"><span class="dn">2</span><canvas id="d7b" aria-label="곡면 위로 들어 올린 휜 조각과 두 변 vector"></canvas>
       <p class="dt">곡면 <span class="m" data-tex="z = (u^2 + v^2)/2">z = (u^2 + v^2)/2</span>로 들어 올리면 휜 조각. 두 변은 거의 <span class="m" data-tex="\mathbf r_u\Delta u">\mathbf r_u\Delta u</span>, <span class="m" data-tex="\mathbf r_v\Delta v">\mathbf r_v\Delta v</span> (§2와 같은 생각, 이번에는 3D).</p>
       <div class="dm" data-tex="\Cr{\mathbf r_u\Delta u} = \langle \Co{1}, \Cg{0}, \Cb{u}\rangle\Delta u, \quad \Cv{\mathbf r_v\Delta v} = \langle \Co{0}, \Cg{1}, \Cb{v}\rangle\Delta v"></div></div>
-    <div class="dstep last"><span class="dn">3</span><canvas id="d7c" aria-label="두 변이 만드는 tangent 평행사변형과 법선"></canvas>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d7c" aria-label="두 변이 만드는 tangent 평행사변형과 normal"></canvas>
       <p class="dt">두 변이 만드는 tangent 평행사변형의 넓이 = cross product의 크기 (2장). 여기서 <span class="m" data-tex="\sqrt{1 + 1 + 0.25} = 1.5">\sqrt{1 + 1 + 0.25} = 1.5</span>배: 0.16 → 0.24.</p>
       <div class="dm" data-tex="\Delta S \approx |\Cr{\mathbf r_u}\times\Cv{\mathbf r_v}|\,\Delta u\,\Delta v = \sqrt{1 + u^2 + v^2}\,\Delta u\,\Delta v"></div></div>
   </div>
-  <p class="derive-cap">세 그림은 함께 돕니다. ③의 평행사변형은 곡면에 닿아 있는 tangent plane 조각이고, 검은 화살표가 법선 <span class="m" data-tex="\mathbf r_u \times \mathbf r_v">\mathbf r_u \times \mathbf r_v</span>입니다.</p>
+  <p class="derive-cap">세 그림은 함께 돕니다. ③의 평행사변형은 곡면에 닿아 있는 tangent plane 조각이고, 검은 화살표가 normal <span class="m" data-tex="\mathbf r_u \times \mathbf r_v">\mathbf r_u \times \mathbf r_v</span>입니다.</p>
   <div class="eq" data-tex="A = \iint_D |\Cr{\mathbf r_u}\times\Cv{\mathbf r_v}|\,du\,dv, \qquad z = f(x, y):\ \ A = \iint_D \sqrt{1 + f_x^2 + f_y^2}\,dA"></div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
-      <li>포물면 <span class="m" data-tex="z = x^2 + y^2">z = x^2 + y^2</span> (<span class="m" data-tex="z \le 4">z \le 4</span>)를 평평한 면 조각으로 덮었습니다. n을 키우면 면 조각 넓이의 합이 정확한 값 36.18로 다가갑니다.</li>
+      <li>paraboloid <span class="m" data-tex="z = x^2 + y^2">z = x^2 + y^2</span> (<span class="m" data-tex="z \le 4">z \le 4</span>)를 평평한 면 조각으로 덮었습니다. n을 키우면 면 조각 넓이의 합이 정확한 값 36.18로 다가갑니다.</li>
       <li>면 조각은 곡면의 현 (chord) 같은 것이라 합이 늘 조금 모자랍니다 (아래에서 다가감).</li>
     </ol></div>
     <div class="ctl"><label>n <input type="range" id="i7n" min="2" max="16" step="1" value="4"><output id="o7n"></output></label>
       <div class="seg" id="i7v"><span>보기</span><button type="button" data-v="facet" aria-pressed="true">면 조각</button><button type="button" data-v="smooth" aria-pressed="false">매끈한 곡면</button></div></div>
-    <canvas id="cv7" aria-label="평평한 면 조각으로 덮은 포물면과 넓이의 합"></canvas>
+    <canvas id="cv7" aria-label="평평한 면 조각으로 덮은 paraboloid와 넓이의 합"></canvas>
     <div class="read" id="r7" aria-live="polite"></div>
   </div>
-  <p class="say">말로 하면: 곡면을 아주 작은 조각으로 자르면 조각마다 거의 평평한 평행사변형이고, 그 넓이가 <span class="m" data-tex="|\mathbf r_u \times \mathbf r_v|\,\Delta u\,\Delta v">|\mathbf r_u \times \mathbf r_v|\,\Delta u\,\Delta v</span>입니다. 이것을 모두 더한 극한이 곡면 넓이입니다. 곡면이 바닥에 대해 기울수록 (법선이 누울수록) 바닥 칸보다 넓어지므로 배율 <span class="m" data-tex="\sqrt{1 + f_x^2 + f_y^2}">\sqrt{1 + f_x^2 + f_y^2}</span>가 커집니다.</p>
+  <p class="say">쉽게 말하면: 곡면을 아주 작은 조각으로 자르면 조각마다 거의 평평한 평행사변형이고, 그 넓이가 <span class="m" data-tex="|\mathbf r_u \times \mathbf r_v|\,\Delta u\,\Delta v">|\mathbf r_u \times \mathbf r_v|\,\Delta u\,\Delta v</span>입니다. 이것을 모두 더한 limit이 곡면 넓이입니다. 곡면이 바닥에 대해 기울수록 (normal이 누울수록) 바닥 칸보다 넓어지므로 배율 <span class="m" data-tex="\sqrt{1 + f_x^2 + f_y^2}">\sqrt{1 + f_x^2 + f_y^2}</span>가 커집니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
-      <li>포물면 <span class="m" data-tex="z = x^2 + y^2">z = x^2 + y^2</span>, <span class="m" data-tex="z \le 4">z \le 4</span> (원판 <span class="m" data-tex="r \le 2">r \le 2</span> 위): <span class="m" data-tex="f_x = 2x">f_x = 2x</span>, <span class="m" data-tex="f_y = 2y">f_y = 2y</span> → <span class="m" data-tex="\sqrt{1 + 4r^2}">\sqrt{1 + 4r^2}</span>. 극좌표로 <span class="m" data-tex="A = \int_0^{2\pi}\!\int_0^2 \sqrt{1 + 4r^2}\,r\,dr\,d\theta = \frac{\pi}{6}(17\sqrt{17} - 1) \approx 36.18">A = \int_0^{2\pi}\!\int_0^2 \sqrt{1 + 4r^2}\,r\,dr\,d\theta = \frac{\pi}{6}(17\sqrt{17} - 1) \approx 36.18</span>. 평평한 면 조각으로 덮으면 (<span class="m" data-tex="n_r = n">n_r = n</span>, <span class="m" data-tex="n_\theta = 4n">n_\theta = 4n</span>) n = 4에서 35.39, 8에서 35.98, 16에서 36.13: 아래에서 다가갑니다.</li>
+      <li>paraboloid <span class="m" data-tex="z = x^2 + y^2">z = x^2 + y^2</span>, <span class="m" data-tex="z \le 4">z \le 4</span> (원판 <span class="m" data-tex="r \le 2">r \le 2</span> 위): <span class="m" data-tex="f_x = 2x">f_x = 2x</span>, <span class="m" data-tex="f_y = 2y">f_y = 2y</span> → <span class="m" data-tex="\sqrt{1 + 4r^2}">\sqrt{1 + 4r^2}</span>. polar coordinates로 <span class="m" data-tex="A = \int_0^{2\pi}\!\int_0^2 \sqrt{1 + 4r^2}\,r\,dr\,d\theta = \frac{\pi}{6}(17\sqrt{17} - 1) \approx 36.18">A = \int_0^{2\pi}\!\int_0^2 \sqrt{1 + 4r^2}\,r\,dr\,d\theta = \frac{\pi}{6}(17\sqrt{17} - 1) \approx 36.18</span>. 평평한 면 조각으로 덮으면 (<span class="m" data-tex="n_r = n">n_r = n</span>, <span class="m" data-tex="n_\theta = 4n">n_\theta = 4n</span>) n = 4에서 35.39, 8에서 35.98, 16에서 36.13: 아래에서 다가갑니다.</li>
       <li>반지름 2인 구: <span class="m" data-tex="|\mathbf r_\phi \times \mathbf r_\theta| = 4\sin\phi">|\mathbf r_\phi \times \mathbf r_\theta| = 4\sin\phi</span> → <span class="m" data-tex="A = \int_0^{2\pi}\!\int_0^\pi 4\sin\phi\,d\phi\,d\theta = 16\pi \approx 50.27">A = \int_0^{2\pi}\!\int_0^\pi 4\sin\phi\,d\phi\,d\theta = 16\pi \approx 50.27</span> (<span class="m" data-tex="= 4\pi a^2">= 4\pi a^2</span>).</li>
     </ol></div>
   <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §6.6</b> (surface area of a parametric surface).</p>
@@ -303,15 +303,15 @@
 <!-- 8 -->
 <section id="s8">
   <h2 data-short="연습 문제"><span class="no">8</span>연습 문제</h2>
-  <div class="prob"><p class="q"><b>P1.</b> 극좌표 <span class="m" data-tex="x = u\cos v">x = u\cos v</span>, <span class="m" data-tex="y = u\sin v">y = u\sin v</span>의 Jacobian을 계산하세요.</p>
-    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="x_u = \cos v">x_u = \cos v</span>, <span class="m" data-tex="x_v = -u\sin v">x_v = -u\sin v</span>, <span class="m" data-tex="y_u = \sin v">y_u = \sin v</span>, <span class="m" data-tex="y_v = u\cos v">y_v = u\cos v</span>.</li><li><span class="m" data-tex="J = u\cos^2 v + u\sin^2 v = u">J = u\cos^2 v + u\sin^2 v = u</span>: 극좌표의 <span class="m" data-tex="dA = r\,dr\,d\theta">dA = r\,dr\,d\theta</span> (10장)의 r입니다.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P1.</b> polar coordinates <span class="m" data-tex="x = u\cos v">x = u\cos v</span>, <span class="m" data-tex="y = u\sin v">y = u\sin v</span>의 Jacobian을 계산하세요.</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="x_u = \cos v">x_u = \cos v</span>, <span class="m" data-tex="x_v = -u\sin v">x_v = -u\sin v</span>, <span class="m" data-tex="y_u = \sin v">y_u = \sin v</span>, <span class="m" data-tex="y_v = u\cos v">y_v = u\cos v</span>.</li><li><span class="m" data-tex="J = u\cos^2 v + u\sin^2 v = u">J = u\cos^2 v + u\sin^2 v = u</span>: polar coordinates의 <span class="m" data-tex="dA = r\,dr\,d\theta">dA = r\,dr\,d\theta</span> (10장)의 r입니다.</li></ol></details></div>
   <div class="prob"><p class="q"><b>P2.</b> <span class="m" data-tex="T(u, v) = (2u + v,\ u - v)">T(u, v) = (2u + v,\ u - v)</span>는 단위 정사각형을 어떤 도형으로, 넓이 얼마로 보내나요?</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li>꼭짓점: T(0, 0) = (0, 0), T(1, 0) = (2, 1), T(1, 1) = (3, 0), T(0, 1) = (1, −1): 평행사변형.</li><li><span class="m" data-tex="J = 2 \cdot (-1) - 1 \cdot 1 = -3">J = 2 \cdot (-1) - 1 \cdot 1 = -3</span> → 넓이 <span class="m" data-tex="|J| \cdot 1 = 3">|J| \cdot 1 = 3</span> (음의 부호 = 방향이 뒤집힘).</li></ol></details></div>
   <div class="prob"><p class="q"><b>P3.</b> R은 꼭짓점이 (0, 0), (1, 1), (2, 0), (1, −1)인 정사각형입니다. <span class="m" data-tex="u = x + y">u = x + y</span>, <span class="m" data-tex="v = x - y">v = x - y</span>로 <span class="m" data-tex="\iint_R (x^2 - y^2)\,dA">\iint_R (x^2 - y^2)\,dA</span>를 구하세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li>R ↔ <span class="m" data-tex="0 \le u \le 2">0 \le u \le 2</span>, <span class="m" data-tex="0 \le v \le 2">0 \le v \le 2</span>. 거꾸로 <span class="m" data-tex="x = (u + v)/2">x = (u + v)/2</span>, <span class="m" data-tex="y = (u - v)/2">y = (u - v)/2</span>, <span class="m" data-tex="|J| = \frac{1}{2}">|J| = \frac{1}{2}</span>.</li><li><span class="m" data-tex="x^2 - y^2 = (x + y)(x - y) = uv">x^2 - y^2 = (x + y)(x - y) = uv</span> → <span class="m" data-tex="\int_0^2\!\int_0^2 uv \cdot \frac{1}{2}\,du\,dv = \frac{1}{2} \cdot 2 \cdot 2 = 2">\int_0^2\!\int_0^2 uv \cdot \frac{1}{2}\,du\,dv = \frac{1}{2} \cdot 2 \cdot 2 = 2</span>.</li></ol></details></div>
   <div class="prob"><p class="q"><b>P4.</b> 타원 <span class="m" data-tex="x^2/9 + y^2/4 \le 1">x^2/9 + y^2/4 \le 1</span> 위에서 <span class="m" data-tex="\iint x^2\,dA">\iint x^2\,dA</span>는?</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="x = 3u">x = 3u</span>, <span class="m" data-tex="y = 2v">y = 2v</span>, <span class="m" data-tex="J = 6">J = 6</span> → 단위 원판 위 <span class="m" data-tex="\iint 9u^2 \cdot 6\,du\,dv = 54\iint u^2\,du\,dv">\iint 9u^2 \cdot 6\,du\,dv = 54\iint u^2\,du\,dv</span>.</li><li>원판에서 <span class="m" data-tex="\iint u^2 = \int_0^{2\pi}\!\int_0^1 r^2\cos^2\theta \cdot r\,dr\,d\theta = \pi/4">\iint u^2 = \int_0^{2\pi}\!\int_0^1 r^2\cos^2\theta \cdot r\,dr\,d\theta = \pi/4</span> → <span class="m" data-tex="54 \cdot \pi/4 = 27\pi/2 \approx 42.41">54 \cdot \pi/4 = 27\pi/2 \approx 42.41</span>.</li></ol></details></div>
-  <div class="prob"><p class="q"><b>P5.</b> 구 좌표로, 첫째 팔분공간 (x, y, z ≥ 0)에서 <span class="m" data-tex="1 \le \rho \le 2">1 \le \rho \le 2</span>인 껍질의 부피를 구하세요.</p>
+  <div class="prob"><p class="q"><b>P5.</b> spherical coordinates로, 첫째 팔분공간 (x, y, z ≥ 0)에서 <span class="m" data-tex="1 \le \rho \le 2">1 \le \rho \le 2</span>인 껍질의 부피를 구하세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="\int_0^{\pi/2}\!\int_0^{\pi/2}\!\int_1^2 \rho^2\sin\phi\,d\rho\,d\phi\,d\theta = \frac{8 - 1}{3} \cdot 1 \cdot \frac{\pi}{2}">\int_0^{\pi/2}\!\int_0^{\pi/2}\!\int_1^2 \rho^2\sin\phi\,d\rho\,d\phi\,d\theta = \frac{8 - 1}{3} \cdot 1 \cdot \frac{\pi}{2}</span>.</li><li><span class="m" data-tex="= 7\pi/6 \approx 3.665">= 7\pi/6 \approx 3.665</span> (두 공 부피 차의 1/8과 같음).</li></ol></details></div>
   <div class="prob"><p class="q"><b>P6.</b> 평면 <span class="m" data-tex="z = 2 + 3x + 4y">z = 2 + 3x + 4y</span>에서 <span class="m" data-tex="[0, 2] \times [0, 1]">[0, 2] \times [0, 1]</span> 위에 있는 부분의 넓이는?</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="f_x = 3">f_x = 3</span>, <span class="m" data-tex="f_y = 4">f_y = 4</span> → 배율 <span class="m" data-tex="\sqrt{1 + 9 + 16} = \sqrt{26}">\sqrt{1 + 9 + 16} = \sqrt{26}</span> (평면이라 어디서나 같음).</li><li>넓이 <span class="m" data-tex="= \sqrt{26} \cdot 2 \approx 10.20">= \sqrt{26} \cdot 2 \approx 10.20</span>.</li></ol></details></div>
@@ -323,22 +323,22 @@
 <section id="sx">
   <h2 data-short="시험 대비"><span class="no">9</span>시험 대비 문제</h2>
   <div class="tip"><p class="tag">이 장에서 시험에 잘 나오는 것</p><ul class="plain">
-    <li>경계선의 식을 보고 u, v를 정해 영역을 사각형으로 바꾼 뒤 '적분을 세우고 계산'하기. J를 구할 때 x, y를 u, v로 푸는지 확인.</li>
-    <li>2×2, 3×3 Jacobian 계산 (극·원기둥·구 좌표 유도 포함), 타원·타원체를 원·공으로 늘이기.</li>
-    <li>매개 곡면의 점·법선·tangent plane.</li>
-    <li>곡면 넓이: 그래프 공식 <span class="m" data-tex="\sqrt{1 + f_x^2 + f_y^2}">\sqrt{1 + f_x^2 + f_y^2}</span>를 극좌표로, 구의 일부는 <span class="m" data-tex="a^2\sin\phi">a^2\sin\phi</span>로.</li>
+    <li>경계선의 식을 보고 u, v를 정해 영역을 사각형으로 바꾼 뒤 'integral을 세우고 계산'하기. J를 구할 때 x, y를 u, v로 푸는지 확인.</li>
+    <li>2×2, 3×3 Jacobian 계산 (극·cylindrical·spherical coordinates 유도 포함), 타원·타원체를 원·공으로 늘이기.</li>
+    <li>매개 곡면의 점·normal·tangent plane.</li>
+    <li>곡면 넓이: 그래프 공식 <span class="m" data-tex="\sqrt{1 + f_x^2 + f_y^2}">\sqrt{1 + f_x^2 + f_y^2}</span>를 polar coordinates로, 구의 일부는 <span class="m" data-tex="a^2\sin\phi">a^2\sin\phi</span>로.</li>
   </ul></div>
-  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 경계선으로 u, v 정하기 + 적분</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 경계선으로 u, v 정하기 + integral</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
     <p class="q"><b>E1.</b> R은 직선 <span class="m" data-tex="x + y = 1">x + y = 1</span>, <span class="m" data-tex="x + y = 3">x + y = 3</span>, <span class="m" data-tex="x - 2y = 0">x - 2y = 0</span>, <span class="m" data-tex="x - 2y = -3">x - 2y = -3</span>으로 둘러싸인 평행사변형입니다.</p>
     <ol class="parts"><li><span class="m" data-tex="u = x + y">u = x + y</span>, <span class="m" data-tex="v = x - 2y">v = x - 2y</span>로 두면 R은 (u, v) 평면에서 어떤 사각형인가요?</li><li><span class="m" data-tex="\frac{\partial(x, y)}{\partial(u, v)}">\frac{\partial(x, y)}{\partial(u, v)}</span>를 구하세요.</li><li><span class="m" data-tex="\iint_R (x + y)^2\,dA">\iint_R (x + y)^2\,dA</span>와 R의 넓이를 구하세요.</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li>(a) <span class="m" data-tex="1 \le u \le 3">1 \le u \le 3</span>, <span class="m" data-tex="-3 \le v \le 0">-3 \le v \le 0</span>. 꼭짓점은 (−1/3, 4/3), (1, 2), (2, 1), (2/3, 1/3).</li>
       <li>(b) 거꾸로 풀면 <span class="m" data-tex="u - v = 3y">u - v = 3y</span> → <span class="m" data-tex="y = (u - v)/3">y = (u - v)/3</span>, <span class="m" data-tex="x = (2u + v)/3">x = (2u + v)/3</span>. <span class="m" data-tex="J = \frac{2}{3} \cdot \left(-\frac{1}{3}\right) - \frac{1}{3} \cdot \frac{1}{3} = -\frac{1}{3}">J = \frac{2}{3} \cdot \left(-\frac{1}{3}\right) - \frac{1}{3} \cdot \frac{1}{3} = -\frac{1}{3}</span>, <span class="m" data-tex="|J| = \frac{1}{3}">|J| = \frac{1}{3}</span> (검산: <span class="m" data-tex="\frac{\partial(u,v)}{\partial(x,y)} = -3">\frac{\partial(u,v)}{\partial(x,y)} = -3</span>의 역수).</li>
       <li>(c) <span class="m" data-tex="\int_{-3}^{0}\!\int_1^3 u^2 \cdot \frac{1}{3}\,du\,dv = \frac{1}{3} \cdot \frac{26}{3} \cdot 3 = \frac{26}{3} \approx 8.667">\int_{-3}^{0}\!\int_1^3 u^2 \cdot \frac{1}{3}\,du\,dv = \frac{1}{3} \cdot \frac{26}{3} \cdot 3 = \frac{26}{3} \approx 8.667</span>. 넓이 <span class="m" data-tex="= \frac{1}{3} \cdot 2 \cdot 3 = 2">= \frac{1}{3} \cdot 2 \cdot 3 = 2</span>.</li>
-    </ol><p class="pitfall"><b>자주 하는 실수</b> <span class="m" data-tex="\frac{\partial(u,v)}{\partial(x,y)} = -3">\frac{\partial(u,v)}{\partial(x,y)} = -3</span>을 그대로 곱하는 것. 필요한 것은 <span class="m" data-tex="\frac{\partial(x,y)}{\partial(u,v)}">\frac{\partial(x,y)}{\partial(u,v)}</span>, 곧 그 역수 <span class="m" data-tex="-\frac{1}{3}">-\frac{1}{3}</span>의 절댓값입니다.</p></details></div>
-  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 피적분함수가 시키는 치환</span><span class="chip lvl">★★</span><span class="chip">약 10분</span></p>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> <span class="m" data-tex="\frac{\partial(u,v)}{\partial(x,y)} = -3">\frac{\partial(u,v)}{\partial(x,y)} = -3</span>을 그대로 곱하는 것. 필요한 것은 <span class="m" data-tex="\frac{\partial(x,y)}{\partial(u,v)}">\frac{\partial(x,y)}{\partial(u,v)}</span>, 즉 그 역수 <span class="m" data-tex="-\frac{1}{3}">-\frac{1}{3}</span>의 절댓값입니다.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: integrand가 시키는 치환</span><span class="chip lvl">★★</span><span class="chip">약 10분</span></p>
     <p class="q"><b>E2.</b> T는 꼭짓점이 (0, 0), (1, 0), (0, 1)인 삼각형입니다. <span class="m" data-tex="\iint_T \cos\!\left(\frac{x - y}{x + y}\right) dA">\iint_T \cos\!\left(\frac{x - y}{x + y}\right) dA</span>를 구하세요.</p>
-    <ol class="parts"><li><span class="m" data-tex="u = x - y">u = x - y</span>, <span class="m" data-tex="v = x + y">v = x + y</span>로 두고 T를 (u, v)로 나타내세요.</li><li><span class="m" data-tex="|J|">|J|</span>를 구하세요.</li><li>적분을 세우고 계산하세요.</li></ol>
+    <ol class="parts"><li><span class="m" data-tex="u = x - y">u = x - y</span>, <span class="m" data-tex="v = x + y">v = x + y</span>로 두고 T를 (u, v)로 나타내세요.</li><li><span class="m" data-tex="|J|">|J|</span>를 구하세요.</li><li>integral을 세우고 계산하세요.</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li>(a) 세 변 <span class="m" data-tex="y = 0">y = 0</span>, <span class="m" data-tex="x = 0">x = 0</span>, <span class="m" data-tex="x + y = 1">x + y = 1</span>은 각각 <span class="m" data-tex="u = v">u = v</span>, <span class="m" data-tex="u = -v">u = -v</span>, <span class="m" data-tex="v = 1">v = 1</span>이 됩니다. 그래서 <span class="m" data-tex="0 \le v \le 1">0 \le v \le 1</span>, <span class="m" data-tex="-v \le u \le v">-v \le u \le v</span> (꼭짓점이 (0, 0), (1, 1), (−1, 1)인 삼각형).</li>
       <li>(b) <span class="m" data-tex="x = (u + v)/2">x = (u + v)/2</span>, <span class="m" data-tex="y = (v - u)/2">y = (v - u)/2</span> → <span class="m" data-tex="J = \frac{1}{2} \cdot \frac{1}{2} - \frac{1}{2} \cdot \left(-\frac{1}{2}\right) = \frac{1}{2}">J = \frac{1}{2} \cdot \frac{1}{2} - \frac{1}{2} \cdot \left(-\frac{1}{2}\right) = \frac{1}{2}</span>.</li>
@@ -346,27 +346,27 @@
     </ol><p class="pitfall"><b>자주 하는 실수</b> u를 먼저 적분해야 하는데 v를 먼저 하려 드는 것. <span class="m" data-tex="\cos(u/v)">\cos(u/v)</span>는 u에 대해서만 쉽게 적분되고, u의 범위가 v에 따라 바뀝니다.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 타원체 = 늘인 공</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
     <p class="q"><b>E3.</b> E는 타원체 <span class="m" data-tex="\frac{x^2}{4} + \frac{y^2}{9} + \frac{z^2}{16} \le 1">\frac{x^2}{4} + \frac{y^2}{9} + \frac{z^2}{16} \le 1</span>입니다.</p>
-    <ol class="parts"><li><span class="m" data-tex="x = 2u">x = 2u</span>, <span class="m" data-tex="y = 3v">y = 3v</span>, <span class="m" data-tex="z = 4w">z = 4w</span>의 Jacobian을 구하세요.</li><li>E의 부피를 구하세요.</li><li><span class="m" data-tex="\iiint_E z^2\,dV">\iiint_E z^2\,dV</span>를 구하세요 (단위 공에서는 구 좌표로).</li></ol>
+    <ol class="parts"><li><span class="m" data-tex="x = 2u">x = 2u</span>, <span class="m" data-tex="y = 3v">y = 3v</span>, <span class="m" data-tex="z = 4w">z = 4w</span>의 Jacobian을 구하세요.</li><li>E의 부피를 구하세요.</li><li><span class="m" data-tex="\iiint_E z^2\,dV">\iiint_E z^2\,dV</span>를 구하세요 (단위 공에서는 spherical coordinates로).</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
-      <li>(a) 대각 행렬이라 <span class="m" data-tex="J = 2 \cdot 3 \cdot 4 = 24">J = 2 \cdot 3 \cdot 4 = 24</span>. E는 단위 공 B의 상입니다.</li>
+      <li>(a) diagonal matrix라 <span class="m" data-tex="J = 2 \cdot 3 \cdot 4 = 24">J = 2 \cdot 3 \cdot 4 = 24</span>. E는 단위 공 B의 상입니다.</li>
       <li>(b) 부피 <span class="m" data-tex="= 24 \cdot \frac{4\pi}{3} = 32\pi \approx 100.5">= 24 \cdot \frac{4\pi}{3} = 32\pi \approx 100.5</span>.</li>
       <li>(c) <span class="m" data-tex="\iiint_E z^2\,dV = \iiint_B 16w^2 \cdot 24\,dV = 384\iiint_B w^2\,dV">\iiint_E z^2\,dV = \iiint_B 16w^2 \cdot 24\,dV = 384\iiint_B w^2\,dV</span>, <span class="m" data-tex="\iiint_B w^2\,dV = \int_0^{2\pi}\!\int_0^\pi\!\int_0^1 \rho^2\cos^2\phi \cdot \rho^2\sin\phi\,d\rho\,d\phi\,d\theta = \frac{1}{5} \cdot \frac{2}{3} \cdot 2\pi = \frac{4\pi}{15}">\iiint_B w^2\,dV = \int_0^{2\pi}\!\int_0^\pi\!\int_0^1 \rho^2\cos^2\phi \cdot \rho^2\sin\phi\,d\rho\,d\phi\,d\theta = \frac{1}{5} \cdot \frac{2}{3} \cdot 2\pi = \frac{4\pi}{15}</span> → <span class="m" data-tex="384 \cdot \frac{4\pi}{15} = \frac{512\pi}{5} \approx 321.7">384 \cdot \frac{4\pi}{15} = \frac{512\pi}{5} \approx 321.7</span>.</li>
     </ol><p class="pitfall"><b>자주 하는 실수</b> <span class="m" data-tex="z^2">z^2</span>을 <span class="m" data-tex="w^2">w^2</span>으로만 바꾸고 16을 빠뜨리는 것: <span class="m" data-tex="z = 4w">z = 4w</span>이므로 <span class="m" data-tex="z^2 = 16w^2">z^2 = 16w^2</span>.</p></details></div>
-  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 매개 곡면의 법선·tangent plane·넓이</span><span class="chip lvl">★★</span><span class="chip">약 10분</span></p>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 매개 곡면의 normal·tangent plane·넓이</span><span class="chip lvl">★★</span><span class="chip">약 10분</span></p>
     <p class="q"><b>E4.</b> 나선면 (helicoid) <span class="m" data-tex="\mathbf r(u, v) = \langle u\cos v,\ u\sin v,\ v\rangle">\mathbf r(u, v) = \langle u\cos v,\ u\sin v,\ v\rangle</span>.</p>
-    <ol class="parts"><li><span class="m" data-tex="(u, v) = (1, \pi/2)">(u, v) = (1, \pi/2)</span>의 점과 법선 <span class="m" data-tex="\mathbf r_u \times \mathbf r_v">\mathbf r_u \times \mathbf r_v</span>를 구하세요.</li><li>그 점의 tangent plane 식을 쓰세요.</li><li><span class="m" data-tex="0 \le u \le 1">0 \le u \le 1</span>, <span class="m" data-tex="0 \le v \le 2\pi">0 \le v \le 2\pi</span> 부분의 넓이를 구하세요.</li></ol>
+    <ol class="parts"><li><span class="m" data-tex="(u, v) = (1, \pi/2)">(u, v) = (1, \pi/2)</span>의 점과 normal <span class="m" data-tex="\mathbf r_u \times \mathbf r_v">\mathbf r_u \times \mathbf r_v</span>를 구하세요.</li><li>그 점의 tangent plane 식을 쓰세요.</li><li><span class="m" data-tex="0 \le u \le 1">0 \le u \le 1</span>, <span class="m" data-tex="0 \le v \le 2\pi">0 \le v \le 2\pi</span> 부분의 넓이를 구하세요.</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li>(a) 점 <span class="m" data-tex="(0, 1, \pi/2)">(0, 1, \pi/2)</span>. <span class="m" data-tex="\mathbf r_u = \langle\cos v, \sin v, 0\rangle = \langle 0, 1, 0\rangle">\mathbf r_u = \langle\cos v, \sin v, 0\rangle = \langle 0, 1, 0\rangle</span>, <span class="m" data-tex="\mathbf r_v = \langle -u\sin v, u\cos v, 1\rangle = \langle -1, 0, 1\rangle">\mathbf r_v = \langle -u\sin v, u\cos v, 1\rangle = \langle -1, 0, 1\rangle</span> → <span class="m" data-tex="\mathbf r_u \times \mathbf r_v = \langle 1, 0, 1\rangle">\mathbf r_u \times \mathbf r_v = \langle 1, 0, 1\rangle</span>.</li>
       <li>(b) <span class="m" data-tex="1(x - 0) + 0(y - 1) + 1(z - \pi/2) = 0">1(x - 0) + 0(y - 1) + 1(z - \pi/2) = 0</span> → <span class="m" data-tex="x + z = \pi/2">x + z = \pi/2</span>.</li>
       <li>(c) 일반적으로 <span class="m" data-tex="\mathbf r_u \times \mathbf r_v = \langle \sin v, -\cos v, u\rangle">\mathbf r_u \times \mathbf r_v = \langle \sin v, -\cos v, u\rangle</span>, 크기 <span class="m" data-tex="\sqrt{1 + u^2}">\sqrt{1 + u^2}</span>. <span class="m" data-tex="A = 2\pi\int_0^1 \sqrt{1 + u^2}\,du = \pi\big(\sqrt2 + \ln(1 + \sqrt2)\big) \approx 7.212">A = 2\pi\int_0^1 \sqrt{1 + u^2}\,du = \pi\big(\sqrt2 + \ln(1 + \sqrt2)\big) \approx 7.212</span>.</li>
-    </ol><p class="pitfall"><b>자주 하는 실수</b> tangent plane의 법선으로 <span class="m" data-tex="\mathbf r_u">\mathbf r_u</span>나 <span class="m" data-tex="\mathbf r_v">\mathbf r_v</span> 하나를 쓰는 것. 그 둘은 평면 안에 있는 vector이고, 법선은 둘의 cross product입니다.</p></details></div>
-  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 그래프 곡면 넓이 + 극좌표</span><span class="chip lvl">★★</span><span class="chip">약 7분</span></p>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> tangent plane의 normal로 <span class="m" data-tex="\mathbf r_u">\mathbf r_u</span>나 <span class="m" data-tex="\mathbf r_v">\mathbf r_v</span> 하나를 쓰는 것. 그 둘은 평면 안에 있는 vector이고, normal은 둘의 cross product입니다.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 그래프 곡면 넓이 + polar coordinates</span><span class="chip lvl">★★</span><span class="chip">약 7분</span></p>
     <p class="q"><b>E5.</b> 안장면 <span class="m" data-tex="z = xy">z = xy</span> 중에서 원기둥 <span class="m" data-tex="x^2 + y^2 = 3">x^2 + y^2 = 3</span> 안쪽에 있는 부분의 넓이를 구하세요.</p>
-    <ol class="parts"><li>넓이를 <span class="m" data-tex="\iint_D \sqrt{1 + f_x^2 + f_y^2}\,dA">\iint_D \sqrt{1 + f_x^2 + f_y^2}\,dA</span> 꼴로 세우세요.</li><li>극좌표로 계산하세요.</li></ol>
+    <ol class="parts"><li>넓이를 <span class="m" data-tex="\iint_D \sqrt{1 + f_x^2 + f_y^2}\,dA">\iint_D \sqrt{1 + f_x^2 + f_y^2}\,dA</span> 꼴로 세우세요.</li><li>polar coordinates로 계산하세요.</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li>(a) <span class="m" data-tex="f_x = y">f_x = y</span>, <span class="m" data-tex="f_y = x">f_y = x</span> → <span class="m" data-tex="\iint_D \sqrt{1 + x^2 + y^2}\,dA">\iint_D \sqrt{1 + x^2 + y^2}\,dA</span>, D는 원판 <span class="m" data-tex="x^2 + y^2 \le 3">x^2 + y^2 \le 3</span>.</li>
       <li>(b) <span class="m" data-tex="\int_0^{2\pi}\!\int_0^{\sqrt3} \sqrt{1 + r^2}\,r\,dr\,d\theta = 2\pi \cdot \frac{1}{3}\Big[(1 + r^2)^{3/2}\Big]_0^{\sqrt3} = \frac{2\pi}{3}(8 - 1) = \frac{14\pi}{3} \approx 14.66">\int_0^{2\pi}\!\int_0^{\sqrt3} \sqrt{1 + r^2}\,r\,dr\,d\theta = 2\pi \cdot \frac{1}{3}\Big[(1 + r^2)^{3/2}\Big]_0^{\sqrt3} = \frac{2\pi}{3}(8 - 1) = \frac{14\pi}{3} \approx 14.66</span>.</li>
-    </ol><p class="pitfall"><b>자주 하는 실수</b> 극좌표의 r을 빠뜨리거나 근호 안의 1을 빼먹는 것. 그러면 적분이 풀리지도 않고 답도 틀립니다.</p></details></div>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> polar coordinates의 r을 빠뜨리거나 근호 안의 1을 빼먹는 것. 그러면 integral이 풀리지도 않고 답도 틀립니다.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 보이기 + 구의 일부 넓이 + 두 방법 검산</span><span class="chip lvl">★★★</span><span class="chip">약 12분</span></p>
     <p class="q"><b>E6.</b> 반지름 a인 구 <span class="m" data-tex="\mathbf r(\phi, \theta) = \langle a\sin\phi\cos\theta,\ a\sin\phi\sin\theta,\ a\cos\phi\rangle">\mathbf r(\phi, \theta) = \langle a\sin\phi\cos\theta,\ a\sin\phi\sin\theta,\ a\cos\phi\rangle</span>.</p>
     <ol class="parts"><li><span class="m" data-tex="|\mathbf r_\phi \times \mathbf r_\theta| = a^2\sin\phi">|\mathbf r_\phi \times \mathbf r_\theta| = a^2\sin\phi</span>임을 보이세요.</li><li>반지름 2인 구에서 평면 <span class="m" data-tex="z = 1">z = 1</span> 위에 있는 부분 (모자)의 넓이를 구하세요.</li><li>같은 넓이를 그래프 <span class="m" data-tex="z = \sqrt{4 - x^2 - y^2}">z = \sqrt{4 - x^2 - y^2}</span>의 공식으로 다시 구해 확인하세요.</li></ol>
@@ -374,18 +374,18 @@
       <li>(a) <span class="m" data-tex="\mathbf r_\phi = a\langle\cos\phi\cos\theta, \cos\phi\sin\theta, -\sin\phi\rangle">\mathbf r_\phi = a\langle\cos\phi\cos\theta, \cos\phi\sin\theta, -\sin\phi\rangle</span>, <span class="m" data-tex="\mathbf r_\theta = a\langle -\sin\phi\sin\theta, \sin\phi\cos\theta, 0\rangle">\mathbf r_\theta = a\langle -\sin\phi\sin\theta, \sin\phi\cos\theta, 0\rangle</span> → <span class="m" data-tex="\mathbf r_\phi \times \mathbf r_\theta = a^2\sin\phi\,\langle \sin\phi\cos\theta, \sin\phi\sin\theta, \cos\phi\rangle">\mathbf r_\phi \times \mathbf r_\theta = a^2\sin\phi\,\langle \sin\phi\cos\theta, \sin\phi\sin\theta, \cos\phi\rangle</span>. 괄호 안은 unit vector라 크기는 <span class="m" data-tex="a^2\sin\phi">a^2\sin\phi</span> (<span class="m" data-tex="0 \le \phi \le \pi">0 \le \phi \le \pi</span>에서 <span class="m" data-tex="\sin\phi \ge 0">\sin\phi \ge 0</span>).</li>
       <li>(b) <span class="m" data-tex="z = 2\cos\phi \ge 1">z = 2\cos\phi \ge 1</span> ↔ <span class="m" data-tex="\phi \le \pi/3">\phi \le \pi/3</span>. <span class="m" data-tex="A = \int_0^{2\pi}\!\int_0^{\pi/3} 4\sin\phi\,d\phi\,d\theta = 2\pi \cdot 4 \cdot \left(1 - \frac{1}{2}\right) = 4\pi \approx 12.57">A = \int_0^{2\pi}\!\int_0^{\pi/3} 4\sin\phi\,d\phi\,d\theta = 2\pi \cdot 4 \cdot \left(1 - \frac{1}{2}\right) = 4\pi \approx 12.57</span>.</li>
       <li>(c) <span class="m" data-tex="f_x^2 + f_y^2 = \frac{r^2}{4 - r^2}">f_x^2 + f_y^2 = \frac{r^2}{4 - r^2}</span> → <span class="m" data-tex="\sqrt{1 + f_x^2 + f_y^2} = \frac{2}{\sqrt{4 - r^2}}">\sqrt{1 + f_x^2 + f_y^2} = \frac{2}{\sqrt{4 - r^2}}</span>. 모자의 그림자는 <span class="m" data-tex="r \le \sqrt3">r \le \sqrt3</span>: <span class="m" data-tex="\int_0^{2\pi}\!\int_0^{\sqrt3} \frac{2r}{\sqrt{4 - r^2}}\,dr\,d\theta = 2\pi\Big[-2\sqrt{4 - r^2}\Big]_0^{\sqrt3} = 2\pi(4 - 2) = 4\pi">\int_0^{2\pi}\!\int_0^{\sqrt3} \frac{2r}{\sqrt{4 - r^2}}\,dr\,d\theta = 2\pi\Big[-2\sqrt{4 - r^2}\Big]_0^{\sqrt3} = 2\pi(4 - 2) = 4\pi</span>.</li>
-    </ol><p class="pitfall"><b>자주 하는 실수</b> 'z ≥ 1'을 θ의 범위로 착각하거나 <span class="m" data-tex="\phi">\phi</span>를 <span class="m" data-tex="\pi/6">\pi/6</span>까지로 잡는 것. <span class="m" data-tex="z = a\cos\phi">z = a\cos\phi</span>이니 <span class="m" data-tex="\cos\phi \ge 1/2">\cos\phi \ge 1/2</span>, 곧 <span class="m" data-tex="\phi \le \pi/3">\phi \le \pi/3</span>입니다.</p></details></div>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> 'z ≥ 1'을 θ의 범위로 착각하거나 <span class="m" data-tex="\phi">\phi</span>를 <span class="m" data-tex="\pi/6">\pi/6</span>까지로 잡는 것. <span class="m" data-tex="z = a\cos\phi">z = a\cos\phi</span>이니 <span class="m" data-tex="\cos\phi \ge 1/2">\cos\phi \ge 1/2</span>, 즉 <span class="m" data-tex="\phi \le \pi/3">\phi \le \pi/3</span>입니다.</p></details></div>
 </section>
 
 <!-- 10 -->
 <section id="sm">
   <h2 data-short="MATLAB 실습"><span class="no">10</span>MATLAB 실습</h2>
-  <p class="note">아래 code를 복사해 MATLAB에 붙여 넣으세요. 기대값은 같은 계산을 Python (tools/ch12_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
+  <p class="note">아래 code를 복사해 MATLAB에 붙여 넣으세요. expected value는 같은 계산을 Python (tools/ch12_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
   <div class="prob"><p class="q"><b>M1.</b> <b class="qt">Jacobian과 칸의 진짜 넓이</b> 제곱 사상의 Jacobian을 차분으로 구하고, 작은 칸의 상 넓이를 polyarea로 재서 <span class="m" data-tex="|J|\Delta^2">|J|\Delta^2</span>와 비교합니다.</p>
     <div class="codebox"><pre>T  = @(u,v) [u.^2 - v.^2; 2*u.*v];       % 제곱 사상 / squaring map
 h  = 1e-6;  u0 = 1;  v0 = 0.5;
-Tu = (T(u0+h,v0) - T(u0,v0))/h;          % u 방향 편미분 / partial in u
-Tv = (T(u0,v0+h) - T(u0,v0))/h;          % v 방향 편미분 / partial in v
+Tu = (T(u0+h,v0) - T(u0,v0))/h;          % u 방향 partial derivative / partial in u
+Tv = (T(u0,v0+h) - T(u0,v0))/h;          % v 방향 partial derivative / partial in v
 J  = det([Tu Tv])                         % 넓이 배율 / area scale factor
 d  = 0.1;  s = (0:99)/100;
 uu = [u0+d*s, (u0+d)*ones(1,100), u0+d*(1-s), u0*ones(1,100)];
@@ -393,25 +393,25 @@ vv = [v0*ones(1,100), v0+d*s, (v0+d)*ones(1,100), v0+d*(1-s)];
 P  = T(uu, vv);                           % 칸 경계의 상 / image of the cell boundary
 cellArea = polyarea(P(1,:), P(2,:))
 approx   = J*d^2</pre></div>
-    <details><summary>기대값</summary><p class="mlout">J = 5.0000
+    <details><summary>expected value</summary><p class="mlout">J = 5.0000
 cellArea = 0.0563
 approx = 0.0500</p><p>d를 0.05로 줄이면 비율 cellArea/approx가 1.125에서 1.061로 1에 다가갑니다.</p></details></div>
-  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">쌍곡선 사이 영역</b> §3의 적분을 (u, v) 사각형 위에서 integral2로 계산합니다.</p>
+  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">쌍곡선 사이 영역</b> §3의 integral을 (u, v) 사각형 위에서 integral2로 계산합니다.</p>
     <div class="codebox"><pre>I = integral2(@(u,v) u./(2*v), 1, 3, 1, 4)   % ∬ xy dA를 u, v로 / ∬ xy dA in u, v
 A = integral2(@(u,v) 1./(2*v), 1, 3, 1, 4)   % R의 넓이 / area of R
 exact = [log(16) log(4)]
 fimplicit(@(x,y) x.*y - 1, [0.4 2 0.8 4]); hold on   % 경계 / boundaries
 fimplicit(@(x,y) x.*y - 3, [0.4 2 0.8 4]);
 fplot(@(x) x, [0.4 2]); fplot(@(x) 4*x, [0.4 1]); axis equal</pre></div>
-    <details><summary>기대값</summary><p class="mlout">I = 2.7726
+    <details><summary>expected value</summary><p class="mlout">I = 2.7726
 A = 1.3863
 exact = 2.7726 1.3863</p></details></div>
-  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">곡면 넓이</b> 포물면과 torus의 넓이를 넓이 원소로 적분하고, fsurf로 매개 곡면을 그립니다.</p>
-    <div class="codebox"><pre>A = integral2(@(r,t) r.*sqrt(1 + 4*r.^2), 0, 2, 0, 2*pi)        % 포물면 z = x²+y², z ≤ 4 / paraboloid
+  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">곡면 넓이</b> paraboloid와 torus의 넓이를 넓이 원소로 적분하고, fsurf로 매개 곡면을 그립니다.</p>
+    <div class="codebox"><pre>A = integral2(@(r,t) r.*sqrt(1 + 4*r.^2), 0, 2, 0, 2*pi)        % paraboloid z = x²+y², z ≤ 4 / paraboloid
 exact = pi/6*(17*sqrt(17) - 1)
 torus = integral2(@(u,v) 0.8*(2 + 0.8*cos(v)), 0, 2*pi, 0, 2*pi)  % R = 2, r = 0.8인 torus / torus
 fsurf(@(r,t) r.*cos(t), @(r,t) r.*sin(t), @(r,t) r.^2, [0 2 0 2*pi]); axis equal</pre></div>
-    <details><summary>기대값</summary><p class="mlout">A = 36.1769
+    <details><summary>expected value</summary><p class="mlout">A = 36.1769
 exact = 36.1769
 torus = 63.1655   (= 4π²·2·0.8)</p></details></div>
 </section>
@@ -427,8 +427,8 @@ torus = 63.1655   (= 4π²·2·0.8)</p></details></div>
       <tr><td class="num">2</td><td><span class="m" data-tex="|J| = |x_u y_v - x_v y_u|">|J| = |x_u y_v - x_v y_u|</span> = 넓이 배율 (<span class="m" data-tex="\mathbf T_u\Delta u">\mathbf T_u\Delta u</span>, <span class="m" data-tex="\mathbf T_v\Delta v">\mathbf T_v\Delta v</span>의 평행사변형).</td></tr>
       <tr><td class="num">3</td><td><span class="m" data-tex="\iint_R f\,dA = \iint_S f(T)\,|J|\,du\,dv">\iint_R f\,dA = \iint_S f(T)\,|J|\,du\,dv</span>: 칸마다 넓이 배율을 곱한다.</td></tr>
       <tr><td class="num">4</td><td>경계의 식을 새 변수로; 선형이면 <span class="m" data-tex="|J|">|J|</span> 상수, 타원 넓이 <span class="m" data-tex="\pi ab">\pi ab</span>.</td></tr>
-      <tr><td class="num">5</td><td>3D: 세 편미분 vector의 부피 배율; 구 <span class="m" data-tex="\rho^2\sin\phi">\rho^2\sin\phi</span>, 원기둥 <span class="m" data-tex="r">r</span>.</td></tr>
-      <tr><td class="num">6</td><td>곡면 <span class="m" data-tex="\mathbf r(u, v)">\mathbf r(u, v)</span>, tangent vector <span class="m" data-tex="\mathbf r_u">\mathbf r_u</span>, <span class="m" data-tex="\mathbf r_v">\mathbf r_v</span>, 법선 <span class="m" data-tex="\mathbf r_u \times \mathbf r_v">\mathbf r_u \times \mathbf r_v</span>.</td></tr>
+      <tr><td class="num">5</td><td>3D: 세 partial derivative vector의 부피 배율; 구 <span class="m" data-tex="\rho^2\sin\phi">\rho^2\sin\phi</span>, 원기둥 <span class="m" data-tex="r">r</span>.</td></tr>
+      <tr><td class="num">6</td><td>곡면 <span class="m" data-tex="\mathbf r(u, v)">\mathbf r(u, v)</span>, tangent vector <span class="m" data-tex="\mathbf r_u">\mathbf r_u</span>, <span class="m" data-tex="\mathbf r_v">\mathbf r_v</span>, normal <span class="m" data-tex="\mathbf r_u \times \mathbf r_v">\mathbf r_u \times \mathbf r_v</span>.</td></tr>
       <tr><td class="num">7</td><td>곡면 넓이 <span class="m" data-tex="= \iint |\mathbf r_u \times \mathbf r_v|\,du\,dv">= \iint |\mathbf r_u \times \mathbf r_v|\,du\,dv</span>; 그래프는 <span class="m" data-tex="\sqrt{1 + f_x^2 + f_y^2}">\sqrt{1 + f_x^2 + f_y^2}</span>.</td></tr>
     </tbody>
   </table></div>
@@ -442,13 +442,13 @@ torus = 63.1655   (= 4π²·2·0.8)</p></details></div>
       <tr><td>J, ∂(x, y)/∂(u, v)</td><td>Jacobian (determinant)</td><td>넓이 (부피) 배율</td></tr>
       <tr><td>dA = |J| du dv</td><td>area element</td><td>(u, v) 칸의 진짜 넓이</td></tr>
       <tr><td>ρ² sin φ</td><td>spherical Jacobian</td><td>구 좌표의 부피 배율</td></tr>
-      <tr><td>r(u, v)</td><td>parametric surface</td><td>두 매개변수의 vector 함수</td></tr>
+      <tr><td>r(u, v)</td><td>parametric surface</td><td>두 parameter의 vector 함수</td></tr>
       <tr><td><span class="m" data-tex="r_u">r_u</span> × <span class="m" data-tex="r_v">r_v</span></td><td>normal vector</td><td>곡면의 법선</td></tr>
       <tr><td>dS</td><td>surface area element</td><td>작은 곡면 조각의 넓이</td></tr>
       <tr><td>facet</td><td>facet (flat piece)</td><td>곡면을 덮는 평평한 조각</td></tr>
     </tbody>
   </table></div>
-  <p class="note">다음 장: 13장 vector field와 선적분. 지금까지는 '넓이'와 '부피'를 더했다면, 이제는 곡선을 따라 '힘 × 이동'을 더해 일 (work)을 계산합니다. 15장에서는 이 장의 <span class="m" data-tex="dS">dS</span>와 법선이 flux의 재료가 됩니다.</p>
+  <p class="note">다음 장: 13장 vector field와 line integral. 지금까지는 '넓이'와 '부피'를 더했다면, 이제는 곡선을 따라 '힘 × 이동'을 더해 일 (work)을 계산합니다. 15장에서는 이 장의 <span class="m" data-tex="dS">dS</span>와 normal이 flux의 재료가 됩니다.</p>
 </section>
 </main>
 </div>

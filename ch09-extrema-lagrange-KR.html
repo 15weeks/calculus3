@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>MATH241 9장 · 극값과 Lagrange multiplier</title>
+<title>MATH241 9장 · extremum과 Lagrange multiplier</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/katex/katex.min.css">
@@ -14,19 +14,19 @@
 <main>
 <header class="ch-head">
   <p class="kicker">MATH241 CALCULUS III · 9장 · PART III · WEEK 9</p>
-  <h1>극값과 Lagrange multiplier</h1>
-  <p class="topic">임계점, 2계 판정법 (Hessian, D), 닫힌 영역의 최댓값·최솟값, 최소제곱 직선, Lagrange multiplier (∇f ∥ ∇g), 제약 두 개</p>
-  <p class="lead">1변수에서는 <span class="m" data-tex="f' = 0">f' = 0</span>인 곳에서 극값을 찾고 <span class="m" data-tex="f''">f''</span>의 부호로 판정했습니다. 2변수에서는 '모든 방향의 기울기가 0', 곧 <span class="m" data-tex="\nabla f = \mathbf 0">\nabla f = \mathbf 0</span>인 곳에서 찾지만, 판정에는 새 어려움이 있습니다: 어떤 방향으로는 오르고 어떤 방향으로는 내리는 <b>안장 (saddle)</b>. 이 장은 판정식 <span class="m" data-tex="D = f_{xx}f_{yy} - f_{xy}^2">D = f_{xx}f_{yy} - f_{xy}^2</span>을 '임계점을 지나는 모든 방향의 단면이 같은 쪽으로 휘는가'에서 끌어내고, 닫힌 영역에서는 경계를 따라 걷고, 제약이 있으면 제약 곡선이 등고선에 '닿는' 순간에서 Lagrange 식 <span class="m" data-tex="\nabla f = \lambda\nabla g">\nabla f = \lambda\nabla g</span>를 얻습니다. 8장의 '∇f ⟂ 등고선'이 열쇠입니다. 색: <span class="m" data-tex="f_{xx}">f_{xx}</span> <span class="c-miss"><span class="ck"></span>주황</span>, <span class="m" data-tex="f_{yy}">f_{yy}</span> <span class="c-ok"><span class="ck"></span>초록</span>, <span class="m" data-tex="f_{xy}">f_{xy}</span> <span class="c-sig"><span class="ck"></span>파랑</span>, <span class="m" data-tex="\nabla f">\nabla f</span> <span class="c-fa"><span class="ck"></span>빨강</span>, 제약의 <span class="m" data-tex="\nabla g">\nabla g</span> <span class="c-vio"><span class="ck"></span>보라</span>. 그림에서 '검정'이라 부르는 선과 점은 어두운 화면에서는 흰색으로 보입니다.</p>
+  <h1>Extremum과 Lagrange multiplier</h1>
+  <p class="topic">critical point, 2계 판정법 (Hessian, D), 닫힌 영역의 최댓값·최솟값, least squares 직선, Lagrange multiplier (∇f ∥ ∇g), 제약 두 개</p>
+  <p class="lead">1변수에서는 <span class="m" data-tex="f' = 0">f' = 0</span>인 곳에서 extremum을 찾고 <span class="m" data-tex="f''">f''</span>의 부호로 판정했습니다. 2변수에서는 '모든 방향의 기울기가 0', 즉 <span class="m" data-tex="\nabla f = \mathbf 0">\nabla f = \mathbf 0</span>인 곳에서 찾지만, 판정에는 새 어려움이 있습니다: 어떤 방향으로는 오르고 어떤 방향으로는 내리는 <b>안장 (saddle)</b>. 이 장은 판정식 <span class="m" data-tex="D = f_{xx}f_{yy} - f_{xy}^2">D = f_{xx}f_{yy} - f_{xy}^2</span>을 'critical point를 지나는 모든 방향의 단면이 같은 쪽으로 휘는가'에서 끌어내고, 닫힌 영역에서는 경계를 따라 걷고, 제약이 있으면 제약 곡선이 등고선에 '닿는' 순간에서 Lagrange 식 <span class="m" data-tex="\nabla f = \lambda\nabla g">\nabla f = \lambda\nabla g</span>를 얻습니다. 8장의 '∇f ⟂ 등고선'이 열쇠입니다. 색: <span class="m" data-tex="f_{xx}">f_{xx}</span> <span class="c-miss"><span class="ck"></span>주황</span>, <span class="m" data-tex="f_{yy}">f_{yy}</span> <span class="c-ok"><span class="ck"></span>초록</span>, <span class="m" data-tex="f_{xy}">f_{xy}</span> <span class="c-sig"><span class="ck"></span>파랑</span>, <span class="m" data-tex="\nabla f">\nabla f</span> <span class="c-fa"><span class="ck"></span>빨강</span>, 제약의 <span class="m" data-tex="\nabla g">\nabla g</span> <span class="c-vio"><span class="ck"></span>보라</span>. 그림에서 '검정'이라 부르는 선과 점은 어두운 화면에서는 흰색으로 보입니다.</p>
   <div class="stage mapstage">
     <svg viewBox="0 0 780 214" role="img" aria-label="9장 지도" style="font-family: var(--sans);">
       <defs><marker id="m9a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
       <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">9장 지도 (상자를 누르면 그 절로 갑니다)</text>
-      <text x="16" y="44" font-size="11.5" font-weight="700" fill="var(--sig)">제약 없는 극값</text>
-      <a href="#s1"><rect x="16" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">∇f = 0</text><text x="101" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① 임계점</text></a>
+      <text x="16" y="44" font-size="11.5" font-weight="700" fill="var(--sig)">제약 없는 extremum</text>
+      <a href="#s1"><rect x="16" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">∇f = 0</text><text x="101" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① critical point</text></a>
       <a href="#s2"><rect x="206" y="52" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="291" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">D = <tspan font-style="italic">f</tspan><tspan dy="3.3" font-size="7.92">xx</tspan><tspan dy="-3.3"> </tspan><tspan font-style="italic">f</tspan><tspan dy="3.3" font-size="7.92">yy</tspan><tspan dy="-3.3"> − </tspan><tspan font-style="italic">f</tspan><tspan dy="3.3" font-size="7.92">xy</tspan><tspan dy="-3.3">²</tspan></text><text x="291" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② 2계 판정</text></a>
       <a href="#s3"><rect x="396" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">경계까지 비교</text><text x="481" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ 닫힌 영역</text></a>
-      <a href="#s4"><rect x="586" y="52" width="178" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="675" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">min Σ (y − mx − b)²</text><text x="675" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ 최소제곱 직선</text></a>
-      <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--fa)">제약 있는 극값</text>
+      <a href="#s4"><rect x="586" y="52" width="178" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="675" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">min Σ (y − mx − b)²</text><text x="675" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ least squares 직선</text></a>
+      <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--fa)">제약 있는 extremum</text>
       <a href="#s5"><rect x="206" y="144" width="170" height="58" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="291" y="168" font-size="11" text-anchor="middle" fill="var(--ink)">∇f = λ∇g</text><text x="291" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ Lagrange multiplier</text></a>
       <a href="#s6"><rect x="396" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">∇f = λ∇g + μ∇h</text><text x="481" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ 제약 두 개</text></a>
       <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M186 81H204" marker-end="url(#m9a)"/><path d="M376 81H394" marker-end="url(#m9a)"/><path d="M566 81H584" marker-end="url(#m9a)"/><path d="M376 173H394" marker-end="url(#m9a)"/><path d="M101 110V173H204" stroke-dasharray="3 3" marker-end="url(#m9a)"/></g>
@@ -37,18 +37,18 @@
 
 <!-- 1 -->
 <section id="s1">
-  <h2 data-short="임계점"><span class="no">1</span>임계점: tangent plane이 수평</h2>
-  <div class="ask"><p class="tag">질문</p><p>산꼭대기, 골짜기 바닥, 고갯마루 (두 봉우리 사이의 안부)에서 공통으로 성립하는 것은? 그리고 그 셋은 어떻게 다를까요?</p></div>
+  <h2 data-short="Critical point"><span class="no">1</span>Critical point: tangent plane이 수평</h2>
+  <div class="ask"><p class="tag">질문</p><p>산꼭대기, 골짜기 바닥, 고갯마루 (두 peak 사이의 안부)에서 공통으로 성립하는 것은? 그리고 그 셋은 어떻게 다를까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt>local max / min</dt><dd>극대·극소: 둘레의 모든 점보다 높은 (낮은) 점.</dd>
-    <dt>critical point</dt><dd>임계점: <span class="m" data-tex="\nabla f = \mathbf 0">\nabla f = \mathbf 0</span> (또는 편미분이 없는) 점. 극값의 후보.</dd>
-    <dt>saddle point</dt><dd>안장점: tangent plane은 수평인데 어떤 방향으로는 오르고 다른 방향으로는 내리는 점 (고갯마루).</dd>
-    <dt>quadratic approximation</dt><dd>2차 근사: tangent plane 다음 항까지 쓴 근사. 임계점에서는 이것이 모양을 정합니다 (§2).</dd>
+    <dt>critical point</dt><dd>critical point: <span class="m" data-tex="\nabla f = \mathbf 0">\nabla f = \mathbf 0</span> (또는 partial derivative가 없는) 점. extremum의 후보.</dd>
+    <dt>saddle point</dt><dd>saddle point: tangent plane은 수평인데 어떤 방향으로는 오르고 다른 방향으로는 내리는 점 (고갯마루).</dd>
+    <dt>quadratic approximation</dt><dd>2차 근사: tangent plane 다음 항까지 쓴 근사. critical point에서는 이것이 모양을 정합니다 (§2).</dd>
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
-      <li>단추로 네 임계점을 하나씩 골라 보세요. 회색 사각형이 그 점의 tangent plane (모두 수평), 그물이 2차 근사입니다.</li>
-      <li>그물이 그릇이면 최소, 엎은 그릇이면 최대, 말안장이면 안장점. 그림을 돌려 옆에서 보면 분명해집니다.</li>
+      <li>button으로 네 critical point를 하나씩 골라 보세요. 회색 사각형이 그 점의 tangent plane (모두 수평), 그물이 2차 근사입니다.</li>
+      <li>그물이 그릇이면 최소, 엎은 그릇이면 최대, 말안장이면 saddle point. 그림을 돌려 옆에서 보면 분명해집니다.</li>
     </ol></div>
     <div class="ctl"><div class="seg" id="i1s"><span>점</span>
       <button type="button" data-v="0" aria-pressed="true">(1, 1)</button>
@@ -56,30 +56,30 @@
       <button type="button" data-v="2" aria-pressed="false">(1, −1)</button>
       <button type="button" data-v="3" aria-pressed="false">(−1, 1)</button>
     </div></div>
-    <canvas id="cv1" aria-label="곡면 x³ − 3x + y³ − 3y의 네 임계점과 2차 근사"></canvas>
+    <canvas id="cv1" aria-label="곡면 x³ − 3x + y³ − 3y의 네 critical point와 2차 근사"></canvas>
     <div class="read" id="r1" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\Cr{\nabla f}(a,b) = \mathbf 0 \iff \Co{f_x}(a,b) = 0 \ \text{and}\ \Cg{f_y}(a,b) = 0 \;\Longrightarrow\; z = f(a,b) + \Co{f_x}(x - a) + \Cg{f_y}(y - b) = f(a,b)"></div>
-  <p class="say">말로 하면: 극대나 극소에서는 어느 방향으로 한 발짝 가도 높이가 처음에는 변하지 않습니다. 8장의 <span class="m" data-tex="D_{\mathbf u}f = \nabla f\cdot\mathbf u">D_{\mathbf u}f = \nabla f\cdot\mathbf u</span>가 모든 u에 대해 0이니 <span class="m" data-tex="\nabla f = \mathbf 0">\nabla f = \mathbf 0</span>, 곧 tangent plane이 수평입니다. 하지만 거꾸로는 아닙니다: 고갯마루도 tangent plane이 수평이지만 극값이 아닙니다. 그래서 ∇f = 0은 '후보'를 주고, 판정은 §2의 일입니다.</p>
+  <p class="say">쉽게 말하면: 극대나 극소에서는 어느 방향으로 한 발짝 가도 높이가 처음에는 변하지 않습니다. 8장의 <span class="m" data-tex="D_{\mathbf u}f = \nabla f\cdot\mathbf u">D_{\mathbf u}f = \nabla f\cdot\mathbf u</span>가 모든 u에 대해 0이니 <span class="m" data-tex="\nabla f = \mathbf 0">\nabla f = \mathbf 0</span>, 즉 tangent plane이 수평입니다. 하지만 거꾸로는 아닙니다: 고갯마루도 tangent plane이 수평이지만 extremum이 아닙니다. 그래서 ∇f = 0은 '후보'를 주고, 판정은 §2의 일입니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
-    <p><span class="m" data-tex="f = x^3 - 3x + y^3 - 3y">f = x^3 - 3x + y^3 - 3y</span>: <span class="m" data-tex="f_x = 3x^2 - 3 = 0">f_x = 3x^2 - 3 = 0</span> → <span class="m" data-tex="x = \pm1">x = \pm1</span>, <span class="m" data-tex="f_y = 3y^2 - 3 = 0">f_y = 3y^2 - 3 = 0</span> → <span class="m" data-tex="y = \pm1">y = \pm1</span>. 임계점 넷: (1, 1)에서 f = −4 (최소), (−1, −1)에서 4 (최대), (1, −1)과 (−1, 1)에서 0 (안장). 종류는 §2의 판정으로 정합니다.</p></div>
+    <p><span class="m" data-tex="f = x^3 - 3x + y^3 - 3y">f = x^3 - 3x + y^3 - 3y</span>: <span class="m" data-tex="f_x = 3x^2 - 3 = 0">f_x = 3x^2 - 3 = 0</span> → <span class="m" data-tex="x = \pm1">x = \pm1</span>, <span class="m" data-tex="f_y = 3y^2 - 3 = 0">f_y = 3y^2 - 3 = 0</span> → <span class="m" data-tex="y = \pm1">y = \pm1</span>. critical point 넷: (1, 1)에서 f = −4 (최소), (−1, −1)에서 4 (최대), (1, −1)과 (−1, 1)에서 0 (안장). 종류는 §2의 판정으로 정합니다.</p></div>
   <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §4.7</b> (Maxima/Minima Problems).</p>
-  <p class="key"><b>기억할 한 줄.</b> 극값 후보 = ∇f = 0인 점 (tangent plane이 수평). 안장점도 그 후보에 섞여 있다.</p>
+  <p class="key"><b>기억할 한 줄.</b> extremum 후보 = ∇f = 0인 점 (tangent plane이 수평). saddle point도 그 후보에 섞여 있다.</p>
 </section>
 
 <!-- 2 -->
 <section id="s2">
   <h2 data-short="2계 판정"><span class="no">2</span>2계 판정법: 그릇과 안장</h2>
-  <div class="ask"><p class="tag">질문</p><p>임계점 근처의 곡면이 그릇 (최소), 엎은 그릇 (최대), 말안장 중 무엇인지 숫자 하나로 가릴 수 있을까요? 왜 그 숫자일까요?</p></div>
+  <div class="ask"><p class="tag">질문</p><p>critical point 근처의 곡면이 그릇 (최소), 엎은 그릇 (최대), 말안장 중 무엇인지 숫자 하나로 가릴 수 있을까요? 왜 그 숫자일까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
-    <dt>A, B, C</dt><dd>임계점에서의 <span class="m" data-tex="f_{xx}">f_{xx}</span>, <span class="m" data-tex="f_{xy}">f_{xy}</span>, <span class="m" data-tex="f_{yy}">f_{yy}</span> (2계 편미분).</dd>
-    <dt>Hessian</dt><dd>2계 편미분을 모은 행렬 <span class="m" data-tex="\begin{pmatrix} A &amp; B \\ B &amp; C\end{pmatrix}">\begin{pmatrix} A &amp; B \\ B &amp; C\end{pmatrix}</span>.</dd>
+    <dt>A, B, C</dt><dd>critical point에서의 <span class="m" data-tex="f_{xx}">f_{xx}</span>, <span class="m" data-tex="f_{xy}">f_{xy}</span>, <span class="m" data-tex="f_{yy}">f_{yy}</span> (2계 partial derivative).</dd>
+    <dt>Hessian</dt><dd>2계 partial derivative를 모은 matrix <span class="m" data-tex="\begin{pmatrix} A &amp; B \\ B &amp; C\end{pmatrix}">\begin{pmatrix} A &amp; B \\ B &amp; C\end{pmatrix}</span>.</dd>
     <dt>D</dt><dd>판별식 (discriminant) <span class="m" data-tex="AC - B^2">AC - B^2</span> = Hessian의 determinant.</dd>
-    <dt>단면의 휘어짐</dt><dd>방향 θ로 자른 단면 g(s)의 2계 도함수 <span class="m" data-tex="g''(0)">g''(0)</span>. 양수면 위로 오목 (그릇), 음수면 아래로 오목.</dd>
+    <dt>단면의 휘어짐</dt><dd>방향 θ로 자른 단면 g(s)의 2계 derivative <span class="m" data-tex="g''(0)">g''(0)</span>. 양수면 위로 오목 (그릇), 음수면 아래로 오목.</dd>
   </dl></div>
   <div class="derive" aria-label="2계 판정 유도 띠: 2차 근사, 방향마다의 휘어짐, 완전제곱과 D의 부호">
     <div class="dstep"><span class="dn">1</span><canvas id="d2a" aria-label="안장 (1, −1) 근처의 곡면과 2차 근사"></canvas>
-      <p class="dt">임계점에서는 tangent plane이 평평하니, 가까이에서는 2차 항이 모양을 정합니다. 그림: 안장 (1, −1)의 곡면 (색)과 2차 근사 <span class="m" data-tex="3h^2 - 3k^2">3h^2 - 3k^2</span> (그물).</p>
+      <p class="dt">critical point에서는 tangent plane이 평평하니, 가까이에서는 2차 항이 모양을 정합니다. 그림: 안장 (1, −1)의 곡면 (색)과 2차 근사 <span class="m" data-tex="3h^2 - 3k^2">3h^2 - 3k^2</span> (그물).</p>
       <div class="dm" data-tex="\Delta f \approx \tfrac12\big(\Co{A}h^2 + 2\Cb{B}hk + \Cg{C}k^2\big)"></div></div>
     <div class="dstep"><span class="dn">2</span><canvas id="d2b" aria-label="방향 θ에 따른 단면의 휘어짐 그래프"></canvas>
       <p class="dt">방향 θ의 단면 <span class="m" data-tex="g(s) = f(a + s\cos\theta,\ b + s\sin\theta)">g(s) = f(a + s\cos\theta,\ b + s\sin\theta)</span>는 <span class="m" data-tex="g'(0) = 0">g'(0) = 0</span>. chain rule을 두 번 쓰면 휘어짐 <span class="m" data-tex="g''(0)">g''(0)</span>. 안장 (1, −1)에서는 <span class="m" data-tex="6\cos 2\theta">6\cos 2\theta</span>: x 쪽은 위로, y 쪽은 아래로.</p>
@@ -116,7 +116,7 @@
     </div>
     <div class="read" id="r2" aria-live="polite"></div>
   </div>
-  <p class="say">말로 하면: 임계점을 지나는 모든 방향의 단면을 1변수 함수로 봅니다. 단면 하나하나는 1변수 2계 판정 (<span class="m" data-tex="g'' &gt; 0">g'' &gt; 0</span>이면 위로 오목)을 따르고, 모든 방향이 같은 쪽으로 휘어야 극값입니다. 완전제곱을 하면 그 조건이 정확히 D &gt; 0이고, 휘는 쪽은 <span class="m" data-tex="f_{xx}">f_{xx}</span>의 부호가 말해 줍니다. <span class="m" data-tex="f_{xx}">f_{xx}</span>와 <span class="m" data-tex="f_{yy}">f_{yy}</span>가 둘 다 양수여도 <span class="m" data-tex="f_{xy}">f_{xy}</span>가 크면 대각선 방향이 아래로 휘어 안장이 됩니다. D = 0이면 이 판정은 아무것도 말해 주지 않습니다.</p>
+  <p class="say">쉽게 말하면: critical point를 지나는 모든 방향의 단면을 1변수 함수로 봅니다. 단면 하나하나는 1변수 2계 판정 (<span class="m" data-tex="g'' &gt; 0">g'' &gt; 0</span>이면 위로 오목)을 따르고, 모든 방향이 같은 쪽으로 휘어야 extremum입니다. 완전제곱을 하면 그 조건이 정확히 D &gt; 0이고, 휘는 쪽은 <span class="m" data-tex="f_{xx}">f_{xx}</span>의 부호가 말해 줍니다. <span class="m" data-tex="f_{xx}">f_{xx}</span>와 <span class="m" data-tex="f_{yy}">f_{yy}</span>가 둘 다 양수여도 <span class="m" data-tex="f_{xy}">f_{xy}</span>가 크면 대각선 방향이 아래로 휘어 안장이 됩니다. D = 0이면 이 판정은 아무것도 말해 주지 않습니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="f = x^3 - 3x + y^3 - 3y">f = x^3 - 3x + y^3 - 3y</span>: <span class="m" data-tex="f_{xx} = 6x">f_{xx} = 6x</span>, <span class="m" data-tex="f_{yy} = 6y">f_{yy} = 6y</span>, <span class="m" data-tex="f_{xy} = 0">f_{xy} = 0</span> → <span class="m" data-tex="D = 36xy">D = 36xy</span>. (1, 1): D = 36 &gt; 0, <span class="m" data-tex="f_{xx} = 6 &gt; 0">f_{xx} = 6 &gt; 0</span> → 최소 −4. (−1, −1): D = 36, <span class="m" data-tex="f_{xx} = -6">f_{xx} = -6</span> → 최대 4. (1, −1), (−1, 1): D = −36 → 안장 (f = 0). (1, −1)에서 <span class="m" data-tex="g''(0) = 6\cos 2\theta">g''(0) = 6\cos 2\theta</span>: θ = 45°, 135°에서 0.</li>
@@ -131,9 +131,9 @@
   <h2 data-short="닫힌 영역"><span class="no">3</span>닫힌 영역의 최댓값과 최솟값</h2>
   <div class="ask"><p class="tag">질문</p><p>삼각형 밭 안에서 가장 높은 곳과 가장 낮은 곳은 어디일까요? 산꼭대기가 밭 밖에 있으면?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
-    <dt>closed, bounded region</dt><dd>경계를 포함하고 유한한 영역. 연속 함수는 여기서 최댓값과 최솟값을 반드시 가집니다 (extreme value theorem).</dd>
-    <dt>absolute max / min</dt><dd>영역 전체에서 가장 큰/작은 값 (극값과 다름).</dd>
-    <dt>후보</dt><dd>안쪽의 임계점 + 변 위의 1변수 임계점 + 꼭짓점.</dd>
+    <dt>closed, bounded region</dt><dd>경계를 포함하고 유한한 영역. continuous function은 여기서 최댓값과 최솟값을 반드시 가집니다 (extreme value theorem).</dd>
+    <dt>absolute max / min</dt><dd>영역 전체에서 가장 큰/작은 값 (extremum과 다름).</dd>
+    <dt>후보</dt><dd>안쪽의 critical point + 변 위의 1변수 critical point + 꼭짓점.</dd>
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
@@ -151,7 +151,7 @@
     <div class="read" id="r3" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="x + y = 4:\quad f(x,\,4 - x) = -2x^2 + 8x,\quad \frac{d}{dx}f(x,\,4 - x) = -4x + 8 = 0 \;\Rightarrow\; (2, 2),\ f = 8"></div>
-  <p class="say">말로 하면: 닫힌 영역에서는 최댓값이 반드시 있지만 꼭 ∇f = 0인 곳에 있지는 않습니다. 경계에서는 밖으로 나갈 수 없으니 ∇f ≠ 0이어도 거기서 멈출 수 있기 때문입니다. 그래서 (1) 안쪽의 임계점, (2) 변마다 1변수 함수로 바꿔 찾은 임계점, (3) 꼭짓점을 모두 모아 값을 비교합니다. 판정법은 필요 없습니다: 값이 가장 큰 후보가 최댓값입니다.</p>
+  <p class="say">쉽게 말하면: 닫힌 영역에서는 최댓값이 반드시 있지만 꼭 ∇f = 0인 곳에 있지는 않습니다. 경계에서는 밖으로 나갈 수 없으니 ∇f ≠ 0이어도 거기서 멈출 수 있기 때문입니다. 그래서 (1) 안쪽의 critical point, (2) 변마다 1변수 함수로 바꿔 찾은 critical point, (3) 꼭짓점을 모두 모아 값을 비교합니다. 판정법은 필요 없습니다: 값이 가장 큰 후보가 최댓값입니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="f = 10 - (x - 3)^2 - (y - 3)^2">f = 10 - (x - 3)^2 - (y - 3)^2</span>, 삼각형 (0, 0), (4, 0), (0, 4). 안쪽: ∇f = 0은 (3, 3)인데 3 + 3 &gt; 4라 밭 밖 → 후보 없음.</li>
@@ -159,21 +159,21 @@
       <li>최댓값 8 (빗변 가운데 (2, 2)), 최솟값 −8 (꼭짓점 (0, 0)). 꼭대기가 안에 있는 a = 1이면 최댓값 10이 (1, 1)에.</li>
     </ol></div>
   <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §4.7</b> (Maxima/Minima Problems).</p>
-  <p class="key"><b>기억할 한 줄.</b> 닫힌 영역: 안의 임계점 + 변 위의 후보 + 꼭짓점을 모두 비교한다.</p>
+  <p class="key"><b>기억할 한 줄.</b> 닫힌 영역: 안의 critical point + 변 위의 후보 + 꼭짓점을 모두 비교한다.</p>
 </section>
 
 <!-- 4 -->
 <section id="s4">
-  <h2 data-short="최소제곱 직선"><span class="no">4</span>응용: 최소제곱 직선</h2>
+  <h2 data-short="Least squares 직선"><span class="no">4</span>응용: least squares 직선</h2>
   <div class="ask"><p class="tag">질문</p><p>흩어진 측정점에 '가장 잘 맞는' 직선 y = mx + b는 무엇이고, 그 계산 공식은 어디서 올까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
-    <dt>residual</dt><dd>잔차: 점의 높이 − 직선의 높이, <span class="m" data-tex="y_i - (mx_i + b)">y_i - (mx_i + b)</span>.</dd>
-    <dt>S(m, b)</dt><dd>잔차 제곱의 합. 직선 하나 = 점 (m, b) 하나이므로 S는 두 변수의 함수.</dd>
+    <dt>residual</dt><dd>residual: 점의 높이 − 직선의 높이, <span class="m" data-tex="y_i - (mx_i + b)">y_i - (mx_i + b)</span>.</dd>
+    <dt>S(m, b)</dt><dd>residual 제곱의 합. 직선 하나 = 점 (m, b) 하나이므로 S는 두 변수의 함수.</dd>
     <dt>normal equations</dt><dd>정규방정식: <span class="m" data-tex="\partial S/\partial m = \partial S/\partial b = 0">\partial S/\partial m = \partial S/\partial b = 0</span>에서 나온 두 일차식.</dd>
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
-      <li>m과 b를 움직이세요. 왼쪽의 빨간 정사각형들이 잔차의 제곱이고, 그 넓이의 합이 S입니다.</li>
+      <li>m과 b를 움직이세요. 왼쪽의 빨간 정사각형들이 residual의 제곱이고, 그 넓이의 합이 S입니다.</li>
       <li>오른쪽은 S(m, b) 곡면: 긴 골짜기 모양의 그릇이고, 빨간 점이 지금 직선, 검은 점이 바닥 (가장 좋은 직선)입니다. '최소로'를 누르면 바닥으로.</li>
     </ol></div>
     <div class="ctl">
@@ -182,21 +182,21 @@
       <button type="button" id="b4m">최소로</button>
     </div>
     <div class="row2">
-      <canvas id="cv4" aria-label="측정점, 직선과 잔차의 제곱"></canvas>
-      <canvas id="cv4b" aria-label="잔차 제곱합 S(m, b)의 곡면"></canvas>
+      <canvas id="cv4" aria-label="측정점, 직선과 residual의 제곱"></canvas>
+      <canvas id="cv4b" aria-label="residual 제곱합 S(m, b)의 곡면"></canvas>
     </div>
     <div class="read" id="r4" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="S(m,b) = \sum_i (y_i - m x_i - b)^2, \qquad \frac{\partial S}{\partial m} = 0,\ \frac{\partial S}{\partial b} = 0 \;\Longleftrightarrow\; \begin{cases} m\sum x_i^2 + b\sum x_i = \sum x_i y_i \\ m\sum x_i + n\,b = \sum y_i \end{cases}"></div>
-  <p class="say">말로 하면: 직선 하나가 (m, b) 평면의 점 하나이니, '잔차 제곱의 합'은 그 평면 위의 곡면이고, 가장 좋은 직선은 그 그릇의 바닥 (∇S = 0)입니다. 두 편미분을 0으로 두면 정규방정식 두 개가 나오고, §2의 판정으로 바닥이 최소임을 확인합니다.</p>
+  <p class="say">쉽게 말하면: 직선 하나가 (m, b) 평면의 점 하나이니, 'residual 제곱의 합'은 그 평면 위의 곡면이고, 가장 좋은 직선은 그 그릇의 바닥 (∇S = 0)입니다. 두 partial derivative를 0으로 두면 정규방정식 두 개가 나오고, §2의 판정으로 바닥이 최소임을 확인합니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li>점 (0, 1), (1, 3), (2, 2), (3, 5): n = 4, Σx = 6, Σy = 11, Σx² = 14, Σxy = 22.</li>
-      <li><span class="m" data-tex="14m + 6b = 22">14m + 6b = 22</span>, <span class="m" data-tex="6m + 4b = 11">6m + 4b = 11</span> → m = 1.1, b = 1.1: <span class="m" data-tex="y = 1.1x + 1.1">y = 1.1x + 1.1</span>. 잔차 −0.1, 0.8, −1.3, 0.6 → S = 2.7 (예를 들어 m = b = 1이면 S = 3).</li>
+      <li><span class="m" data-tex="14m + 6b = 22">14m + 6b = 22</span>, <span class="m" data-tex="6m + 4b = 11">6m + 4b = 11</span> → m = 1.1, b = 1.1: <span class="m" data-tex="y = 1.1x + 1.1">y = 1.1x + 1.1</span>. residual −0.1, 0.8, −1.3, 0.6 → S = 2.7 (예를 들어 m = b = 1이면 S = 3).</li>
       <li>판정: <span class="m" data-tex="S_{mm} = 2\sum x_i^2 = 28">S_{mm} = 2\sum x_i^2 = 28</span>, <span class="m" data-tex="S_{bb} = 2n = 8">S_{bb} = 2n = 8</span>, <span class="m" data-tex="S_{mb} = 2\sum x_i = 12">S_{mb} = 2\sum x_i = 12</span> → D = 224 − 144 = 80 &gt; 0, <span class="m" data-tex="S_{mm} &gt; 0">S_{mm} &gt; 0</span> → 최소 ✓.</li>
     </ol></div>
   <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §4.7</b> (Maxima/Minima Problems): 같은 방법을 여기서는 data에 씁니다.</p>
-  <p class="key"><b>기억할 한 줄.</b> 가장 잘 맞는 직선 = 잔차 제곱합 S(m, b)라는 그릇의 바닥 (∇S = 0).</p>
+  <p class="key"><b>기억할 한 줄.</b> 가장 잘 맞는 직선 = residual 제곱합 S(m, b)라는 그릇의 바닥 (∇S = 0).</p>
 </section>
 
 <!-- 5 -->
@@ -206,7 +206,7 @@
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt>constraint g = c</dt><dd>제약: 이 곡선 위에서만 움직일 수 있다는 조건.</dd>
     <dt>λ</dt><dd>Lagrange multiplier (lambda): 최적점에서 ∇f가 ∇g의 몇 배인가. 제약 c를 1 늘릴 때 최적값이 늘어나는 양이기도 합니다.</dd>
-    <dt>접함</dt><dd>두 곡선이 한 점에서 같은 접선을 가지며 닿음 (가로지르지 않음).</dd>
+    <dt>접함</dt><dd>두 곡선이 한 점에서 같은 tangent line을 가지며 닿음 (가로지르지 않음).</dd>
   </dl></div>
   <div class="derive" aria-label="Lagrange 유도 띠: 등고선 가로지르기, 등고선에 닿기, 두 gradient가 나란함">
     <div class="dstep"><span class="dn">1</span><canvas id="d5a" aria-label="제약 곡선이 등고선을 가로지르는 점"></canvas>
@@ -216,7 +216,7 @@
       <p class="dt">최댓값에서는 그 빠르기가 0: 제약 곡선이 닿을 수 있는 가장 높은 등고선 xy = 2에 '닿기만' 합니다.</p>
       <div class="dm" data-tex="\Cr{\nabla f}\cdot\mathbf r' = 0"></div></div>
     <div class="dstep last"><span class="dn">3</span><canvas id="d5c" aria-label="접점에서 나란한 두 gradient"></canvas>
-      <p class="dt">g는 곡선 위에서 늘 c라 <span class="m" data-tex="\nabla g\cdot\mathbf r' = 0">\nabla g\cdot\mathbf r' = 0</span> (8장). ∇f와 ∇g가 같은 접선과 수직 → 평면에서는 나란함. (2, 1): (1, 2) = ¼ (4, 8).</p>
+      <p class="dt">g는 곡선 위에서 늘 c라 <span class="m" data-tex="\nabla g\cdot\mathbf r' = 0">\nabla g\cdot\mathbf r' = 0</span> (8장). ∇f와 ∇g가 같은 tangent line과 수직 → 평면에서는 나란함. (2, 1): (1, 2) = ¼ (4, 8).</p>
       <div class="dm" data-tex="\Cr{\nabla f} = \lambda\,\Cv{\nabla g}"></div></div>
   </div>
   <div class="eq" data-tex="\Cr{\nabla f} = \lambda\,\Cv{\nabla g},\quad g(x,y) = c \;\Longleftrightarrow\; \begin{cases} \Cr{f_x} = \lambda\,\Cv{g_x} \\ \Cr{f_y} = \lambda\,\Cv{g_y} \\ g(x,y) = c \end{cases}"></div>
@@ -234,7 +234,7 @@
     </ol></div>
     <canvas id="cv6" aria-label="말안장 곡면 위로 올린 제약 곡선과 그 최고점, 최저점"></canvas>
   </div>
-  <p class="say">말로 하면: 제약 곡선 위를 걷는 사람은 등고선을 가로지르는 동안은 더 오를 수 있습니다. 더 오를 수 없는 순간은 길이 등고선과 나란해질 때이고, 그때 두 곡선의 법선 ∇f와 ∇g가 같은 (또는 반대) 방향을 가리킵니다. 식 셋 (<span class="m" data-tex="f_x = \lambda g_x">f_x = \lambda g_x</span>, <span class="m" data-tex="f_y = \lambda g_y">f_y = \lambda g_y</span>, <span class="m" data-tex="g = c">g = c</span>)에 미지수 셋 (x, y, λ)입니다.</p>
+  <p class="say">쉽게 말하면: 제약 곡선 위를 걷는 사람은 등고선을 가로지르는 동안은 더 오를 수 있습니다. 더 오를 수 없는 순간은 길이 등고선과 나란해질 때이고, 그때 두 곡선의 normal ∇f와 ∇g가 같은 (또는 반대) 방향을 가리킵니다. 식 셋 (<span class="m" data-tex="f_x = \lambda g_x">f_x = \lambda g_x</span>, <span class="m" data-tex="f_y = \lambda g_y">f_y = \lambda g_y</span>, <span class="m" data-tex="g = c">g = c</span>)에 미지수 셋 (x, y, λ)입니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="f = xy">f = xy</span>, <span class="m" data-tex="g = x^2 + 4y^2 = 8">g = x^2 + 4y^2 = 8</span>: <span class="m" data-tex="\nabla f = (y, x)">\nabla f = (y, x)</span>, <span class="m" data-tex="\nabla g = (2x, 8y)">\nabla g = (2x, 8y)</span> → <span class="m" data-tex="y = 2\lambda x">y = 2\lambda x</span>, <span class="m" data-tex="x = 8\lambda y">x = 8\lambda y</span> → <span class="m" data-tex="y = 16\lambda^2 y">y = 16\lambda^2 y</span> → <span class="m" data-tex="\lambda = \pm\tfrac14">\lambda = \pm\tfrac14</span> (y = 0이면 x = 0이라 제약을 못 지킴).</li>
@@ -242,7 +242,7 @@
       <li>(2, 1)에서 ∇f = (1, 2), ∇g = (4, 8) = 4∇f → λ = ¼. 제약을 8 → 9로 늘리면 최댓값은 2 → 2.25 (= c/4): 늘어난 양 = λ × 1.</li>
     </ol></div>
   <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §4.8</b> (Lagrange Multipliers).</p>
-  <p class="key"><b>기억할 한 줄.</b> 제약 위의 극값: 등고선이 제약 곡선에 닿는 곳 → <span class="m" data-tex="\nabla f = \lambda\nabla g">\nabla f = \lambda\nabla g</span>.</p>
+  <p class="key"><b>기억할 한 줄.</b> 제약 위의 extremum: 등고선이 제약 곡선에 닿는 곳 → <span class="m" data-tex="\nabla f = \lambda\nabla g">\nabla f = \lambda\nabla g</span>.</p>
 </section>
 
 <!-- 6 -->
@@ -250,13 +250,13 @@
   <h2 data-short="제약 두 개"><span class="no">6</span>제약 두 개</h2>
   <div class="ask"><p class="tag">질문</p><p>원기둥 <span class="m" data-tex="x^2 + y^2 = 1">x^2 + y^2 = 1</span>을 기운 평면 <span class="m" data-tex="z = x + 2y">z = x + 2y</span>로 자르면 타원이 생깁니다. 그 타원에서 가장 높은 점은? 제약이 둘이면 Lagrange 식은 어떻게 바뀔까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
-    <dt>g = c, h = k</dt><dd>두 제약: 두 곡면의 교선 위에서만 움직임.</dd>
+    <dt>g = c, h = k</dt><dd>두 제약: 두 곡면의 line of intersection 위에서만 움직임.</dd>
     <dt>λ, μ</dt><dd>두 multiplier (lambda, mu).</dd>
-    <dt>span</dt><dd>∇g와 ∇h의 조합 <span class="m" data-tex="\lambda\nabla g + \mu\nabla h">\lambda\nabla g + \mu\nabla h</span> 전체: 교선의 접선과 수직인 평면.</dd>
+    <dt>span</dt><dd>∇g와 ∇h의 조합 <span class="m" data-tex="\lambda\nabla g + \mu\nabla h">\lambda\nabla g + \mu\nabla h</span> 전체: line of intersection의 tangent line과 수직인 평면.</dd>
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
-      <li>t를 움직여 점을 타원 위로 옮기세요. 검은 화살표는 타원의 접선 T, 빨간 화살표는 ∇f = (0, 0, 1) (위쪽).</li>
+      <li>t를 움직여 점을 타원 위로 옮기세요. 검은 화살표는 타원의 tangent line T, 빨간 화살표는 ∇f = (0, 0, 1) (위쪽).</li>
       <li>가장 높은 점 (t ≈ 63.4°)에서 T가 수평이 되고 ∇f · T = 0. 거기서 보라 λ∇g와 주황 μ∇h를 머리-꼬리로 이으면 정확히 ∇f가 됩니다.</li>
     </ol></div>
     <div class="ctl"><label>t <input type="range" id="i7t" min="0" max="360" step="0.1" value="63.4"><output id="o7t"></output></label></div>
@@ -264,23 +264,23 @@
     <div class="read" id="r7" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\Cr{\nabla f} = \lambda\,\Cv{\nabla g} + \mu\,\Co{\nabla h}, \qquad g(x,y,z) = c,\quad h(x,y,z) = k"></div>
-  <p class="say">말로 하면: 교선 위를 걷는 길의 접선 T는 두 곡면 모두에 놓이니 ∇g와도, ∇h와도 수직입니다. 최댓값에서는 ∇f도 T와 수직이어야 하는데 (§5와 같은 이유), T와 수직인 vector는 모두 ∇g와 ∇h가 만드는 평면 안에 있습니다. 그래서 <span class="m" data-tex="\nabla f = \lambda\nabla g + \mu\nabla h">\nabla f = \lambda\nabla g + \mu\nabla h</span>. 식 다섯에 미지수 다섯 (x, y, z, λ, μ)입니다.</p>
+  <p class="say">쉽게 말하면: line of intersection 위를 걷는 길의 tangent line T는 두 곡면 모두에 놓이니 ∇g와도, ∇h와도 수직입니다. 최댓값에서는 ∇f도 T와 수직이어야 하는데 (§5와 같은 이유), T와 수직인 vector는 모두 ∇g와 ∇h가 만드는 평면 안에 있습니다. 그래서 <span class="m" data-tex="\nabla f = \lambda\nabla g + \mu\nabla h">\nabla f = \lambda\nabla g + \mu\nabla h</span>. 식 다섯에 미지수 다섯 (x, y, z, λ, μ)입니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li>f = z, <span class="m" data-tex="g = x^2 + y^2 = 1">g = x^2 + y^2 = 1</span>, <span class="m" data-tex="h = x + 2y - z = 0">h = x + 2y - z = 0</span>: <span class="m" data-tex="\nabla f = (0, 0, 1)">\nabla f = (0, 0, 1)</span>, <span class="m" data-tex="\nabla g = (2x, 2y, 0)">\nabla g = (2x, 2y, 0)</span>, <span class="m" data-tex="\nabla h = (1, 2, -1)">\nabla h = (1, 2, -1)</span>.</li>
-      <li>z 성분: 1 = −μ → μ = −1. x: <span class="m" data-tex="0 = 2\lambda x - 1">0 = 2\lambda x - 1</span>, y: <span class="m" data-tex="0 = 2\lambda y - 2">0 = 2\lambda y - 2</span> → y = 2x → <span class="m" data-tex="5x^2 = 1">5x^2 = 1</span> → <span class="m" data-tex="x = \pm1/\sqrt5">x = \pm1/\sqrt5</span>.</li>
+      <li>z component: 1 = −μ → μ = −1. x: <span class="m" data-tex="0 = 2\lambda x - 1">0 = 2\lambda x - 1</span>, y: <span class="m" data-tex="0 = 2\lambda y - 2">0 = 2\lambda y - 2</span> → y = 2x → <span class="m" data-tex="5x^2 = 1">5x^2 = 1</span> → <span class="m" data-tex="x = \pm1/\sqrt5">x = \pm1/\sqrt5</span>.</li>
       <li>가장 높은 점 <span class="m" data-tex="(1/\sqrt5,\ 2/\sqrt5,\ \sqrt5) \approx (0.447, 0.894, 2.236)">(1/\sqrt5,\ 2/\sqrt5,\ \sqrt5) \approx (0.447, 0.894, 2.236)</span>, <span class="m" data-tex="\lambda = \sqrt5/2 \approx 1.118">\lambda = \sqrt5/2 \approx 1.118</span>; 가장 낮은 점 (−0.447, −0.894, −2.236). 확인: <span class="m" data-tex="\lambda\nabla g + \mu\nabla h = (1, 2, 0) + (-1, -2, 1) = (0, 0, 1)">\lambda\nabla g + \mu\nabla h = (1, 2, 0) + (-1, -2, 1) = (0, 0, 1)</span> ✓.</li>
     </ol></div>
   <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §4.8</b> (Lagrange Multipliers).</p>
-  <p class="key"><b>기억할 한 줄.</b> 제약 둘: <span class="m" data-tex="\nabla f = \lambda\nabla g + \mu\nabla h">\nabla f = \lambda\nabla g + \mu\nabla h</span> (∇f가 두 법선이 만드는 평면 안에).</p>
+  <p class="key"><b>기억할 한 줄.</b> 제약 둘: <span class="m" data-tex="\nabla f = \lambda\nabla g + \mu\nabla h">\nabla f = \lambda\nabla g + \mu\nabla h</span> (∇f가 두 normal이 만드는 평면 안에).</p>
 </section>
 
 <!-- 7 -->
 <section id="s7">
   <h2 data-short="연습 문제"><span class="no">7</span>연습 문제</h2>
-  <div class="prob"><p class="q"><b>P1.</b> <span class="m" data-tex="f = x^2 + xy + y^2 - 3x">f = x^2 + xy + y^2 - 3x</span>의 임계점을 찾아 판정하세요.</p>
+  <div class="prob"><p class="q"><b>P1.</b> <span class="m" data-tex="f = x^2 + xy + y^2 - 3x">f = x^2 + xy + y^2 - 3x</span>의 critical point를 찾아 판정하세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="f_x = 2x + y - 3 = 0">f_x = 2x + y - 3 = 0</span>, <span class="m" data-tex="f_y = x + 2y = 0">f_y = x + 2y = 0</span> → x = −2y → −3y = 3 → (2, −1).</li><li>A = 2, B = 1, C = 2 → D = 3 > 0, A > 0 → 최소 f(2, −1) = −3.</li></ol></details></div>
-  <div class="prob"><p class="q"><b>P2.</b> <span class="m" data-tex="f = x^3 - 3xy + y^3">f = x^3 - 3xy + y^3</span>의 임계점을 찾아 판정하세요.</p>
+  <div class="prob"><p class="q"><b>P2.</b> <span class="m" data-tex="f = x^3 - 3xy + y^3">f = x^3 - 3xy + y^3</span>의 critical point를 찾아 판정하세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="3x^2 - 3y = 0">3x^2 - 3y = 0</span>, <span class="m" data-tex="3y^2 - 3x = 0">3y^2 - 3x = 0</span> → <span class="m" data-tex="y = x^2">y = x^2</span>, <span class="m" data-tex="x = y^2">x = y^2</span> → <span class="m" data-tex="x = x^4">x = x^4</span> → (0, 0), (1, 1).</li><li><span class="m" data-tex="D = (6x)(6y) - 9">D = (6x)(6y) - 9</span>: (0, 0)에서 −9 → 안장; (1, 1)에서 27 &gt; 0, A = 6 &gt; 0 → 최소 f = −1.</li></ol></details></div>
   <div class="prob"><p class="q"><b>P3.</b> <span class="m" data-tex="f = x^2 + 4xy + y^2">f = x^2 + 4xy + y^2</span>의 원점에서 <span class="m" data-tex="f_{xx}">f_{xx}</span>와 <span class="m" data-tex="f_{yy}">f_{yy}</span>가 둘 다 양수인데도 극소가 아닌 이유를, 오르는 방향과 내리는 방향을 들어 설명하세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li>D = 2 · 2 − 4² = −12 &lt; 0 → 안장.</li><li>y = x 방향: <span class="m" data-tex="6x^2">6x^2</span> (오름). y = −x 방향: <span class="m" data-tex="-2x^2">-2x^2</span> (내림).</li></ol></details></div>
@@ -290,23 +290,23 @@
     <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="f = x^2 + y^2">f = x^2 + y^2</span>: <span class="m" data-tex="(2x, 2y) = \lambda(1, 2)">(2x, 2y) = \lambda(1, 2)</span> → y = 2x → 5x = 5 → (1, 2), λ = 2.</li><li>최소 f = 5, 거리 <span class="m" data-tex="\sqrt5 \approx 2.236">\sqrt5 \approx 2.236</span> (3장의 점–직선 거리와 같음).</li></ol></details></div>
   <div class="prob"><p class="q"><b>P6.</b> 뚜껑 없는 상자의 겉넓이가 27 m²일 때 부피가 가장 큰 상자는?</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li>V = xyz, g = xy + 2xz + 2yz = 27: <span class="m" data-tex="yz = \lambda(y + 2z)">yz = \lambda(y + 2z)</span>, <span class="m" data-tex="xz = \lambda(x + 2z)">xz = \lambda(x + 2z)</span>, <span class="m" data-tex="xy = \lambda(2x + 2y)">xy = \lambda(2x + 2y)</span>.</li><li>첫 두 식에서 x = y, 셋째에서 x = 2z → <span class="m" data-tex="12z^2 = 27">12z^2 = 27</span> → z = 1.5, x = y = 3.</li><li>V = 13.5 m³, λ = 0.75.</li></ol></details></div>
-  <div class="prob"><p class="q"><b>P7.</b> 두 평면 x + y + z = 3과 x − y = 1의 교선에서 원점에 가장 가까운 점은?</p>
-    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="(2x, 2y, 2z) = \lambda(1, 1, 1) + \mu(1, -1, 0)">(2x, 2y, 2z) = \lambda(1, 1, 1) + \mu(1, -1, 0)</span> → 2z = λ, x − y = μ = 1, x + y = λ.</li><li>x + y + z = 1.5λ = 3 → λ = 2 → (1.5, 0.5, 1), 거리 <span class="m" data-tex="\sqrt{3.5} \approx 1.871">\sqrt{3.5} \approx 1.871</span>.</li><li>확인: 교선 방향 (1, 1, −2)와 수직 (1.5 + 0.5 − 2 = 0).</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P7.</b> 두 평면 x + y + z = 3과 x − y = 1의 line of intersection에서 원점에 가장 가까운 점은?</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="(2x, 2y, 2z) = \lambda(1, 1, 1) + \mu(1, -1, 0)">(2x, 2y, 2z) = \lambda(1, 1, 1) + \mu(1, -1, 0)</span> → 2z = λ, x − y = μ = 1, x + y = λ.</li><li>x + y + z = 1.5λ = 3 → λ = 2 → (1.5, 0.5, 1), 거리 <span class="m" data-tex="\sqrt{3.5} \approx 1.871">\sqrt{3.5} \approx 1.871</span>.</li><li>확인: line of intersection 방향 (1, 1, −2)와 수직 (1.5 + 0.5 − 2 = 0).</li></ol></details></div>
 </section>
 
 <!-- 8 -->
 <section id="sx">
   <h2 data-short="시험 대비"><span class="no">8</span>시험 대비 문제</h2>
   <div class="tip"><p class="tag">이 장에서 시험에 잘 나오는 것</p><ul class="plain">
-    <li>'모든 임계점을 찾아 판정하라' (∇f = 0을 연립으로 풀고 D로 판정, 안장 포함).</li>
+    <li>'모든 critical point를 찾아 판정하라' (∇f = 0을 연립으로 풀고 D로 판정, 안장 포함).</li>
     <li>닫힌 영역 (원판, 삼각형, 직사각형)의 최댓값·최솟값: 안쪽 + 변 + 꼭짓점.</li>
     <li>Lagrange multiplier 문장제: 상자, 울타리, 가장 가까운·먼 점.</li>
     <li>제약 두 개 (<span class="m" data-tex="\nabla f = \lambda\nabla g + \mu\nabla h">\nabla f = \lambda\nabla g + \mu\nabla h</span>)와, 이미 아는 공식 (점–평면 거리)을 Lagrange로 다시 보이기.</li>
     <li>D = 0이면 판정법은 아무것도 말해 주지 않는다: 단면이나 정의로 따로 확인.</li>
   </ul></div>
-  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 임계점 찾기와 판정</span><span class="chip lvl">★★</span><span class="chip">약 10분</span></p>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: critical point 찾기와 판정</span><span class="chip lvl">★★</span><span class="chip">약 10분</span></p>
     <p class="q"><b>E1.</b> <span class="m" data-tex="f(x, y) = x^2 - 3xy + y^3">f(x, y) = x^2 - 3xy + y^3</span>.</p>
-    <ol class="parts"><li>모든 임계점을 찾으세요.</li><li>각각을 2계 판정법으로 판정하세요.</li><li>f가 평면 전체에서 최댓값이나 최솟값을 가지지 않는 이유를 설명하세요.</li></ol>
+    <ol class="parts"><li>모든 critical point를 찾으세요.</li><li>각각을 2계 판정법으로 판정하세요.</li><li>f가 평면 전체에서 최댓값이나 최솟값을 가지지 않는 이유를 설명하세요.</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li>(a) <span class="m" data-tex="f_x = 2x - 3y = 0">f_x = 2x - 3y = 0</span> → x = 1.5y. <span class="m" data-tex="f_y = -3x + 3y^2 = 0">f_y = -3x + 3y^2 = 0</span> → <span class="m" data-tex="y^2 = x = 1.5y">y^2 = x = 1.5y</span> → y = 0 또는 1.5 → (0, 0), (2.25, 1.5).</li>
       <li>(b) A = 2, B = −3, C = 6y → D = 12y − 9. (0, 0): D = −9 → 안장. (2.25, 1.5): D = 9 > 0, A > 0 → 극소, f = −27/16 = −1.6875.</li>
@@ -314,7 +314,7 @@
     </ol><p class="pitfall"><b>자주 하는 실수</b> <span class="m" data-tex="y^2 = 1.5y">y^2 = 1.5y</span>를 y로 나눠 y = 0인 해를 잃는 것.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 원판 위의 최댓값·최솟값</span><span class="chip lvl">★★</span><span class="chip">약 12분</span></p>
     <p class="q"><b>E2.</b> 원판 <span class="m" data-tex="x^2 + y^2 \le 4">x^2 + y^2 \le 4</span>에서 <span class="m" data-tex="f = x^2 + 2y^2 - 2x + 3">f = x^2 + 2y^2 - 2x + 3</span>의 최댓값과 최솟값을 구하세요.</p>
-    <ol class="parts"><li>안쪽의 임계점을 찾으세요.</li><li>경계에서 <span class="m" data-tex="y^2 = 4 - x^2">y^2 = 4 - x^2</span>을 넣어 1변수 문제로 푸세요.</li><li>경계의 최댓값을 Lagrange multiplier로 다시 확인하세요.</li></ol>
+    <ol class="parts"><li>안쪽의 critical point를 찾으세요.</li><li>경계에서 <span class="m" data-tex="y^2 = 4 - x^2">y^2 = 4 - x^2</span>을 넣어 1변수 문제로 푸세요.</li><li>경계의 최댓값을 Lagrange multiplier로 다시 확인하세요.</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li>(a) <span class="m" data-tex="(2x - 2, 4y) = \mathbf 0">(2x - 2, 4y) = \mathbf 0</span> → (1, 0), f = 2.</li>
       <li>(b) <span class="m" data-tex="f = x^2 + 2(4 - x^2) - 2x + 3 = -x^2 - 2x + 11">f = x^2 + 2(4 - x^2) - 2x + 3 = -x^2 - 2x + 11</span>, x ∈ [−2, 2]. 꼭짓점 x = −1: f = 12, 점 <span class="m" data-tex="(-1, \pm\sqrt3)">(-1, \pm\sqrt3)</span>. 끝 x = 2: (2, 0)에서 3, x = −2: (−2, 0)에서 11.</li>
@@ -338,18 +338,18 @@
       <li>(c) 거리: (2, ±1) → <span class="m" data-tex="\sqrt2 \approx 1.414">\sqrt2 \approx 1.414</span> (가장 가까움), <span class="m" data-tex="(\sqrt6, 0)">(\sqrt6, 0)</span> → <span class="m" data-tex="\sqrt6 - 1 \approx 1.449">\sqrt6 - 1 \approx 1.449</span>, <span class="m" data-tex="(-\sqrt6, 0)">(-\sqrt6, 0)</span> → <span class="m" data-tex="1 + \sqrt6 \approx 3.449">1 + \sqrt6 \approx 3.449</span> (가장 멂).</li>
     </ol><p class="pitfall"><b>자주 하는 실수</b> x축 위의 꼭짓점 <span class="m" data-tex="(\sqrt6, 0)">(\sqrt6, 0)</span>이 당연히 가장 가깝다고 짐작하는 것. 식에서 나온 후보를 모두 비교해야 합니다.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 제약 두 개</span><span class="chip lvl">★★★</span><span class="chip">약 12분</span></p>
-    <p class="q"><b>E5.</b> 원기둥 <span class="m" data-tex="x^2 + y^2 = 2">x^2 + y^2 = 2</span>와 평면 x + z = 1의 교선에서 f = x + y + z의 최댓값과 최솟값을 구하세요.</p>
-    <ol class="parts"><li>Lagrange 식 <span class="m" data-tex="\nabla f = \lambda\nabla g + \mu\nabla h">\nabla f = \lambda\nabla g + \mu\nabla h</span>를 성분으로 쓰세요.</li><li>풀어서 극값과 그 점을 구하세요.</li><li>z = 1 − x를 넣어 1변수 문제로 바꿔 확인하세요.</li></ol>
+    <p class="q"><b>E5.</b> 원기둥 <span class="m" data-tex="x^2 + y^2 = 2">x^2 + y^2 = 2</span>와 평면 x + z = 1의 line of intersection에서 f = x + y + z의 최댓값과 최솟값을 구하세요.</p>
+    <ol class="parts"><li>Lagrange 식 <span class="m" data-tex="\nabla f = \lambda\nabla g + \mu\nabla h">\nabla f = \lambda\nabla g + \mu\nabla h</span>를 component로 쓰세요.</li><li>풀어서 extremum과 그 점을 구하세요.</li><li>z = 1 − x를 넣어 1변수 문제로 바꿔 확인하세요.</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li>(a) <span class="m" data-tex="(1, 1, 1) = \lambda(2x, 2y, 0) + \mu(1, 0, 1)">(1, 1, 1) = \lambda(2x, 2y, 0) + \mu(1, 0, 1)</span>.</li>
-      <li>(b) z 성분: μ = 1. x 성분: <span class="m" data-tex="1 = 2\lambda x + 1">1 = 2\lambda x + 1</span> → λx = 0. y 성분: <span class="m" data-tex="1 = 2\lambda y">1 = 2\lambda y</span> → λ ≠ 0 → x = 0, <span class="m" data-tex="y = \pm\sqrt2">y = \pm\sqrt2</span>, z = 1. 최댓값 <span class="m" data-tex="1 + \sqrt2 \approx 2.414">1 + \sqrt2 \approx 2.414</span> at <span class="m" data-tex="(0, \sqrt2, 1)">(0, \sqrt2, 1)</span>, 최솟값 <span class="m" data-tex="1 - \sqrt2 \approx -0.414">1 - \sqrt2 \approx -0.414</span> at <span class="m" data-tex="(0, -\sqrt2, 1)">(0, -\sqrt2, 1)</span>.</li>
+      <li>(b) z component: μ = 1. x component: <span class="m" data-tex="1 = 2\lambda x + 1">1 = 2\lambda x + 1</span> → λx = 0. y component: <span class="m" data-tex="1 = 2\lambda y">1 = 2\lambda y</span> → λ ≠ 0 → x = 0, <span class="m" data-tex="y = \pm\sqrt2">y = \pm\sqrt2</span>, z = 1. 최댓값 <span class="m" data-tex="1 + \sqrt2 \approx 2.414">1 + \sqrt2 \approx 2.414</span> at <span class="m" data-tex="(0, \sqrt2, 1)">(0, \sqrt2, 1)</span>, 최솟값 <span class="m" data-tex="1 - \sqrt2 \approx -0.414">1 - \sqrt2 \approx -0.414</span> at <span class="m" data-tex="(0, -\sqrt2, 1)">(0, -\sqrt2, 1)</span>.</li>
       <li>(c) f = x + y + (1 − x) = 1 + y, 원 <span class="m" data-tex="x^2 + y^2 = 2">x^2 + y^2 = 2</span> 위에서 y의 범위는 <span class="m" data-tex="[-\sqrt2, \sqrt2]">[-\sqrt2, \sqrt2]</span> ✓.</li>
     </ol><p class="pitfall"><b>자주 하는 실수</b> 제약이 둘인데 multiplier를 하나만 써서 식이 모자라는 것.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 보이시오 (점–평면 거리 공식)</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
     <p class="q"><b>E6.</b> 평면 ax + by + cz = d (d ≠ 0) 위에서 원점에 가장 가까운 점과 거리를 Lagrange multiplier로 구하세요.</p>
     <ol class="parts"><li>가장 가까운 점이 <span class="m" data-tex="\dfrac{d}{a^2 + b^2 + c^2}(a, b, c)">\dfrac{d}{a^2 + b^2 + c^2}(a, b, c)</span>임을 보이세요.</li><li>거리가 <span class="m" data-tex="\dfrac{|d|}{\sqrt{a^2 + b^2 + c^2}}">\dfrac{|d|}{\sqrt{a^2 + b^2 + c^2}}</span>임을 보이고, 2x + y − 2z = 9에 적용하세요.</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
-      <li>(a) <span class="m" data-tex="f = x^2 + y^2 + z^2">f = x^2 + y^2 + z^2</span>: <span class="m" data-tex="(2x, 2y, 2z) = \lambda(a, b, c)">(2x, 2y, 2z) = \lambda(a, b, c)</span> → 점은 <span class="m" data-tex="\tfrac{\lambda}{2}(a, b, c)">\tfrac{\lambda}{2}(a, b, c)</span> (법선 방향!). 평면에 넣으면 <span class="m" data-tex="\tfrac{\lambda}{2}(a^2 + b^2 + c^2) = d">\tfrac{\lambda}{2}(a^2 + b^2 + c^2) = d</span> → <span class="m" data-tex="\tfrac{\lambda}{2} = d/(a^2 + b^2 + c^2)">\tfrac{\lambda}{2} = d/(a^2 + b^2 + c^2)</span>.</li>
+      <li>(a) <span class="m" data-tex="f = x^2 + y^2 + z^2">f = x^2 + y^2 + z^2</span>: <span class="m" data-tex="(2x, 2y, 2z) = \lambda(a, b, c)">(2x, 2y, 2z) = \lambda(a, b, c)</span> → 점은 <span class="m" data-tex="\tfrac{\lambda}{2}(a, b, c)">\tfrac{\lambda}{2}(a, b, c)</span> (normal 방향!). 평면에 넣으면 <span class="m" data-tex="\tfrac{\lambda}{2}(a^2 + b^2 + c^2) = d">\tfrac{\lambda}{2}(a^2 + b^2 + c^2) = d</span> → <span class="m" data-tex="\tfrac{\lambda}{2} = d/(a^2 + b^2 + c^2)">\tfrac{\lambda}{2} = d/(a^2 + b^2 + c^2)</span>.</li>
       <li>(b) 거리 = <span class="m" data-tex="\tfrac{|d|}{a^2 + b^2 + c^2}\sqrt{a^2 + b^2 + c^2} = \tfrac{|d|}{\sqrt{a^2 + b^2 + c^2}}">\tfrac{|d|}{a^2 + b^2 + c^2}\sqrt{a^2 + b^2 + c^2} = \tfrac{|d|}{\sqrt{a^2 + b^2 + c^2}}</span>. 2x + y − 2z = 9: 점 (2, 1, −2), 거리 9/3 = 3.</li>
     </ol><p class="pitfall"><b>자주 하는 실수</b> 거리를 <span class="m" data-tex="|d|/(a^2 + b^2 + c^2)">|d|/(a^2 + b^2 + c^2)</span>로 써서 제곱근을 빠뜨리는 것.</p></details></div>
 </section>
@@ -357,8 +357,8 @@
 <!-- 9 -->
 <section id="sm">
   <h2 data-short="MATLAB 실습"><span class="no">9</span>MATLAB 실습</h2>
-  <p class="note">아래 code를 MATLAB에 붙여 넣으세요. 기대값은 같은 계산을 Python (tools/ch09_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
-  <div class="prob"><p class="q"><b>M1.</b> <b class="qt">네 임계점 판정표</b> §1의 곡면을 그리고 네 임계점에서 D와 <span class="m" data-tex="f_{xx}">f_{xx}</span>를 표로 찍습니다.</p>
+  <p class="note">아래 code를 MATLAB에 붙여 넣으세요. expected value는 같은 계산을 Python (tools/ch09_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
+  <div class="prob"><p class="q"><b>M1.</b> <b class="qt">네 critical point 판정표</b> §1의 곡면을 그리고 네 critical point에서 D와 <span class="m" data-tex="f_{xx}">f_{xx}</span>를 표로 찍습니다.</p>
     <div class="codebox"><pre>f = @(x,y) x.^3 - 3*x + y.^3 - 3*y;
 P = [1 1; -1 -1; 1 -1; -1 1];
 for k = 1:4
@@ -369,29 +369,29 @@ for k = 1:4
 end
 fsurf(f, [-2 2 -2 2]); hold on
 plot3(P(:,1), P(:,2), f(P(:,1),P(:,2)), 'ko', 'MarkerFaceColor', 'k')</pre></div>
-    <details><summary>기대값</summary><p class="mlout">( 1, 1) f =  -4  D =   36  fxx =   6
+    <details><summary>expected value</summary><p class="mlout">( 1, 1) f =  -4  D =   36  fxx =   6
 (-1,-1) f =   4  D =   36  fxx =  -6
 ( 1,-1) f =   0  D =  -36  fxx =   6
 (-1, 1) f =   0  D =  -36  fxx =  -6</p><p>위에서부터 최소, 최대, 안장, 안장.</p></details></div>
-  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">최소제곱 직선</b> 정규방정식을 행렬로 풀고 polyfit과 비교합니다.</p>
+  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">least squares 직선</b> 정규방정식을 matrix로 풀고 polyfit과 비교합니다.</p>
     <div class="codebox"><pre>x = [0 1 2 3];  y = [1 3 2 5];
 A = [x' ones(4,1)];
 c = A \ y'                               % [m; b] (최소제곱 해 / least-squares solution)
 p = polyfit(x, y, 1)                     % 같은 직선 / the same line
-S = sum((y - polyval(p, x)).^2)          % 잔차 제곱합 / sum of squared residuals
+S = sum((y - polyval(p, x)).^2)          % residual 제곱합 / sum of squared residuals
 plot(x, y, 'ko', 'MarkerFaceColor', 'k'); hold on
 fplot(@(t) p(1)*t + p(2), [-0.5 3.5])</pre></div>
-    <details><summary>기대값</summary><p class="mlout">c = 1.1000
+    <details><summary>expected value</summary><p class="mlout">c = 1.1000
     1.1000
 p = 1.1000    1.1000
 S = 2.7000</p></details></div>
-  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">제약 위의 최댓값을 수치로</b> 타원 <span class="m" data-tex="x^2 + 4y^2 = 8">x^2 + 4y^2 = 8</span>을 매개변수로 돌며 xy의 최댓값을 찾고 λ를 확인합니다.</p>
+  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">제약 위의 최댓값을 수치로</b> 타원 <span class="m" data-tex="x^2 + 4y^2 = 8">x^2 + 4y^2 = 8</span>을 parameter로 돌며 xy의 최댓값을 찾고 λ를 확인합니다.</p>
     <div class="codebox"><pre>t = linspace(0, 2*pi, 3601);             % 0.1° 간격 / 0.1° steps
 x = sqrt(8)*cos(t);  y = sqrt(2)*sin(t); % 타원 위의 점 / points on the ellipse
 [fmax, k] = max(x.*y);
 fmax, xy = [x(k) y(k)]
 lambda = y(k) / (2*x(k))                 % f_x = lambda g_x: y = lambda (2x)</pre></div>
-    <details><summary>기대값</summary><p class="mlout">fmax = 2.0000
+    <details><summary>expected value</summary><p class="mlout">fmax = 2.0000
 xy = 2.0000    1.0000
 lambda = 0.2500</p></details></div>
 </section>
@@ -403,10 +403,10 @@ lambda = 0.2500</p></details></div>
     <caption>한눈에</caption>
     <thead><tr><th class="num">§</th><th>기억할 것</th></tr></thead>
     <tbody>
-      <tr><td class="num">1</td><td>극값 후보 = ∇f = 0 (tangent plane 수평); 안장점도 섞여 있다.</td></tr>
+      <tr><td class="num">1</td><td>extremum 후보 = ∇f = 0 (tangent plane 수평); saddle point도 섞여 있다.</td></tr>
       <tr><td class="num">2</td><td><span class="m" data-tex="D = f_{xx}f_{yy} - f_{xy}^2">D = f_{xx}f_{yy} - f_{xy}^2</span>: D &gt; 0 → 최소 (<span class="m" data-tex="f_{xx}">f_{xx}</span> &gt; 0) 또는 최대 (<span class="m" data-tex="f_{xx}">f_{xx}</span> &lt; 0), D &lt; 0 → 안장, D = 0 → 판정 불가.</td></tr>
-      <tr><td class="num">3</td><td>닫힌 영역: 안의 임계점 + 변 위의 후보 + 꼭짓점 비교.</td></tr>
-      <tr><td class="num">4</td><td>최소제곱 직선 = S(m, b)의 바닥: 정규방정식.</td></tr>
+      <tr><td class="num">3</td><td>닫힌 영역: 안의 critical point + 변 위의 후보 + 꼭짓점 비교.</td></tr>
+      <tr><td class="num">4</td><td>least squares 직선 = S(m, b)의 바닥: 정규방정식.</td></tr>
       <tr><td class="num">5</td><td>제약 하나: ∇f = λ∇g (등고선이 제약 곡선에 닿음).</td></tr>
       <tr><td class="num">6</td><td>제약 둘: ∇f = λ∇g + μ∇h.</td></tr>
     </tbody>
@@ -417,7 +417,7 @@ lambda = 0.2500</p></details></div>
     <tbody>
       <tr><td>∇f = 0</td><td>critical point</td><td>극값 후보</td></tr>
       <tr><td>saddle</td><td>saddle point</td><td>방향마다 오르고 내리는 점</td></tr>
-      <tr><td>H</td><td>Hessian matrix</td><td>2계 편미분 행렬</td></tr>
+      <tr><td>H</td><td>Hessian matrix</td><td>2계 partial derivative matrix</td></tr>
       <tr><td>D = AC − B²</td><td>discriminant</td><td>판정식</td></tr>
       <tr><td>g″(0)</td><td>slice curvature</td><td>방향 θ 단면의 휘어짐</td></tr>
       <tr><td>abs. max/min</td><td>absolute extremum</td><td>영역 전체의 최댓값·최솟값</td></tr>
@@ -428,7 +428,7 @@ lambda = 0.2500</p></details></div>
       <tr><td>λ, μ</td><td>Lagrange multipliers</td><td>gradient의 비율, 제약을 늘릴 때 최적값의 변화율</td></tr>
     </tbody>
   </table></div>
-  <p class="note">다음 장: 10장 이중적분. 곡면 아래의 부피를 기둥으로 쌓고, 그 합을 단면 넓이의 적분으로 다시 묶어 Fubini 정리를 봅니다.</p>
+  <p class="note">다음 장: 10장 double integral. 곡면 아래의 부피를 기둥으로 쌓고, 그 합을 단면 넓이의 integral로 다시 묶어 Fubini 정리를 봅니다.</p>
 </section>
 </main>
 </div>

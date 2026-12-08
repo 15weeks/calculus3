@@ -1,6 +1,6 @@
-/* 13장 vector field와 선적분: 그림 code (c3.js, c3d.js 다음에 읽는다)
+/* 13장 vector field와 line integral: 그림 code (c3.js, c3d.js 다음에 읽는다)
    Chapter 13, Vector Fields and Line Integrals: figure code (loaded after c3.js and c3d.js)
-   색 약속 / colour code: field·함수 = 빨강 (c.fa), 이동·tangent = 보라 (c.vio), 결과 (일, 접선 성분, 높이 차) = 검정 (c.ink); 성분 x 주황, y 초록 */
+   색 약속 / colour code: field·함수 = 빨강 (c.fa), 이동·tangent = 보라 (c.vio), 결과 (일, tangential component, 높이 차) = 검정 (c.ink); component x 주황, y 초록 */
 "use strict";
 
 const H3 = w => Math.round(Math.min(470, Math.max(300, w * 0.64)));   // 3D 그림 높이 / 3D figure height
@@ -59,7 +59,7 @@ function contour2(ctx, F, f, levels, n, colorOf, lw = 1.2) {
     ctx.stroke(); ctx.restore();
   });
 }
-/* Simpson 적분 / Simpson's rule */
+/* Simpson integral / Simpson's rule */
 function simpson(g, a, b, n = 240) { if (b === a) return 0; const h = (b - a) / n; let s = g(a) + g(b); for (let i = 1; i < n; i++) s += (i % 2 ? 4 : 2) * g(a + i * h); return s * h / 3; }
 /* field 화살표 격자 (길이는 가장 센 화살표 기준으로 줄임) / a grid of field arrows (scaled by the strongest arrow) */
 function fieldArrows(ctx, c, F, fld, step, maxLen, alpha = 0.5, color) {
@@ -240,7 +240,7 @@ const dotf = (fld, P) => s => { const p = P.r(s), d = P.d(s), v = fld(p[0], p[1]
     arrow(ctx, F.X(p[0]), F.Y(p[1]), F.X(p[0] + T[0] * 0.55), F.Y(p[1] + T[1] * 0.55), c.vio, 2.4, 9);
     dot(ctx, F.X(p[0]), F.Y(p[1]), 5, c.ink, c.bg);
     txt(ctx, tr("빨강 F, 보라 tangent, 검정 막대 F · T", "red F, violet tangent, black bar F · T"), pa.x + 8, pa.y + 16, { color: c.muted, size: 11.5 });
-    // 오른쪽: 피적분함수 그래프 / right: the integrand graph
+    // 오른쪽: integrand 그래프 / right: the integrand graph
     const g = dotf(fld, P), N = 120, gs = Array.from({ length: N + 1 }, (_, i) => g(i / N));
     let lo = Math.min(0, ...gs), hi = Math.max(0, ...gs); if (hi - lo < 1e-6) { hi += 1; lo -= 1; }
     const pad = (hi - lo) * 0.12; lo -= lo < 0 ? pad : 0; hi += pad;
@@ -270,7 +270,7 @@ const dotf = (fld, P) => s => { const p = P.r(s), d = P.d(s), v = fld(p[0], p[1]
   upd();
 })();
 
-/* ---------- §4 방향과 매개화 / orientation and parametrization ---------- */
+/* ---------- §4 방향과 parametrization / orientation and parametrization ---------- */
 (function () {
   let mode = "steady", s = 1;
   const T = { steady: q => Math.PI / 2 * q, accel: q => Math.PI / 2 * q * q, rev: q => Math.PI / 2 * (1 - q) };
@@ -297,7 +297,7 @@ const dotf = (fld, P) => s => { const p = P.r(s), d = P.d(s), v = fld(p[0], p[1]
     ctx.lineTo(ax.X(m / N), ax.Y(0)); ctx.closePath(); ctx.fill(); ctx.restore();
     pl(ctx, Array.from({ length: N + 1 }, (_, i) => [ax.X(i / N), ax.Y(g(i / N))]), c.ink, 2.2);
     pl(ctx, Array.from({ length: N + 1 }, (_, i) => [ax.X(i / N), ax.Y(sp(i / N))]), c.muted, 1.6, 1, [5, 4]);
-    txt(ctx, tr("실선 = 피적분함수, 점선 = 속력", "solid = integrand, dashed = speed"), pb.x + 8, pb.y + 16, { color: c.muted, size: 11.5 });
+    txt(ctx, tr("실선 = integrand, 점선 = 속력", "solid = integrand, dashed = speed"), pb.x + 8, pb.y + 16, { color: c.muted, size: 11.5 });
   });
   function upd() {
     const W = simpson(g, 0, s, 100), Wt = simpson(g, 0, 1, 100), Ls = simpson(sp, 0, s, 100);
@@ -314,7 +314,7 @@ const dotf = (fld, P) => s => { const p = P.r(s), d = P.d(s), v = fld(p[0], p[1]
   upd();
 })();
 
-/* ---------- §5 선적분의 기본 정리 유도 띠 / fundamental-theorem derivation strip ---------- */
+/* ---------- §5 line integral의 기본 정리 유도 띠 / fundamental-theorem derivation strip ---------- */
 (function () {
   const f = FLD.F.f, lv = [0.5, 1, 2, 3, 4, 5, 6, 7, 8];
   const frameC = (w, h) => frame({ l: 12, t: 30, w: w - 24, h: h - 40 }, [-0.35, 1.6], [-0.3, 2.45], 0.02);

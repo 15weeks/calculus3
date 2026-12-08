@@ -1,4 +1,4 @@
-/* 9장 극값과 Lagrange multiplier: 그림 code (c3.js, c3d.js 다음에 읽는다)
+/* 9장 extremum과 Lagrange multiplier: 그림 code (c3.js, c3d.js 다음에 읽는다)
    Chapter 9, Extrema and Lagrange Multipliers: figure code (loaded after c3.js and c3d.js)
    색 약속 / colour code: f_xx (A) = 주황 (c.miss), f_yy (C) = 초록 (c.ok), f_xy (B) = 파랑 (c.sig), ∇f = 빨강 (c.fa), ∇g (제약) = 보라 (c.vio), ∇h (둘째 제약) = 주황, 결과 = 검정 (c.ink) */
 "use strict";
@@ -38,7 +38,7 @@ function rmark2(ctx, x, y, u, v, s, color) {
   line(ctx, [[x + u[0] * s, y + u[1] * s], [x + (u[0] + v[0]) * s, y + (u[1] + v[1]) * s], [x + v[0] * s, y + v[1] * s]], color, 1.3);
 }
 
-/* ---------- §1 네 임계점과 2차 근사 / four critical points and their quadratic approximations ---------- */
+/* ---------- §1 네 critical point와 2차 근사 / four critical points and their quadratic approximations ---------- */
 (function () {
   const ZS = 0.55, CP = [[1, 1], [-1, -1], [1, -1], [-1, 1]];
   const KIND = [tr("최소", "min"), tr("최대", "max"), tr("안장", "saddle"), tr("안장", "saddle")];
@@ -233,7 +233,7 @@ function rmark2(ctx, x, y, u, v, s, color) {
   upd();
 })();
 
-/* ---------- §4 최소제곱 직선 / the least-squares line ---------- */
+/* ---------- §4 least squares 직선 / the least-squares line ---------- */
 (function () {
   const XD = [0, 1, 2, 3], YD = [1, 3, 2, 5], ZS4 = 0.06;
   let m = 0.6, b = 2.2;
@@ -271,7 +271,7 @@ function rmark2(ctx, x, y, u, v, s, color) {
     const res = XD.map((x, i) => YD[i] - m * x - b);
     document.getElementById("i4m").value = m; document.getElementById("i4b").value = b; setText("o4m", fx(m, 2)); setText("o4b", fx(b, 2));
     setText("r4", tr(
-      `m = ${fx(m, 2)}, b = ${fx(b, 2)} · 잔차 ${res.map(r => fx(r, 2)).join(", ")} · S = ${fx(S(m, b), 3)}\n가장 좋은 직선: m = b = 1.1, S = 2.7 (정규방정식 14m + 6b = 22, 6m + 4b = 11)`,
+      `m = ${fx(m, 2)}, b = ${fx(b, 2)} · residual ${res.map(r => fx(r, 2)).join(", ")} · S = ${fx(S(m, b), 3)}\n가장 좋은 직선: m = b = 1.1, S = 2.7 (정규방정식 14m + 6b = 22, 6m + 4b = 11)`,
       `m = ${fx(m, 2)}, b = ${fx(b, 2)} · residuals ${res.map(r => fx(r, 2)).join(", ")} · S = ${fx(S(m, b), 3)}\nbest line: m = b = 1.1, S = 2.7 (normal equations 14m + 6b = 22, 6m + 4b = 11)`));
     paint(f1); f2.repaint();
   }
@@ -442,7 +442,7 @@ function rmark2(ctx, x, y, u, v, s, color) {
     const a = t * DEG, P = E(a), Tr = [-Math.sin(a), Math.cos(a), -Math.sin(a) + 2 * Math.cos(a)], T = V3.unit(Tr), d = T[2];
     const at = Math.abs(a - ts) < 0.6 * DEG || Math.abs(a - ts - Math.PI) < 0.6 * DEG;
     setText("r7", tr(
-      `t = ${fx(t, 1)}° · 점 ${pt2(P, 3)} · 높이 z = ${fx(P[2], 3)}\n∇f · T = ${fx(d, 3)} ${at ? "→ 0: 극값 (∇f가 ∇g, ∇h의 평면 안)" : "≠ 0: 더 오르거나 내릴 수 있음"}\n최고점 (0.447, 0.894, 2.236), λ = 1.118, μ = −1: λ∇g + μ∇h = (1, 2, 0) + (−1, −2, 1) = (0, 0, 1) = ∇f`,
+      `t = ${fx(t, 1)}° · 점 ${pt2(P, 3)} · 높이 z = ${fx(P[2], 3)}\n∇f · T = ${fx(d, 3)} ${at ? "→ 0: extremum (∇f가 ∇g, ∇h의 평면 안)" : "≠ 0: 더 오르거나 내릴 수 있음"}\n최고점 (0.447, 0.894, 2.236), λ = 1.118, μ = −1: λ∇g + μ∇h = (1, 2, 0) + (−1, −2, 1) = (0, 0, 1) = ∇f`,
       `t = ${fx(t, 1)}° · point ${pt2(P, 3)} · height z = ${fx(P[2], 3)}\n∇f · T = ${fx(d, 3)} ${at ? "→ 0: an extremum (∇f lies in the plane of ∇g and ∇h)" : "≠ 0: you can still go up or down"}\nhighest point (0.447, 0.894, 2.236), λ = 1.118, μ = −1: λ∇g + μ∇h = (1, 2, 0) + (−1, −2, 1) = (0, 0, 1) = ∇f`));
     f.repaint();
   }

@@ -1,6 +1,6 @@
-/* 7장 편미분과 tangent plane: 그림 code (c3.js, c3d.js 다음에 읽는다)
+/* 7장 partial derivative와 tangent plane: 그림 code (c3.js, c3d.js 다음에 읽는다)
    Chapter 7, Partial Derivatives and Tangent Planes: figure code (loaded after c3.js and c3d.js)
-   색 약속 / colour code: x 방향 = 주황 (c.miss), y 방향 = 초록 (c.ok), 높이 변화 = 파랑 (c.sig), 법선·dz = 빨강 (c.fa), tangent plane = 회색 (c.ink) */
+   색 약속 / colour code: x 방향 = 주황 (c.miss), y 방향 = 초록 (c.ok), 높이 변화 = 파랑 (c.sig), normal·dz = 빨강 (c.fa), tangent plane = 회색 (c.ink) */
 "use strict";
 
 const H3 = w => Math.round(Math.min(470, Math.max(300, w * 0.64)));   // 3D 그림 높이 / 3D figure height
@@ -20,7 +20,7 @@ function dome(S, c, o = {}) {   // 타원 바닥 위의 돔 (z ≥ 0) / the dome
 const xSlice = (b, ext = 0) => { const m = Math.sqrt(Math.max(0, 4 - 2 * b * b)) + ext; return lin(-m, m, 50).map(x => [x, b, F(x, b)]); };
 const ySlice = (a, ext = 0) => { const m = Math.sqrt(Math.max(0, (4 - a * a) / 2)) + ext; return lin(-m, m, 50).map(y => [a, y, F(a, y)]); };
 
-/* ---------- §1 편미분 유도 띠 / partial-derivative derivation strip ---------- */
+/* ---------- §1 partial derivative 유도 띠 / partial-derivative derivation strip ---------- */
 (function () {
   const A = [1, 1, 1], h = 0.5, B = [1 + h, 1, F(1 + h, 1)];
   const opt = { az: -78, el: 16, range: 2.4, center: [0.1, 0.6, 1.2], hint: false };
@@ -240,12 +240,12 @@ const ySlice = (a, ext = 0) => { const m = Math.sqrt(Math.max(0, (4 - a * a) / 2
     S.seg([0.7, 0.7, 0], [0.7, 0.7, diag], { color: c.fa, lw: 3.2, bias: 2 });
     S.label([0.7, 0.7, diag], tr(`y = x: 높이 1/(2w) = ${fx(0.5 / w, 2)}`, `y = x: height 1/(2w) = ${fx(0.5 / w, 2)}`), { color: c.fa, size: 12, w: "700" });
     S.point([0, 0, 0], { r: 4.5, fill: c.ink, bias: 2 });
-    S.text2d(10, 18, tr("회색 = 편미분이 말하는 평면 z = 0", "grey = the plane z = 0 suggested by the partials"), { color: c.muted, size: 11 });
+    S.text2d(10, 18, tr("회색 = partial derivative가 말하는 평면 z = 0", "grey = the plane z = 0 suggested by the partials"), { color: c.muted, size: 11 });
   }, { az: 24, el: 26, range: 1.9, center: [0, 0, 0.4] });
   function upd() {
     const w = W();
     setText("o5z", "×" + fx(Math.pow(10, s), 1));
-    setText("r5", tr(`창 반폭 w = ${fx(w, 4)} (x, y, z 같은 배율) → y = x 위의 높이 0.5를 w로 나눈 ${fx(0.5 / w, 3)}\n§4의 곡면은 확대할수록 평면에 붙었지만, 이 곡면은 점점 가팔라집니다: 미분 불가능 (f_x(0, 0) = f_y(0, 0) = 0인데도)`,
+    setText("r5", tr(`창 반폭 w = ${fx(w, 4)} (x, y, z 같은 배율) → y = x 위의 높이 0.5를 w로 나눈 ${fx(0.5 / w, 3)}\n§4의 곡면은 확대할수록 평면에 붙었지만, 이 곡면은 점점 가팔라집니다: derivative 불가능 (f_x(0, 0) = f_y(0, 0) = 0인데도)`,
       `window half-width w = ${fx(w, 4)} (same scale in x, y, z) → the height 0.5 on y = x divided by w gives ${fx(0.5 / w, 3)}\nThe §4 surface hugged its plane as we zoomed; this one only gets steeper: not differentiable (even though f_x(0, 0) = f_y(0, 0) = 0)`));
     f.repaint();
   }

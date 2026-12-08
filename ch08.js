@@ -174,12 +174,12 @@ function hillMap(ctx, c, xr, yr, X, Y, levels) {
     const lx = X(0.62), ly = Y(1.13);
     txt(ctx, "Δt → Δz/Δt", lx, ly, { color: c.muted, size: 10.5 });
     sec.forEach(([d, al], i) => { const m = (z(t0 + d) - z(t0)) / d; txt(ctx, `${fx(d, 2)} → ${fx(m, 2)}`, lx, ly + 13 * (i + 1), { color: c.vio, size: 10.5, mono: true }); });
-    txt(ctx, tr("접선 0.5", "tangent 0.5"), X(t0) - 8, Y(z(t0)) + 16, { color: c.ink, size: 11, align: "right", w: "600", halo: c.bg });
+    txt(ctx, tr("tangent line 0.5", "tangent 0.5"), X(t0) - 8, Y(z(t0)) + 16, { color: c.ink, size: 11, align: "right", w: "600", halo: c.bg });
     txt(ctx, "z(t) = 1 + ½ sin 2t", w - 8, 16, { color: c.sig, size: 11.5, align: "right" });
   });
 })();
 
-/* ---------- §2 음함수: 등고선 위의 기울기 / implicit curve: slope on a level curve ---------- */
+/* ---------- §2 implicit function: 등고선 위의 기울기 / implicit curve: slope on a level curve ---------- */
 (function () {
   let c0 = 3, al = Math.PI / 4;
   const rOf = (a, c) => Math.sqrt(c / (1 + Math.cos(a) * Math.sin(a)));
@@ -221,7 +221,7 @@ function hillMap(ctx, c, xr, yr, X, Y, levels) {
   });
   function upd() {
     const r = rOf(al, c0), P = [r * Math.cos(al), r * Math.sin(al)], Fx = 2 * P[0] + P[1], Fy = P[0] + 2 * P[1];
-    const slope = Math.abs(Fy) < 1e-3 ? tr("F_y = 0 → 접선이 수직 (dy/dx 없음)", "F_y = 0 → vertical tangent (no dy/dx)") : `dy/dx = −F_x/F_y = ${fx(-Fx / Fy, 3)}`;
+    const slope = Math.abs(Fy) < 1e-3 ? tr("F_y = 0 → tangent line이 수직 (dy/dx 없음)", "F_y = 0 → vertical tangent (no dy/dx)") : `dy/dx = −F_x/F_y = ${fx(-Fx / Fy, 3)}`;
     setText("r2", `c = ${fx(c0, 1)} · P = ${pt2(P, 3)}\nF_x = 2x + y = ${fx(Fx, 3)}, F_y = x + 2y = ${fx(Fy, 3)} → ${slope}`);
     paint(f);
   }
@@ -258,7 +258,7 @@ function drawSlice(S, c, P, u, o = {}) {
   return { D, zP };
 }
 
-/* ---------- §3 방향 미분 유도 띠 / directional-derivative derivation strip ---------- */
+/* ---------- §3 방향 derivative 유도 띠 / directional-derivative derivation strip ---------- */
 (function () {
   const P = [1, 2], u = [0.6, -0.8], g = gH(1, 2);
   fig3("d3a", HS, (S, c) => {
@@ -517,7 +517,7 @@ function drawSlice(S, c, P, u, o = {}) {
     const Tt = [-A * Math.cos(p) * Math.sin(t), B * Math.cos(p) * Math.cos(t), 0], Tp = [-A * Math.sin(p) * Math.cos(t), -B * Math.sin(p) * Math.sin(t), C * Math.cos(p)];
     const z0 = v => (Math.abs(v) < 5e-4 ? 0 : v);
     setText("r6", tr(
-      `P = ${pt2(P, 3)} · ∇F = (2x, 4y, 6z) = ${pt2(g, 3)}\n평면: ${fx(g[0], 3)}(x − ${fx(P[0], 3)}) + ${fx(g[1], 3)}(y − ${fx(P[1], 3)}) + ${fx(g[2], 3)}(z − ${fx(P[2], 3)}) = 0\n∇F · (위선 접선) = ${fx(z0(V3.dot(g, Tt)), 3)} · ∇F · (경선 접선) = ${fx(z0(V3.dot(g, Tp)), 3)}`,
+      `P = ${pt2(P, 3)} · ∇F = (2x, 4y, 6z) = ${pt2(g, 3)}\n평면: ${fx(g[0], 3)}(x − ${fx(P[0], 3)}) + ${fx(g[1], 3)}(y − ${fx(P[1], 3)}) + ${fx(g[2], 3)}(z − ${fx(P[2], 3)}) = 0\n∇F · (위선 tangent line) = ${fx(z0(V3.dot(g, Tt)), 3)} · ∇F · (경선 tangent line) = ${fx(z0(V3.dot(g, Tp)), 3)}`,
       `P = ${pt2(P, 3)} · ∇F = (2x, 4y, 6z) = ${pt2(g, 3)}\nplane: ${fx(g[0], 3)}(x − ${fx(P[0], 3)}) + ${fx(g[1], 3)}(y − ${fx(P[1], 3)}) + ${fx(g[2], 3)}(z − ${fx(P[2], 3)}) = 0\n∇F · (parallel tangent) = ${fx(z0(V3.dot(g, Tt)), 3)} · ∇F · (meridian tangent) = ${fx(z0(V3.dot(g, Tp)), 3)}`));
     f.repaint();
   }

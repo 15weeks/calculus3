@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>MATH241 5장 · 호의 길이와 curvature</title>
+<title>MATH241 5장 · arc length와 curvature</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/katex/katex.min.css">
@@ -14,19 +14,19 @@
 <main>
 <header class="ch-head">
   <p class="kicker">MATH241 CALCULUS III · 5장 · PART II · WEEK 5</p>
-  <h1>호의 길이와 curvature</h1>
-  <p class="topic">호의 길이와 호의 길이 매개화, unit tangent T, curvature κ와 접촉원, normal N과 binormal B (TNB), 가속도의 접선·법선 성분</p>
-  <p class="lead">4장의 '작은 이동 더하기'로 곡선의 <b>길이</b>를 재고, 방향만 남긴 unit tangent T가 <b>도는 빠르기</b>로 곡선이 얼마나 휘는지 (curvature κ)를 정의합니다. 그림 세 가지가 이 장의 뼈대입니다: 꺾은선이 곡선에 붙으며 길이가 적분이 되는 것, T들을 원점에 모으면 그 머리가 단위구 위를 움직이고 그 빠르기가 κ라는 것, 그리고 가속도가 '빨라지는 몫 (T 방향)'과 '도는 몫 (N 방향)'으로 갈린다는 것. 색: 곡선은 검정, T는 <span class="c-fa"><span class="ck"></span>빨강</span>, N은 <span class="c-vio"><span class="ck"></span>보라</span>, B는 <span class="c-ok"><span class="ck"></span>초록</span>, 접촉원은 <span class="c-miss"><span class="ck"></span>주황</span> 점선. 1장처럼 x·y·z 성분이 식에 나오면 주황·초록·파랑입니다. 그림에서 '검정'이라 부르는 선과 점은 어두운 화면에서는 흰색으로 보입니다.</p>
+  <h1>Arc length와 curvature</h1>
+  <p class="topic">arc length와 arc length parametrization, unit tangent T, curvature κ와 osculating circle, normal N과 binormal B (TNB), 가속도의 tangent line·normal component</p>
+  <p class="lead">4장의 '작은 이동 더하기'로 곡선의 <b>길이</b>를 재고, 방향만 남긴 unit tangent T가 <b>도는 빠르기</b>로 곡선이 얼마나 휘는지 (curvature κ)를 정의합니다. 그림 세 가지가 이 장의 뼈대입니다: 꺾은선이 곡선에 붙으며 길이가 integral이 되는 것, T들을 원점에 모으면 그 머리가 단위구 위를 움직이고 그 빠르기가 κ라는 것, 그리고 가속도가 '빨라지는 몫 (T 방향)'과 '도는 몫 (N 방향)'으로 갈린다는 것. 색: 곡선은 검정, T는 <span class="c-fa"><span class="ck"></span>빨강</span>, N은 <span class="c-vio"><span class="ck"></span>보라</span>, B는 <span class="c-ok"><span class="ck"></span>초록</span>, osculating circle은 <span class="c-miss"><span class="ck"></span>주황</span> 점선. 1장처럼 x·y·z component가 식에 나오면 주황·초록·파랑입니다. 그림에서 '검정'이라 부르는 선과 점은 어두운 화면에서는 흰색으로 보입니다.</p>
   <div class="stage mapstage">
     <svg viewBox="0 0 780 214" role="img" aria-label="5장 지도" style="font-family: var(--sans);">
       <defs><marker id="m5a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
       <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">5장 지도 (상자를 누르면 그 절로 갑니다)</text>
       <text x="16" y="44" font-size="11.5" font-weight="700" fill="var(--sig)">얼마나 긴가</text>
-      <a href="#s1"><rect x="16" y="52" width="220" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="126" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">L = ∫ |r′(t)| dt</text><text x="126" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① 호의 길이</text></a>
-      <a href="#s2"><rect x="256" y="52" width="220" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="366" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">|dr/ds| = 1</text><text x="366" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② 길이로 매개화</text></a>
+      <a href="#s1"><rect x="16" y="52" width="220" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="126" y="76" font-size="11" text-anchor="middle" fill="var(--ink)">L = ∫ |r′(t)| dt</text><text x="126" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① arc length</text></a>
+      <a href="#s2"><rect x="256" y="52" width="220" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="366" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">|dr/ds| = 1</text><text x="366" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② 길이로 parametrization</text></a>
       <a href="#s3"><rect x="496" y="52" width="220" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="606" y="76" font-size="11" text-anchor="middle" fill="var(--muted)">T = r′ / |r′|</text><text x="606" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ unit tangent</text></a>
       <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--fa)">얼마나 휘나</text>
-      <a href="#s4"><rect x="16" y="144" width="220" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="126" y="168" font-size="11" text-anchor="middle" fill="var(--ink)">κ = |dT/ds| = |r′ × r″| / |r′|³</text><text x="126" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ curvature, 접촉원</text></a>
+      <a href="#s4"><rect x="16" y="144" width="220" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="126" y="168" font-size="11" text-anchor="middle" fill="var(--ink)">κ = |dT/ds| = |r′ × r″| / |r′|³</text><text x="126" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ curvature, osculating circle</text></a>
       <a href="#s5"><rect x="256" y="144" width="220" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="366" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">N = T′/|T′|, B = T × N</text><text x="366" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ TNB 틀</text></a>
       <a href="#s6"><rect x="496" y="144" width="220" height="58" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="606" y="168" font-size="11" text-anchor="middle" fill="var(--ink)">a = <tspan font-style="italic">a</tspan><tspan dy="3.3" font-size="7.92" font-style="italic">T</tspan><tspan dy="-3.3"> T + </tspan><tspan font-style="italic">a</tspan><tspan dy="3.3" font-size="7.92" font-style="italic">N</tspan><tspan dy="-3.3"> N</tspan></text><text x="606" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ 가속도 두 몫</text></a>
       <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M236 81H254" marker-end="url(#m5a)"/><path d="M476 81H494" marker-end="url(#m5a)"/><path d="M236 173H254" marker-end="url(#m5a)"/><path d="M476 173H494" marker-end="url(#m5a)"/><path d="M606 110V126H190V142" stroke-dasharray="3 3" marker-end="url(#m5a)"/></g>
@@ -37,14 +37,14 @@
 
 <!-- 1 -->
 <section id="s1">
-  <h2 data-short="호의 길이"><span class="no">1</span>호의 길이: 작은 조각 더하기</h2>
+  <h2 data-short="Arc length"><span class="no">1</span>Arc length: 작은 조각 더하기</h2>
   <div class="ask"><p class="tag">질문</p><p>굽은 곡선은 곧은 자로 잴 수 없습니다. 어떻게 길이를 잴까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
-    <dt>arc length L</dt><dd>호의 길이: 곡선을 따라 잰 길이.</dd>
+    <dt>arc length L</dt><dd>arc length: 곡선을 따라 잰 길이.</dd>
     <dt>Δrᵢ</dt><dd>i번째 현 (chord): 곡선 위 이웃한 두 점을 잇는 곧은 선분 (4장의 할선 vector).</dd>
     <dt>|r′(t)|</dt><dd>속력: 시간당 곡선을 따라 가는 거리.</dd>
   </dl></div>
-  <div class="derive" aria-label="호의 길이 유도 띠: 현의 합, 한 조각 ≈ 속력 × 시간, 적분">
+  <div class="derive" aria-label="arc length 유도 띠: 현의 합, 한 조각 ≈ 속력 × 시간, integral">
     <div class="dstep"><span class="dn">1</span><canvas id="d1a" aria-label="곡선을 6조각으로 나눈 꺾은선"></canvas>
       <p class="dt">곡선을 n조각으로 나눠 현 (곧은 선분)을 잇습니다. 현의 길이 합 = 꺾은선의 길이 (그림 n = 6).</p>
       <div class="dm" data-tex="L \approx \sum_{i=1}^{n} |\Cr{\Delta\mathbf r_i}|"></div></div>
@@ -52,15 +52,15 @@
       <p class="dt">짧은 조각 하나는 4장의 할선: <span class="m" data-tex="\Delta\mathbf r \approx \mathbf r'(t_i)\,\Delta t">\Delta\mathbf r \approx \mathbf r'(t_i)\,\Delta t</span>. 길이로는 속력 × 시간, 속력은 1장의 거리 공식.</p>
       <div class="dm" data-tex="|\Cr{\Delta\mathbf r_i}| \approx \sqrt{\Co{x'^2} + \Cg{y'^2} + \Cb{z'^2}}\;\Delta t"></div></div>
     <div class="dstep last"><span class="dn">3</span><canvas id="d1c" aria-label="24조각 꺾은선이 곡선에 거의 붙음"></canvas>
-      <p class="dt">n → ∞: 꺾은선이 곡선에 붙고 합이 적분이 됩니다 (그림 n = 24, 길이 12.92 → 12.95).</p>
+      <p class="dt">n → ∞: 꺾은선이 곡선에 붙고 합이 integral이 됩니다 (그림 n = 24, 길이 12.92 → 12.95).</p>
       <div class="dm" data-tex="L = \int_a^b |\mathbf r'(t)|\,dt"></div></div>
   </div>
   <p class="derive-cap">세 그림은 함께 돕니다: helix <span class="m" data-tex="\langle 2\cos t, 2\sin t, 0.5t\rangle">\langle 2\cos t, 2\sin t, 0.5t\rangle</span> 한 바퀴.</p>
   <div class="eq" data-tex="L = \lim_{n\to\infty}\sum_{i=1}^{n} |\Cr{\Delta\mathbf r_i}| = \int_a^b |\mathbf r'(t)|\,dt = \int_a^b \sqrt{\Co{x'(t)^2} + \Cg{y'(t)^2} + \Cb{z'(t)^2}}\;dt"></div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
-      <li>n을 늘려 보세요. 빨간 꺾은선의 길이가 아래로부터 적분값에 다가갑니다 (현은 곡선보다 늘 짧다).</li>
-      <li>'twisted cubic'은 속력이 <span class="m" data-tex="1 + 2t^2">1 + 2t^2</span>이라 적분이 손으로 됩니다. n을 두 배로 하면 오차가 약 1/4.</li>
+      <li>n을 늘려 보세요. 빨간 꺾은선의 길이가 아래로부터 integral value에 다가갑니다 (현은 곡선보다 늘 짧다).</li>
+      <li>'twisted cubic'은 속력이 <span class="m" data-tex="1 + 2t^2">1 + 2t^2</span>이라 integral이 손으로 됩니다. n을 두 배로 하면 오차가 약 1/4.</li>
     </ol></div>
     <div class="ctl">
       <div class="seg" id="i1c"><span>곡선</span>
@@ -70,26 +70,26 @@
       </div>
       <label>n <input type="range" id="i1n" min="1" max="64" step="1" value="6"><output id="o1n"></output></label>
     </div>
-    <canvas id="cv1" aria-label="곡선과 n조각 꺾은선, 그 길이와 적분값"></canvas>
+    <canvas id="cv1" aria-label="곡선과 n조각 꺾은선, 그 길이와 integral value"></canvas>
     <div class="read" id="r1" aria-live="polite"></div>
   </div>
-  <p class="say">말로 하면: 곡선을 잘게 잘라 곧은 조각의 길이를 더하면 근삿값이고, 조각 하나는 '속력 × 걸린 시간'입니다. 조각을 무한히 잘게 하면 합이 적분: 곡선의 길이 = 속력을 시간에 대해 적분한 것. 자동차 주행계가 하는 일과 같습니다 (속도계 숫자를 시간에 대해 더함).</p>
+  <p class="say">쉽게 말하면: 곡선을 잘게 잘라 곧은 조각의 길이를 더하면 근삿값이고, 조각 하나는 '속력 × 걸린 시간'입니다. 조각을 무한히 잘게 하면 합이 integral: 곡선의 길이 = 속력을 시간에 대해 적분한 것. 자동차 주행계가 하는 일과 같습니다 (속도계 숫자를 시간에 대해 더함).</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="\mathbf r(t) = \langle t, t^2, \tfrac23 t^3\rangle">\mathbf r(t) = \langle t, t^2, \tfrac23 t^3\rangle</span>, <span class="m" data-tex="0 \le t \le 1">0 \le t \le 1</span>: <span class="m" data-tex="|\mathbf r'| = \sqrt{1 + 4t^2 + 4t^4} = 1 + 2t^2">|\mathbf r'| = \sqrt{1 + 4t^2 + 4t^4} = 1 + 2t^2</span> (완전제곱!), <span class="m" data-tex="L = \int_0^1 (1 + 2t^2)\,dt = 1 + \tfrac23 = \tfrac53 \approx 1.667">L = \int_0^1 (1 + 2t^2)\,dt = 1 + \tfrac23 = \tfrac53 \approx 1.667</span>. 꺾은선: n = 1이면 1.5635, n = 2면 1.6389, n = 4면 1.6597, n = 8이면 1.6649 (오차 0.103 → 0.028 → 0.007 → 0.002).</li>
       <li>helix <span class="m" data-tex="\langle 2\cos t, 2\sin t, 0.5t\rangle">\langle 2\cos t, 2\sin t, 0.5t\rangle</span> 한 바퀴: 속력 <span class="m" data-tex="\sqrt{4.25}">\sqrt{4.25}</span> 일정 → <span class="m" data-tex="L = 2\pi\sqrt{4.25} \approx 12.953">L = 2\pi\sqrt{4.25} \approx 12.953</span>. 확인: 원기둥을 펼치면 helix는 가로 <span class="m" data-tex="4\pi">4\pi</span> (둘레), 세로 <span class="m" data-tex="\pi">\pi</span> (오른 높이)인 직각삼각형의 빗변: <span class="m" data-tex="\sqrt{(4\pi)^2 + \pi^2} \approx 12.953">\sqrt{(4\pi)^2 + \pi^2} \approx 12.953</span>.</li>
     </ol></div>
   <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §3.3</b> (Arc Length and Curvature).</p>
-  <p class="key"><b>기억할 한 줄.</b> 길이 = 속력의 적분 <span class="m" data-tex="\int_a^b |\mathbf r'(t)|\,dt">\int_a^b |\mathbf r'(t)|\,dt</span> (현의 합의 극한).</p>
+  <p class="key"><b>기억할 한 줄.</b> 길이 = 속력의 integral <span class="m" data-tex="\int_a^b |\mathbf r'(t)|\,dt">\int_a^b |\mathbf r'(t)|\,dt</span> (현의 합의 limit).</p>
 </section>
 
 <!-- 2 -->
 <section id="s2">
-  <h2 data-short="길이로 매개화"><span class="no">2</span>호의 길이로 매개화</h2>
+  <h2 data-short="길이로 parametrization"><span class="no">2</span>Arc length로 parametrization</h2>
   <div class="ask"><p class="tag">질문</p><p>같은 곡선을 '시간 1에 길이 1씩', 늘 같은 빠르기로 지나게 만들 수 있을까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt>s(t)</dt><dd>arc length function: 출발점부터 시각 t까지 곡선을 따라 간 거리 (주행계 숫자).</dd>
-    <dt>r(s)</dt><dd>호의 길이로 매개화 (reparametrization): t 대신 s를 넣은 같은 곡선.</dd>
+    <dt>r(s)</dt><dd>arc length로 parametrization (reparametrization): t 대신 s를 넣은 같은 곡선.</dd>
     <dt>unit speed</dt><dd><span class="m" data-tex="|d\mathbf r/ds| = 1">|d\mathbf r/ds| = 1</span>: 길이 1만큼 갈 때 s도 1만큼 늘어남.</dd>
   </dl></div>
   <div class="stage">
@@ -106,12 +106,12 @@
     </div>
     <div class="row2">
       <canvas id="cv2" aria-label="같은 t 간격과 같은 s 간격의 점을 찍은 곡선"></canvas>
-      <canvas id="cv2g" aria-label="호의 길이 함수 s(t)의 그래프와 거꾸로 읽기"></canvas>
+      <canvas id="cv2g" aria-label="arc length 함수 s(t)의 그래프와 거꾸로 읽기"></canvas>
     </div>
     <div class="read" id="r2" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="s(t) = \int_a^t |\mathbf r'(u)|\,du, \qquad \frac{ds}{dt} = |\mathbf r'(t)|, \qquad \frac{d\mathbf r}{ds} = \frac{d\mathbf r/dt}{ds/dt} = \frac{\mathbf r'(t)}{|\mathbf r'(t)|}, \qquad \left|\frac{d\mathbf r}{ds}\right| = 1"></div>
-  <p class="say">말로 하면: <span class="m" data-tex="s(t)">s(t)</span>는 시각 t까지 걸은 거리라 늘 증가합니다. 그러니 거꾸로 <span class="m" data-tex="t = t(s)">t = t(s)</span>를 구해 넣을 수 있고, 그 새 매개화에서는 chain rule로 <span class="m" data-tex="d\mathbf r/ds = \mathbf r'(t) / |\mathbf r'(t)|">d\mathbf r/ds = \mathbf r'(t) / |\mathbf r'(t)|</span>, 길이 1: '길이 1 갈 때 s도 1'. 같은 길, 다른 시계입니다 (4장 §4). 이 '길이로 잰 시계'가 다음 절 T와 κ의 기준입니다.</p>
+  <p class="say">쉽게 말하면: <span class="m" data-tex="s(t)">s(t)</span>는 시각 t까지 걸은 거리라 늘 증가합니다. 그러니 거꾸로 <span class="m" data-tex="t = t(s)">t = t(s)</span>를 구해 넣을 수 있고, 그 새 parametrization에서는 chain rule로 <span class="m" data-tex="d\mathbf r/ds = \mathbf r'(t) / |\mathbf r'(t)|">d\mathbf r/ds = \mathbf r'(t) / |\mathbf r'(t)|</span>, 길이 1: '길이 1 갈 때 s도 1'. 같은 길, 다른 시계입니다 (4장 §4). 이 '길이로 잰 시계'가 다음 절 T와 κ의 기준입니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li>helix <span class="m" data-tex="\langle 2\cos t, 2\sin t, 0.5t\rangle">\langle 2\cos t, 2\sin t, 0.5t\rangle</span>: <span class="m" data-tex="s = \sqrt{4.25}\,t \approx 2.062t">s = \sqrt{4.25}\,t \approx 2.062t</span> → <span class="m" data-tex="t = s/\sqrt{4.25}">t = s/\sqrt{4.25}</span>, <span class="m" data-tex="\mathbf r(s) = \langle 2\cos\frac{s}{\sqrt{4.25}}, 2\sin\frac{s}{\sqrt{4.25}}, \frac{0.5s}{\sqrt{4.25}}\rangle">\mathbf r(s) = \langle 2\cos\frac{s}{\sqrt{4.25}}, 2\sin\frac{s}{\sqrt{4.25}}, \frac{0.5s}{\sqrt{4.25}}\rangle</span>. 출발점에서 곡선을 따라 10만큼 간 점: <span class="m" data-tex="t \approx 4.851">t \approx 4.851</span>, (0.276, −1.981, 2.425).</li>
@@ -150,21 +150,21 @@
     <div class="read" id="r3" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\Cr{\mathbf T(t)} = \frac{\mathbf r'(t)}{|\mathbf r'(t)|}, \qquad |\Cr{\mathbf T}| = 1 \;\Rightarrow\; \Cr{\mathbf T}\cdot\Cr{\mathbf T}' = 0"></div>
-  <p class="say">말로 하면: T는 1장의 unit vector를 속도에 쓴 것, 곧 길이 1인 '나아가는 방향'입니다. T의 길이는 늘 1이라 4장 §4의 규칙으로 <span class="m" data-tex="\mathbf T'">\mathbf T'</span>은 <span class="m" data-tex="\mathbf T">\mathbf T</span>와 수직: T는 길이는 그대로 두고 방향만 돌 수 있습니다. T들을 원점에 모으면 그 머리가 단위구 위를 움직이고, 곡선이 많이 휠수록 그 머리가 빨리 움직입니다. 직선이라면 머리가 한 점에 멈춰 있습니다.</p>
+  <p class="say">쉽게 말하면: T는 1장의 unit vector를 속도에 쓴 것, 즉 길이 1인 '나아가는 방향'입니다. T의 길이는 늘 1이라 4장 §4의 규칙으로 <span class="m" data-tex="\mathbf T'">\mathbf T'</span>은 <span class="m" data-tex="\mathbf T">\mathbf T</span>와 수직: T는 길이는 그대로 두고 방향만 돌 수 있습니다. T들을 원점에 모으면 그 머리가 단위구 위를 움직이고, 곡선이 많이 휠수록 그 머리가 빨리 움직입니다. 직선이라면 머리가 한 점에 멈춰 있습니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
-    <p>helix: <span class="m" data-tex="\mathbf T(t) = \langle -2\sin t, 2\cos t, 0.5\rangle / \sqrt{4.25}">\mathbf T(t) = \langle -2\sin t, 2\cos t, 0.5\rangle / \sqrt{4.25}</span>, <span class="m" data-tex="t = 0">t = 0</span>에서 <span class="m" data-tex="\langle 0, 0.970, 0.243\rangle">\langle 0, 0.970, 0.243\rangle</span>. z 성분은 늘 <span class="m" data-tex="0.5/\sqrt{4.25} \approx 0.243">0.5/\sqrt{4.25} \approx 0.243</span>이라 T의 머리는 높이 0.243, 반지름 0.970인 원을 돕니다. twisted cubic <span class="m" data-tex="\langle t, t^2, \tfrac23 t^3\rangle">\langle t, t^2, \tfrac23 t^3\rangle</span>의 <span class="m" data-tex="t = 1">t = 1</span>에서 <span class="m" data-tex="\mathbf r' = \langle 1, 2, 2\rangle">\mathbf r' = \langle 1, 2, 2\rangle</span>, <span class="m" data-tex="|\mathbf r'| = 3">|\mathbf r'| = 3</span> → <span class="m" data-tex="\mathbf T = \langle 1/3, 2/3, 2/3\rangle">\mathbf T = \langle 1/3, 2/3, 2/3\rangle</span>.</p></div>
+    <p>helix: <span class="m" data-tex="\mathbf T(t) = \langle -2\sin t, 2\cos t, 0.5\rangle / \sqrt{4.25}">\mathbf T(t) = \langle -2\sin t, 2\cos t, 0.5\rangle / \sqrt{4.25}</span>, <span class="m" data-tex="t = 0">t = 0</span>에서 <span class="m" data-tex="\langle 0, 0.970, 0.243\rangle">\langle 0, 0.970, 0.243\rangle</span>. z component는 늘 <span class="m" data-tex="0.5/\sqrt{4.25} \approx 0.243">0.5/\sqrt{4.25} \approx 0.243</span>이라 T의 머리는 높이 0.243, 반지름 0.970인 원을 돕니다. twisted cubic <span class="m" data-tex="\langle t, t^2, \tfrac23 t^3\rangle">\langle t, t^2, \tfrac23 t^3\rangle</span>의 <span class="m" data-tex="t = 1">t = 1</span>에서 <span class="m" data-tex="\mathbf r' = \langle 1, 2, 2\rangle">\mathbf r' = \langle 1, 2, 2\rangle</span>, <span class="m" data-tex="|\mathbf r'| = 3">|\mathbf r'| = 3</span> → <span class="m" data-tex="\mathbf T = \langle 1/3, 2/3, 2/3\rangle">\mathbf T = \langle 1/3, 2/3, 2/3\rangle</span>.</p></div>
   <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §3.2–3.3</b> (unit tangent vector).</p>
   <p class="key"><b>기억할 한 줄.</b> T = 방향만 남긴 속도. 길이가 1이라 T′ ⟂ T: T는 돌기만 한다.</p>
 </section>
 
 <!-- 4 -->
 <section id="s4">
-  <h2 data-short="curvature, 접촉원"><span class="no">4</span>curvature: T가 도는 빠르기</h2>
+  <h2 data-short="curvature, osculating circle"><span class="no">4</span>curvature: T가 도는 빠르기</h2>
   <div class="ask"><p class="tag">질문</p><p>곡선이 '얼마나 휘었나'를 숫자 하나로 말할 수 있을까요? 반지름 R인 원은 얼마나 휘었을까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt>κ (kappa)</dt><dd>curvature: 길이 1만큼 갈 때 T가 도는 양 <span class="m" data-tex="|d\mathbf T/ds|">|d\mathbf T/ds|</span>.</dd>
     <dt>ρ = 1/κ</dt><dd>radius of curvature: 그 점에서 곡선에 가장 잘 맞는 원의 반지름.</dd>
-    <dt>osculating circle</dt><dd>접촉원: 그 점에서 곡선과 같은 T, 같은 κ, 같은 휘는 쪽을 가진 원 ('입 맞추는 원').</dd>
+    <dt>osculating circle</dt><dd>osculating circle: 그 점에서 곡선과 같은 T, 같은 κ, 같은 휘는 쪽을 가진 원 ('입 맞추는 원').</dd>
   </dl></div>
   <div class="derive" aria-label="원의 curvature 유도 띠">
     <div class="dstep"><span class="dn">1</span><canvas id="d4a" aria-label="반지름 R인 원 위의 두 점과 그 사이 호"></canvas>
@@ -177,7 +177,7 @@
       <p class="dt">나누면 Δθ가 지워져 1/R: 작은 원일수록 많이 휩니다 (그림: R = 1과 R = 2).</p>
       <div class="dm" data-tex="\kappa = \lim\frac{|\Cr{\Delta\mathbf T}|}{\Delta s} = \frac{\Delta\theta}{R\,\Delta\theta} = \frac{1}{R}"></div></div>
   </div>
-  <p class="derive-cap">곡선의 한 점에서 κ를 재면, 그 점에 반지름 1/κ인 원 (접촉원)을 꼭 맞게 댈 수 있습니다. 아래 그림이 그것입니다.</p>
+  <p class="derive-cap">곡선의 한 점에서 κ를 재면, 그 점에 반지름 1/κ인 원 (osculating circle)을 꼭 맞게 댈 수 있습니다. 아래 그림이 그것입니다.</p>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
       <li>▶나 t slider로 점을 움직이세요. 주황 점선 원이 곡선에 맞닿으며 미끄러지고, 오른쪽 그래프가 그 점의 κ를 보여 줍니다.</li>
@@ -193,7 +193,7 @@
       <button type="button" id="b4p">▶</button>
     </div>
     <div class="row2">
-      <canvas id="cv4" aria-label="곡선을 따라 미끄러지는 접촉원과 T, N"></canvas>
+      <canvas id="cv4" aria-label="곡선을 따라 미끄러지는 osculating circle과 T, N"></canvas>
       <canvas id="cv4g" aria-label="곡선을 따라 잰 curvature κ의 그래프"></canvas>
     </div>
     <div class="read" id="r4" aria-live="polite"></div>
@@ -203,7 +203,7 @@
       <p class="dt">속도 = 속력 × 방향. 속력 <span class="m" data-tex="s' = ds/dt">s' = ds/dt</span> (§2).</p>
       <div class="dm" data-tex="\mathbf r' = \Cr{s'\,\mathbf T}"></div></div>
     <div class="dstep"><span class="dn">2</span><canvas id="d4e" aria-label="가속도 r″을 T 방향과 N 방향 두 몫으로 나눈 그림"></canvas>
-      <p class="dt">곱의 미분: <span class="m" data-tex="\mathbf r'' = s''\mathbf T + s'\mathbf T'">\mathbf r'' = s''\mathbf T + s'\mathbf T'</span>. 그리고 <span class="m" data-tex="\mathbf T' = \frac{d\mathbf T}{ds}\,s' = \kappa s'\,\mathbf N">\mathbf T' = \frac{d\mathbf T}{ds}\,s' = \kappa s'\,\mathbf N</span> (N = T가 도는 쪽).</p>
+      <p class="dt">곱의 derivative: <span class="m" data-tex="\mathbf r'' = s''\mathbf T + s'\mathbf T'">\mathbf r'' = s''\mathbf T + s'\mathbf T'</span>. 그리고 <span class="m" data-tex="\mathbf T' = \frac{d\mathbf T}{ds}\,s' = \kappa s'\,\mathbf N">\mathbf T' = \frac{d\mathbf T}{ds}\,s' = \kappa s'\,\mathbf N</span> (N = T가 도는 쪽).</p>
       <div class="dm" data-tex="\mathbf r'' = s''\,\mathbf T + \Cv{\kappa s'^2\,\mathbf N}"></div></div>
     <div class="dstep last"><span class="dn">3</span><canvas id="d4f" aria-label="r′과 r″이 만드는 평행사변형: 높이는 N 몫"></canvas>
       <p class="dt">cross product = 평행사변형 넓이 = 밑변 <span class="m" data-tex="|\mathbf r'|">|\mathbf r'|</span> × 높이. T 몫은 r′과 나란해 넓이를 못 만들고, 높이는 N 몫뿐.</p>
@@ -211,7 +211,7 @@
   </div>
   <p class="derive-cap">그림: twisted cubic <span class="m" data-tex="\langle t, t^2, \tfrac23 t^3\rangle">\langle t, t^2, \tfrac23 t^3\rangle</span>의 <span class="m" data-tex="t = 1">t = 1</span> (<span class="m" data-tex="s' = 3">s' = 3</span>, <span class="m" data-tex="s'' = 4">s'' = 4</span>, N 몫 2). 세 그림은 함께 돕니다.</p>
   <div class="eq" data-tex="\kappa = \left|\frac{d\Cr{\mathbf T}}{ds}\right| = \frac{|\Cr{\mathbf T}'(t)|}{|\mathbf r'(t)|} = \frac{|\mathbf r'\times\mathbf r''|}{|\mathbf r'|^3}, \qquad y = f(x):\ \ \kappa = \frac{|f''(x)|}{\big(1 + f'(x)^2\big)^{3/2}}, \qquad \rho = \frac{1}{\kappa}"></div>
-  <p class="say">말로 하면: κ는 '길이 1만큼 갈 때 T가 얼마나 돌았나'입니다. 원은 어디서나 1/R이고 직선은 0. 계산은 둘째 유도 띠가 보여 주듯 가속도에서 T 몫을 버리고 N 몫만 쓰면 됩니다: 그 몫이 <span class="m" data-tex="\kappa s'^2">\kappa s'^2</span>이고, cross product가 T 몫을 저절로 버려 줍니다. 평면 곡선 <span class="m" data-tex="y = f(x)">y = f(x)</span>는 <span class="m" data-tex="\langle x, f(x), 0\rangle">\langle x, f(x), 0\rangle</span>로 보고 같은 식에 넣은 것입니다.</p>
+  <p class="say">쉽게 말하면: κ는 '길이 1만큼 갈 때 T가 얼마나 돌았나'입니다. 원은 어디서나 1/R이고 직선은 0. 계산은 둘째 유도 띠가 보여 주듯 가속도에서 T 몫을 버리고 N 몫만 쓰면 됩니다: 그 몫이 <span class="m" data-tex="\kappa s'^2">\kappa s'^2</span>이고, cross product가 T 몫을 저절로 버려 줍니다. 평면 곡선 <span class="m" data-tex="y = f(x)">y = f(x)</span>는 <span class="m" data-tex="\langle x, f(x), 0\rangle">\langle x, f(x), 0\rangle</span>로 보고 같은 식에 넣은 것입니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li>twisted cubic, <span class="m" data-tex="t = 1">t = 1</span>: <span class="m" data-tex="\mathbf r' = \langle 1, 2, 2\rangle">\mathbf r' = \langle 1, 2, 2\rangle</span>, <span class="m" data-tex="\mathbf r'' = \langle 0, 2, 4\rangle">\mathbf r'' = \langle 0, 2, 4\rangle</span>, <span class="m" data-tex="\mathbf r'\times\mathbf r'' = \langle 4, -4, 2\rangle">\mathbf r'\times\mathbf r'' = \langle 4, -4, 2\rangle</span> (길이 6) → <span class="m" data-tex="\kappa = 6/27 = 2/9 \approx 0.222">\kappa = 6/27 = 2/9 \approx 0.222</span>, <span class="m" data-tex="\rho = 4.5">\rho = 4.5</span>.</li>
@@ -219,7 +219,7 @@
       <li>포물선 <span class="m" data-tex="y = x^2">y = x^2</span>: <span class="m" data-tex="x = 0">x = 0</span>에서 <span class="m" data-tex="\kappa = 2">\kappa = 2</span> (<span class="m" data-tex="\rho = 0.5">\rho = 0.5</span>), <span class="m" data-tex="x = 1">x = 1</span>에서 <span class="m" data-tex="\kappa = 2/5^{3/2} \approx 0.179">\kappa = 2/5^{3/2} \approx 0.179</span> (<span class="m" data-tex="\rho \approx 5.590">\rho \approx 5.590</span>). 타원 <span class="m" data-tex="\langle 2\cos t, \sin t\rangle">\langle 2\cos t, \sin t\rangle</span>: 긴 축 끝에서 <span class="m" data-tex="\kappa = 2">\kappa = 2</span> (<span class="m" data-tex="\rho = 0.5">\rho = 0.5</span>), 짧은 축 끝에서 <span class="m" data-tex="\kappa = 0.25">\kappa = 0.25</span> (<span class="m" data-tex="\rho = 4">\rho = 4</span>).</li>
     </ol></div>
   <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §3.3</b> (curvature, osculating circle).</p>
-  <p class="key"><b>기억할 한 줄.</b> κ = |dT/ds| = |r′ × r″| / |r′|³; 원은 1/R, 접촉원의 반지름은 1/κ.</p>
+  <p class="key"><b>기억할 한 줄.</b> κ = |dT/ds| = |r′ × r″| / |r′|³; 원은 1/R, osculating circle의 반지름은 1/κ.</p>
 </section>
 
 <!-- 5 -->
@@ -227,14 +227,14 @@
   <h2 data-short="TNB 틀"><span class="no">5</span>normal N, binormal B, TNB 틀</h2>
   <div class="ask"><p class="tag">질문</p><p>곡선 위의 한 점에서 '나아가는 쪽' T 말고, '휘어 들어가는 쪽'과 '꼬이는 축'은 어떻게 정할까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
-    <dt>N</dt><dd>principal unit normal <span class="m" data-tex="\mathbf T'/|\mathbf T'|">\mathbf T'/|\mathbf T'|</span>: 곡선이 휘어 들어가는 쪽 (접촉원의 중심 쪽).</dd>
+    <dt>N</dt><dd>principal unit normal <span class="m" data-tex="\mathbf T'/|\mathbf T'|">\mathbf T'/|\mathbf T'|</span>: 곡선이 휘어 들어가는 쪽 (osculating circle의 중심 쪽).</dd>
     <dt>B</dt><dd>binormal <span class="m" data-tex="\mathbf T\times\mathbf N">\mathbf T\times\mathbf N</span>: T와 N 모두와 수직인 셋째 축.</dd>
-    <dt>osculating plane</dt><dd>T와 N이 놓인 평면: 그 점에서 곡선이 '잠깐 놓여 있는' 평면, 접촉원이 있는 곳. 법선은 B.</dd>
+    <dt>osculating plane</dt><dd>T와 N이 놓인 평면: 그 점에서 곡선이 '잠깐 놓여 있는' 평면, osculating circle이 있는 곳. normal은 B.</dd>
     <dt>TNB frame</dt><dd>Frenet frame: 곡선을 따라 움직이는, 서로 수직인 unit vector 세 개.</dd>
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
-      <li>▶를 누르면 T (빨강), N (보라), B (초록) 세 축이 곡선을 따라 갑니다. 보라 반투명 판이 osculating plane, 주황 점선 원이 그 안의 접촉원.</li>
+      <li>▶를 누르면 T (빨강), N (보라), B (초록) 세 축이 곡선을 따라 갑니다. 보라 반투명 판이 osculating plane, 주황 점선 원이 그 안의 osculating circle.</li>
       <li>helix에서 N은 늘 수평으로 축을 향합니다 (4장 §6의 가속도와 같은 쪽). 세잎 매듭에서는 판이 계속 기울며 비틀립니다 (torsion).</li>
     </ol></div>
     <div class="ctl">
@@ -246,23 +246,23 @@
       <label>t <input type="range" id="i5t" min="0" max="1000" step="1" value="400"><output id="o5t"></output></label>
       <button type="button" id="b5p">▶</button>
     </div>
-    <canvas id="cv5" aria-label="곡선을 따라 움직이는 TNB 틀, osculating plane과 접촉원"></canvas>
+    <canvas id="cv5" aria-label="곡선을 따라 움직이는 TNB 틀, osculating plane과 osculating circle"></canvas>
     <div class="read" id="r5" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\Cr{\mathbf T} = \frac{\mathbf r'}{|\mathbf r'|}, \qquad \Cv{\mathbf N} = \frac{\Cr{\mathbf T}'(t)}{|\Cr{\mathbf T}'(t)|}, \qquad \Cg{\mathbf B} = \Cr{\mathbf T}\times\Cv{\mathbf N} = \frac{\mathbf r'\times\mathbf r''}{|\mathbf r'\times\mathbf r''|}, \qquad \mathbf c = \mathbf r + \frac{1}{\kappa}\,\Cv{\mathbf N}"></div>
-  <p class="say">말로 하면: T의 길이는 1이라 <span class="m" data-tex="\mathbf T'">\mathbf T'</span>은 T와 수직이고 (§3), 그 방향이 N: T가 돌아 들어가는 쪽입니다 (접촉원의 중심 <span class="m" data-tex="\mathbf c">\mathbf c</span>도 그쪽으로 <span class="m" data-tex="1/\kappa">1/\kappa</span> 떨어진 곳). 셋째 축은 cross product로 <span class="m" data-tex="\mathbf B = \mathbf T\times\mathbf N">\mathbf B = \mathbf T\times\mathbf N</span>. T, N, B는 서로 수직인 unit vector라 곡선 위에서 움직이는 '현지 좌표계'가 됩니다. <span class="m" data-tex="\mathbf r'\times\mathbf r''">\mathbf r'\times\mathbf r''</span>은 κ 유도 띠 ③에서 본 대로 B 방향이라, B를 구할 때 N을 거치지 않아도 됩니다.</p>
+  <p class="say">쉽게 말하면: T의 길이는 1이라 <span class="m" data-tex="\mathbf T'">\mathbf T'</span>은 T와 수직이고 (§3), 그 방향이 N: T가 돌아 들어가는 쪽입니다 (osculating circle의 중심 <span class="m" data-tex="\mathbf c">\mathbf c</span>도 그쪽으로 <span class="m" data-tex="1/\kappa">1/\kappa</span> 떨어진 곳). 셋째 축은 cross product로 <span class="m" data-tex="\mathbf B = \mathbf T\times\mathbf N">\mathbf B = \mathbf T\times\mathbf N</span>. T, N, B는 서로 수직인 unit vector라 곡선 위에서 움직이는 '현지 coordinate system'가 됩니다. <span class="m" data-tex="\mathbf r'\times\mathbf r''">\mathbf r'\times\mathbf r''</span>은 κ 유도 띠 ③에서 본 대로 B 방향이라, B를 구할 때 N을 거치지 않아도 됩니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
-      <li>twisted cubic, <span class="m" data-tex="t = 1">t = 1</span>: <span class="m" data-tex="\mathbf T = \langle 1, 2, 2\rangle/3">\mathbf T = \langle 1, 2, 2\rangle/3</span>, <span class="m" data-tex="\mathbf B = \langle 4, -4, 2\rangle/6 = \langle 2, -2, 1\rangle/3">\mathbf B = \langle 4, -4, 2\rangle/6 = \langle 2, -2, 1\rangle/3</span>, <span class="m" data-tex="\mathbf N = \mathbf B\times\mathbf T = \langle -2, -1, 2\rangle/3">\mathbf N = \mathbf B\times\mathbf T = \langle -2, -1, 2\rangle/3</span>. 확인: 서로의 dot product가 모두 0. 접촉원의 중심 <span class="m" data-tex="\mathbf r(1) + 4.5\,\mathbf N = (1, 1, 0.667) + 1.5\langle -2, -1, 2\rangle = (-2, -0.5, 3.667)">\mathbf r(1) + 4.5\,\mathbf N = (1, 1, 0.667) + 1.5\langle -2, -1, 2\rangle = (-2, -0.5, 3.667)</span>.</li>
+      <li>twisted cubic, <span class="m" data-tex="t = 1">t = 1</span>: <span class="m" data-tex="\mathbf T = \langle 1, 2, 2\rangle/3">\mathbf T = \langle 1, 2, 2\rangle/3</span>, <span class="m" data-tex="\mathbf B = \langle 4, -4, 2\rangle/6 = \langle 2, -2, 1\rangle/3">\mathbf B = \langle 4, -4, 2\rangle/6 = \langle 2, -2, 1\rangle/3</span>, <span class="m" data-tex="\mathbf N = \mathbf B\times\mathbf T = \langle -2, -1, 2\rangle/3">\mathbf N = \mathbf B\times\mathbf T = \langle -2, -1, 2\rangle/3</span>. 확인: 서로의 dot product가 모두 0. osculating circle의 중심 <span class="m" data-tex="\mathbf r(1) + 4.5\,\mathbf N = (1, 1, 0.667) + 1.5\langle -2, -1, 2\rangle = (-2, -0.5, 3.667)">\mathbf r(1) + 4.5\,\mathbf N = (1, 1, 0.667) + 1.5\langle -2, -1, 2\rangle = (-2, -0.5, 3.667)</span>.</li>
       <li>helix, <span class="m" data-tex="t = 0">t = 0</span>: <span class="m" data-tex="\mathbf T = \langle 0, 0.970, 0.243\rangle">\mathbf T = \langle 0, 0.970, 0.243\rangle</span>, <span class="m" data-tex="\mathbf N = \langle -1, 0, 0\rangle">\mathbf N = \langle -1, 0, 0\rangle</span> (z축 쪽), <span class="m" data-tex="\mathbf B = \langle 0, -0.243, 0.970\rangle">\mathbf B = \langle 0, -0.243, 0.970\rangle</span>.</li>
     </ol></div>
   <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §3.3</b> (normal and binormal vectors, osculating plane).</p>
-  <p class="key"><b>기억할 한 줄.</b> T = 나아가는 쪽, N = 휘는 쪽 (<span class="m" data-tex="\mathbf T'">\mathbf T'</span> 방향), B = T × N. 접촉원은 T·N 평면에, 중심은 <span class="m" data-tex="\mathbf r + \mathbf N/\kappa">\mathbf r + \mathbf N/\kappa</span>.</p>
+  <p class="key"><b>기억할 한 줄.</b> T = 나아가는 쪽, N = 휘는 쪽 (<span class="m" data-tex="\mathbf T'">\mathbf T'</span> 방향), B = T × N. osculating circle은 T·N 평면에, 중심은 <span class="m" data-tex="\mathbf r + \mathbf N/\kappa">\mathbf r + \mathbf N/\kappa</span>.</p>
 </section>
 
 <!-- 6 -->
 <section id="s6">
-  <h2 data-short="가속도 두 몫"><span class="no">6</span>가속도의 접선·법선 성분</h2>
+  <h2 data-short="가속도 두 몫"><span class="no">6</span>가속도의 tangent line·normal component</h2>
   <div class="ask"><p class="tag">질문</p><p>굽은 길에서 브레이크를 밟으면 몸이 앞으로도 옆으로도 쏠립니다. 그 두 쏠림을 가속도의 두 몫으로 나눌 수 있을까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt><span class="m" data-tex="a_T">a_T</span></dt><dd>tangential component: 속력이 바뀌는 빠르기 <span class="m" data-tex="d|\mathbf v|/dt">d|\mathbf v|/dt</span> (가속 페달·브레이크).</dd>
@@ -279,11 +279,11 @@
       <label>속력 <input type="range" id="i6v" min="5" max="35" step="0.5" value="20"><output id="o6v"></output></label>
       <label><span class="m" data-tex="a_T">a_T</span> <input type="range" id="i6a" min="-6" max="4" step="0.5" value="0"><output id="o6a"></output></label>
     </div>
-    <canvas id="cv6" aria-label="타원 경주로 위의 차와 가속도의 접선·법선 성분, 마찰 원"></canvas>
+    <canvas id="cv6" aria-label="타원 경주로 위의 차와 가속도의 tangent line·normal component, 마찰 원"></canvas>
     <div class="read" id="r6" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\mathbf a = \underbrace{\Cr{\frac{d|\mathbf v|}{dt}}}_{a_T}\,\Cr{\mathbf T} + \underbrace{\Cv{\kappa|\mathbf v|^2}}_{a_N}\,\Cv{\mathbf N}, \qquad a_T = \frac{\mathbf v\cdot\mathbf a}{|\mathbf v|}, \qquad a_N = \frac{|\mathbf v\times\mathbf a|}{|\mathbf v|} = \sqrt{|\mathbf a|^2 - a_T^2}"></div>
-  <p class="say">말로 하면: §4 둘째 유도 띠의 ②가 바로 이 식입니다 (<span class="m" data-tex="\mathbf r'' = s''\mathbf T + \kappa s'^2\mathbf N">\mathbf r'' = s''\mathbf T + \kappa s'^2\mathbf N</span>, <span class="m" data-tex="s' = |\mathbf v|">s' = |\mathbf v|</span>). 가속도 = (속력의 변화)·T + (속력² × κ)·N. 페달은 <span class="m" data-tex="a_T">a_T</span>를, 길의 휨과 속력은 <span class="m" data-tex="a_N">a_N</span>을 정합니다. 같은 굽이에서 속력이 두 배면 <span class="m" data-tex="a_N">a_N</span>은 네 배라, 굽은 길에서는 속도를 줄이라고 합니다. <span class="m" data-tex="a_T">a_T</span>는 dot product로 (v 방향 그림자), <span class="m" data-tex="a_N">a_N</span>은 cross product로 (평행사변형의 높이) 구합니다.</p>
+  <p class="say">쉽게 말하면: §4 둘째 유도 띠의 ②가 바로 이 식입니다 (<span class="m" data-tex="\mathbf r'' = s''\mathbf T + \kappa s'^2\mathbf N">\mathbf r'' = s''\mathbf T + \kappa s'^2\mathbf N</span>, <span class="m" data-tex="s' = |\mathbf v|">s' = |\mathbf v|</span>). 가속도 = (속력의 변화)·T + (속력² × κ)·N. 페달은 <span class="m" data-tex="a_T">a_T</span>를, 길의 휨과 속력은 <span class="m" data-tex="a_N">a_N</span>을 정합니다. 같은 굽이에서 속력이 두 배면 <span class="m" data-tex="a_N">a_N</span>은 네 배라, 굽은 길에서는 속도를 줄이라고 합니다. <span class="m" data-tex="a_T">a_T</span>는 dot product로 (v 방향 그림자), <span class="m" data-tex="a_N">a_N</span>은 cross product로 (평행사변형의 높이) 구합니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li>반지름 50 m인 굽이를 20 m/s (72 km/h)로: <span class="m" data-tex="a_N = 400/50 = 8">a_N = 400/50 = 8</span> m/s² (약 0.82 g). 거기서 3 m/s²로 감속하면 <span class="m" data-tex="|\mathbf a| = \sqrt{64 + 9} \approx 8.544">|\mathbf a| = \sqrt{64 + 9} \approx 8.544</span> m/s².</li>
@@ -299,12 +299,12 @@
   <h2 data-short="연습 문제"><span class="no">7</span>연습 문제</h2>
   <div class="prob"><p class="q"><b>P1.</b> <span class="m" data-tex="\mathbf r(t) = \langle 2t, t^2, \ln t\rangle">\mathbf r(t) = \langle 2t, t^2, \ln t\rangle</span>, <span class="m" data-tex="1 \le t \le e">1 \le t \le e</span>의 길이를 구하세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="|\mathbf r'|^2 = 4 + 4t^2 + 1/t^2 = (2t + 1/t)^2">|\mathbf r'|^2 = 4 + 4t^2 + 1/t^2 = (2t + 1/t)^2</span>.</li><li><span class="m" data-tex="L = \int_1^e (2t + 1/t)\,dt = (e^2 - 1) + 1 = e^2 \approx 7.389">L = \int_1^e (2t + 1/t)\,dt = (e^2 - 1) + 1 = e^2 \approx 7.389</span>.</li></ol></details></div>
-  <div class="prob"><p class="q"><b>P2.</b> helix <span class="m" data-tex="\langle 3\cos t, 3\sin t, 4t\rangle">\langle 3\cos t, 3\sin t, 4t\rangle</span>를 호의 길이로 매개화하고, 출발점에서 곡선을 따라 <span class="m" data-tex="5\pi">5\pi</span>만큼 간 점을 구하세요.</p>
+  <div class="prob"><p class="q"><b>P2.</b> helix <span class="m" data-tex="\langle 3\cos t, 3\sin t, 4t\rangle">\langle 3\cos t, 3\sin t, 4t\rangle</span>를 arc length로 매개화하고, 출발점에서 곡선을 따라 <span class="m" data-tex="5\pi">5\pi</span>만큼 간 점을 구하세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="|\mathbf r'| = \sqrt{9 + 16} = 5">|\mathbf r'| = \sqrt{9 + 16} = 5</span> → <span class="m" data-tex="s = 5t">s = 5t</span>, <span class="m" data-tex="t = s/5">t = s/5</span>.</li><li><span class="m" data-tex="\mathbf r(s) = \langle 3\cos\frac{s}{5}, 3\sin\frac{s}{5}, \frac{4s}{5}\rangle">\mathbf r(s) = \langle 3\cos\frac{s}{5}, 3\sin\frac{s}{5}, \frac{4s}{5}\rangle</span>.</li><li><span class="m" data-tex="s = 5\pi">s = 5\pi</span> → <span class="m" data-tex="t = \pi">t = \pi</span>: <span class="m" data-tex="(-3, 0, 4\pi) \approx (-3, 0, 12.566)">(-3, 0, 4\pi) \approx (-3, 0, 12.566)</span>.</li></ol></details></div>
-  <div class="prob"><p class="q"><b>P3.</b> P2의 helix의 curvature와 곡률 반지름은?</p>
+  <div class="prob"><p class="q"><b>P3.</b> P2의 helix의 curvature와 curvature 반지름은?</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="\mathbf r' = \langle -3\sin t, 3\cos t, 4\rangle">\mathbf r' = \langle -3\sin t, 3\cos t, 4\rangle</span>, <span class="m" data-tex="\mathbf r'' = \langle -3\cos t, -3\sin t, 0\rangle">\mathbf r'' = \langle -3\cos t, -3\sin t, 0\rangle</span>, <span class="m" data-tex="|\mathbf r'\times\mathbf r''| = |\langle 12\sin t, -12\cos t, 9\rangle| = 15">|\mathbf r'\times\mathbf r''| = |\langle 12\sin t, -12\cos t, 9\rangle| = 15</span>.</li><li><span class="m" data-tex="\kappa = 15/125 = 3/25 = 0.12">\kappa = 15/125 = 3/25 = 0.12</span>, <span class="m" data-tex="\rho \approx 8.333">\rho \approx 8.333</span> (원기둥 반지름 3보다 훨씬 큼: 가파르게 오르는 helix).</li></ol></details></div>
   <div class="prob"><p class="q"><b>P4.</b> <span class="m" data-tex="y = x^3">y = x^3</span>의 <span class="m" data-tex="x = 1">x = 1</span>에서 curvature는? curvature가 0인 곳은?</p>
-    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="f' = 3x^2 = 3">f' = 3x^2 = 3</span>, <span class="m" data-tex="f'' = 6x = 6">f'' = 6x = 6</span> → <span class="m" data-tex="\kappa = 6/(1 + 9)^{3/2} \approx 0.190">\kappa = 6/(1 + 9)^{3/2} \approx 0.190</span>, <span class="m" data-tex="\rho \approx 5.270">\rho \approx 5.270</span>.</li><li><span class="m" data-tex="f'' = 6x = 0">f'' = 6x = 0</span>인 <span class="m" data-tex="x = 0">x = 0</span> (변곡점): 접촉원이 직선이 됩니다.</li></ol></details></div>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="f' = 3x^2 = 3">f' = 3x^2 = 3</span>, <span class="m" data-tex="f'' = 6x = 6">f'' = 6x = 6</span> → <span class="m" data-tex="\kappa = 6/(1 + 9)^{3/2} \approx 0.190">\kappa = 6/(1 + 9)^{3/2} \approx 0.190</span>, <span class="m" data-tex="\rho \approx 5.270">\rho \approx 5.270</span>.</li><li><span class="m" data-tex="f'' = 6x = 0">f'' = 6x = 0</span>인 <span class="m" data-tex="x = 0">x = 0</span> (변곡점): osculating circle이 직선이 됩니다.</li></ol></details></div>
   <div class="prob"><p class="q"><b>P5.</b> <span class="m" data-tex="\mathbf r(t) = \langle \cos t, \sin t, t\rangle">\mathbf r(t) = \langle \cos t, \sin t, t\rangle</span>의 <span class="m" data-tex="t = 0">t = 0</span>에서 T, N, B를 구하세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="\mathbf T = \langle -\sin t, \cos t, 1\rangle/\sqrt2">\mathbf T = \langle -\sin t, \cos t, 1\rangle/\sqrt2</span> → <span class="m" data-tex="\mathbf T(0) = \langle 0, 1, 1\rangle/\sqrt2">\mathbf T(0) = \langle 0, 1, 1\rangle/\sqrt2</span>.</li><li><span class="m" data-tex="\mathbf T' = \langle -\cos t, -\sin t, 0\rangle/\sqrt2">\mathbf T' = \langle -\cos t, -\sin t, 0\rangle/\sqrt2</span> → <span class="m" data-tex="\mathbf N(0) = \langle -1, 0, 0\rangle">\mathbf N(0) = \langle -1, 0, 0\rangle</span> (축 쪽).</li><li><span class="m" data-tex="\mathbf B = \mathbf T\times\mathbf N = \langle 0, -1, 1\rangle/\sqrt2">\mathbf B = \mathbf T\times\mathbf N = \langle 0, -1, 1\rangle/\sqrt2</span>.</li></ol></details></div>
   <div class="prob"><p class="q"><b>P6.</b> 평면 운동 <span class="m" data-tex="\mathbf r(t) = \langle t, t^2\rangle">\mathbf r(t) = \langle t, t^2\rangle</span>의 <span class="m" data-tex="t = 1">t = 1</span>에서 <span class="m" data-tex="a_T">a_T</span>, <span class="m" data-tex="a_N">a_N</span>, κ를 구하세요.</p>
@@ -317,15 +317,15 @@
 <section id="sx">
   <h2 data-short="시험 대비"><span class="no">8</span>시험 대비 문제</h2>
   <div class="tip"><p class="tag">시험에 잘 나오는 것</p><ul class="plain">
-    <li>호의 길이를 세우고 계산하기: 근호 안이 완전제곱이 되는 문제가 많습니다.</li>
+    <li>arc length를 세우고 계산하기: 근호 안이 완전제곱이 되는 문제가 많습니다.</li>
     <li>curvature: 공간 곡선은 <span class="m" data-tex="|\mathbf r'\times\mathbf r''|/|\mathbf r'|^3">|\mathbf r'\times\mathbf r''|/|\mathbf r'|^3</span>, 평면 그래프는 <span class="m" data-tex="|f''|/(1 + f'^2)^{3/2}">|f''|/(1 + f'^2)^{3/2}</span>; 'curvature가 가장 큰 곳'.</li>
     <li>한 점에서 T, N, B와 osculating plane의 식 (3장의 평면 식).</li>
     <li><span class="m" data-tex="a_T">a_T</span>, <span class="m" data-tex="a_N">a_N</span> 구하기와 차·굽은 길 응용.</li>
-    <li>호의 길이로 매개화 (<span class="m" data-tex="s(t)">s(t)</span>를 구하고 거꾸로 풀기).</li>
+    <li>arc length로 parametrization (<span class="m" data-tex="s(t)">s(t)</span>를 구하고 거꾸로 풀기).</li>
   </ul></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 길이 세우기·계산</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
     <p class="q"><b>E1.</b> <span class="m" data-tex="\mathbf r(t) = \langle \sqrt2\,t, e^t, e^{-t}\rangle">\mathbf r(t) = \langle \sqrt2\,t, e^t, e^{-t}\rangle</span>.</p>
-    <ol class="parts"><li>속력이 <span class="m" data-tex="e^t + e^{-t}">e^t + e^{-t}</span>임을 보이세요.</li><li><span class="m" data-tex="0 \le t \le 1">0 \le t \le 1</span>의 길이를 구하세요.</li><li><span class="m" data-tex="t = 0">t = 0</span>에서 잰 호의 길이 함수 <span class="m" data-tex="s(t)">s(t)</span>를 구하고 t를 s로 나타내세요.</li></ol>
+    <ol class="parts"><li>속력이 <span class="m" data-tex="e^t + e^{-t}">e^t + e^{-t}</span>임을 보이세요.</li><li><span class="m" data-tex="0 \le t \le 1">0 \le t \le 1</span>의 길이를 구하세요.</li><li><span class="m" data-tex="t = 0">t = 0</span>에서 잰 arc length 함수 <span class="m" data-tex="s(t)">s(t)</span>를 구하고 t를 s로 나타내세요.</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li>(a) <span class="m" data-tex="\mathbf r' = \langle \sqrt2, e^t, -e^{-t}\rangle">\mathbf r' = \langle \sqrt2, e^t, -e^{-t}\rangle</span>, <span class="m" data-tex="|\mathbf r'|^2 = 2 + e^{2t} + e^{-2t} = (e^t + e^{-t})^2">|\mathbf r'|^2 = 2 + e^{2t} + e^{-2t} = (e^t + e^{-t})^2</span>.</li>
       <li>(b) <span class="m" data-tex="L = \int_0^1 (e^t + e^{-t})\,dt = e - e^{-1} \approx 2.350">L = \int_0^1 (e^t + e^{-t})\,dt = e - e^{-1} \approx 2.350</span>.</li>
@@ -333,7 +333,7 @@
     </ol><p class="pitfall"><b>자주 하는 실수</b> <span class="m" data-tex="(-e^{-t})^2">(-e^{-t})^2</span>의 부호를 잘못 써서 <span class="m" data-tex="2 + e^{2t} - e^{-2t}">2 + e^{2t} - e^{-2t}</span>로 만드는 것. 제곱은 늘 양수.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 최대 curvature 찾기</span><span class="chip lvl">★★★</span><span class="chip">약 10분</span></p>
     <p class="q"><b>E2.</b> 곡선 <span class="m" data-tex="y = e^x">y = e^x</span>.</p>
-    <ol class="parts"><li><span class="m" data-tex="\kappa(x)">\kappa(x)</span>를 구하세요.</li><li>curvature가 가장 큰 점을 구하세요.</li><li>그 점에서 곡률 반지름은?</li></ol>
+    <ol class="parts"><li><span class="m" data-tex="\kappa(x)">\kappa(x)</span>를 구하세요.</li><li>curvature가 가장 큰 점을 구하세요.</li><li>그 점에서 curvature 반지름은?</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li>(a) <span class="m" data-tex="f' = f'' = e^x">f' = f'' = e^x</span> → <span class="m" data-tex="\kappa = \dfrac{e^x}{(1 + e^{2x})^{3/2}}">\kappa = \dfrac{e^x}{(1 + e^{2x})^{3/2}}</span>.</li>
       <li>(b) 미분해서 0: 분자 <span class="m" data-tex="e^x(1 + e^{2x})^{3/2} - e^x\cdot\tfrac32(1 + e^{2x})^{1/2}\cdot 2e^{2x} = 0">e^x(1 + e^{2x})^{3/2} - e^x\cdot\tfrac32(1 + e^{2x})^{1/2}\cdot 2e^{2x} = 0</span> → <span class="m" data-tex="1 + e^{2x} = 3e^{2x}">1 + e^{2x} = 3e^{2x}</span> → <span class="m" data-tex="e^{2x} = \tfrac12">e^{2x} = \tfrac12</span>, <span class="m" data-tex="x = -\tfrac12\ln 2 \approx -0.347">x = -\tfrac12\ln 2 \approx -0.347</span>, 점 <span class="m" data-tex="(-0.347, 0.707)">(-0.347, 0.707)</span>.</li>
@@ -346,8 +346,8 @@
       <li>(1, 1, 1)은 <span class="m" data-tex="t = 1">t = 1</span>: <span class="m" data-tex="\mathbf r' = \langle 1, 2, 3\rangle">\mathbf r' = \langle 1, 2, 3\rangle</span>, <span class="m" data-tex="\mathbf r'' = \langle 0, 2, 6\rangle">\mathbf r'' = \langle 0, 2, 6\rangle</span>, <span class="m" data-tex="\mathbf r'\times\mathbf r'' = \langle 6, -6, 2\rangle">\mathbf r'\times\mathbf r'' = \langle 6, -6, 2\rangle</span> (길이 <span class="m" data-tex="2\sqrt{19} \approx 8.718">2\sqrt{19} \approx 8.718</span>).</li>
       <li>(a) <span class="m" data-tex="\kappa = 2\sqrt{19}/14^{3/2} \approx 0.166">\kappa = 2\sqrt{19}/14^{3/2} \approx 0.166</span>.</li>
       <li>(b) <span class="m" data-tex="\mathbf B = \langle 3, -3, 1\rangle/\sqrt{19}">\mathbf B = \langle 3, -3, 1\rangle/\sqrt{19}</span>, <span class="m" data-tex="\mathbf T = \langle 1, 2, 3\rangle/\sqrt{14}">\mathbf T = \langle 1, 2, 3\rangle/\sqrt{14}</span>, <span class="m" data-tex="\mathbf N = \mathbf B\times\mathbf T = \langle -11, -8, 9\rangle/\sqrt{266}">\mathbf N = \mathbf B\times\mathbf T = \langle -11, -8, 9\rangle/\sqrt{266}</span>.</li>
-      <li>(c) 법선이 B인 평면: <span class="m" data-tex="3(x - 1) - 3(y - 1) + (z - 1) = 0">3(x - 1) - 3(y - 1) + (z - 1) = 0</span>, 곧 <span class="m" data-tex="3x - 3y + z = 1">3x - 3y + z = 1</span>.</li>
-    </ol><p class="pitfall"><b>자주 하는 실수</b> osculating plane의 법선으로 N을 쓰는 것: 그 평면에는 T와 N이 놓여 있으니 법선은 B입니다.</p></details></div>
+      <li>(c) normal이 B인 평면: <span class="m" data-tex="3(x - 1) - 3(y - 1) + (z - 1) = 0">3(x - 1) - 3(y - 1) + (z - 1) = 0</span>, 즉 <span class="m" data-tex="3x - 3y + z = 1">3x - 3y + z = 1</span>.</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> osculating plane의 normal로 N을 쓰는 것: 그 평면에는 T와 N이 놓여 있으니 normal은 B입니다.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: <span class="m" data-tex="a_T">a_T</span>, <span class="m" data-tex="a_N">a_N</span></span><span class="chip lvl">★★</span><span class="chip">약 7분</span></p>
     <p class="q"><b>E4.</b> <span class="m" data-tex="\mathbf r(t) = \langle t^2, 2t, \ln t\rangle">\mathbf r(t) = \langle t^2, 2t, \ln t\rangle</span>, <span class="m" data-tex="t &gt; 0">t &gt; 0</span>.</p>
     <ol class="parts"><li>속력을 간단히 쓰세요.</li><li><span class="m" data-tex="t = 1">t = 1</span>에서 <span class="m" data-tex="a_T">a_T</span>와 <span class="m" data-tex="a_N">a_N</span>을 구하세요.</li><li>그 점의 curvature는?</li></ol>
@@ -355,14 +355,14 @@
       <li>(a) <span class="m" data-tex="\mathbf v = \langle 2t, 2, 1/t\rangle">\mathbf v = \langle 2t, 2, 1/t\rangle</span>, <span class="m" data-tex="|\mathbf v|^2 = 4t^2 + 4 + 1/t^2 = (2t + 1/t)^2">|\mathbf v|^2 = 4t^2 + 4 + 1/t^2 = (2t + 1/t)^2</span> → 속력 <span class="m" data-tex="2t + 1/t">2t + 1/t</span>.</li>
       <li>(b) <span class="m" data-tex="a_T = \frac{d}{dt}(2t + 1/t) = 2 - 1/t^2 = 1">a_T = \frac{d}{dt}(2t + 1/t) = 2 - 1/t^2 = 1</span>. <span class="m" data-tex="\mathbf a = \langle 2, 0, -1/t^2\rangle">\mathbf a = \langle 2, 0, -1/t^2\rangle</span>, <span class="m" data-tex="|\mathbf a|^2 = 5">|\mathbf a|^2 = 5</span> → <span class="m" data-tex="a_N = \sqrt{5 - 1} = 2">a_N = \sqrt{5 - 1} = 2</span>.</li>
       <li>(c) <span class="m" data-tex="\kappa = a_N/|\mathbf v|^2 = 2/9 \approx 0.222">\kappa = a_N/|\mathbf v|^2 = 2/9 \approx 0.222</span>.</li>
-    </ol><p class="pitfall"><b>자주 하는 실수</b> <span class="m" data-tex="a_T">a_T</span>를 <span class="m" data-tex="|\mathbf a|">|\mathbf a|</span>로 쓰는 것: <span class="m" data-tex="|\mathbf a|">|\mathbf a|</span>는 두 몫을 합친 크기이고, <span class="m" data-tex="a_T">a_T</span>는 속력의 미분뿐입니다.</p></details></div>
-  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 보여라 + 접촉원</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> <span class="m" data-tex="a_T">a_T</span>를 <span class="m" data-tex="|\mathbf a|">|\mathbf a|</span>로 쓰는 것: <span class="m" data-tex="|\mathbf a|">|\mathbf a|</span>는 두 몫을 합친 크기이고, <span class="m" data-tex="a_T">a_T</span>는 속력의 derivative뿐입니다.</p></details></div>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 보여라 + osculating circle</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
     <p class="q"><b>E5.</b> 평면 곡선 <span class="m" data-tex="y = f(x)">y = f(x)</span>를 <span class="m" data-tex="\mathbf r(x) = \langle x, f(x), 0\rangle">\mathbf r(x) = \langle x, f(x), 0\rangle</span>로 봅니다.</p>
-    <ol class="parts"><li><span class="m" data-tex="\kappa = |\mathbf r'\times\mathbf r''|/|\mathbf r'|^3">\kappa = |\mathbf r'\times\mathbf r''|/|\mathbf r'|^3</span>에서 <span class="m" data-tex="\kappa = |f''|/(1 + f'^2)^{3/2}">\kappa = |f''|/(1 + f'^2)^{3/2}</span>를 끌어내세요.</li><li><span class="m" data-tex="y = x^2 - 4x + 5">y = x^2 - 4x + 5</span>의 꼭짓점에서 접촉원의 식을 쓰세요.</li></ol>
+    <ol class="parts"><li><span class="m" data-tex="\kappa = |\mathbf r'\times\mathbf r''|/|\mathbf r'|^3">\kappa = |\mathbf r'\times\mathbf r''|/|\mathbf r'|^3</span>에서 <span class="m" data-tex="\kappa = |f''|/(1 + f'^2)^{3/2}">\kappa = |f''|/(1 + f'^2)^{3/2}</span>를 끌어내세요.</li><li><span class="m" data-tex="y = x^2 - 4x + 5">y = x^2 - 4x + 5</span>의 꼭짓점에서 osculating circle의 식을 쓰세요.</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li>(a) <span class="m" data-tex="\mathbf r' = \langle 1, f', 0\rangle">\mathbf r' = \langle 1, f', 0\rangle</span>, <span class="m" data-tex="\mathbf r'' = \langle 0, f'', 0\rangle">\mathbf r'' = \langle 0, f'', 0\rangle</span>, <span class="m" data-tex="\mathbf r'\times\mathbf r'' = \langle 0, 0, f''\rangle">\mathbf r'\times\mathbf r'' = \langle 0, 0, f''\rangle</span>, <span class="m" data-tex="|\mathbf r'| = \sqrt{1 + f'^2}">|\mathbf r'| = \sqrt{1 + f'^2}</span> → 식 그대로.</li>
       <li>(b) 꼭짓점 (2, 1): <span class="m" data-tex="f' = 0">f' = 0</span>, <span class="m" data-tex="f'' = 2">f'' = 2</span> → <span class="m" data-tex="\kappa = 2">\kappa = 2</span>, <span class="m" data-tex="\rho = 0.5">\rho = 0.5</span>. 위로 오목하니 중심은 위쪽 (2, 1.5): <span class="m" data-tex="(x - 2)^2 + (y - 1.5)^2 = 0.25">(x - 2)^2 + (y - 1.5)^2 = 0.25</span>.</li>
-    </ol><p class="pitfall"><b>자주 하는 실수</b> 중심을 곡선 아래쪽에 두는 것: 중심은 늘 N 쪽, 곧 곡선이 휘어 들어가는 (오목한) 쪽입니다.</p></details></div>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> 중심을 곡선 아래쪽에 두는 것: 중심은 늘 N 쪽, 즉 곡선이 휘어 들어가는 (오목한) 쪽입니다.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 응용 (굽은 길)</span><span class="chip lvl">★</span><span class="chip">약 5분</span></p>
     <p class="q"><b>E6.</b> 반지름 80 m인 굽이에서 타이어가 낼 수 있는 옆 가속도는 0.7 g (g = 9.8 m/s²)입니다.</p>
     <ol class="parts"><li>미끄러지지 않는 최대 속력은?</li><li>20 m/s로 돌며 3 m/s²로 감속하면 전체 가속도 크기는?</li></ol>
@@ -375,8 +375,8 @@
 <!-- 9 -->
 <section id="sm">
   <h2 data-short="MATLAB 실습"><span class="no">9</span>MATLAB 실습</h2>
-  <p class="note">UMD MATH 241은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. 기대값은 같은 계산을 Python (tools/ch05_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
-  <div class="prob"><p class="q"><b>M1.</b> <b class="qt">적분과 꺾은선으로 길이 재기</b> §1의 곡선 <span class="m" data-tex="\langle t, t^2, \tfrac23 t^3\rangle">\langle t, t^2, \tfrac23 t^3\rangle</span>, <span class="m" data-tex="0 \le t \le 1">0 \le t \le 1</span>.</p>
+  <p class="note">UMD MATH 241은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. expected value는 같은 계산을 Python (tools/ch05_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
+  <div class="prob"><p class="q"><b>M1.</b> <b class="qt">integral과 꺾은선으로 길이 재기</b> §1의 곡선 <span class="m" data-tex="\langle t, t^2, \tfrac23 t^3\rangle">\langle t, t^2, \tfrac23 t^3\rangle</span>, <span class="m" data-tex="0 \le t \le 1">0 \le t \le 1</span>.</p>
     <div class="codebox"><pre>speed = @(t) 1 + 2*t.^2;                     % |r'(t)| (완전제곱) / |r'(t)| (a perfect square)
 L = integral(speed, 0, 1)
 for n = [1 2 4 8 16]
@@ -385,13 +385,13 @@ for n = [1 2 4 8 16]
   Lp = sum(vecnorm(diff(P, 1, 2)));           % 현 길이의 합 / sum of chord lengths
   fprintf('n = %2d   polygon = %.5f   error = %.5f\n', n, Lp, L - Lp);
 end</pre></div>
-    <details><summary>기대값</summary><p class="mlout">L = 1.6667
+    <details><summary>expected value</summary><p class="mlout">L = 1.6667
 n =  1   polygon = 1.56347   error = 0.10319
 n =  2   polygon = 1.63887   error = 0.02780
 n =  4   polygon = 1.65965   error = 0.00702
 n =  8   polygon = 1.66491   error = 0.00176
 n = 16   polygon = 1.66623   error = 0.00044</p><p>n을 두 배로 하면 오차가 약 1/4.</p></details></div>
-  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">curvature와 접촉원</b> cross product 공식으로 κ를 재고, 포물선 <span class="m" data-tex="y = x^2">y = x^2</span>의 <span class="m" data-tex="x = 1">x = 1</span>에서 접촉원을 그립니다.</p>
+  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">curvature와 osculating circle</b> cross product 공식으로 κ를 재고, 포물선 <span class="m" data-tex="y = x^2">y = x^2</span>의 <span class="m" data-tex="x = 1">x = 1</span>에서 osculating circle을 그립니다.</p>
     <div class="codebox"><pre>r1 = @(t) [1, 2*t, 2*t.^2];   r2 = @(t) [0, 2, 4*t];
 kappa = @(t) norm(cross(r1(t), r2(t))) / norm(r1(t))^3;
 k1  = kappa(1)
@@ -399,11 +399,11 @@ rho = 1/k1
 x0 = 1;  f1 = 2*x0;  f2 = 2;                  % y = x^2의 f', f'' / f', f'' of y = x^2
 k  = abs(f2)/(1 + f1^2)^(3/2)
 N  = [-f1, 1]/sqrt(1 + f1^2);                 % 휘는 쪽 (위로 오목) / bending side (concave up)
-C  = [x0, x0^2] + N/k                         % 접촉원 중심 / centre of the osculating circle
+C  = [x0, x0^2] + N/k                         % osculating circle 중심 / centre of the osculating circle
 th = linspace(0, 2*pi, 200);
 fplot(@(x) x.^2, [-2 3], 'LineWidth', 2); hold on; axis equal; grid on
 plot(C(1) + cos(th)/k, C(2) + sin(th)/k, '--')</pre></div>
-    <details><summary>기대값</summary><p class="mlout">k1 = 0.2222
+    <details><summary>expected value</summary><p class="mlout">k1 = 0.2222
 rho = 4.5000
 k = 0.1789
 C = -4.0000  3.5000</p></details></div>
@@ -414,7 +414,7 @@ T = r1(t0)/norm(r1(t0))
 B = cross(r1(t0), r2(t0));  B = B/norm(B)     % r' x r''의 방향 / direction of r' x r''
 N = cross(B, T)
 kappa = norm(cross(r1(t0), r2(t0)))/norm(r1(t0))^3</pre></div>
-    <details><summary>기대값</summary><p class="mlout">T = 0  0.9701  0.2425
+    <details><summary>expected value</summary><p class="mlout">T = 0  0.9701  0.2425
 B = 0  -0.2425  0.9701
 N = -1  0  0
 kappa = 0.4706</p></details></div>
@@ -427,11 +427,11 @@ kappa = 0.4706</p></details></div>
     <caption>한눈에</caption>
     <thead><tr><th class="num">§</th><th>기억할 것</th></tr></thead>
     <tbody>
-      <tr><td class="num">1</td><td>길이 = <span class="m" data-tex="\int_a^b |\mathbf r'(t)|\,dt">\int_a^b |\mathbf r'(t)|\,dt</span>: 현 합의 극한, 속력 × 시간의 합.</td></tr>
+      <tr><td class="num">1</td><td>길이 = <span class="m" data-tex="\int_a^b |\mathbf r'(t)|\,dt">\int_a^b |\mathbf r'(t)|\,dt</span>: 현 합의 limit, 속력 × 시간의 합.</td></tr>
       <tr><td class="num">2</td><td><span class="m" data-tex="s(t)">s(t)</span> = 걸은 거리; s로 매개화하면 속력 1.</td></tr>
       <tr><td class="num">3</td><td><span class="m" data-tex="\mathbf T = \mathbf r'/|\mathbf r'|">\mathbf T = \mathbf r'/|\mathbf r'|</span>; 길이 1이라 <span class="m" data-tex="\mathbf T' \perp \mathbf T">\mathbf T' \perp \mathbf T</span>.</td></tr>
-      <tr><td class="num">4</td><td><span class="m" data-tex="\kappa = |d\mathbf T/ds| = |\mathbf r'\times\mathbf r''|/|\mathbf r'|^3">\kappa = |d\mathbf T/ds| = |\mathbf r'\times\mathbf r''|/|\mathbf r'|^3</span>; 원은 1/R; 접촉원 반지름 1/κ.</td></tr>
-      <tr><td class="num">5</td><td><span class="m" data-tex="\mathbf N = \mathbf T'/|\mathbf T'|">\mathbf N = \mathbf T'/|\mathbf T'|</span>, <span class="m" data-tex="\mathbf B = \mathbf T\times\mathbf N">\mathbf B = \mathbf T\times\mathbf N</span>; osculating plane의 법선은 B.</td></tr>
+      <tr><td class="num">4</td><td><span class="m" data-tex="\kappa = |d\mathbf T/ds| = |\mathbf r'\times\mathbf r''|/|\mathbf r'|^3">\kappa = |d\mathbf T/ds| = |\mathbf r'\times\mathbf r''|/|\mathbf r'|^3</span>; 원은 1/R; osculating circle 반지름 1/κ.</td></tr>
+      <tr><td class="num">5</td><td><span class="m" data-tex="\mathbf N = \mathbf T'/|\mathbf T'|">\mathbf N = \mathbf T'/|\mathbf T'|</span>, <span class="m" data-tex="\mathbf B = \mathbf T\times\mathbf N">\mathbf B = \mathbf T\times\mathbf N</span>; osculating plane의 normal은 B.</td></tr>
       <tr><td class="num">6</td><td><span class="m" data-tex="\mathbf a = (d|\mathbf v|/dt)\,\mathbf T + \kappa|\mathbf v|^2\,\mathbf N">\mathbf a = (d|\mathbf v|/dt)\,\mathbf T + \kappa|\mathbf v|^2\,\mathbf N</span>.</td></tr>
     </tbody>
   </table></div>

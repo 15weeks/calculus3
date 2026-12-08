@@ -1,6 +1,6 @@
 /* 12장 변수 변환과 곡면 넓이: 그림 code (c3.js, c3d.js 다음에 읽는다)
    Chapter 12, Change of Variables and Surface Area: figure code (loaded after c3.js and c3d.js)
-   색 약속 / colour code: u 방향 변 = 빨강 (c.fa), v 방향 변 = 보라 (c.vio), 셋째 방향 = 초록 (c.ok); 성분 x 주황, y 초록, z 파랑 (1장과 같음) */
+   색 약속 / colour code: u 방향 변 = 빨강 (c.fa), v 방향 변 = 보라 (c.vio), 셋째 방향 = 초록 (c.ok); component x 주황, y 초록, z 파랑 (1장과 같음) */
 "use strict";
 
 const H3 = w => Math.round(Math.min(470, Math.max(300, w * 0.64)));   // 3D 그림 높이 / 3D figure height
@@ -52,7 +52,7 @@ const MAPS = {
   linear: { T: (u, v) => [(2 * u + v) / 3, (u + 2 * v) / 3], J: () => 1 / 3, S: [[0, 3], [0, 3]], nm: ["u", "v"], f: "x = (2u + v)/3, y = (u + 2v)/3", jt: "J = 1/3", start: [1, 1] },
   hyper: { T: (u, v) => [Math.sqrt(u / v), Math.sqrt(u * v)], J: (u, v) => 1 / (2 * v), S: [[1, 3], [1, 4]], nm: ["u", "v"], f: "x = √(u/v), y = √(uv)", jt: "J = 1/(2v)", start: [2, 2] }
 };
-/* 편미분 vector (가운데 차분) / partial-derivative vectors (central differences) */
+/* partial derivative vector (가운데 차분) / partial-derivative vectors (central differences) */
 function partials(M, u, v, h = 1e-5) {
   const a = M.T(u + h, v), b = M.T(u - h, v), p = M.T(u, v + h), q = M.T(u, v - h);
   return [[(a[0] - b[0]) / (2 * h), (a[1] - b[1]) / (2 * h)], [(p[0] - q[0]) / (2 * h), (p[1] - q[1]) / (2 * h)]];
@@ -332,7 +332,7 @@ function gridImage(ctx, c, F, P, S, N, o = {}) {
   upd();
 })();
 
-/* ---------- §5 3D Jacobian: 구·원기둥 좌표의 작은 칸 / 3D Jacobian: small cells in spherical and cylindrical coordinates ---------- */
+/* ---------- §5 3D Jacobian: 구·cylindrical coordinates의 작은 칸 / 3D Jacobian: small cells in spherical and cylindrical coordinates ---------- */
 (function () {
   let mode = "sph", R0 = 2, ph = 60, th = 45, D = 0.3;
   const SPH = (r, p, t) => [r * Math.sin(p) * Math.cos(t), r * Math.sin(p) * Math.sin(t), r * Math.cos(p)];
@@ -371,7 +371,7 @@ function gridImage(ctx, c, F, P, S, N, o = {}) {
     S.point(P0, { r: 4, fill: c.ink, bias: 0.5 });
     const L = mode === "sph" ? ["Δρ", "ρΔφ", "ρ sin φ Δθ"] : ["Δr", "rΔθ", "Δz"];
     S.label(V3.add(P0, dA), L[0], { color: c.fa, size: 12.5 }); S.label(V3.add(P0, dB), L[1], { color: c.vio, size: 12.5 }); S.label(V3.add(P0, dC), L[2], { color: c.ok, size: 12.5 });
-    S.text2d(10, 18, mode === "sph" ? tr("구 좌표: 휜 상자 = 평행육면체 (점선)", "spherical: bent box ≈ parallelepiped (dashed)") : tr("원기둥 좌표: 휜 상자 = 평행육면체 (점선)", "cylindrical: bent box ≈ parallelepiped (dashed)"), { size: 11.5 });
+    S.text2d(10, 18, mode === "sph" ? tr("spherical coordinates: 휜 상자 = parallelepiped (점선)", "spherical: bent box ≈ parallelepiped (dashed)") : tr("cylindrical coordinates: 휜 상자 = parallelepiped (점선)", "cylindrical: bent box ≈ parallelepiped (dashed)"), { size: 11.5 });
   }, { az: 105, el: 32, range: 1.85 });
   function upd() {
     const p = ph * DEG, t = th * DEG;
@@ -476,7 +476,7 @@ function gridImage(ctx, c, F, P, S, N, o = {}) {
   link3([fa, fb, fc]);
 })();
 
-/* ---------- §7 평평한 면 조각으로 덮은 포물면 / a paraboloid covered with flat facets ---------- */
+/* ---------- §7 평평한 면 조각으로 덮은 paraboloid / a paraboloid covered with flat facets ---------- */
 (function () {
   let n = 4, view = "facet";
   const EX = Math.PI / 6 * (17 * Math.sqrt(17) - 1);

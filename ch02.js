@@ -1,6 +1,6 @@
 /* 2장 dot product와 cross product: 그림 code (c3.js, c3d.js 다음에 읽는다)
    Chapter 2, Dot and Cross Products: figure code (loaded after c3.js and c3d.js)
-   색 약속 / colour code: x 성분 = 주황 (c.miss), y = 초록 (c.ok), z = 파랑 (c.sig); a = 빨강 (c.fa), b = 보라 (c.vio), 셋째 vector c = 초록, 결과 = 검정 (c.ink) */
+   색 약속 / colour code: x component = 주황 (c.miss), y = 초록 (c.ok), z = 파랑 (c.sig); a = 빨강 (c.fa), b = 보라 (c.vio), 셋째 vector c = 초록, 결과 = 검정 (c.ink) */
 "use strict";
 
 const H3 = w => Math.round(Math.min(470, Math.max(300, w * 0.64)));   // 3D 그림 높이 / 3D figure height
@@ -39,7 +39,7 @@ function arc3(S, c, ctr, u, v, r, o = {}) {
   return { th, mid: V3.add(ctr, V3.add(V3.mul(e1, r * 1.35 * Math.cos(th / 2)), V3.mul(e2, r * 1.35 * Math.sin(th / 2)))) };
 }
 const vtxt = (v, d = 1) => vecStr(v, d);
-/* 평행육면체 면 6개 / the six faces of the parallelepiped on a, b, c */
+/* parallelepiped 면 6개 / the six faces of the parallelepiped on a, b, c */
 function pped(S, c, a, b, cc, o = {}) {
   const P = [O3, b, V3.add(b, cc), cc, a, V3.add(a, b), V3.add(V3.add(a, b), cc), V3.add(a, cc)];
   [[0, 1, 2, 3], [4, 5, 6, 7], [0, 1, 5, 4], [3, 2, 6, 7], [0, 3, 7, 4], [1, 2, 6, 5]].forEach(f =>
@@ -117,7 +117,7 @@ function pped(S, c, a, b, cc, o = {}) {
   upd();
 })();
 
-/* ---------- §3 정사영과 수직 부분 / projection and the perpendicular part ---------- */
+/* ---------- §3 projection과 수직 부분 / projection and the perpendicular part ---------- */
 (function () {
   let a = [3, 1, 0], b = [1, 2, 2];
   const f = fig3("cv3", H3, (S, c) => {
@@ -227,7 +227,7 @@ function pped(S, c, a, b, cc, o = {}) {
   upd();
 })();
 
-/* ---------- §6 그림자 넓이 = 성분 (방 모서리) / shadow areas = components (a room corner) ---------- */
+/* ---------- §6 그림자 넓이 = component (방 모서리) / shadow areas = components (a room corner) ---------- */
 const ROOM = 5.2, P6 = [0.5, 0.5, 4.7];
 function room(S, c) {
   const R = ROOM, g = { fill: c.wash, alpha: 0.7, shade: false, bias: -60, stroke: c.line, lw: 1, salpha: 1 };
@@ -397,7 +397,7 @@ const ctrOf = Q => V3.mul(Q.reduce((s, p) => V3.add(s, p), O3), 1 / Q.length);
   link3([fa, fb, fc]);
 })();
 
-/* ---------- §8 평행육면체 (끌기, 부호) / the parallelepiped (drag, sign) ---------- */
+/* ---------- §8 parallelepiped (끌기, 부호) / the parallelepiped (drag, sign) ---------- */
 (function () {
   let a = [1, 1, 2], b = [2, 0, 0], cc = [1, 3, 0];
   const PRE = { ex: [1, 1, 2], flat: [1.5, 1.5, 0], down: [1, 1, -2] };

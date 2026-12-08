@@ -27,7 +27,7 @@ function buildSide() {
   const cur = +(document.body.dataset.chapter || 0);
   const base = document.body.dataset.base || "index";
   const side = document.createElement("nav"); side.id = "side"; side.setAttribute("aria-label", tr("장과 절 목록", "Chapters and sections"));
-  let h = `<a class="site" href="${pageFile("index")}">MATH241 Calculus III<small>${tr("다변수 미적분을 그림으로", "Multivariable calculus, drawn")}</small></a>`;
+  let h = `<a class="site" href="${pageFile("index")}">MATH241 Calculus III<small>${tr("다변수 calculus를 그림으로", "Multivariable calculus, drawn")}</small></a>`;
   h += `<a class="lang" href="${pageFile(base, LANG === "en" ? "ko" : "en")}" hreflang="${LANG === "en" ? "ko" : "en"}">${tr("English", "한국어")}</a>`;
   h += `<h4>${tr("장 (CHAPTERS)", "CHAPTERS")}</h4><ol>`;
   C3_PLAN.forEach(c => {

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>MATH241 7장 · 편미분과 tangent plane</title>
+<title>MATH241 7장 · partial derivative와 tangent plane</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="assets/katex/katex.min.css">
@@ -14,20 +14,20 @@
 <main>
 <header class="ch-head">
   <p class="kicker">MATH241 CALCULUS III · 7장 · PART III · WEEK 7</p>
-  <h1>편미분과 tangent plane</h1>
-  <p class="topic">편미분 = 한 방향 단면의 기울기, 고계 편미분과 Clairaut 정리, tangent plane, 선형 근사와 differential, 미분 가능성, 오차 추정</p>
-  <p class="lead">곡면 위에 서 있으면 '기울기'는 하나가 아닙니다. 동쪽으로 걸을 때와 북쪽으로 걸을 때 오르막이 다릅니다. 이 장은 곡면을 <b>x 방향</b>과 <b>y 방향</b>으로 잘라 한 변수 미분을 두 번 하는 것 (편미분)에서 시작합니다. 그 두 기울기가 만드는 두 tangent line은 평면 하나를 정하고 (cross product로 법선을 얻어서), 그 tangent plane이 점 근처에서 곡면을 대신합니다 (선형 근사). 확대하면 곡면이 평평해지는 것, 그리고 평평해지지 않는 곡면 (미분 불가능)까지 그림으로 봅니다. 주 예제는 <span class="m" data-tex="f(x, y) = 4 - x^2 - 2y^2">f(x, y) = 4 - x^2 - 2y^2</span> (점 (1, 1)). 색: x 방향 <span class="c-miss"><span class="ck"></span>주황</span>, y 방향 <span class="c-ok"><span class="ck"></span>초록</span>, 높이 변화 <span class="c-sig"><span class="ck"></span>파랑</span>, 법선 <span class="c-fa"><span class="ck"></span>빨강</span>.</p>
+  <h1>Partial derivative와 tangent plane</h1>
+  <p class="topic">partial derivative = 한 방향 단면의 기울기, higher-order partial derivative와 Clairaut 정리, tangent plane, 선형 근사와 differential, differentiability, 오차 추정</p>
+  <p class="lead">곡면 위에 서 있으면 '기울기'는 하나가 아닙니다. 동쪽으로 걸을 때와 북쪽으로 걸을 때 오르막이 다릅니다. 이 장은 곡면을 <b>x 방향</b>과 <b>y 방향</b>으로 잘라 한 변수 derivative를 두 번 하는 것 (partial derivative)에서 시작합니다. 그 두 기울기가 만드는 두 tangent line은 평면 하나를 정하고 (cross product로 normal을 얻어서), 그 tangent plane이 점 근처에서 곡면을 대신합니다 (선형 근사). 확대하면 곡면이 평평해지는 것, 그리고 평평해지지 않는 곡면 (derivative 불가능)까지 그림으로 봅니다. 주 예제는 <span class="m" data-tex="f(x, y) = 4 - x^2 - 2y^2">f(x, y) = 4 - x^2 - 2y^2</span> (점 (1, 1)). 색: x 방향 <span class="c-miss"><span class="ck"></span>주황</span>, y 방향 <span class="c-ok"><span class="ck"></span>초록</span>, 높이 변화 <span class="c-sig"><span class="ck"></span>파랑</span>, normal <span class="c-fa"><span class="ck"></span>빨강</span>.</p>
   <div class="stage mapstage">
     <svg viewBox="0 0 780 214" role="img" aria-label="7장 지도" style="font-family: var(--sans);">
       <defs><marker id="m7a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--muted)"/></marker></defs>
       <text x="16" y="20" font-size="13" font-weight="600" fill="var(--ink)">7장 지도 (상자를 누르면 그 절로 갑니다)</text>
       <text x="16" y="44" font-size="11.5" font-weight="700" fill="var(--sig)">기울기 두 개</text>
       <a href="#s1"><rect x="16" y="52" width="170" height="58" rx="8" fill="var(--sigwash)" stroke="var(--sig)"/><text x="101" y="76" font-size="11" text-anchor="middle" fill="var(--ink)"><tspan font-style="italic">f</tspan><tspan dy="3.3" font-size="7.92" font-style="italic">x</tspan><tspan dy="-3.3">, </tspan><tspan font-style="italic">f</tspan><tspan dy="3.3" font-size="7.92" font-style="italic">y</tspan><tspan dy="-3.3"></tspan></text><text x="101" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">① 단면의 기울기</text></a>
-      <a href="#s2"><rect x="206" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="76" font-size="11" text-anchor="middle" fill="var(--muted)"><tspan font-style="italic">f</tspan><tspan dy="3.3" font-size="7.92">xy</tspan><tspan dy="-3.3"> = </tspan><tspan font-style="italic">f</tspan><tspan dy="3.3" font-size="7.92">yx</tspan><tspan dy="-3.3"></tspan></text><text x="291" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② 고계, Clairaut</text></a>
+      <a href="#s2"><rect x="206" y="52" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="76" font-size="11" text-anchor="middle" fill="var(--muted)"><tspan font-style="italic">f</tspan><tspan dy="3.3" font-size="7.92">xy</tspan><tspan dy="-3.3"> = </tspan><tspan font-style="italic">f</tspan><tspan dy="3.3" font-size="7.92">yx</tspan><tspan dy="-3.3"></tspan></text><text x="291" y="98" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">② higher-order, Clairaut</text></a>
       <text x="16" y="136" font-size="11.5" font-weight="700" fill="var(--fa)">평면으로 대신하기</text>
       <a href="#s3"><rect x="16" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="101" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">n = u × v</text><text x="101" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">③ tangent plane</text></a>
       <a href="#s4"><rect x="206" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="291" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">dz ≈ Δz</text><text x="291" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">④ 선형 근사</text></a>
-      <a href="#s5"><rect x="396" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">확대하면 평평?</text><text x="481" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ 미분 가능성</text></a>
+      <a href="#s5"><rect x="396" y="144" width="170" height="58" rx="8" fill="var(--surface)" stroke="var(--line)"/><text x="481" y="168" font-size="11" text-anchor="middle" fill="var(--muted)">확대하면 평평?</text><text x="481" y="190" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑤ differentiability</text></a>
       <a href="#s6"><rect x="594" y="96" width="170" height="62" rx="8" fill="var(--okwash)" stroke="var(--ok)"/><text x="679" y="120" font-size="11" text-anchor="middle" fill="var(--ink)">dV = 2πrh dr + πr² dh</text><text x="679" y="144" font-size="12" font-weight="600" text-anchor="middle" fill="var(--ink)">⑥ 오차 추정</text></a>
       <g fill="none" stroke="var(--muted)" stroke-width="1.3"><path d="M186 81H204" marker-end="url(#m7a)"/><path d="M101 110V142" marker-end="url(#m7a)"/><path d="M186 173H204" marker-end="url(#m7a)"/><path d="M376 173H394" marker-end="url(#m7a)"/><path d="M566 173H580V150H592" marker-end="url(#m7a)"/><path d="M376 81H580V110H592" stroke-dasharray="3 3" marker-end="url(#m7a)"/></g>
       <text x="108" y="130" font-size="10.5" fill="var(--muted)">두 tangent line</text>
@@ -37,15 +37,15 @@
 
 <!-- 1 -->
 <section id="s1">
-  <h2 data-short="단면의 기울기"><span class="no">1</span>편미분: 한 방향 단면의 기울기</h2>
-  <div class="ask"><p class="tag">질문</p><p>곡면 위의 한 점에서 동쪽 (x 방향)으로 걸으면 얼마나 빨리 오를까요? 북쪽 (y 방향)이면? 한 변수 미분을 어떻게 쓰면 될까요?</p></div>
+  <h2 data-short="단면의 기울기"><span class="no">1</span>Partial derivative: 한 방향 단면의 기울기</h2>
+  <div class="ask"><p class="tag">질문</p><p>곡면 위의 한 점에서 동쪽 (x 방향)으로 걸으면 얼마나 빨리 오를까요? 북쪽 (y 방향)이면? 한 변수 derivative를 어떻게 쓰면 될까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
-    <dt><span class="m" data-tex="f_x">f_x</span>, ∂f/∂x</dt><dd>partial derivative with respect to x: y를 상수로 고정하고 x로만 미분. y = b인 단면 곡선의 기울기.</dd>
-    <dt><span class="m" data-tex="f_y">f_y</span>, ∂f/∂y</dt><dd>x를 고정하고 y로만 미분: x = a인 단면의 기울기.</dd>
+    <dt><span class="m" data-tex="f_x">f_x</span>, ∂f/∂x</dt><dd>partial derivative with respect to x: y를 상수로 고정하고 x로만 derivative. y = b인 단면 곡선의 기울기.</dd>
+    <dt><span class="m" data-tex="f_y">f_y</span>, ∂f/∂y</dt><dd>x를 고정하고 y로만 derivative: x = a인 단면의 기울기.</dd>
     <dt>단면 (slice)</dt><dd>곡면을 수직 평면 <span class="m" data-tex="y = b">y = b</span> (또는 <span class="m" data-tex="x = a">x = a</span>)로 자른 곡선.</dd>
     <dt>h</dt><dd>x (또는 y) 방향으로 옮기는 작은 걸음.</dd>
   </dl></div>
-  <div class="derive" aria-label="편미분 유도 띠: 단면 곡선, 할선 기울기, h → 0의 tangent">
+  <div class="derive" aria-label="partial derivative 유도 띠: 단면 곡선, 할선 기울기, h → 0의 tangent">
     <div class="dstep"><span class="dn">1</span><canvas id="d1a" aria-label="곡면을 y = b 평면으로 자른 단면 곡선"></canvas>
       <p class="dt"><span class="m" data-tex="y = b">y = b</span>로 고정하면 곡면이 곡선 하나 <span class="m" data-tex="z = f(x, b)">z = f(x, b)</span>가 됩니다: x만의 함수.</p>
       <div class="dm" data-tex="z = \Co{f(x,\,b)}"></div></div>
@@ -73,7 +73,7 @@
     </ol></div>
     <div class="read" id="r1" aria-live="polite"></div>
   </div>
-  <p class="say">말로 하면: 편미분은 '다른 변수는 얼어붙게 두고' 한 변수로만 미분하는 것입니다. 그림으로는 곡면을 한 방향의 수직 평면으로 잘라 얻은 곡선의 기울기. 계산은 한 변수 미분 규칙 그대로이고, 고정한 변수는 상수처럼 다룹니다.</p>
+  <p class="say">쉽게 말하면: partial derivative는 '다른 변수는 얼어붙게 두고' 한 변수로만 미분하는 것입니다. 그림으로는 곡면을 한 방향의 수직 평면으로 잘라 얻은 곡선의 기울기. 계산은 한 변수 derivative 규칙 그대로이고, 고정한 변수는 상수처럼 다룹니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="f = 4 - x^2 - 2y^2">f = 4 - x^2 - 2y^2</span>: y를 상수로 보면 <span class="m" data-tex="f_x = -2x">f_x = -2x</span>, x를 상수로 보면 <span class="m" data-tex="f_y = -4y">f_y = -4y</span>. (1, 1)에서 <span class="m" data-tex="f = 1">f = 1</span>, <span class="m" data-tex="f_x = -2">f_x = -2</span>, <span class="m" data-tex="f_y = -4">f_y = -4</span>: 동쪽으로 한 걸음에 2만큼, 북쪽으로는 4만큼 내려갑니다.</li>
@@ -85,7 +85,7 @@
 
 <!-- 2 -->
 <section id="s2">
-  <h2 data-short="고계, Clairaut"><span class="no">2</span>고계 편미분과 Clairaut 정리</h2>
+  <h2 data-short="Higher-order, Clairaut"><span class="no">2</span>Higher-order partial derivative와 Clairaut 정리</h2>
   <div class="ask"><p class="tag">질문</p><p><span class="m" data-tex="f_x">f_x</span>를 다시 y로 미분하면 무엇을 재는 걸까요? 순서를 바꿔 <span class="m" data-tex="f_y">f_y</span>를 x로 미분해도 왜 같은 값이 나올까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt><span class="m" data-tex="f_{xx}">f_xx</span>, <span class="m" data-tex="f_{yy}">f_yy</span></dt><dd>같은 변수로 두 번: 단면 곡선이 휘는 정도 (오목·볼록).</dd>
@@ -106,7 +106,7 @@
   </div>
   <p class="derive-cap">세 그림은 함께 돕니다 (a = b = 0.5, h = k = 1). 네 모서리 식에는 x와 y가 똑같은 자격으로 들어 있습니다.</p>
   <div class="eq" data-tex="f_{xy} = (f_x)_y = \frac{\partial^2 f}{\partial y\,\partial x}, \qquad f_{xy}(a,b) = \lim_{h,k\to0}\frac{f(a{+}h,b{+}k) - f(a{+}h,b) - f(a,b{+}k) + f(a,b)}{hk} = f_{yx}(a,b)"></div>
-  <p class="say">말로 하면: <span class="m" data-tex="f_{xy}">f_{xy}</span>는 '동쪽 기울기가 북쪽으로 갈 때 얼마나 바뀌나'입니다. 그것을 작은 직사각형으로 재면 네 모서리 높이를 + − − +로 더한 값이 나오는데, 이 식은 '북쪽 기울기가 동쪽으로 갈 때 얼마나 바뀌나'로 읽어도 똑같습니다. 그래서 (연속이면) 순서를 바꿔도 같습니다: Clairaut 정리.</p>
+  <p class="say">쉽게 말하면: <span class="m" data-tex="f_{xy}">f_{xy}</span>는 '동쪽 기울기가 북쪽으로 갈 때 얼마나 바뀌나'입니다. 그것을 작은 직사각형으로 재면 네 모서리 높이를 + − − +로 더한 값이 나오는데, 이 식은 '북쪽 기울기가 동쪽으로 갈 때 얼마나 바뀌나'로 읽어도 똑같습니다. 그래서 (연속이면) 순서를 바꿔도 같습니다: Clairaut 정리.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <p><span class="m" data-tex="f = x^3y^2 - 3xy">f = x^3y^2 - 3xy</span>: <span class="m" data-tex="f_x = 3x^2y^2 - 3y">f_x = 3x^2y^2 - 3y</span>, <span class="m" data-tex="f_y = 2x^3y - 3x">f_y = 2x^3y - 3x</span>, <span class="m" data-tex="f_{xx} = 6xy^2">f_{xx} = 6xy^2</span>, <span class="m" data-tex="f_{yy} = 2x^3">f_{yy} = 2x^3</span>, <span class="m" data-tex="f_{xy} = f_{yx} = 6x^2y - 3">f_{xy} = f_{yx} = 6x^2y - 3</span>. (1, 2)에서 <span class="m" data-tex="f_x = 6">f_x = 6</span>, <span class="m" data-tex="f_y = 1">f_y = 1</span>, <span class="m" data-tex="f_{xx} = 24">f_{xx} = 24</span>, <span class="m" data-tex="f_{yy} = 2">f_{yy} = 2</span>, <span class="m" data-tex="f_{xy} = 9">f_{xy} = 9</span>. 네 모서리 식 (h = k = 0.01)으로 재면 9.15: h, k를 줄이면 9로 갑니다.</p></div>
   <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §4.3</b> (Higher-Order Partial Derivatives, Clairaut's theorem).</p>
@@ -119,14 +119,14 @@
   <div class="ask"><p class="tag">질문</p><p>한 점에서 곡면에 '살짝 닿는' 평면은 어떻게 구할까요? 기울기 두 개면 충분할까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt>u, v</dt><dd>두 단면의 tangent 방향: <span class="m" data-tex="\mathbf u = \langle 1, 0, f_x\rangle">\mathbf u = \langle 1, 0, f_x\rangle</span> (x로 1 가면 <span class="m" data-tex="f_x">f_x</span> 오름), <span class="m" data-tex="\mathbf v = \langle 0, 1, f_y\rangle">\mathbf v = \langle 0, 1, f_y\rangle</span>.</dd>
-    <dt>n</dt><dd>법선 (normal) vector: 평면에 수직, <span class="m" data-tex="\mathbf n = \mathbf u \times \mathbf v">\mathbf n = \mathbf u \times \mathbf v</span> (2장).</dd>
-    <dt>tangent plane</dt><dd>P를 지나고 n에 수직인 평면 (3장의 '점 + 법선').</dd>
+    <dt>n</dt><dd>normal vector: 평면에 수직, <span class="m" data-tex="\mathbf n = \mathbf u \times \mathbf v">\mathbf n = \mathbf u \times \mathbf v</span> (2장).</dd>
+    <dt>tangent plane</dt><dd>P를 지나고 n에 수직인 평면 (3장의 '점 + normal').</dd>
   </dl></div>
-  <div class="derive" aria-label="tangent plane 유도 띠: 두 tangent vector, cross product 법선, 점과 법선의 평면">
+  <div class="derive" aria-label="tangent plane 유도 띠: 두 tangent vector, cross product normal, 점과 normal의 평면">
     <div class="dstep"><span class="dn">1</span><canvas id="d3a" aria-label="P에서의 두 tangent vector u, v"></canvas>
       <p class="dt">두 단면의 tangent 방향. (1, 1)에서 <span class="m" data-tex="f_x = -2">f_x = -2</span>, <span class="m" data-tex="f_y = -4">f_y = -4</span>.</p>
       <div class="dm" data-tex="\Co{\mathbf u} = \langle 1, 0, -2\rangle,\ \ \Cg{\mathbf v} = \langle 0, 1, -4\rangle"></div></div>
-    <div class="dstep"><span class="dn">2</span><canvas id="d3b" aria-label="u와 v에 모두 수직인 법선 n = u × v"></canvas>
+    <div class="dstep"><span class="dn">2</span><canvas id="d3b" aria-label="u와 v에 모두 수직인 normal n = u × v"></canvas>
       <p class="dt">두 방향에 모두 수직인 vector = cross product. 일반적으로 <span class="m" data-tex="\langle -f_x, -f_y, 1\rangle">\langle -f_x, -f_y, 1\rangle</span>.</p>
       <div class="dm" data-tex="\Cr{\mathbf n} = \Co{\mathbf u} \times \Cg{\mathbf v} = \langle 2, 4, 1 \rangle"></div></div>
     <div class="dstep last"><span class="dn">3</span><canvas id="d3c" aria-label="P를 지나고 n에 수직인 tangent plane"></canvas>
@@ -137,23 +137,23 @@
   <div class="eq" data-tex="\Cr{\mathbf n} = \langle 1, 0, \Co{f_x} \rangle \times \langle 0, 1, \Cg{f_y} \rangle = \langle -\Co{f_x}, -\Cg{f_y}, 1 \rangle \;\Longrightarrow\; z = f(a,b) + \Co{f_x(a,b)}\,(x - a) + \Cg{f_y(a,b)}\,(y - b)"></div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
-      <li>바닥의 점을 끌면 회색 tangent plane이 곡면을 따라 미끄러집니다. 빨간 법선은 늘 평면에 수직입니다.</li>
-      <li>꼭대기 (0, 0)으로 가면 <span class="m" data-tex="f_x = f_y = 0">f_x = f_y = 0</span>: 평면이 수평이 됩니다 (9장의 임계점).</li>
+      <li>바닥의 점을 끌면 회색 tangent plane이 곡면을 따라 미끄러집니다. 빨간 normal은 늘 평면에 수직입니다.</li>
+      <li>꼭대기 (0, 0)으로 가면 <span class="m" data-tex="f_x = f_y = 0">f_x = f_y = 0</span>: 평면이 수평이 됩니다 (9장의 critical point).</li>
     </ol></div>
-    <canvas id="cv3" aria-label="곡면 위를 움직이는 tangent plane과 법선"></canvas>
+    <canvas id="cv3" aria-label="곡면 위를 움직이는 tangent plane과 normal"></canvas>
     <div class="read" id="r3" aria-live="polite"></div>
   </div>
-  <p class="say">말로 하면: 두 단면의 tangent line은 모두 tangent plane 안에 있어야 합니다. 서로 다른 두 직선이 지나는 평면은 하나뿐이니, 두 기울기 <span class="m" data-tex="f_x">f_x</span>, <span class="m" data-tex="f_y">f_y</span>만 알면 평면이 정해집니다. 법선은 두 방향의 cross product, 평면 식은 3장의 '점 + 법선'.</p>
+  <p class="say">쉽게 말하면: 두 단면의 tangent line은 모두 tangent plane 안에 있어야 합니다. 서로 다른 두 직선이 지나는 평면은 하나뿐이니, 두 기울기 <span class="m" data-tex="f_x">f_x</span>, <span class="m" data-tex="f_y">f_y</span>만 알면 평면이 정해집니다. normal은 두 방향의 cross product, 평면 식은 3장의 '점 + normal'.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <p><span class="m" data-tex="z = 4 - x^2 - 2y^2">z = 4 - x^2 - 2y^2</span>의 (1, 1, 1)에서: <span class="m" data-tex="\mathbf u = \langle 1, 0, -2\rangle">\mathbf u = \langle 1, 0, -2\rangle</span>, <span class="m" data-tex="\mathbf v = \langle 0, 1, -4\rangle">\mathbf v = \langle 0, 1, -4\rangle</span>, <span class="m" data-tex="\mathbf n = \mathbf u \times \mathbf v = \langle 2, 4, 1\rangle">\mathbf n = \mathbf u \times \mathbf v = \langle 2, 4, 1\rangle</span> (길이 <span class="m" data-tex="\sqrt{21} \approx 4.583">\sqrt{21} \approx 4.583</span>). tangent plane: <span class="m" data-tex="z = 1 - 2(x - 1) - 4(y - 1) = 7 - 2x - 4y">z = 1 - 2(x - 1) - 4(y - 1) = 7 - 2x - 4y</span>. 확인: (1, 1)을 넣으면 1.</p></div>
   <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §4.4</b> (Tangent Planes).</p>
-  <p class="key"><b>기억할 한 줄.</b> tangent plane = 두 tangent line의 평면: <span class="m" data-tex="z = f + f_x(x - a) + f_y(y - b)">z = f + f_x(x - a) + f_y(y - b)</span>, 법선 <span class="m" data-tex="\langle -f_x, -f_y, 1\rangle">\langle -f_x, -f_y, 1\rangle</span>.</p>
+  <p class="key"><b>기억할 한 줄.</b> tangent plane = 두 tangent line의 평면: <span class="m" data-tex="z = f + f_x(x - a) + f_y(y - b)">z = f + f_x(x - a) + f_y(y - b)</span>, normal <span class="m" data-tex="\langle -f_x, -f_y, 1\rangle">\langle -f_x, -f_y, 1\rangle</span>.</p>
 </section>
 
 <!-- 4 -->
 <section id="s4">
   <h2 data-short="선형 근사"><span class="no">4</span>선형 근사와 differential</h2>
-  <div class="ask"><p class="tag">질문</p><p>점에서 조금 움직였을 때 곡면의 높이 변화를 tangent plane으로 어림하면 얼마나 정확할까요?</p></div>
+  <div class="ask"><p class="tag">질문</p><p>점에서 조금 움직였을 때 곡면의 높이 변화를 tangent plane으로 추정하면 얼마나 정확할까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt>L(x, y)</dt><dd>linearization: tangent plane의 높이. 점 근처에서 <span class="m" data-tex="f \approx L">f \approx L</span>.</dd>
     <dt>dx, dy</dt><dd>x, y의 작은 변화 (= Δx, Δy).</dd>
@@ -170,7 +170,7 @@
     <div class="read" id="r4" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="L(x,y) = f(a,b) + f_x(a,b)(x - a) + f_y(a,b)(y - b), \qquad \Cr{dz} = f_x\,dx + f_y\,dy \;\approx\; \Cb{\Delta z} = f(a{+}dx,\,b{+}dy) - f(a,b)"></div>
-  <p class="say">말로 하면: 점 근처에서는 곡면 대신 tangent plane을 써도 됩니다. 평면을 따라간 변화 dz는 실제 변화 Δz와 '걸음의 제곱' 정도만 다릅니다. 걸음을 10배 줄이면 오차는 100배 줄어드니, 확대할수록 곡면이 평면과 구별되지 않습니다.</p>
+  <p class="say">쉽게 말하면: 점 근처에서는 곡면 대신 tangent plane을 써도 됩니다. 평면을 따라간 변화 dz는 실제 변화 Δz와 '걸음의 제곱' 정도만 다릅니다. 걸음을 10배 줄이면 오차는 100배 줄어드니, 확대할수록 곡면이 평면과 구별되지 않습니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <p><span class="m" data-tex="f = 4 - x^2 - 2y^2">f = 4 - x^2 - 2y^2</span>, (1, 1)에서 (1.05, 1.1)로: <span class="m" data-tex="dx = 0.05">dx = 0.05</span>, <span class="m" data-tex="dy = 0.1">dy = 0.1</span>. <span class="m" data-tex="dz = -2(0.05) - 4(0.1) = -0.5">dz = -2(0.05) - 4(0.1) = -0.5</span>이니 <span class="m" data-tex="L = 0.5">L = 0.5</span>. 실제 <span class="m" data-tex="f(1.05, 1.1) = 4 - 1.1025 - 2.42 = 0.4775">f(1.05, 1.1) = 4 - 1.1025 - 2.42 = 0.4775</span>, <span class="m" data-tex="\Delta z = -0.5225">\Delta z = -0.5225</span>. 차이 <span class="m" data-tex="-0.0225 = -(dx^2 + 2dy^2)">-0.0225 = -(dx^2 + 2dy^2)</span>: 걸음의 제곱 크기입니다. (점 (1.1, 0.95)로 가면 <span class="m" data-tex="dz = 0">dz = 0</span>, <span class="m" data-tex="\Delta z = -0.015">\Delta z = -0.015</span>.)</p></div>
   <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §4.4</b> (Linear Approximations, Differentials).</p>
@@ -179,27 +179,27 @@
 
 <!-- 5 -->
 <section id="s5">
-  <h2 data-short="미분 가능성"><span class="no">5</span>미분 가능성</h2>
-  <div class="ask"><p class="tag">질문</p><p>편미분 <span class="m" data-tex="f_x">f_x</span>, <span class="m" data-tex="f_y">f_y</span>가 둘 다 있으면 tangent plane이 늘 곡면을 잘 대신할까요?</p></div>
+  <h2 data-short="Differentiability"><span class="no">5</span>Differentiability</h2>
+  <div class="ask"><p class="tag">질문</p><p>partial derivative <span class="m" data-tex="f_x">f_x</span>, <span class="m" data-tex="f_y">f_y</span>가 둘 다 있으면 tangent plane이 늘 곡면을 잘 대신할까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
-    <dt>differentiable</dt><dd>미분 가능: <span class="m" data-tex="\Delta z = f_x\Delta x + f_y\Delta y + \varepsilon_1\Delta x + \varepsilon_2\Delta y">\Delta z = f_x\Delta x + f_y\Delta y + \varepsilon_1\Delta x + \varepsilon_2\Delta y</span>이고 걸음 → 0이면 <span class="m" data-tex="\varepsilon_1, \varepsilon_2 \to 0">\varepsilon_1, \varepsilon_2 \to 0</span>. 확대하면 평평해진다는 뜻.</dd>
+    <dt>differentiable</dt><dd>differentiable: <span class="m" data-tex="\Delta z = f_x\Delta x + f_y\Delta y + \varepsilon_1\Delta x + \varepsilon_2\Delta y">\Delta z = f_x\Delta x + f_y\Delta y + \varepsilon_1\Delta x + \varepsilon_2\Delta y</span>이고 걸음 → 0이면 <span class="m" data-tex="\varepsilon_1, \varepsilon_2 \to 0">\varepsilon_1, \varepsilon_2 \to 0</span>. 확대하면 평평해진다는 뜻.</dd>
     <dt><span class="m" data-tex="\varepsilon_1">ε₁</span>, <span class="m" data-tex="\varepsilon_2">ε₂</span></dt><dd>평면으로 어림했을 때 남는 오차의 비율.</dd>
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
-      <li>6장의 <span class="m" data-tex="f = xy/(x^2 + y^2)">f = xy/(x^2 + y^2)</span> (<span class="m" data-tex="f(0, 0) = 0">f(0, 0) = 0</span>)입니다. 두 축 위에서 f = 0이라 <span class="m" data-tex="f_x(0, 0) = f_y(0, 0) = 0">f_x(0, 0) = f_y(0, 0) = 0</span>: 편미분이 주는 '평면'은 회색 <span class="m" data-tex="z = 0">z = 0</span>.</li>
-      <li>§4와 같은 방법으로 확대해 보세요 (x, y, z를 같은 비율로). 평평해지기는커녕 점점 가팔라집니다: 미분 불가능.</li>
+      <li>6장의 <span class="m" data-tex="f = xy/(x^2 + y^2)">f = xy/(x^2 + y^2)</span> (<span class="m" data-tex="f(0, 0) = 0">f(0, 0) = 0</span>)입니다. 두 축 위에서 f = 0이라 <span class="m" data-tex="f_x(0, 0) = f_y(0, 0) = 0">f_x(0, 0) = f_y(0, 0) = 0</span>: partial derivative가 주는 '평면'은 회색 <span class="m" data-tex="z = 0">z = 0</span>.</li>
+      <li>§4와 같은 방법으로 확대해 보세요 (x, y, z를 같은 비율로). 평평해지기는커녕 점점 가팔라집니다: derivative 불가능.</li>
     </ol></div>
     <div class="ctl"><label>확대 <input type="range" id="i5z" min="0" max="1.5" step="0.05" value="0"><output id="o5z"></output></label></div>
     <canvas id="cv5" aria-label="확대해도 평평해지지 않는 곡면 xy/(x² + y²)"></canvas>
     <div class="read" id="r5" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\Delta z = f_x\,\Delta x + f_y\,\Delta y + \varepsilon_1\Delta x + \varepsilon_2\Delta y,\ \ \varepsilon_{1,2} \to 0 \qquad f_x, f_y \text{ continuous near } (a,b) \;\Rightarrow\; f \text{ differentiable}"></div>
-  <p class="say">말로 하면: 편미분은 두 방향만 봅니다. 미분 가능은 '모든 방향에서 평면이 맞는다'는 더 강한 말입니다. <span class="m" data-tex="xy/(x^2 + y^2)">xy/(x^2 + y^2)</span>는 두 축 방향으로는 평평하지만 대각선 <span class="m" data-tex="y = x">y = x</span> 위에서는 늘 1/2이라 원점에서 연속조차 아니니, 평면으로 대신할 수 없습니다. 실용적인 판정: 편미분이 그 근처에서 연속이면 미분 가능.</p>
+  <p class="say">쉽게 말하면: partial derivative는 두 방향만 봅니다. differentiable은 '모든 방향에서 평면이 맞는다'는 더 강한 말입니다. <span class="m" data-tex="xy/(x^2 + y^2)">xy/(x^2 + y^2)</span>는 두 축 방향으로는 평평하지만 대각선 <span class="m" data-tex="y = x">y = x</span> 위에서는 늘 1/2이라 원점에서 연속조차 아니니, 평면으로 대신할 수 없습니다. 실용적인 판정: partial derivative가 그 근처에서 연속이면 differentiable.</p>
   <div class="ex"><p class="tag">계산 예제</p>
-    <p><span class="m" data-tex="f(x, y) = xy/(x^2 + y^2)">f(x, y) = xy/(x^2 + y^2)</span>, <span class="m" data-tex="f(0, 0) = 0">f(0, 0) = 0</span>: <span class="m" data-tex="f(h, 0) = 0">f(h, 0) = 0</span>이라 <span class="m" data-tex="f_x(0, 0) = \lim (0 - 0)/h = 0">f_x(0, 0) = \lim (0 - 0)/h = 0</span>, 같은 이유로 <span class="m" data-tex="f_y(0, 0) = 0">f_y(0, 0) = 0</span>. 편미분이 말하는 평면은 <span class="m" data-tex="z = 0">z = 0</span>인데, <span class="m" data-tex="y = x">y = x</span> 위에서 <span class="m" data-tex="f = 1/2">f = 1/2</span>이라 원점에 아무리 가까워도 평면과 1/2씩 어긋납니다. 반면 <span class="m" data-tex="4 - x^2 - 2y^2">4 - x^2 - 2y^2</span>는 편미분 <span class="m" data-tex="-2x">-2x</span>, <span class="m" data-tex="-4y">-4y</span>가 연속이라 어디서나 미분 가능합니다.</p></div>
+    <p><span class="m" data-tex="f(x, y) = xy/(x^2 + y^2)">f(x, y) = xy/(x^2 + y^2)</span>, <span class="m" data-tex="f(0, 0) = 0">f(0, 0) = 0</span>: <span class="m" data-tex="f(h, 0) = 0">f(h, 0) = 0</span>이라 <span class="m" data-tex="f_x(0, 0) = \lim (0 - 0)/h = 0">f_x(0, 0) = \lim (0 - 0)/h = 0</span>, 같은 이유로 <span class="m" data-tex="f_y(0, 0) = 0">f_y(0, 0) = 0</span>. partial derivative가 말하는 평면은 <span class="m" data-tex="z = 0">z = 0</span>인데, <span class="m" data-tex="y = x">y = x</span> 위에서 <span class="m" data-tex="f = 1/2">f = 1/2</span>이라 원점에 아무리 가까워도 평면과 1/2씩 어긋납니다. 반면 <span class="m" data-tex="4 - x^2 - 2y^2">4 - x^2 - 2y^2</span>는 partial derivative <span class="m" data-tex="-2x">-2x</span>, <span class="m" data-tex="-4y">-4y</span>가 연속이라 어디서나 미분 가능합니다.</p></div>
   <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §4.4</b> (Differentiability).</p>
-  <p class="key"><b>기억할 한 줄.</b> 편미분이 있다 ≠ 미분 가능. 편미분이 연속이면 미분 가능 (확대하면 평평).</p>
+  <p class="key"><b>기억할 한 줄.</b> partial derivative가 있다 ≠ differentiable. partial derivative가 연속이면 differentiable (확대하면 평평).</p>
 </section>
 
 <!-- 6 -->
@@ -224,7 +224,7 @@
     <div class="read" id="r6" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="dV = V_r\,dr + V_h\,dh = \Cr{2\pi r h\,dr} + \Cb{\pi r^2\,dh}, \qquad \frac{dV}{V} = 2\,\frac{dr}{r} + \frac{dh}{h}"></div>
-  <p class="say">말로 하면: 반지름이 dr 늘면 옆면에 두께 dr인 껍질 (넓이 <span class="m" data-tex="2\pi r h">2\pi r h</span> × 두께)이 붙고, 높이가 dh 늘면 뚜껑 (넓이 <span class="m" data-tex="\pi r^2">\pi r^2</span> × 두께)이 붙습니다. 둘을 더한 것이 dV. 오차의 부호를 모를 때는 최악의 경우로 절댓값을 더합니다. 상대 오차에서 r 앞의 2는 r이 제곱으로 들어가기 때문입니다.</p>
+  <p class="say">쉽게 말하면: 반지름이 dr 늘면 옆면에 두께 dr인 껍질 (넓이 <span class="m" data-tex="2\pi r h">2\pi r h</span> × 두께)이 붙고, 높이가 dh 늘면 뚜껑 (넓이 <span class="m" data-tex="\pi r^2">\pi r^2</span> × 두께)이 붙습니다. 둘을 더한 것이 dV. 오차의 부호를 모를 때는 최악의 경우로 절댓값을 더합니다. 상대 오차에서 r 앞의 2는 r이 제곱으로 들어가기 때문입니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <p>r = 10 cm, h = 25 cm, |dr|, |dh| ≤ 0.1 cm: <span class="m" data-tex="V = 2500\pi \approx 7853.98">V = 2500\pi \approx 7853.98</span> cm³. <span class="m" data-tex="dV = 2\pi(10)(25)(0.1) + \pi(100)(0.1) = 50\pi + 10\pi = 60\pi \approx 188.50">dV = 2\pi(10)(25)(0.1) + \pi(100)(0.1) = 50\pi + 10\pi = 60\pi \approx 188.50</span> cm³ (실제 최대 <span class="m" data-tex="\Delta V \approx 60.451\pi \approx 189.91">\Delta V \approx 60.451\pi \approx 189.91</span>). 상대 오차 <span class="m" data-tex="2(0.01) + 0.004 = 0.024">2(0.01) + 0.004 = 0.024</span> = 2.4%. 껍질 쪽이 5배 크니 반지름을 더 정확히 재야 합니다.</p></div>
   <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §4.4</b> (Differentials).</p>
@@ -236,7 +236,7 @@
   <h2 data-short="연습 문제"><span class="no">7</span>연습 문제</h2>
   <div class="prob"><p class="q"><b>P1.</b> <span class="m" data-tex="f(x, y) = x^2y + 3y^3">f(x, y) = x^2y + 3y^3</span>의 <span class="m" data-tex="f_x(1, -1)">f_x(1, -1)</span>, <span class="m" data-tex="f_y(1, -1)">f_y(1, -1)</span>을 구하세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="f_x = 2xy">f_x = 2xy</span> → <span class="m" data-tex="f_x(1, -1) = -2">f_x(1, -1) = -2</span>.</li><li><span class="m" data-tex="f_y = x^2 + 9y^2">f_y = x^2 + 9y^2</span> → <span class="m" data-tex="f_y(1, -1) = 1 + 9 = 10">f_y(1, -1) = 1 + 9 = 10</span>.</li></ol></details></div>
-  <div class="prob"><p class="q"><b>P2.</b> <span class="m" data-tex="f = e^x\sin y">f = e^x\sin y</span>의 2계 편미분 네 개를 모두 구하고 <span class="m" data-tex="f_{xx} + f_{yy}">f_{xx} + f_{yy}</span>를 계산하세요.</p>
+  <div class="prob"><p class="q"><b>P2.</b> <span class="m" data-tex="f = e^x\sin y">f = e^x\sin y</span>의 2계 partial derivative 네 개를 모두 구하고 <span class="m" data-tex="f_{xx} + f_{yy}">f_{xx} + f_{yy}</span>를 계산하세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="f_x = e^x\sin y">f_x = e^x\sin y</span>, <span class="m" data-tex="f_y = e^x\cos y">f_y = e^x\cos y</span>.</li><li><span class="m" data-tex="f_{xx} = e^x\sin y">f_{xx} = e^x\sin y</span>, <span class="m" data-tex="f_{yy} = -e^x\sin y">f_{yy} = -e^x\sin y</span>, <span class="m" data-tex="f_{xy} = f_{yx} = e^x\cos y">f_{xy} = f_{yx} = e^x\cos y</span> (Clairaut).</li><li><span class="m" data-tex="f_{xx} + f_{yy} = 0">f_{xx} + f_{yy} = 0</span>: 이런 함수를 harmonic이라 합니다.</li></ol></details></div>
   <div class="prob"><p class="q"><b>P3.</b> <span class="m" data-tex="z = x^2 + y^2">z = x^2 + y^2</span>의 점 (1, 2, 5)에서 tangent plane을 구하세요.</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="f_x = 2x = 2">f_x = 2x = 2</span>, <span class="m" data-tex="f_y = 2y = 4">f_y = 2y = 4</span>.</li><li><span class="m" data-tex="z = 5 + 2(x - 1) + 4(y - 2) = 2x + 4y - 5">z = 5 + 2(x - 1) + 4(y - 2) = 2x + 4y - 5</span>.</li></ol></details></div>
@@ -254,13 +254,13 @@
 <section id="sx">
   <h2 data-short="시험 대비"><span class="no">8</span>시험 대비 문제</h2>
   <div class="tip"><p class="tag">시험에 잘 나오는 것</p><ul class="plain">
-    <li>편미분과 2계 편미분 계산 (곱·합성 함수 규칙과 함께), Clairaut로 검산.</li>
-    <li>tangent plane과 법선 직선 (normal line)의 식.</li>
-    <li>선형 근사로 값 어림하기, differential로 최대 오차·상대 오차.</li>
-    <li>정의 (극한)로 원점의 편미분 구하기, 편미분이 있어도 미분 불가능한 예.</li>
+    <li>partial derivative와 2계 partial derivative 계산 (곱·합성 함수 규칙과 함께), Clairaut로 검산.</li>
+    <li>tangent plane과 normal 직선 (normal line)의 식.</li>
+    <li>선형 근사로 값 추정하기, differential로 최대 오차·상대 오차.</li>
+    <li>정의 (limit)로 원점의 partial derivative 구하기, partial derivative가 있어도 derivative 불가능한 예.</li>
     <li>PDE (열, Laplace)를 만족하는지 보이기.</li>
   </ul></div>
-  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 편미분 계산</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: partial derivative 계산</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
     <p class="q"><b>E1.</b> <span class="m" data-tex="f(x, y) = x\,e^{xy}">f(x, y) = x\,e^{xy}</span>.</p>
     <ol class="parts"><li><span class="m" data-tex="f_x">f_x</span>, <span class="m" data-tex="f_y">f_y</span>를 구하세요.</li><li><span class="m" data-tex="f_{xy}">f_{xy}</span>와 <span class="m" data-tex="f_{yx}">f_{yx}</span>를 따로 구해 같음을 확인하세요.</li><li>(1, 0)에서 값을 쓰세요.</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
@@ -270,12 +270,12 @@
     </ol><p class="pitfall"><b>자주 하는 실수</b> <span class="m" data-tex="f_x">f_x</span>에서 앞의 x를 상수처럼 두고 <span class="m" data-tex="x\,y\,e^{xy}">x\,y\,e^{xy}</span>만 쓰는 것. x는 앞에도 지수에도 있으니 곱의 규칙이 필요합니다.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: tangent plane·선형 근사</span><span class="chip lvl">★★</span><span class="chip">약 10분</span></p>
     <p class="q"><b>E2.</b> <span class="m" data-tex="f(x, y) = \sqrt{29 - x^2 - 4y^2}">f(x, y) = \sqrt{29 - x^2 - 4y^2}</span>, 점 (3, 2).</p>
-    <ol class="parts"><li>곡면 <span class="m" data-tex="z = f(x, y)">z = f(x, y)</span>의 tangent plane을 구하세요.</li><li>그것으로 <span class="m" data-tex="f(2.9, 2.05)">f(2.9, 2.05)</span>를 어림하고 실제 값과 비교하세요.</li><li>그 점에서의 법선 직선 (normal line)을 쓰세요.</li></ol>
+    <ol class="parts"><li>곡면 <span class="m" data-tex="z = f(x, y)">z = f(x, y)</span>의 tangent plane을 구하세요.</li><li>그것으로 <span class="m" data-tex="f(2.9, 2.05)">f(2.9, 2.05)</span>를 어림하고 실제 값과 비교하세요.</li><li>그 점에서의 normal 직선 (normal line)을 쓰세요.</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li><span class="m" data-tex="f(3, 2) = \sqrt{29 - 9 - 16} = 2">f(3, 2) = \sqrt{29 - 9 - 16} = 2</span>. <span class="m" data-tex="f_x = -x/f = -3/2">f_x = -x/f = -3/2</span>, <span class="m" data-tex="f_y = -4y/f = -4">f_y = -4y/f = -4</span>. 평면: <span class="m" data-tex="z = 2 - \tfrac32(x - 3) - 4(y - 2) = 14.5 - 1.5x - 4y">z = 2 - \tfrac32(x - 3) - 4(y - 2) = 14.5 - 1.5x - 4y</span>.</li>
       <li><span class="m" data-tex="L(2.9, 2.05) = 2 - 1.5(-0.1) - 4(0.05) = 1.95">L(2.9, 2.05) = 2 - 1.5(-0.1) - 4(0.05) = 1.95</span>. 실제 <span class="m" data-tex="\sqrt{29 - 8.41 - 16.81} = \sqrt{3.78} \approx 1.9442">\sqrt{29 - 8.41 - 16.81} = \sqrt{3.78} \approx 1.9442</span>.</li>
-      <li>법선 <span class="m" data-tex="\langle -f_x, -f_y, 1\rangle = \langle 1.5, 4, 1\rangle \parallel \langle 3, 8, 2\rangle">\langle -f_x, -f_y, 1\rangle = \langle 1.5, 4, 1\rangle \parallel \langle 3, 8, 2\rangle</span>: <span class="m" data-tex="(x, y, z) = (3, 2, 2) + t\,\langle 3, 8, 2\rangle">(x, y, z) = (3, 2, 2) + t\,\langle 3, 8, 2\rangle</span>.</li>
-    </ol><p class="pitfall"><b>자주 하는 실수</b> 법선을 <span class="m" data-tex="\langle f_x, f_y, 1\rangle">\langle f_x, f_y, 1\rangle</span>로 쓰는 것 (부호). <span class="m" data-tex="z = f">z = f</span>를 <span class="m" data-tex="f - z = 0">f - z = 0</span>으로 보면 법선은 <span class="m" data-tex="\langle f_x, f_y, -1\rangle">\langle f_x, f_y, -1\rangle</span>, 즉 <span class="m" data-tex="\langle -f_x, -f_y, 1\rangle">\langle -f_x, -f_y, 1\rangle</span>과 평행합니다.</p></details></div>
+      <li>normal <span class="m" data-tex="\langle -f_x, -f_y, 1\rangle = \langle 1.5, 4, 1\rangle \parallel \langle 3, 8, 2\rangle">\langle -f_x, -f_y, 1\rangle = \langle 1.5, 4, 1\rangle \parallel \langle 3, 8, 2\rangle</span>: <span class="m" data-tex="(x, y, z) = (3, 2, 2) + t\,\langle 3, 8, 2\rangle">(x, y, z) = (3, 2, 2) + t\,\langle 3, 8, 2\rangle</span>.</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> normal을 <span class="m" data-tex="\langle f_x, f_y, 1\rangle">\langle f_x, f_y, 1\rangle</span>로 쓰는 것 (부호). <span class="m" data-tex="z = f">z = f</span>를 <span class="m" data-tex="f - z = 0">f - z = 0</span>으로 보면 normal은 <span class="m" data-tex="\langle f_x, f_y, -1\rangle">\langle f_x, f_y, -1\rangle</span>, 즉 <span class="m" data-tex="\langle -f_x, -f_y, 1\rangle">\langle -f_x, -f_y, 1\rangle</span>과 평행합니다.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: differential 오차</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
     <p class="q"><b>E3.</b> 원뿔의 반지름 r = 5 cm, 높이 h = 12 cm를 각각 최대 0.05 cm 오차로 쟀습니다. <span class="m" data-tex="V = \tfrac13\pi r^2h">V = \tfrac13\pi r^2h</span>.</p>
     <ol class="parts"><li>dV를 dr, dh로 쓰세요.</li><li>부피의 최대 오차를 어림하세요.</li><li>상대 오차는? 어느 측정이 더 중요한가요?</li></ol>
@@ -284,14 +284,14 @@
       <li><span class="m" data-tex="|dV| \le \tfrac23\pi(5)(12)(0.05) + \tfrac13\pi(25)(0.05) = 2\pi + \tfrac{5}{12}\pi = \tfrac{7.25}{3}\pi \approx 7.592">|dV| \le \tfrac23\pi(5)(12)(0.05) + \tfrac13\pi(25)(0.05) = 2\pi + \tfrac{5}{12}\pi = \tfrac{7.25}{3}\pi \approx 7.592</span> cm³.</li>
       <li><span class="m" data-tex="V = 100\pi \approx 314.16">V = 100\pi \approx 314.16</span> cm³ → 상대 오차 ≈ 2.42%. r 항이 dV의 82.8%라 반지름 측정이 더 중요합니다.</li>
     </ol><p class="pitfall"><b>자주 하는 실수</b> 오차에 부호를 붙여 두 항이 서로 지워지게 하는 것. '최대' 오차는 각 항의 절댓값을 더합니다.</p></details></div>
-  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 정의로 편미분, 미분 가능성</span><span class="chip lvl">★★★</span><span class="chip">약 10분</span></p>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 정의로 partial derivative, differentiability</span><span class="chip lvl">★★★</span><span class="chip">약 10분</span></p>
     <p class="q"><b>E4.</b> <span class="m" data-tex="f(x, y) = \dfrac{2xy}{x^2 + y^2}">f(x, y) = \dfrac{2xy}{x^2 + y^2}</span> (<span class="m" data-tex="(x, y) \ne (0, 0)">(x, y) \ne (0, 0)</span>), <span class="m" data-tex="f(0, 0) = 0">f(0, 0) = 0</span>.</p>
     <ol class="parts"><li>정의로 <span class="m" data-tex="f_x(0, 0)">f_x(0, 0)</span>과 <span class="m" data-tex="f_y(0, 0)">f_y(0, 0)</span>을 구하세요.</li><li>f가 원점에서 연속이 아님을 보이세요.</li><li>f는 원점에서 미분 가능한가요? 이유를 말로 쓰세요.</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li><span class="m" data-tex="f(h, 0) = 0">f(h, 0) = 0</span>이라 <span class="m" data-tex="f_x(0, 0) = \lim_{h\to0}(0 - 0)/h = 0">f_x(0, 0) = \lim_{h\to0}(0 - 0)/h = 0</span>. 같은 이유로 <span class="m" data-tex="f_y(0, 0) = 0">f_y(0, 0) = 0</span>.</li>
       <li><span class="m" data-tex="y = x">y = x</span>를 따라 <span class="m" data-tex="f = 2x^2/(2x^2) = 1 \ne 0 = f(0, 0)">f = 2x^2/(2x^2) = 1 \ne 0 = f(0, 0)</span> → 연속 아님.</li>
-      <li>미분 가능하면 연속이어야 합니다. 연속이 아니니 미분 불가능: 편미분이 있어도 평면 <span class="m" data-tex="z = 0">z = 0</span>은 대각선 방향의 높이 1을 전혀 따라가지 못합니다.</li>
-    </ol><p class="pitfall"><b>자주 하는 실수</b> '<span class="m" data-tex="f_x">f_x</span>, <span class="m" data-tex="f_y">f_y</span>가 있으니 미분 가능'이라고 쓰는 것. 판정에 필요한 것은 편미분의 '연속'입니다.</p></details></div>
+      <li>미분 가능하면 연속이어야 합니다. 연속이 아니니 derivative 불가능: partial derivative가 있어도 평면 <span class="m" data-tex="z = 0">z = 0</span>은 대각선 방향의 높이 1을 전혀 따라가지 못합니다.</li>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> '<span class="m" data-tex="f_x">f_x</span>, <span class="m" data-tex="f_y">f_y</span>가 있으니 differentiable'이라고 쓰는 것. 판정에 필요한 것은 partial derivative의 '연속'입니다.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 수평 tangent plane</span><span class="chip lvl">★★</span><span class="chip">약 7분</span></p>
     <p class="q"><b>E5.</b> <span class="m" data-tex="z = x^2 + xy + y^2 - 3x">z = x^2 + xy + y^2 - 3x</span>.</p>
     <ol class="parts"><li>점 (1, 1)에서 tangent plane을 구하세요.</li><li>tangent plane이 수평인 점을 찾으세요 (z 좌표까지).</li></ol>
@@ -312,13 +312,13 @@
 <!-- MATLAB -->
 <section id="sm">
   <h2 data-short="MATLAB 실습"><span class="no">9</span>MATLAB 실습</h2>
-  <p class="note">아래 code를 복사해 MATLAB에 붙여 넣으세요. 기대값은 같은 계산을 Python (tools/ch07_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
-  <div class="prob"><p class="q"><b>M1.</b> <b class="qt">수치 편미분</b> 중앙 차분으로 (1, 1)의 <span class="m" data-tex="f_x">f_x</span>, <span class="m" data-tex="f_y">f_y</span>를 어림합니다.</p>
+  <p class="note">아래 code를 복사해 MATLAB에 붙여 넣으세요. expected value는 같은 계산을 Python (tools/ch07_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
+  <div class="prob"><p class="q"><b>M1.</b> <b class="qt">수치 partial derivative</b> 중앙 차분으로 (1, 1)의 <span class="m" data-tex="f_x">f_x</span>, <span class="m" data-tex="f_y">f_y</span>를 추정합니다.</p>
     <div class="codebox"><pre>f = @(x,y) 4 - x.^2 - 2*y.^2;
 h = 1e-5;
 fx = (f(1+h,1) - f(1-h,1)) / (2*h)     % x 방향 기울기 / slope in x
 fy = (f(1,1+h) - f(1,1-h)) / (2*h)     % y 방향 기울기 / slope in y</pre></div>
-    <details><summary>기대값</summary><p class="mlout">fx = -2.0000
+    <details><summary>expected value</summary><p class="mlout">fx = -2.0000
 fy = -4.0000</p></details></div>
   <div class="prob"><p class="q"><b>M2.</b> <b class="qt">tangent plane 그리기</b> 곡면과 tangent plane <span class="m" data-tex="z = 7 - 2x - 4y">z = 7 - 2x - 4y</span>를 함께 그려 (1, 1)에서 닿는지 봅니다.</p>
     <div class="codebox"><pre>f = @(x,y) 4 - x.^2 - 2*y.^2;
@@ -327,7 +327,7 @@ fsurf(f, [0 2 0 2]); hold on
 fsurf(L, [0.5 1.5 0.5 1.5], 'FaceAlpha', 0.4, 'EdgeColor', 'none')
 plot3(1, 1, f(1,1), 'ko', 'MarkerFaceColor', 'k'); view(-35, 25)
 touch = [L(1,1) f(1,1)]                  % 같아야 함 / must be equal</pre></div>
-    <details><summary>기대값</summary><p class="mlout">touch = 1  1</p></details></div>
+    <details><summary>expected value</summary><p class="mlout">touch = 1  1</p></details></div>
   <div class="prob"><p class="q"><b>M3.</b> <b class="qt">오차는 걸음의 제곱</b> 걸음 s를 줄여 가며 <span class="m" data-tex="f - L">f - L</span>을 봅니다 (<span class="m" data-tex="dx = s">dx = s</span>, <span class="m" data-tex="dy = 2s">dy = 2s</span>).</p>
     <div class="codebox"><pre>f = @(x,y) 4 - x.^2 - 2*y.^2;
 L = @(x,y) 7 - 2*x - 4*y;
@@ -335,7 +335,7 @@ for s = [0.1 0.01 0.001]
     err = f(1+s, 1+2*s) - L(1+s, 1+2*s);
     fprintf('s = %g: err = %.3e, err/s^2 = %.4f\n', s, err, err/s^2)
 end</pre></div>
-    <details><summary>기대값</summary><p class="mlout">s = 0.1: err = -9.000e-02, err/s^2 = -9.0000
+    <details><summary>expected value</summary><p class="mlout">s = 0.1: err = -9.000e-02, err/s^2 = -9.0000
 s = 0.01: err = -9.000e-04, err/s^2 = -9.0000
 s = 0.001: err = -9.000e-06, err/s^2 = -9.0000</p><p>오차 ÷ s²가 −9로 일정: <span class="m" data-tex="-(dx^2 + 2dy^2) = -(1 + 8)s^2">-(dx^2 + 2dy^2) = -(1 + 8)s^2</span>.</p></details></div>
 </section>
@@ -349,9 +349,9 @@ s = 0.001: err = -9.000e-06, err/s^2 = -9.0000</p><p>오차 ÷ s²가 −9로 �
     <tbody>
       <tr><td class="num">1</td><td><span class="m" data-tex="f_x">f_x</span> = y를 고정한 단면의 기울기, <span class="m" data-tex="f_y">f_y</span> = x를 고정한 단면의 기울기.</td></tr>
       <tr><td class="num">2</td><td><span class="m" data-tex="f_{xy}">f_{xy}</span> = 꼬임; 네 모서리 식이 대칭이라 <span class="m" data-tex="f_{xy} = f_{yx}">f_{xy} = f_{yx}</span> (Clairaut).</td></tr>
-      <tr><td class="num">3</td><td>tangent plane <span class="m" data-tex="z = f + f_x(x - a) + f_y(y - b)">z = f + f_x(x - a) + f_y(y - b)</span>, 법선 <span class="m" data-tex="\langle -f_x, -f_y, 1\rangle = \mathbf u \times \mathbf v">\langle -f_x, -f_y, 1\rangle = \mathbf u \times \mathbf v</span>.</td></tr>
+      <tr><td class="num">3</td><td>tangent plane <span class="m" data-tex="z = f + f_x(x - a) + f_y(y - b)">z = f + f_x(x - a) + f_y(y - b)</span>, normal <span class="m" data-tex="\langle -f_x, -f_y, 1\rangle = \mathbf u \times \mathbf v">\langle -f_x, -f_y, 1\rangle = \mathbf u \times \mathbf v</span>.</td></tr>
       <tr><td class="num">4</td><td><span class="m" data-tex="\Delta z \approx dz = f_x\,dx + f_y\,dy">\Delta z \approx dz = f_x\,dx + f_y\,dy</span>, 오차 ~ 걸음²: 확대하면 평평.</td></tr>
-      <tr><td class="num">5</td><td>편미분이 있다 ≠ 미분 가능; 편미분이 연속이면 미분 가능.</td></tr>
+      <tr><td class="num">5</td><td>partial derivative가 있다 ≠ differentiable; partial derivative가 연속이면 differentiable.</td></tr>
       <tr><td class="num">6</td><td>최대 오차 ≈ <span class="m" data-tex="|f_x||dx| + |f_y||dy|">|f_x||dx| + |f_y||dy|</span>; 큰 항이 개선할 측정.</td></tr>
     </tbody>
   </table></div>
@@ -368,10 +368,10 @@ s = 0.001: err = -9.000e-06, err/s^2 = -9.0000</p><p>오차 ÷ s²가 −9로 �
       <tr><td>dz, Δz</td><td>differential, increment</td><td>평면의 변화, 실제 변화</td></tr>
       <tr><td>differentiable</td><td>differentiability</td><td>확대하면 평평해짐</td></tr>
       <tr><td>dV/V</td><td>relative error</td><td>전체에 대한 오차의 비율</td></tr>
-      <tr><td>PDE</td><td>partial differential equation</td><td>편미분이 든 방정식 (열, Laplace)</td></tr>
+      <tr><td>PDE</td><td>partial differential equation</td><td>partial derivative가 든 방정식 (열, Laplace)</td></tr>
     </tbody>
   </table></div>
-  <p class="note">다음 장: 8장 chain rule과 gradient. 두 편미분을 vector 하나 ∇f로 묶으면 어느 방향의 기울기든 ∇f · u로 나오고, 그 방향이 가장 가파른 길이 됩니다.</p>
+  <p class="note">다음 장: 8장 chain rule과 gradient. 두 partial derivative를 vector 하나 ∇f로 묶으면 어느 방향의 기울기든 ∇f · u로 나오고, 그 방향이 가장 가파른 길이 됩니다.</p>
 </section>
 </main>
 </div>

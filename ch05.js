@@ -1,6 +1,6 @@
-/* 5장 호의 길이와 curvature: 그림 code (c3.js, c3d.js 다음에 읽는다)
+/* 5장 arc length와 curvature: 그림 code (c3.js, c3d.js 다음에 읽는다)
    Chapter 5, Arc Length and Curvature: figure code (loaded after c3.js and c3d.js)
-   색 약속 / colour code: 곡선 = 검정 (c.ink), 현·T = 빨강 (c.fa), N = 보라 (c.vio), B = 초록 (c.ok), 접촉원 = 주황 점선 (c.miss)
+   색 약속 / colour code: 곡선 = 검정 (c.ink), 현·T = 빨강 (c.fa), N = 보라 (c.vio), B = 초록 (c.ok), osculating circle = 주황 점선 (c.miss)
    curve = black, chords and T = red, N = violet, B = green, osculating circle = dashed orange */
 "use strict";
 
@@ -33,11 +33,11 @@ const CU = { r: t => [t, t * t, 2 * t * t * t / 3], r1: t => [1, 2 * t, 2 * t * 
 const TRr = t => [(2 + Math.cos(3 * t)) * Math.cos(2 * t), (2 + Math.cos(3 * t)) * Math.sin(2 * t), Math.sin(3 * t)];
 const TR = { r: TRr, r1: t => d1(TRr, t), r2: t => d2(TRr, t), a: 0, b: TAU, center: [0, 0, 0], range: 3.3, ax: { x: [-3.3, 3.8], y: [-3.3, 3.8], z: [-1.5, 1.9] } };
 const CV = { helix: HX, cubic: CU, trefoil: TR };
-/* 세잎 매듭 길이 (수치 적분 대신 아주 잘게 나눈 현의 합) / trefoil length (a very fine chord sum in place of a numerical integral) */
+/* 세잎 매듭 길이 (수치 integral 대신 아주 잘게 나눈 현의 합) / trefoil length (a very fine chord sum in place of a numerical integral) */
 const TR_LEN = (() => { const P = samp(TRr, 0, TAU, 8000); let L = 0; for (let i = 1; i < P.length; i++) L += V3.len(V3.sub(P[i], P[i - 1])); return L; })();
 const EXACT = { helix: 2 * Math.PI * Math.sqrt(4.25), cubic: 1.5 + 2 * Math.pow(1.5, 3) / 3, trefoil: TR_LEN };
 
-/* ---------- §1 유도 띠: 현의 합 → 적분 / derivation strip: chord sum → integral ---------- */
+/* ---------- §1 유도 띠: 현의 합 → integral / derivation strip: chord sum → integral ---------- */
 (function () {
   const opt = { az: -35, el: 24, range: 2.45, center: [0, 0, 1.57], hint: false };
   const chords = n => Array.from({ length: n + 1 }, (_, i) => HX.r(TAU * i / n));
@@ -64,7 +64,7 @@ const EXACT = { helix: 2 * Math.PI * Math.sqrt(4.25), cubic: 1.5 + 2 * Math.pow(
   link3([fa, fb, fc]);
 })();
 
-/* ---------- §1 꺾은선과 적분 / polygon and integral ---------- */
+/* ---------- §1 꺾은선과 integral / polygon and integral ---------- */
 (function () {
   let key = "helix", n = 6;
   const f = fig3("cv1", H3, (S, c) => {
@@ -79,7 +79,7 @@ const EXACT = { helix: 2 * Math.PI * Math.sqrt(4.25), cubic: 1.5 + 2 * Math.pow(
     const C = CV[key], P = Array.from({ length: n + 1 }, (_, i) => C.r(C.a + (C.b - C.a) * i / n));
     let L = 0; for (let i = 1; i < P.length; i++) L += V3.len(V3.sub(P[i], P[i - 1]));
     const ex = EXACT[key];
-    const how = key === "helix" ? "2π√4.25" : key === "cubic" ? "∫₀^1.5 (1 + 2t²) dt" : tr("수치 적분", "numerical integral");
+    const how = key === "helix" ? "2π√4.25" : key === "cubic" ? "∫₀^1.5 (1 + 2t²) dt" : tr("수치 integral", "numerical integral");
     setText("r1", tr(
       `n = ${n}: 꺾은선 길이 ${fx(L, 4)}\n적분 ${how} = ${fx(ex, 4)} · 차이 ${fx(ex - L, 4)} (현은 늘 호보다 짧다)`,
       `n = ${n}: polygon length ${fx(L, 4)}\nintegral ${how} = ${fx(ex, 4)} · gap ${fx(ex - L, 4)} (a chord is never longer than its arc)`));
@@ -155,7 +155,7 @@ const EXACT = { helix: 2 * Math.PI * Math.sqrt(4.25), cubic: 1.5 + 2 * Math.pow(
     const C = CV[key], t = tOf(), T = Tof(C, t);
     sl.value = Math.round(s * 1000); setText("o3t", fx(t, 2));
     setText("r3", tr(
-      `t = ${fx(t, 3)}: T = ${vtx(T)} · |T| = ${fx(V3.len(T), 3)}` + (key === "helix" ? "\nhelix: T의 z 성분은 늘 0.243 → 머리가 높이 0.243인 원을 돈다" : ""),
+      `t = ${fx(t, 3)}: T = ${vtx(T)} · |T| = ${fx(V3.len(T), 3)}` + (key === "helix" ? "\nhelix: T의 z component는 늘 0.243 → 머리가 높이 0.243인 원을 돈다" : ""),
       `t = ${fx(t, 3)}: T = ${vtx(T)} · |T| = ${fx(V3.len(T), 3)}` + (key === "helix" ? "\nhelix: T's z component stays 0.243 → its tip circles at height 0.243" : "")));
     paint(g);
   }
@@ -204,7 +204,7 @@ const EXACT = { helix: 2 * Math.PI * Math.sqrt(4.25), cubic: 1.5 + 2 * Math.pow(
   });
 })();
 
-/* ---------- §4 접촉원 (2D) / the osculating circle (2D) ---------- */
+/* ---------- §4 osculating circle (2D) / the osculating circle (2D) ---------- */
 (function () {
   const CRV = {
     parab: { r: t => [t, t * t], r1: t => [1, 2 * t], r2: () => [0, 2], a: -2, b: 2, box: [-2.6, 2.6, -0.8, 4.4] },
@@ -251,7 +251,7 @@ const EXACT = { helix: 2 * Math.PI * Math.sqrt(4.25), cubic: 1.5 + 2 * Math.pow(
     const d = C.r1(t), sp = Math.hypot(d[0], d[1]), T = [d[0] / sp, d[1] / sp], ks = kap(C, t), N = ks >= 0 ? [-T[1], T[0]] : [T[1], -T[0]];
     const cc = k > 1e-3 ? [p[0] + N[0] / k, p[1] + N[1] / k] : null;
     setText("r4", tr(
-      `점 (${fx(p[0], 3)}, ${fx(p[1], 3)}) · κ = ${fx(k, 4)} · ρ = 1/κ = ${k > 1e-3 ? fx(1 / k, 3) : "∞ (직선처럼)"}` + (cc ? `\n접촉원 중심 (${fx(cc[0], 3)}, ${fx(cc[1], 3)}) = 점 + N/κ` : "\nκ = 0: 접촉원이 직선이 됨 (변곡점)"),
+      `점 (${fx(p[0], 3)}, ${fx(p[1], 3)}) · κ = ${fx(k, 4)} · ρ = 1/κ = ${k > 1e-3 ? fx(1 / k, 3) : "∞ (직선처럼)"}` + (cc ? `\n접촉원 중심 (${fx(cc[0], 3)}, ${fx(cc[1], 3)}) = 점 + N/κ` : "\nκ = 0: osculating circle이 직선이 됨 (변곡점)"),
       `point (${fx(p[0], 3)}, ${fx(p[1], 3)}) · κ = ${fx(k, 4)} · ρ = 1/κ = ${k > 1e-3 ? fx(1 / k, 3) : "∞ (like a line)"}` + (cc ? `\nosculating circle centre (${fx(cc[0], 3)}, ${fx(cc[1], 3)}) = point + N/κ` : "\nκ = 0: the osculating circle becomes a line (inflection point)")));
     paint(f); paint(g);
   }

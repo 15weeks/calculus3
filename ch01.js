@@ -1,6 +1,6 @@
 /* 1장 공간과 vector: 그림 code (c3.js, c3d.js 다음에 읽는다)
    Chapter 1, Space and Vectors: figure code (loaded after c3.js and c3d.js)
-   색 약속 / colour code: x 성분 = 주황 (c.miss), y = 초록 (c.ok), z = 파랑 (c.sig); vector a = 빨강 (c.fa), b = 보라 (c.vio), 결과 = 검정 (c.ink) */
+   색 약속 / colour code: x component = 주황 (c.miss), y = 초록 (c.ok), z = 파랑 (c.sig); vector a = 빨강 (c.fa), b = 보라 (c.vio), 결과 = 검정 (c.ink) */
 "use strict";
 
 const H3 = w => Math.round(Math.min(470, Math.max(300, w * 0.64)));   // 3D 그림 높이 / 3D figure height
@@ -314,7 +314,7 @@ function dragView(f, p, sx, sy) { const n = f.view.d; return f.pickPlane(sx, sy,
     const L = V3.len(v), u = V3.mul(v, 1 / L), ang = u.map(x => Math.acos(clamp(x, -1, 1)) * 180 / Math.PI);
     let ijk = (sgn(v[0], "i") + sgn(v[1], "j") + sgn(v[2], "k")).replace(/^ \+ /, "").replace(/^ − /, "−");
     setText("r6", tr(
-      `v = ${vecStr(v, 1)} = ${ijk}\n|v| = √(${fx(v[0] * v[0], 2)} + ${fx(v[1] * v[1], 2)} + ${fx(v[2] * v[2], 2)}) = ${fx(L, 3)} · u = v/|v| = ${vecStr(u, 3)}\n방향각 α = ${fx(ang[0], 1)}°, β = ${fx(ang[1], 1)}°, γ = ${fx(ang[2], 1)}° (u의 성분 = cos α, cos β, cos γ)`,
+      `v = ${vecStr(v, 1)} = ${ijk}\n|v| = √(${fx(v[0] * v[0], 2)} + ${fx(v[1] * v[1], 2)} + ${fx(v[2] * v[2], 2)}) = ${fx(L, 3)} · u = v/|v| = ${vecStr(u, 3)}\n방향각 α = ${fx(ang[0], 1)}°, β = ${fx(ang[1], 1)}°, γ = ${fx(ang[2], 1)}° (u의 component = cos α, cos β, cos γ)`,
       `v = ${vecStr(v, 1)} = ${ijk}\n|v| = √(${fx(v[0] * v[0], 2)} + ${fx(v[1] * v[1], 2)} + ${fx(v[2] * v[2], 2)}) = ${fx(L, 3)} · u = v/|v| = ${vecStr(u, 3)}\ndirection angles α = ${fx(ang[0], 1)}°, β = ${fx(ang[1], 1)}°, γ = ${fx(ang[2], 1)}° (u's components = cos α, cos β, cos γ)`));
     f.repaint();
   }
