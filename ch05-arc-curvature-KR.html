@@ -375,7 +375,7 @@
 <!-- 9 -->
 <section id="sm">
   <h2 data-short="MATLAB 실습"><span class="no">9</span>MATLAB 실습</h2>
-  <p class="note">UMD MATH 241은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. expected value는 같은 계산을 Python (tools/ch05_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
+  <p class="note">UMD MATH 241은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. 예상 결과는 같은 계산을 Python (tools/ch05_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
   <div class="prob"><p class="q"><b>M1.</b> <b class="qt">integral과 꺾은선으로 길이 재기</b> §1의 곡선 <span class="m" data-tex="\langle t, t^2, \tfrac23 t^3\rangle">\langle t, t^2, \tfrac23 t^3\rangle</span>, <span class="m" data-tex="0 \le t \le 1">0 \le t \le 1</span>.</p>
     <div class="codebox"><pre>speed = @(t) 1 + 2*t.^2;                     % |r'(t)| (완전제곱) / |r'(t)| (a perfect square)
 L = integral(speed, 0, 1)
@@ -385,7 +385,7 @@ for n = [1 2 4 8 16]
   Lp = sum(vecnorm(diff(P, 1, 2)));           % 현 길이의 합 / sum of chord lengths
   fprintf('n = %2d   polygon = %.5f   error = %.5f\n', n, Lp, L - Lp);
 end</pre></div>
-    <details><summary>expected value</summary><p class="mlout">L = 1.6667
+    <details><summary>예상 결과</summary><p class="mlout">L = 1.6667
 n =  1   polygon = 1.56347   error = 0.10319
 n =  2   polygon = 1.63887   error = 0.02780
 n =  4   polygon = 1.65965   error = 0.00702
@@ -403,7 +403,7 @@ C  = [x0, x0^2] + N/k                         % osculating circle 중심 / centr
 th = linspace(0, 2*pi, 200);
 fplot(@(x) x.^2, [-2 3], 'LineWidth', 2); hold on; axis equal; grid on
 plot(C(1) + cos(th)/k, C(2) + sin(th)/k, '--')</pre></div>
-    <details><summary>expected value</summary><p class="mlout">k1 = 0.2222
+    <details><summary>예상 결과</summary><p class="mlout">k1 = 0.2222
 rho = 4.5000
 k = 0.1789
 C = -4.0000  3.5000</p></details></div>
@@ -414,7 +414,7 @@ T = r1(t0)/norm(r1(t0))
 B = cross(r1(t0), r2(t0));  B = B/norm(B)     % r' x r''의 방향 / direction of r' x r''
 N = cross(B, T)
 kappa = norm(cross(r1(t0), r2(t0)))/norm(r1(t0))^3</pre></div>
-    <details><summary>expected value</summary><p class="mlout">T = 0  0.9701  0.2425
+    <details><summary>예상 결과</summary><p class="mlout">T = 0  0.9701  0.2425
 B = 0  -0.2425  0.9701
 N = -1  0  0
 kappa = 0.4706</p></details></div>

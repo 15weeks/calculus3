@@ -360,27 +360,27 @@
 <!-- 9 -->
 <section id="sm">
   <h2 data-short="MATLAB 실습"><span class="no">9</span>MATLAB 실습</h2>
-  <p class="note">UMD MATH 241은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. expected value는 같은 계산을 Python (tools/ch15_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
+  <p class="note">UMD MATH 241은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. 예상 결과는 같은 계산을 Python (tools/ch15_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
   <div class="prob"><p class="q"><b>M1.</b> <b class="qt">반구 껍질의 질량</b> 밀도 δ = z인 단위 반구의 질량과 넓이를 integral2로 구하고, 밀도로 칠한 곡면을 그립니다.</p>
     <div class="codebox"><pre>mass = integral2(@(ph, th) cos(ph).*sin(ph), 0, pi/2, 0, 2*pi)   % δ = z, dS = sin φ dφ dθ
 area = integral2(@(ph, th) sin(ph), 0, pi/2, 0, 2*pi)
 [PH, TH] = meshgrid(linspace(0, pi/2, 20), linspace(0, 2*pi, 40));
 surf(sin(PH).*cos(TH), sin(PH).*sin(TH), cos(PH), cos(PH));      % 색 = 밀도 / colour = density
 axis equal; colorbar</pre></div>
-    <details><summary>expected value</summary><p class="mlout">mass = 3.1416
+    <details><summary>예상 결과</summary><p class="mlout">mass = 3.1416
 area = 6.2832</p><p>평균 밀도 = mass/area = 0.5: 반구 위 평균 높이는 반지름의 절반입니다.</p></details></div>
   <div class="prob"><p class="q"><b>M2.</b> <b class="qt">paraboloid를 지나는 flux</b> §3 예제: <span class="m" data-tex="\mathbf F = \langle y, x, z\rangle">\mathbf F = \langle y, x, z\rangle</span>, <span class="m" data-tex="z = 4 - x^2 - y^2">z = 4 - x^2 - y^2</span>, 위쪽. polar coordinates에서 <span class="m" data-tex="\mathbf F\cdot(\mathbf r_r\times\mathbf r_\theta)">\mathbf F\cdot(\mathbf r_r\times\mathbf r_\theta)</span>를 적분합니다.</p>
     <div class="codebox"><pre>g = @(r, th) (4*r.^2.*cos(th).*sin(th) + 4 - r.^2).*r;   % F·(r_r × r_θ), r_r × r_θ = r⟨2x, 2y, 1⟩
 flux = integral2(g, 0, 2, 0, 2*pi)
 flux_over_pi = flux/pi</pre></div>
-    <details><summary>expected value</summary><p class="mlout">flux = 25.1327
+    <details><summary>예상 결과</summary><p class="mlout">flux = 25.1327
 flux_over_pi = 8.0000</p></details></div>
   <div class="prob"><p class="q"><b>M3.</b> <b class="qt">정육면체에서 Divergence 정리</b> §5 예제 <span class="m" data-tex="\mathbf F = \langle x, y^2, z\rangle">\mathbf F = \langle x, y^2, z\rangle</span>, <span class="m" data-tex="[-1, 1]^3">[-1, 1]^3</span>: 속의 integral과 여섯 면의 flux를 비교합니다.</p>
     <div class="codebox"><pre>vol = integral3(@(x, y, z) 2 + 2*y, -1, 1, -1, 1, -1, 1)   % ∭ div F dV
 one = @(a, b) ones(size(a));
 A = integral2(one, -1, 1, -1, 1);                % 면 하나의 넓이 4 / one face's area, 4
 faces = (1 + 1)*A + (1 - 1)*A + (1 + 1)*A        % x 면, y 면, z 면의 F·n / F·n on the x, y, z faces</pre></div>
-    <details><summary>expected value</summary><p class="mlout">vol = 16
+    <details><summary>예상 결과</summary><p class="mlout">vol = 16
 faces = 16</p><p>y 면은 <span class="m" data-tex="y^2 = 1">y^2 = 1</span>이 위 (+1)와 아래 (normal −1)에서 지워져 0입니다.</p></details></div>
 </section>
 

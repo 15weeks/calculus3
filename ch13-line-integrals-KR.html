@@ -348,21 +348,21 @@
 <!-- 9 -->
 <section id="sm">
   <h2 data-short="MATLAB 실습"><span class="no">9</span>MATLAB 실습</h2>
-  <p class="note">아래 code를 복사해 MATLAB에 붙여 넣으세요. expected value는 같은 계산을 Python (tools/ch13_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
+  <p class="note">아래 code를 복사해 MATLAB에 붙여 넣으세요. 예상 결과는 같은 계산을 Python (tools/ch13_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
   <div class="prob"><p class="q"><b>M1.</b> <b class="qt">vector field 그리기</b> quiver로 회전 field와 퍼짐 field를 나란히 그리고, 한 점의 값을 계산합니다.</p>
     <div class="codebox"><pre>[x, y] = meshgrid(-3:0.5:3);
 subplot(1,2,1); quiver(x, y, -y, x); axis equal; title('&lt;-y, x&gt;')   % 회전 / rotation
 subplot(1,2,2); quiver(x, y,  x, y); axis equal; title('&lt;x, y&gt;')    % 퍼짐 / source
 F = @(x,y) [-y; x];
 F(1, 2)                                                             % (1, 2)의 vector / the vector at (1, 2)</pre></div>
-    <details><summary>expected value</summary><p class="mlout">ans =
+    <details><summary>예상 결과</summary><p class="mlout">ans =
     -2
      1</p><p>왼쪽 그림의 화살표는 원점 둘레를 반시계로 돌고, 오른쪽은 원점에서 바깥으로 향합니다.</p></details></div>
   <div class="prob"><p class="q"><b>M2.</b> <b class="qt">line integral을 integral로</b> §3의 두 길과 §2의 울타리를 수치 적분합니다.</p>
     <div class="codebox"><pre>Warc  = integral(@(t) (-2*sin(t)).*(-2*sin(t)) + (2*cos(t)).*(2*cos(t)), 0, pi/2)  % 4분원 / quarter circle
 Wseg  = integral(@(t) (-2*t).*(-2) + (2 - 2*t).*2, 0, 1)                            % 선분 / segment
 fence = integral(@(t) (1 + 4*cos(t).*sin(t))*2, 0, pi/2)                            % 울타리 ∫ f ds / fence ∫ f ds</pre></div>
-    <details><summary>expected value</summary><p class="mlout">Warc = 6.2832
+    <details><summary>예상 결과</summary><p class="mlout">Warc = 6.2832
 Wseg = 4
 fence = 7.1416</p></details></div>
   <div class="prob"><p class="q"><b>M3.</b> <b class="qt">경로 무관성 확인</b> potential 있는 F와 회전 G를 직선과 포물선 위에서 비교합니다.</p>
@@ -372,7 +372,7 @@ W1 = work(@(t) t, @(t) 2*t,    @(t) ones(size(t)), @(t) 2*ones(size(t)))   % 직
 W2 = work(@(t) t, @(t) 2*t.^2, @(t) ones(size(t)), @(t) 4*t)               % 포물선 / parabola
 Wg1 = integral(@(t) -(2*t) + t.*2, 0, 1)                                   % G = ⟨−y, x⟩, 직선 / line
 Wg2 = integral(@(t) -(2*t.^2) + t.*(4*t), 0, 1)                            % G, 포물선 / parabola</pre></div>
-    <details><summary>expected value</summary><p class="mlout">W1 = 7.0000
+    <details><summary>예상 결과</summary><p class="mlout">W1 = 7.0000
 W2 = 7.0000
 Wg1 = 0
 Wg2 = 0.6667</p></details></div>

@@ -380,7 +380,7 @@
 <!-- 10 -->
 <section id="sm">
   <h2 data-short="MATLAB 실습"><span class="no">10</span>MATLAB 실습</h2>
-  <p class="note">아래 code를 복사해 MATLAB에 붙여 넣으세요. expected value는 같은 계산을 Python (tools/ch12_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
+  <p class="note">아래 code를 복사해 MATLAB에 붙여 넣으세요. 예상 결과는 같은 계산을 Python (tools/ch12_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
   <div class="prob"><p class="q"><b>M1.</b> <b class="qt">Jacobian과 칸의 진짜 넓이</b> 제곱 사상의 Jacobian을 차분으로 구하고, 작은 칸의 상 넓이를 polyarea로 재서 <span class="m" data-tex="|J|\Delta^2">|J|\Delta^2</span>와 비교합니다.</p>
     <div class="codebox"><pre>T  = @(u,v) [u.^2 - v.^2; 2*u.*v];       % 제곱 사상 / squaring map
 h  = 1e-6;  u0 = 1;  v0 = 0.5;
@@ -393,7 +393,7 @@ vv = [v0*ones(1,100), v0+d*s, (v0+d)*ones(1,100), v0+d*(1-s)];
 P  = T(uu, vv);                           % 칸 경계의 상 / image of the cell boundary
 cellArea = polyarea(P(1,:), P(2,:))
 approx   = J*d^2</pre></div>
-    <details><summary>expected value</summary><p class="mlout">J = 5.0000
+    <details><summary>예상 결과</summary><p class="mlout">J = 5.0000
 cellArea = 0.0563
 approx = 0.0500</p><p>d를 0.05로 줄이면 비율 cellArea/approx가 1.125에서 1.061로 1에 다가갑니다.</p></details></div>
   <div class="prob"><p class="q"><b>M2.</b> <b class="qt">쌍곡선 사이 영역</b> §3의 integral을 (u, v) 사각형 위에서 integral2로 계산합니다.</p>
@@ -403,7 +403,7 @@ exact = [log(16) log(4)]
 fimplicit(@(x,y) x.*y - 1, [0.4 2 0.8 4]); hold on   % 경계 / boundaries
 fimplicit(@(x,y) x.*y - 3, [0.4 2 0.8 4]);
 fplot(@(x) x, [0.4 2]); fplot(@(x) 4*x, [0.4 1]); axis equal</pre></div>
-    <details><summary>expected value</summary><p class="mlout">I = 2.7726
+    <details><summary>예상 결과</summary><p class="mlout">I = 2.7726
 A = 1.3863
 exact = 2.7726 1.3863</p></details></div>
   <div class="prob"><p class="q"><b>M3.</b> <b class="qt">곡면 넓이</b> paraboloid와 torus의 넓이를 넓이 원소로 적분하고, fsurf로 매개 곡면을 그립니다.</p>
@@ -411,7 +411,7 @@ exact = 2.7726 1.3863</p></details></div>
 exact = pi/6*(17*sqrt(17) - 1)
 torus = integral2(@(u,v) 0.8*(2 + 0.8*cos(v)), 0, 2*pi, 0, 2*pi)  % R = 2, r = 0.8인 torus / torus
 fsurf(@(r,t) r.*cos(t), @(r,t) r.*sin(t), @(r,t) r.^2, [0 2 0 2*pi]); axis equal</pre></div>
-    <details><summary>expected value</summary><p class="mlout">A = 36.1769
+    <details><summary>예상 결과</summary><p class="mlout">A = 36.1769
 exact = 36.1769
 torus = 63.1655   (= 4π²·2·0.8)</p></details></div>
 </section>

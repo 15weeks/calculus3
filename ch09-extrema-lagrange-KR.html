@@ -357,7 +357,7 @@
 <!-- 9 -->
 <section id="sm">
   <h2 data-short="MATLAB 실습"><span class="no">9</span>MATLAB 실습</h2>
-  <p class="note">아래 code를 MATLAB에 붙여 넣으세요. expected value는 같은 계산을 Python (tools/ch09_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
+  <p class="note">아래 code를 MATLAB에 붙여 넣으세요. 예상 결과는 같은 계산을 Python (tools/ch09_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
   <div class="prob"><p class="q"><b>M1.</b> <b class="qt">네 critical point 판정표</b> §1의 곡면을 그리고 네 critical point에서 D와 <span class="m" data-tex="f_{xx}">f_{xx}</span>를 표로 찍습니다.</p>
     <div class="codebox"><pre>f = @(x,y) x.^3 - 3*x + y.^3 - 3*y;
 P = [1 1; -1 -1; 1 -1; -1 1];
@@ -369,7 +369,7 @@ for k = 1:4
 end
 fsurf(f, [-2 2 -2 2]); hold on
 plot3(P(:,1), P(:,2), f(P(:,1),P(:,2)), 'ko', 'MarkerFaceColor', 'k')</pre></div>
-    <details><summary>expected value</summary><p class="mlout">( 1, 1) f =  -4  D =   36  fxx =   6
+    <details><summary>예상 결과</summary><p class="mlout">( 1, 1) f =  -4  D =   36  fxx =   6
 (-1,-1) f =   4  D =   36  fxx =  -6
 ( 1,-1) f =   0  D =  -36  fxx =   6
 (-1, 1) f =   0  D =  -36  fxx =  -6</p><p>위에서부터 최소, 최대, 안장, 안장.</p></details></div>
@@ -381,7 +381,7 @@ p = polyfit(x, y, 1)                     % 같은 직선 / the same line
 S = sum((y - polyval(p, x)).^2)          % residual 제곱합 / sum of squared residuals
 plot(x, y, 'ko', 'MarkerFaceColor', 'k'); hold on
 fplot(@(t) p(1)*t + p(2), [-0.5 3.5])</pre></div>
-    <details><summary>expected value</summary><p class="mlout">c = 1.1000
+    <details><summary>예상 결과</summary><p class="mlout">c = 1.1000
     1.1000
 p = 1.1000    1.1000
 S = 2.7000</p></details></div>
@@ -391,7 +391,7 @@ x = sqrt(8)*cos(t);  y = sqrt(2)*sin(t); % 타원 위의 점 / points on the ell
 [fmax, k] = max(x.*y);
 fmax, xy = [x(k) y(k)]
 lambda = y(k) / (2*x(k))                 % f_x = lambda g_x: y = lambda (2x)</pre></div>
-    <details><summary>expected value</summary><p class="mlout">fmax = 2.0000
+    <details><summary>예상 결과</summary><p class="mlout">fmax = 2.0000
 xy = 2.0000    1.0000
 lambda = 0.2500</p></details></div>
 </section>

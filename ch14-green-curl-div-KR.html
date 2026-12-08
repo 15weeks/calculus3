@@ -401,7 +401,7 @@
 <!-- 10 -->
 <section id="sm">
   <h2 data-short="MATLAB 실습"><span class="no">10</span>MATLAB 실습</h2>
-  <p class="note">UMD MATH 241은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. expected value는 같은 계산을 Python (tools/ch14_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
+  <p class="note">UMD MATH 241은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. 예상 결과는 같은 계산을 Python (tools/ch14_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
   <div class="prob"><p class="q"><b>M1.</b> <b class="qt">격자에서 curl과 divergence</b> 나선 field ⟨x/2 − y, x + y/2⟩를 quiver로 그리고, curl과 divergence 함수로 격자의 값을 구합니다.</p>
     <div class="codebox"><pre>[X, Y] = meshgrid(-2:0.25:2);
 P = 0.5*X - Y;  Q = X + 0.5*Y;          % 나선 field / spiral field
@@ -410,21 +410,21 @@ dv = divergence(X, Y, P, Q);
 quiver(X, Y, P, Q); axis equal
 curl_range = [min(cz(:)) max(cz(:))]
 div_range  = [min(dv(:)) max(dv(:))]</pre></div>
-    <details><summary>expected value</summary><p class="mlout">curl_range = 2 2
+    <details><summary>예상 결과</summary><p class="mlout">curl_range = 2 2
 div_range  = 1 1</p><p>1차 field라 격자의 차분이 정확합니다: 어디서나 curl 2, divergence 1. 물레방아는 초당 1 rad로 돕니다.</p></details></div>
   <div class="prob"><p class="q"><b>M2.</b> <b class="qt">Green's theorem 양변 확인</b> <span class="m" data-tex="\mathbf F = \langle -y^3, x^3\rangle">\mathbf F = \langle -y^3, x^3\rangle</span>, 단위원: line integral과 polar coordinates double integral을 비교합니다.</p>
     <div class="codebox"><pre>t = linspace(0, 2*pi, 2001);
 x = cos(t);  y = sin(t);
 L = trapz(t, (-y.^3).*(-sin(t)) + (x.^3).*cos(t))   % line integral P dx + Q dy / line integral
 D = integral2(@(r, th) 3*r.^2.*r, 0, 1, 0, 2*pi)    % (Q_x - P_y) dA, polar coordinates / in polar</pre></div>
-    <details><summary>expected value</summary><p class="mlout">L = 4.7124
+    <details><summary>예상 결과</summary><p class="mlout">L = 4.7124
 D = 4.7124   (= 3π/2)</p></details></div>
   <div class="prob"><p class="q"><b>M3.</b> <b class="qt">shoelace와 polyarea</b> §3의 기운 정사각형 넓이를 두 가지로 구합니다.</p>
     <div class="codebox"><pre>x = [1 4 3 0];  y = [0 1 4 3];
 A1 = polyarea(x, y)
 A2 = 0.5*sum(x.*circshift(y, -1) - circshift(x, -1).*y)   % shoelace
 fill(x, y, [0.8 0.9 1]); axis equal</pre></div>
-    <details><summary>expected value</summary><p class="mlout">A1 = 10
+    <details><summary>예상 결과</summary><p class="mlout">A1 = 10
 A2 = 10</p><p>꼭짓점 순서를 거꾸로 (시계 방향) 주면 A2는 −10이 됩니다 (부호 있는 넓이). polyarea는 늘 양수를 줍니다.</p></details></div>
 </section>
 

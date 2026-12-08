@@ -359,13 +359,13 @@
 <!-- 9 -->
 <section id="sm">
   <h2 data-short="MATLAB 실습"><span class="no">9</span>MATLAB 실습</h2>
-  <p class="note">UMD MATH 241은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. expected value는 같은 계산을 Python (tools/ch11_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
+  <p class="note">UMD MATH 241은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. 예상 결과는 같은 계산을 Python (tools/ch11_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
   <div class="prob"><p class="q"><b>M1.</b> <b class="qt">상자의 질량</b> integral3로 밀도 <span class="m" data-tex="x + y + z">x + y + z</span>인 상자의 질량과 평균 밀도를 구합니다.</p>
     <div class="codebox"><pre>delta = @(x,y,z) x + y + z;                 % 밀도 / density
 m = integral3(delta, 0, 2, 0, 1, 0, 3)      % 질량 / mass
 V = integral3(@(x,y,z) ones(size(x)), 0, 2, 0, 1, 0, 3)
 avg = m / V                                  % 평균 밀도 / average density</pre></div>
-    <details><summary>expected value</summary><p class="mlout">m = 18.0000
+    <details><summary>예상 결과</summary><p class="mlout">m = 18.0000
 V = 6
 avg = 3.0000</p></details></div>
   <div class="prob"><p class="q"><b>M2.</b> <b class="qt">tetrahedron: 변하는 한계</b> y 한계는 x의 함수, z 한계는 (x, y)의 함수로 줍니다.</p>
@@ -374,7 +374,7 @@ zmax = @(x,y) 2 - 2*x - y;                   % z: 0 → 2 − 2x − y / z: 0 �
 V  = integral3(@(x,y,z) ones(size(x)), 0, 1, 0, ymax, 0, zmax)
 Mx = integral3(@(x,y,z) x, 0, 1, 0, ymax, 0, zmax);
 xbar = Mx / V</pre></div>
-    <details><summary>expected value</summary><p class="mlout">V = 0.6667
+    <details><summary>예상 결과</summary><p class="mlout">V = 0.6667
 xbar = 0.2500</p></details></div>
   <div class="prob"><p class="q"><b>M3.</b> <b class="qt">spherical coordinates: 콘과 반구</b> spherical coordinates integral은 (ρ, φ, θ) 상자 위에서 <span class="m" data-tex="f \cdot \rho^2\sin\varphi">f \cdot \rho^2\sin\varphi</span>를 적분하면 됩니다.</p>
     <div class="codebox"><pre>J = @(r,p,t) r.^2 .* sin(p);                 % ρ² sin φ (r = ρ, p = φ, t = θ)
@@ -382,7 +382,7 @@ Vcone = integral3(J, 0, 2, 0, pi/4, 0, 2*pi)                       % 아이스�
 Vhemi = integral3(J, 0, 2, 0, pi/2, 0, 2*pi);
 Mz    = integral3(@(r,p,t) r.*cos(p) .* J(r,p,t), 0, 2, 0, pi/2, 0, 2*pi);
 zbar  = Mz / Vhemi                                                   % 반구의 질량 중심 / hemisphere centroid</pre></div>
-    <details><summary>expected value</summary><p class="mlout">Vcone = 4.9075
+    <details><summary>예상 결과</summary><p class="mlout">Vcone = 4.9075
 zbar  = 0.7500</p><p>Mz = 12.5664 (4π), Vhemi = 16.7552 (16π/3).</p></details></div>
 </section>
 

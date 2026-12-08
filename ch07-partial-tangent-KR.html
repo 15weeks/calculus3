@@ -312,13 +312,13 @@
 <!-- MATLAB -->
 <section id="sm">
   <h2 data-short="MATLAB 실습"><span class="no">9</span>MATLAB 실습</h2>
-  <p class="note">아래 code를 복사해 MATLAB에 붙여 넣으세요. expected value는 같은 계산을 Python (tools/ch07_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
+  <p class="note">아래 code를 복사해 MATLAB에 붙여 넣으세요. 예상 결과는 같은 계산을 Python (tools/ch07_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
   <div class="prob"><p class="q"><b>M1.</b> <b class="qt">수치 partial derivative</b> 중앙 차분으로 (1, 1)의 <span class="m" data-tex="f_x">f_x</span>, <span class="m" data-tex="f_y">f_y</span>를 추정합니다.</p>
     <div class="codebox"><pre>f = @(x,y) 4 - x.^2 - 2*y.^2;
 h = 1e-5;
 fx = (f(1+h,1) - f(1-h,1)) / (2*h)     % x 방향 기울기 / slope in x
 fy = (f(1,1+h) - f(1,1-h)) / (2*h)     % y 방향 기울기 / slope in y</pre></div>
-    <details><summary>expected value</summary><p class="mlout">fx = -2.0000
+    <details><summary>예상 결과</summary><p class="mlout">fx = -2.0000
 fy = -4.0000</p></details></div>
   <div class="prob"><p class="q"><b>M2.</b> <b class="qt">tangent plane 그리기</b> 곡면과 tangent plane <span class="m" data-tex="z = 7 - 2x - 4y">z = 7 - 2x - 4y</span>를 함께 그려 (1, 1)에서 닿는지 봅니다.</p>
     <div class="codebox"><pre>f = @(x,y) 4 - x.^2 - 2*y.^2;
@@ -327,7 +327,7 @@ fsurf(f, [0 2 0 2]); hold on
 fsurf(L, [0.5 1.5 0.5 1.5], 'FaceAlpha', 0.4, 'EdgeColor', 'none')
 plot3(1, 1, f(1,1), 'ko', 'MarkerFaceColor', 'k'); view(-35, 25)
 touch = [L(1,1) f(1,1)]                  % 같아야 함 / must be equal</pre></div>
-    <details><summary>expected value</summary><p class="mlout">touch = 1  1</p></details></div>
+    <details><summary>예상 결과</summary><p class="mlout">touch = 1  1</p></details></div>
   <div class="prob"><p class="q"><b>M3.</b> <b class="qt">오차는 걸음의 제곱</b> 걸음 s를 줄여 가며 <span class="m" data-tex="f - L">f - L</span>을 봅니다 (<span class="m" data-tex="dx = s">dx = s</span>, <span class="m" data-tex="dy = 2s">dy = 2s</span>).</p>
     <div class="codebox"><pre>f = @(x,y) 4 - x.^2 - 2*y.^2;
 L = @(x,y) 7 - 2*x - 4*y;
@@ -335,7 +335,7 @@ for s = [0.1 0.01 0.001]
     err = f(1+s, 1+2*s) - L(1+s, 1+2*s);
     fprintf('s = %g: err = %.3e, err/s^2 = %.4f\n', s, err, err/s^2)
 end</pre></div>
-    <details><summary>expected value</summary><p class="mlout">s = 0.1: err = -9.000e-02, err/s^2 = -9.0000
+    <details><summary>예상 결과</summary><p class="mlout">s = 0.1: err = -9.000e-02, err/s^2 = -9.0000
 s = 0.01: err = -9.000e-04, err/s^2 = -9.0000
 s = 0.001: err = -9.000e-06, err/s^2 = -9.0000</p><p>오차 ÷ s²가 −9로 일정: <span class="m" data-tex="-(dx^2 + 2dy^2) = -(1 + 8)s^2">-(dx^2 + 2dy^2) = -(1 + 8)s^2</span>.</p></details></div>
 </section>

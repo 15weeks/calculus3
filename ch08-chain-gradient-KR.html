@@ -342,7 +342,7 @@
 <!-- 9 -->
 <section id="sm">
   <h2 data-short="MATLAB 실습"><span class="no">9</span>MATLAB 실습</h2>
-  <p class="note">아래 code를 MATLAB에 붙여 넣으세요. expected value는 같은 계산을 Python (tools/ch08_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
+  <p class="note">아래 code를 MATLAB에 붙여 넣으세요. 예상 결과는 같은 계산을 Python (tools/ch08_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
   <div class="prob"><p class="q"><b>M1.</b> <b class="qt">chain rule을 수치로 확인</b> 원 위의 온도를 시간으로 수치 미분해 chain rule 값과 비교합니다.</p>
     <div class="codebox"><pre>f  = @(x,y) x.^2 + x.*y + y.^2;
 z  = @(t) f(cos(t), sin(t));             % 원 위의 온도 / temperature on the circle
@@ -350,7 +350,7 @@ t0 = pi/6;  h = 1e-5;
 num = (z(t0+h) - z(t0-h)) / (2*h)        % 중심 차분 / central difference
 fx = 2*cos(t0) + sin(t0);  fy = cos(t0) + 2*sin(t0);
 chain = fx*(-sin(t0)) + fy*cos(t0)       % 두 길의 합 / sum of the two paths</pre></div>
-    <details><summary>expected value</summary><p class="mlout">num = 0.5000
+    <details><summary>예상 결과</summary><p class="mlout">num = 0.5000
 chain = 0.5000</p></details></div>
   <div class="prob"><p class="q"><b>M2.</b> <b class="qt">gradient field와 등고선</b> 산 h의 등고선 위에 gradient 화살표를 그리고, 점 (1, 2)의 값을 읽습니다.</p>
     <div class="codebox"><pre>[X, Y] = meshgrid(-3:0.25:3);
@@ -359,7 +359,7 @@ H = 9 - X.^2 - X.*Y - Y.^2;
 contour(X, Y, H, 0:9); hold on
 quiver(X, Y, Hx, Hy); axis equal
 g = [Hx(21,17), Hy(21,17)]               % 행 21 = y 2, 열 17 = x 1 / row 21 = y 2, column 17 = x 1</pre></div>
-    <details><summary>expected value</summary><p class="mlout">g = -4  -5</p><p>2차식이라 중심 차분이 정확한 값과 같습니다. 화살표가 모두 등고선과 직각인지 보세요.</p></details></div>
+    <details><summary>예상 결과</summary><p class="mlout">g = -4  -5</p><p>2차식이라 중심 차분이 정확한 값과 같습니다. 화살표가 모두 등고선과 직각인지 보세요.</p></details></div>
   <div class="prob"><p class="q"><b>M3.</b> <b class="qt">방향을 한 바퀴 돌리기</b> P(1, 2)에서 <span class="m" data-tex="D_{\mathbf u}h">D_{\mathbf u}h</span>를 1° 간격으로 계산해 가장 큰 값과 그 방향을 찾습니다.</p>
     <div class="codebox"><pre>phi = linspace(0, 2*pi, 361);            % 1° 간격 / 1° steps
 D = -4*cos(phi) - 5*sin(phi);            % 방향 derivative / directional derivative: grad h · u, grad h = (-4, -5)
@@ -368,7 +368,7 @@ angle = rad2deg(phi(k))
 Dmax
 gnorm = norm([-4 -5])                    % 최대 기울기 = |grad h| / largest slope = |grad h|
 plot(rad2deg(phi), D); grid on; xlabel('\phi (deg)'); ylabel('D_u h')</pre></div>
-    <details><summary>expected value</summary><p class="mlout">angle = 231
+    <details><summary>예상 결과</summary><p class="mlout">angle = 231
 Dmax = 6.4030
 gnorm = 6.4031</p><p>1° 간격이라 정확한 231.34°, √41 = 6.4031에 아주 가깝게 나옵니다.</p></details></div>
 </section>

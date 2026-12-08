@@ -391,7 +391,7 @@
 <!-- 10 -->
 <section id="sm">
   <h2 data-short="MATLAB 실습"><span class="no">10</span>MATLAB 실습</h2>
-  <p class="note">UMD MATH 241은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. expected value는 같은 계산을 Python (tools/ch04_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
+  <p class="note">UMD MATH 241은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. 예상 결과는 같은 계산을 Python (tools/ch04_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
   <div class="prob"><p class="q"><b>M1.</b> <b class="qt">곡선과 tangent vector</b> fplot3로 helix를 그리고, 중심 차분으로 <span class="m" data-tex="\mathbf r'(\pi/3)">\mathbf r'(\pi/3)</span>을 계산해 tangent vector를 덧그립니다.</p>
     <div class="codebox"><pre>r  = @(t) [2*cos(t), 2*sin(t), 0.5*t];          % helix (행 vector) / helix (row vector)
 fplot3(@(t) 2*cos(t), @(t) 2*sin(t), @(t) 0.5*t, [0 4*pi], 'LineWidth', 2); hold on
@@ -401,7 +401,7 @@ speed = norm(dr)
 p = r(t0);
 quiver3(p(1),p(2),p(3), dr(1),dr(2),dr(3), 0, 'r', 'LineWidth', 2)   % tangent vector / tangent vector
 axis equal; grid on; xlabel x; ylabel y; zlabel z; view(-30, 25)</pre></div>
-    <details><summary>expected value</summary><p class="mlout">dr = -1.7321  1.0000  0.5000
+    <details><summary>예상 결과</summary><p class="mlout">dr = -1.7321  1.0000  0.5000
 speed = 2.0616</p></details></div>
   <div class="prob"><p class="q"><b>M2.</b> <b class="qt">머리-꼬리 합으로 위치 되찾기</b> §5의 helix 3/4 바퀴를 n걸음의 합으로 따라가 끝점 오차를 봅니다.</p>
     <div class="codebox"><pre>v = @(t) [-2*sin(t), 2*cos(t), 0.5];
@@ -414,7 +414,7 @@ for n = [10 100 1000]
   err = norm(p - [0 -2 3*pi/4]);
   fprintf('n = %4d   end = (%7.4f, %7.4f, %7.4f)   error = %.4f\n', n, p, err);
 end</pre></div>
-    <details><summary>expected value</summary><p class="mlout">n =   10   end = (-0.4341, -1.4916,  2.3562)   error = 0.6685
+    <details><summary>예상 결과</summary><p class="mlout">n =   10   end = (-0.4341, -1.4916,  2.3562)   error = 0.6685
 n =  100   end = (-0.0468, -1.9525,  2.3562)   error = 0.0666
 n = 1000   end = (-0.0047, -1.9953,  2.3562)   error = 0.0067</p><p>오차가 n에 반비례합니다 (10배 → 1/10).</p></details></div>
   <div class="prob"><p class="q"><b>M3.</b> <b class="qt">포물체와 가장 먼 각도</b> 20 m/s, 30°의 T, R, H를 구하고 trajectory를 그린 뒤, 1°–89°에서 거리가 가장 먼 각을 찾습니다.</p>
@@ -426,7 +426,7 @@ t = linspace(0, T, 200);
 plot(v0*cosd(al)*t, v0*sind(al)*t - g*t.^2/2, 'LineWidth', 2); axis equal; grid on
 A  = 1:89;  RA = v0^2*sind(2*A)/g;                % 각도마다 거리 / range for each angle
 [Rmax, k] = max(RA);  best = A(k)</pre></div>
-    <details><summary>expected value</summary><p class="mlout">T = 2.0408
+    <details><summary>예상 결과</summary><p class="mlout">T = 2.0408
 R = 35.3480
 H = 5.1020
 Rmax = 40.8163, best = 45</p></details></div>

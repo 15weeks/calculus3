@@ -362,7 +362,7 @@
 <!-- 9 -->
 <section id="sm">
   <h2 data-short="MATLAB 실습"><span class="no">9</span>MATLAB 실습</h2>
-  <p class="note">UMD MATH 241은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. expected value는 같은 계산을 Python (tools/ch10_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
+  <p class="note">UMD MATH 241은 모든 반에서 MATLAB을 씁니다. 아래 code를 복사해 MATLAB에 붙여 넣으세요. 예상 결과는 같은 계산을 Python (tools/ch10_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
   <div class="prob"><p class="q"><b>M1.</b> <b class="qt">중점 Riemann 합과 integral2</b> 칸 수를 두 배씩 늘리며 중점 합의 오차가 어떻게 줄어드는지 봅니다.</p>
     <div class="codebox"><pre>f = @(x,y) 4 - x.^2/4 - y.^2/2;
 exact = integral2(f, 0, 2, 0, 2)            % 참 부피 / exact volume
@@ -374,7 +374,7 @@ for n = [2 4 8 16]
     fprintf('n = %2d   S = %.6f   error = %.6f\n', n, S, S - exact);
 end
 fsurf(f, [0 2 0 2]); xlabel x; ylabel y; zlabel z</pre></div>
-    <details><summary>expected value</summary><p class="mlout">exact = 12.0000
+    <details><summary>예상 결과</summary><p class="mlout">exact = 12.0000
 n =  2   S = 12.250000   error = 0.250000
 n =  4   S = 12.062500   error = 0.062500
 n =  8   S = 12.015625   error = 0.015625
@@ -385,7 +385,7 @@ I1 = integral2(@(x,y) x.*y, 0, 2, @(x) x.^2, @(x) 2*x)
 % type II: 첫 변수가 y (바깥), 둘째가 x (안쪽) / type II: first variable y (outer), second x (inner)
 I2 = integral2(@(y,x) x.*y, 0, 4, @(y) y/2, @(y) sqrt(y))
 A  = integral2(@(x,y) ones(size(x)), 0, 2, @(x) x.^2, @(x) 2*x)   % 넓이 / area</pre></div>
-    <details><summary>expected value</summary><p class="mlout">I1 = 2.6667
+    <details><summary>예상 결과</summary><p class="mlout">I1 = 2.6667
 I2 = 2.6667
 A  = 1.3333</p></details></div>
   <div class="prob"><p class="q"><b>M3.</b> <b class="qt">polar coordinates와 Gauss integral</b> polar coordinates integral은 (θ, r) 직사각형 위에서 <span class="m" data-tex="f \cdot r">f \cdot r</span>을 적분하면 됩니다.</p>
@@ -394,7 +394,7 @@ Vw = integral2(@(t,r) (4 - r.^2), 0, 2*pi, 0, 2)        % r을 빠뜨리면 / wi
 G  = integral2(@(t,r) exp(-r.^2).*r, 0, 2*pi, 0, 10)    % 10이면 사실상 ∞ / 10 is effectively ∞
 I  = sqrt(G)
 check = integral(@(x) exp(-x.^2), -Inf, Inf)</pre></div>
-    <details><summary>expected value</summary><p class="mlout">V  = 25.1327   (8π)
+    <details><summary>예상 결과</summary><p class="mlout">V  = 25.1327   (8π)
 Vw = 33.5103   (틀린 값, 32π/3)
 G  = 3.1416    (π)
 I  = 1.7725    (√π)

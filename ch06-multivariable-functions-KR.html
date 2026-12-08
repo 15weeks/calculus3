@@ -394,14 +394,14 @@
 <!-- MATLAB -->
 <section id="sm">
   <h2 data-short="MATLAB 실습"><span class="no">9</span>MATLAB 실습</h2>
-  <p class="note">아래 code를 복사해 MATLAB에 붙여 넣으세요. expected value는 같은 계산을 Python (tools/ch06_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
+  <p class="note">아래 code를 복사해 MATLAB에 붙여 넣으세요. 예상 결과는 같은 계산을 Python (tools/ch06_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
   <div class="prob"><p class="q"><b>M1.</b> <b class="qt">곡면과 contour map</b> fsurf와 fcontour로 §3의 돔을 나란히 그리고, level curve의 반지름과 간격을 계산합니다.</p>
     <div class="codebox"><pre>f = @(x,y) 4 - x.^2 - y.^2;
 subplot(1,2,1); fsurf(f, [-2 2 -2 2]); zlim([0 4])        % 곡면 / the surface
 subplot(1,2,2); fcontour(f, [-2 2 -2 2], 'LevelList', 0:1:3, 'ShowText', 'on'); axis equal
 r    = sqrt(4 - (0:3))      % level curve 반지름 / level-curve radii
 gaps = -diff(r)             % 이웃 간격: 바깥이 좁다 / neighbour gaps: narrow outside</pre></div>
-    <details><summary>expected value</summary><p class="mlout">r    = 2.0000  1.7321  1.4142  1.0000
+    <details><summary>예상 결과</summary><p class="mlout">r    = 2.0000  1.7321  1.4142  1.0000
 gaps = 0.2679  0.3178  0.4142</p></details></div>
   <div class="prob"><p class="q"><b>M2.</b> <b class="qt">level surface 세 개</b> fimplicit3로 <span class="m" data-tex="x^2 + y^2 - z^2 = c">x^2 + y^2 - z^2 = c</span>를 c = 1, 0, −1에 대해 그립니다.</p>
     <div class="codebox"><pre>cs = [1 0 -1];
@@ -411,14 +411,14 @@ for i = 1:3
     title("c = " + cs(i)); axis equal
 end
 waist_at_z2 = sqrt(1 + 2^2)   % c = 1, z = 2에서의 반지름 / radius at z = 2 for c = 1</pre></div>
-    <details><summary>expected value</summary><p class="mlout">waist_at_z2 = 2.2361</p><p>그림: 한 장 (허리 반지름 1) → 원뿔 → 두 장 (꼭짓점 z = ±1).</p></details></div>
+    <details><summary>예상 결과</summary><p class="mlout">waist_at_z2 = 2.2361</p><p>그림: 한 장 (허리 반지름 1) → 원뿔 → 두 장 (꼭짓점 z = ±1).</p></details></div>
   <div class="prob"><p class="q"><b>M3.</b> <b class="qt">길마다 다른 limit</b> <span class="m" data-tex="xy/(x^2 + y^2)">xy/(x^2 + y^2)</span>를 세 직선을 따라 원점 가까이에서 계산합니다.</p>
     <div class="codebox"><pre>f = @(x,y) x.*y ./ (x.^2 + y.^2);
 t = 10.^-(1:6);              % 원점으로 가는 거리 / distances toward the origin
 along_y0 = f(t, 0*t)         % y = 0
 along_yx = f(t, t)           % y = x
 along_y2x = f(t, 2*t)        % y = 2x</pre></div>
-    <details><summary>expected value</summary><p class="mlout">along_y0  = 0    0    0    0    0    0
+    <details><summary>예상 결과</summary><p class="mlout">along_y0  = 0    0    0    0    0    0
 along_yx  = 0.5000  0.5000  0.5000  0.5000  0.5000  0.5000
 along_y2x = 0.4000  0.4000  0.4000  0.4000  0.4000  0.4000</p><p>세 값이 원점에 아무리 가까워도 다르게 남으므로 limit이 없습니다.</p></details></div>
 </section>
