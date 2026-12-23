@@ -153,3 +153,16 @@ print(" E5 area =", sp.simplify(A5), "=", float(A5))
 A6 = sp.integrate(4 * sp.sin(phi), (phi, 0, sp.pi / 3), (th, 0, 2 * sp.pi))
 A6b = sp.integrate(2 * r / sp.sqrt(4 - r**2), (r, 0, sp.sqrt(3)), (th, 0, 2 * sp.pi))
 print(" E6 cap area (sphere) =", A6, "=", float(A6), "  graph check =", sp.simplify(A6b))
+
+# 학습자 검토 (2026-12-23) 때 고친 값 / values touched in the learner review (2026-12-23)
+print("review")
+from scipy.integrate import quad as _q
+x, y = 0.7, 1.9; print(" s3 ∂(u,v)/∂(x,y) =", y / x + x * y / x**2, 2 * y / x)
+r0, p0, d = 2, np.pi / 3, 0.3
+print(" s5 box", r0**2 * np.sin(p0) * d**3, " bent cell", ((r0 + d)**3 - r0**3) / 3 * (np.cos(p0) - np.cos(p0 + d)) * d)
+th = np.pi / 4; Tr = np.array([np.sin(p0) * np.cos(th), np.sin(p0) * np.sin(th), np.cos(p0)]); Tp = r0 * np.array([np.cos(p0) * np.cos(th), np.cos(p0) * np.sin(th), -np.sin(p0)]); Tt = r0 * np.sin(p0) * np.array([-np.sin(th), np.cos(th), 0])
+print(" s5 dots", Tr @ Tp, Tr @ Tt, Tp @ Tt, " det", np.linalg.det(np.array([Tr, Tp, Tt])), r0**2 * np.sin(p0))
+n = np.array([2.121320, 2.121320, 1.732051]); print(" s6 n/√3", n / np.sqrt(3), " plane rhs", 1.5 + 1.5 + 1)
+print(" s7 strip |⟨−1,−0.5,1⟩| =", np.linalg.norm([-1, -0.5, 1]), " ∫√(1+4r²) r dr", _q(lambda r: np.sqrt(1 + 4 * r * r) * r, 0, 2)[0], (17 * np.sqrt(17) - 1) / 12)
+F = lambda u: 0.5 * (u * np.sqrt(1 + u * u) + np.log(u + np.sqrt(1 + u * u)))
+print(" E4 antiderivative", F(1) - F(0), _q(lambda u: np.sqrt(1 + u * u), 0, 1)[0], " torus", 4 * np.pi**2 * 2 * 0.8)

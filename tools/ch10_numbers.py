@@ -98,3 +98,12 @@ P(" E5 triangle (0,0),(3,0),(0,3): area =", aT, " ∬T =", iT, float(iT), " aver
 e6 = sp.integrate(2 - x - y, (y, 0, 2 - x), (x, 0, 2))
 P(" E6 ∫0^2∫0^{2-x}(2-x-y) dy dx =", e6, float(e6), " other order:", sp.integrate(2 - x - y, (x, 0, 2 - y), (y, 0, 2)))
 P(" E3 pitfall: without the r, ∫0^{pi/2}∫0^2 r^3 dr dθ =", sp.integrate(r**3, (r, 0, 2), (t, 0, sp.pi / 2)))
+
+# 학습자 검토 (2026-12-23) 때 고친 값 / values touched in the learner review (2026-12-23)
+print("review")
+from scipy.integrate import quad as _q
+print(" s3 type I split:", _q(lambda x: 2 * np.sqrt(x), 0, 1)[0], _q(lambda x: np.sqrt(x) - x + 2, 1, 4)[0], 4 / 3, 19 / 6, 4 / 3 + 19 / 6)
+print(" s5 piece:", 0.5 * (1.5**2 - 1) * np.pi / 6, 5 * np.pi / 48, 1.25 * 0.5 * np.pi / 6, " inner", 1 * 0.5 * np.pi / 6)
+print(" s5 Gauss ∫ e^{-r²} r dr =", _q(lambda r: np.exp(-r * r) * r, 0, np.inf)[0])
+print(" P6 inner at x = 0.3:", _q(lambda y: 1 - 0.3 - y, 0, 0.7)[0], (0.7)**2 / 2, " P7 avg r² =", 2 * np.pi / 4 / np.pi)
+print(" E4 12^{3/2} =", 12**1.5, 24 * np.sqrt(3), " (1/3)·12^{3/2} =", 12**1.5 / 3, 8 * np.sqrt(3))

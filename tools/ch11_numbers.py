@@ -108,3 +108,17 @@ Icone = sp.integrate(r**2 * r, (z, 0, h * (1 - r / a)), (r, 0, a), (th, 0, 2 * p
 P(" E5 cone: I_z =", sp.simplify(Icone), " m =", sp.simplify(mcone), " I/(m a^2) =", sp.simplify(Icone / (mcone * a**2)))
 V6 = sp.integrate(1, (x, 0, 1 - y - z), (y, 0, 1 - z), (z, 0, 1)); X6 = sp.integrate(x, (x, 0, 1 - y - z), (y, 0, 1 - z), (z, 0, 1))
 P(" E6 tetra x+y+z<=1: V =", V6, " ∭x dV =", X6, " xbar =", X6 / V6, " check dz dy dx:", sp.integrate(x, (z, 0, 1 - x - y), (y, 0, 1 - x), (x, 0, 1)))
+
+# 학습자 검토 (2026-12-23) 때 고친 값 / values touched in the learner review (2026-12-23)
+print("review")
+from scipy.integrate import quad as _q, tplquad as _t
+print(" s3 ∭z dV bowl:", 2 * np.pi * _q(lambda r: (16 - r**4) / 2 * r, 0, 2)[0], 64 * np.pi / 3, " inner piece", 1.5 * 0.4 * 0.5 * 0.6, " exact", 0.5 * (1.9**2 - 1.5**2) * 0.5 * 0.6)
+print(" s4 cone:", 2 * np.pi * (1 - np.cos(np.pi / 4)) * 8 / 3, " wedge exact", (2.1**3 - 8) / 3 * (np.cos(np.pi / 3) - np.cos(np.pi / 3 + 0.05)) * 0.05, " corner", 4 * np.sin(np.pi / 3) * 0.1 * 0.05 * 0.05)
+print(" s5 half disk ∬y² dA:", _q(lambda t: np.sin(t)**2, 0, np.pi)[0] * 4, 2 * np.pi, " m = Mx =", 2 * np.pi + 16 / 3)
+print(" s6 ∫sin³ =", _q(lambda p: np.sin(p)**3, 0, np.pi)[0], " shell dI/dm·R⁻² =", (8 * np.pi / 3) / (4 * np.pi))
+g, al = 9.8, np.radians(20)
+for k in [0.4, 0.5, 2 / 3, 1.0]:
+    a = g * np.sin(al) / (1 + k); print(f"  k = {k:.3f}: a = {a:.4f}, t = {np.sqrt(2 * 2 / a):.4f}")
+print(" P2 middle at x = 1:", _q(lambda y: (6 - 1 - 2 * y) / 3, 0, 2.5)[0], 25 / 12, " outer", _q(lambda x: (6 - x)**2 / 12, 0, 6)[0])
+print(" P7:", 2 * np.pi * (1 - np.cos(np.pi / 4)) * 9, 9 * np.pi * (2 - np.sqrt(2)))
+print(" E6 middle at x = 0.3:", _q(lambda y: 0.3 * (1 - 0.3 - y), 0, 0.7)[0], 0.3 * 0.49 / 2, " outer", _q(lambda x: x * (1 - x)**2 / 2, 0, 1)[0], 1 / 24)

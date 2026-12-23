@@ -81,3 +81,16 @@ ab, ac, bc = [np.sum((q - p) ** 2) for p, q in ((A, B), (A, C), (B, C))]
 print(" E5 |AB|^2, |AC|^2, |BC|^2 =", ab, ac, bc, " right at A:", ab + ac == bc, " area =", 0.5 * np.sqrt(ab) * np.sqrt(ac))
 e = sp.expand((x - 1)**2 + y**2 + (z - 2)**2 - ((x - 3)**2 + (y - 4)**2 + z**2))
 print(" E6 equidistant:", e, "= 0 → divide by 4:", sp.simplify(e / 4), " midpoint check:", 2 + 2 * 2 - 1)
+
+# 학습자 검토 (2026-12-23) 때 고친 값 / values touched in the learner review (2026-12-23)
+print("review")
+print(" s1 lifted floor segment |(2,3,0)-(0,0,0)| =", np.hypot(2, 3), " P1:", np.hypot(3, -2))
+x_, y_, z_ = sp.symbols("x_ y_ z_")
+print(" E1(c) z = 1 ± √7 =", [float(1 + sp.sqrt(7)), float(1 - sp.sqrt(7))], " r^2 = (|AB|/2)^2 =", (np.sqrt(68) / 2) ** 2)
+T1e = 100 * (sp.sqrt(3) - 1); T2e = T1e * sp.sqrt(3) / sp.sqrt(2)
+print(" E4 T2 = T1√3/√2 = 50√2(3−√3) = 150√2 − 50√6:", sp.simplify(T2e - 50 * sp.sqrt(2) * (3 - sp.sqrt(3))) == 0,
+      sp.simplify(T2e - (150 * sp.sqrt(2) - 50 * sp.sqrt(6))) == 0, float(T2e))
+for Cc in ([1, 2, 2], [-1, -2, 2]):
+    U = np.array([[-2, -1, 2], [2, -1, 2], Cc], float).T / 3
+    print(" M3 C =", Cc, " T =", np.round(np.linalg.solve(U, [0, 0, 80]), 6))
+print(" s6 beta = arccos(-1/3) =", np.degrees(np.arccos(-1 / 3)), "(0°–180°)")

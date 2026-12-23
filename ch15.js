@@ -1,11 +1,11 @@
-/* 15장 surface integral, Stokes, Divergence 정리: 그림 code (c3.js, c3d.js 다음에 읽는다)
+/* 15장 surface integral, Stokes, divergence theorem: 그림 code (c3.js, c3d.js 다음에 읽는다)
    Chapter 15, surface integrals, Stokes and the divergence theorem: figure code (loaded after c3.js and c3d.js)
    색 약속 / colour code: F 빨강 c.fa, normal n 파랑 c.sig, r_u 주황 c.miss, r_v 초록 c.ok, flux 보라 c.vio, 경계 빨강,
    부호: + 파랑, − 주황 / sign: + blue, − orange */
 "use strict";
 
 const H3 = w => Math.round(Math.min(460, Math.max(300, w * 0.62)));   // 3D 그림 높이 / 3D figure height
-const HS = w => Math.round(Math.min(220, Math.max(170, w * 0.8)));    // 유도 띠 그림 높이 / derivation-strip picture height
+const HS = w => Math.round(Math.min(220, Math.max(170, w * 0.8)));    // 유도 그림 그림 높이 / derivation-strip picture height
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const setText = (id, s) => { const el = document.getElementById(id); if (el) el.textContent = s; };
 const TAU = 2 * Math.PI, O3 = [0, 0, 0];
@@ -54,8 +54,8 @@ function ringArrows(S, c, R, z, k, color, lw = 3) {
       sum += D[dens](sph(1, pm, tm)) * dS; area += dS;
     }
     setText("r1", tr(
-      `조각 ${nph} × ${nth} = ${nph * nth}개 · Σ δ ΔS = ${fx(sum, 4)} (정확한 값 ∬ ${NM[dens]} dS = ${fx(EX[dens], 4)})\nΣ ΔS = ${fx(area, 4)} (반구 넓이 2π = ${fx(TAU, 4)}) · ΔS ≈ sin φ Δφ Δθ`,
-      `${nph} × ${nth} = ${nph * nth} patches · Σ δ ΔS = ${fx(sum, 4)} (exact ∬ ${NM[dens]} dS = ${fx(EX[dens], 4)})\nΣ ΔS = ${fx(area, 4)} (hemisphere area 2π = ${fx(TAU, 4)}) · ΔS ≈ sin φ Δφ Δθ`));
+      `조각 ${nph} × ${nth} = ${nph * nth}개 · Σ δ ΔS${eqT(sum, 4)}${fx(sum, 4)} (정확한 값 ∬ ${NM[dens]} dS${eqT(EX[dens], 4)}${fx(EX[dens], 4)})\nΣ ΔS${eqT(area, 4)}${fx(area, 4)} (반구 넓이 2π${eqT(TAU, 4)}${fx(TAU, 4)}) · ΔS ≈ sin φ Δφ Δθ`,
+      `${nph} × ${nth} = ${nph * nth} patches · Σ δ ΔS${eqT(sum, 4)}${fx(sum, 4)} (exact ∬ ${NM[dens]} dS${eqT(EX[dens], 4)}${fx(EX[dens], 4)})\nΣ ΔS${eqT(area, 4)}${fx(area, 4)} (hemisphere area 2π${eqT(TAU, 4)}${fx(TAU, 4)}) · ΔS ≈ sin φ Δφ Δθ`));
     f.repaint();
   }
   bindSeg("i1d", v => { dens = v; upd(); });
@@ -63,7 +63,7 @@ function ringArrows(S, c, R, z, k, color, lw = 3) {
   upd();
 })();
 
-/* ---------- §2 flux 유도 띠 / flux derivation strip ---------- */
+/* ---------- §2 flux 유도 그림 / flux derivation figure ---------- */
 (function () {
   const opt = { az: -38, el: 20, range: 1.25, center: [0.2, 0.05, 0.45], hint: false };
   const sq = [[-0.55, -0.55, 0], [0.55, -0.55, 0], [0.55, 0.55, 0], [-0.55, 0.55, 0]];
@@ -86,9 +86,9 @@ function ringArrows(S, c, R, z, k, color, lw = 3) {
     S.arrow(O3, Fn, { color: c.ink, lw: 2.6, head: 9, bias: 0.4 }); S.label(Fn, "(F·n) n", { color: c.ink, size: 11.5, dx: -54, dy: -2 });
     S.arrow(Fn, F, { color: c.muted, lw: 2, head: 8, dash: [4, 3], bias: 0.4 });
     S.label(V3.lerp(Fn, F, 0.35), tr("미끄러짐", "slides"), { color: c.muted, size: 11, dx: -24, dy: -10 });
-    // n과 F 사이의 각 θ / the angle θ between n and F
+    // n과 F 사이의 각 α / the angle α between n and F
     const u = [0, 0, 1], w = V3.unit(F), arc = Array.from({ length: 13 }, (_, i) => V3.mul(V3.unit(V3.lerp(u, w, i / 12)), 0.28));
-    S.curve(arc, { color: c.ink, lw: 1.2, bias: 0.45 }); S.label(arc[6], "θ", { color: c.ink, size: 12, dx: 4, dy: -2, it: true });
+    S.curve(arc, { color: c.ink, lw: 1.2, bias: 0.45 }); S.label(arc[6], "α", { color: c.ink, size: 12, dx: 4, dy: -2, it: true });
   }, opt);
   const fc = fig3("d2c", HS, (S, c) => {
     const g = (x, y) => 0.45 - 0.22 * x * x + 0.12 * y * y;
@@ -143,8 +143,8 @@ function ringArrows(S, c, R, z, k, color, lw = 3) {
     for (let i = 0; i < NU; i++) for (let j = 0; j < NV; j++) { const um = Sf.ur[0] + (i + 0.5) * du, vm = Sf.vr[0] + (j + 0.5) * dv; flux += V3.dot(F(Sf.R(um, vm)), Sf.N(um, vm)) * du * dv; }
     f.view.range = Sf.range; f.view.center = Sf.center;
     setText("r3", tr(
-      `${surf === "sph" ? "단위구, 바깥 normal" : "paraboloid z = 4 − x² − y² (z ≥ 0), 위쪽 normal"} · F = ${NMF[key]}\nflux ∬ F·n dS ≈ ${fx(flux, 4)} (조각 ${NU} × ${NV}의 가운데점 합) · 정확한 값 ${EXS[surf][key]} = ${fx(EX[surf][key], 4)}`,
-      `${surf === "sph" ? "unit sphere, outward normal" : "paraboloid z = 4 − x² − y² (z ≥ 0), upward normal"} · F = ${NMF[key]}\nflux ∬ F·n dS ≈ ${fx(flux, 4)} (midpoint sum over ${NU} × ${NV} patches) · exact ${EXS[surf][key]} = ${fx(EX[surf][key], 4)}`));
+      `${surf === "sph" ? "unit sphere, 바깥 normal" : "paraboloid z = 4 − x² − y² (z ≥ 0), 위쪽 normal"} · F = ${NMF[key]}\nflux ∬ F·n dS ≈ ${fx(flux, 4)} (조각 ${NU} × ${NV}의 가운데점 합) · 정확한 값 ${EXS[surf][key]}${eqT(EX[surf][key], 4)}${fx(EX[surf][key], 4)}`,
+      `${surf === "sph" ? "unit sphere, outward normal" : "paraboloid z = 4 − x² − y² (z ≥ 0), upward normal"} · F = ${NMF[key]}\nflux ∬ F·n dS ≈ ${fx(flux, 4)} (midpoint sum over ${NU} × ${NV} patches) · exact ${EXS[surf][key]}${eqT(EX[surf][key], 4)}${fx(EX[surf][key], 4)}`));
     f.repaint();
   }
   bindSeg("i3s", v => { surf = v; upd(); });
@@ -152,7 +152,7 @@ function ringArrows(S, c, R, z, k, color, lw = 3) {
   upd();
 })();
 
-/* ---------- §4 Stokes 유도 띠 / Stokes derivation strip ---------- */
+/* ---------- §4 Stokes 유도 그림 / Stokes derivation figure ---------- */
 (function () {
   const H = 0.8, NR = 3, NT = 8;
   const C = (r, t) => [r * Math.cos(t), r * Math.sin(t), H * (1 - r * r)];
@@ -219,15 +219,15 @@ function ringArrows(S, c, R, z, k, color, lw = 3) {
     let lin = 0; const M = 720;
     for (let k = 0; k < M; k++) { const t = TAU * (k + 0.5) / M; lin += (Math.sin(t) * Math.sin(t) + Math.cos(t) * Math.cos(t)) * TAU / M; }
     setText("r4", tr(
-      `곡면 z = ${fx(h, 1)}(1 − x² − y²)${Math.abs(h) < 1e-9 ? " (평평한 원판)" : h > 0 ? " (위로 부풂)" : " (아래로 가라앉음)"}\nΣ (∇×F)·n ΔS = ${fx(tot, 4)} · 경계 ∮ F·dr = ${fx(lin, 4)} (= 2π)`,
-      `surface z = ${fx(h, 1)}(1 − x² − y²)${Math.abs(h) < 1e-9 ? " (flat disk)" : h > 0 ? " (bulging up)" : " (sinking down)"}\nΣ (∇×F)·n ΔS = ${fx(tot, 4)} · boundary ∮ F·dr = ${fx(lin, 4)} (= 2π)`));
+      `곡면 z${eqT(h, 1)}${fx(h, 1)}(1 − x² − y²)${Math.abs(h) < 1e-9 ? " (평평한 원판)" : h > 0 ? " (위로 부풂)" : " (아래로 가라앉음)"}\nΣ (∇×F)·n ΔS${eqT(tot, 4)}${fx(tot, 4)} · 경계 ∮ F·dr${eqT(lin, 4)}${fx(lin, 4)} (정확히 2π)`,
+      `surface z${eqT(h, 1)}${fx(h, 1)}(1 − x² − y²)${Math.abs(h) < 1e-9 ? " (flat disk)" : h > 0 ? " (bulging up)" : " (sinking down)"}\nΣ (∇×F)·n ΔS${eqT(tot, 4)}${fx(tot, 4)} · boundary ∮ F·dr${eqT(lin, 4)}${fx(lin, 4)} (exactly 2π)`));
     f.repaint();
   }
   bindRange("i4h", "o4h", v => fx(v, 1), v => { h = v; upd(); });
   upd();
 })();
 
-/* ---------- §5 Divergence 유도 띠 / divergence derivation strip ---------- */
+/* ---------- §5 Divergence 유도 그림 / divergence derivation figure ---------- */
 (function () {
   const opt = { az: -36, el: 22, range: 1.3, center: [0, 0, 0], hint: false };
   const faceArrows = (S, c, lo, hi, which, color, len = 0.35) => {   // 바깥 면마다 짧은 화살표 / a short arrow on each outer face
@@ -321,8 +321,8 @@ function ringArrows(S, c, R, z, k, color, lw = 3) {
     let sd = 0; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) for (let k = 0; k < n; k++) sd += Fd.div([-1 + (i + 0.5) * h, -1 + (j + 0.5) * h, -1 + (k + 0.5) * h]) * h * h * h;
     const nm = ["x", "y", "z"], parts = fl.map((p, k) => `${nm[k]}: ${fx(p[0], 3)} ${p[1] < 0 ? "−" : "+"} ${fx(Math.abs(p[1]), 3)}`).join(" · ");
     setText("r5", tr(
-      `바깥 면 flux (+면, −면) ${parts}\n합 = ${fx(tot, 3)} · Σ div(가운데) ΔV = ${fx(sd, 3)} (상자 ${n ** 3}개) · 안쪽 공유 면 ${3 * n * n * (n - 1)}개는 모두 지워짐`,
-      `outer-face flux (+face, −face) ${parts}\ntotal = ${fx(tot, 3)} · Σ div(center) ΔV = ${fx(sd, 3)} (${n ** 3} boxes) · all ${3 * n * n * (n - 1)} inner shared faces cancel`));
+      `바깥 면 flux (+면, −면) ${parts}\n합${eqT(tot, 3)}${fx(tot, 3)} · Σ div(가운데) ΔV${eqT(sd, 3)}${fx(sd, 3)} (상자 ${n ** 3}개) · 안쪽 공유 면 ${3 * n * n * (n - 1)}개는 모두 지워짐`,
+      `outer-face flux (+face, −face) ${parts}\ntotal${eqT(tot, 3)}${fx(tot, 3)} · Σ div(center) ΔV${eqT(sd, 3)}${fx(sd, 3)} (${n ** 3} boxes) · all ${3 * n * n * (n - 1)} inner shared faces cancel`));
     f.repaint();
   }
   bindSeg("i5f", v => { key = v; upd(); });

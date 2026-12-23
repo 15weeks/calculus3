@@ -13,7 +13,7 @@
 <div class="page">
 <main>
 <header class="ch-head">
-  <p class="kicker">MATH241 CALCULUS III · CHAPTER 8 · PART III · WEEK 8</p>
+  <p class="kicker">MATH241 CALCULUS III · CHAPTER 8 · PART III</p>
   <h1>Chain Rule and Gradient</h1>
   <p class="topic">The chain rule and tree diagrams, implicit differentiation, directional derivatives, the gradient as the steepest direction, gradient ⟂ level curves, tangent planes to level surfaces</p>
   <p class="lead">In chapter 7 a surface became its tangent plane under magnification: the linear approximation <span class="m" data-tex="\Delta z \approx f_x\,\Delta x + f_y\,\Delta y">\Delta z \approx f_x\,\Delta x + f_y\,\Delta y</span>. This chapter gets everything from that one line. Move the point <b>along a curve</b> and dividing by time gives the chain rule; move it <b>along a line</b> and you get the directional derivative <span class="m" data-tex="D_{\mathbf u}f = \nabla f\cdot\mathbf u">D_{\mathbf u}f = \nabla f\cdot\mathbf u</span>; move it <b>along a contour</b> and the height stays put, so <span class="m" data-tex="\nabla f">\nabla f</span> is perpendicular to the contour. Two functions set the stage: the bowl <span class="m" data-tex="f = x^2 + xy + y^2">f = x^2 + xy + y^2</span> and the hill made by turning it over, <span class="m" data-tex="h = 9 - (x^2 + xy + y^2)">h = 9 - (x^2 + xy + y^2)</span>. Colours: the x side (<span class="m" data-tex="f_x">f_x</span>, Δx) is <span class="c-miss"><span class="ck"></span>orange</span>, the y side (<span class="m" data-tex="f_y">f_y</span>, Δy) <span class="c-ok"><span class="ck"></span>green</span>, height <span class="c-sig"><span class="ck"></span>blue</span>, the gradient <span class="m" data-tex="\nabla f">\nabla f</span> <span class="c-fa"><span class="ck"></span>red</span> and the walking direction <span class="m" data-tex="\mathbf u">\mathbf u</span> <span class="c-vio"><span class="ck"></span>violet</span>. Lines and dots called 'black' in the figures appear white in dark mode.</p>
@@ -46,23 +46,23 @@
     <dt>tree diagram</dt><dd>A tree of who depends on whom (z → x, y → t): multiply the rates along each branch, add over the paths.</dd>
     <dt>Δ</dt><dd>A small change (delta): moving Δx, Δy in time Δt changes the height by Δz.</dd>
   </dl></div>
-  <div class="derive" aria-label="Chain-rule derivation strip: two walks on the floor, two shares on the tangent plane, dividing by time">
+  <div class="derive" aria-label="Chain-rule derivation figure: two walks on the floor, two contributions on the tangent plane, dividing by time">
     <div class="dstep"><span class="dn">1</span><canvas id="d1a" aria-label="The two floor walks made in time Δt"></canvas>
       <p class="dt">In a short time Δt the point moves Δx in x and Δy in y (a short arc of the circle ≈ two walks).</p>
       <div class="dm" data-tex="\Co{\Delta x} \approx x'(t)\,\Delta t, \quad \Cg{\Delta y} \approx y'(t)\,\Delta t"></div></div>
     <div class="dstep"><span class="dn">2</span><canvas id="d1b" aria-label="Height change made by the x walk and the y walk on the tangent plane"></canvas>
-      <p class="dt">Walk on the tangent plane instead of the surface: the height change is the x walk's share plus the y walk's share (chapter 7's linear approximation). Black dot: the real surface; hollow dot: the plane.</p>
+      <p class="dt">Walk on the tangent plane instead of the surface: the height change is the x walk's contribution plus the y walk's contribution (chapter 7's linear approximation). Black dot: the real surface; hollow dot: the plane.</p>
       <div class="dm" data-tex="\Delta z \approx \Co{f_x\,\Delta x} + \Cg{f_y\,\Delta y}"></div></div>
     <div class="dstep last"><span class="dn">3</span><canvas id="d1c" aria-label="Graph of secant slopes shrinking to the tangent slope"></canvas>
-      <p class="dt">Divide by Δt and let Δt → 0: the secant slopes Δz/Δt (Δt = 0.5, 0.25, 0.1 → 0.02, 0.27, 0.41) close in on the tangent slope 0.5.</p>
+      <p class="dt">Divide by Δt and let Δt → 0. On the graph z(t), the secant line through the points at t = π/6 and π/6 + Δt has slope Δz/Δt of about 0.02, 0.27, 0.41 for Δt = 0.5, 0.25, 0.1, closing in on the tangent slope 0.5.</p>
       <div class="dm" data-tex="\dfrac{dz}{dt} = \Co{f_x \dfrac{dx}{dt}} + \Cg{f_y \dfrac{dy}{dt}}"></div></div>
   </div>
-  <p class="derive-cap">The two walks of ① become two height shares in ② and rates per unit time in ③. Picture ② can be dragged to rotate.</p>
+  <p class="derive-cap">The two walks of ① become two height contributions in ② and rates per unit time in ③. Picture ② can be dragged to rotate.</p>
   <div class="eq" data-tex="z = f(x(t), y(t)) \;\Longrightarrow\; \frac{dz}{dt} = \Co{\frac{\partial f}{\partial x}\,\frac{dx}{dt}} + \Cg{\frac{\partial f}{\partial y}\,\frac{dy}{dt}}"></div>
   <div class="stage">
     <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
       <li>Move t or press ▶. Left: the ant (a point on the floor) and the point above it on the surface. Right: the two paths of the tree diagram and their sum on a number line.</li>
-      <li>When the orange share (<span class="m" data-tex="f_x\,x'">f_x\,x'</span>) and the green share (<span class="m" data-tex="f_y\,y'">f_y\,y'</span>) have opposite signs dz/dt is small, and near t = π/4 it is 0 (the hottest spot).</li>
+      <li>When the orange contribution (<span class="m" data-tex="f_x\,x'">f_x\,x'</span>) and the green contribution (<span class="m" data-tex="f_y\,y'">f_y\,y'</span>) have opposite signs dz/dt is small, and near t = π/4 it is 0 (the hottest spot).</li>
       <li>The black arrow at the surface point is the 3D velocity <span class="m" data-tex="(x', y', z')">(x', y', z')</span>; its blue part is the height rate dz/dt.</li>
     </ol></div>
     <div class="ctl">
@@ -71,7 +71,7 @@
     </div>
     <div class="row2">
       <canvas id="cv1" aria-label="A point walking around a circle on the bowl surface, with its velocity"></canvas>
-      <canvas id="cv1t" aria-label="Tree diagram and the sum of the two shares"></canvas>
+      <canvas id="cv1t" aria-label="Tree diagram and the sum of the two contributions"></canvas>
     </div>
     <div class="read" id="r1" aria-live="polite"></div>
   </div>
@@ -79,7 +79,7 @@
   <div class="ex"><p class="tag">WORKED EXAMPLE</p>
     <ol>
       <li>t = π/6: the ant is at <span class="m" data-tex="(x, y) = (\sqrt3/2, 1/2) \approx (0.866, 0.5)">(x, y) = (\sqrt3/2, 1/2) \approx (0.866, 0.5)</span>. <span class="m" data-tex="f_x = 2x + y = \sqrt3 + 1/2 \approx 2.232">f_x = 2x + y = \sqrt3 + 1/2 \approx 2.232</span>, <span class="m" data-tex="f_y = x + 2y = \sqrt3/2 + 1 \approx 1.866">f_y = x + 2y = \sqrt3/2 + 1 \approx 1.866</span>.</li>
-      <li><span class="m" data-tex="x' = -\sin t = -0.5">x' = -\sin t = -0.5</span>, <span class="m" data-tex="y' = \cos t \approx 0.866">y' = \cos t \approx 0.866</span>. Orange share <span class="m" data-tex="2.232 \times (-0.5) = -1.116">2.232 \times (-0.5) = -1.116</span>, green share <span class="m" data-tex="1.866 \times 0.866 = 1.616">1.866 \times 0.866 = 1.616</span>.</li>
+      <li><span class="m" data-tex="x' = -\sin t = -0.5">x' = -\sin t = -0.5</span>, <span class="m" data-tex="y' = \cos t \approx 0.866">y' = \cos t \approx 0.866</span>. Orange contribution <span class="m" data-tex="2.232 \times (-0.5) \approx -1.116">2.232 \times (-0.5) \approx -1.116</span>, green contribution <span class="m" data-tex="1.866 \times 0.866 \approx 1.616">1.866 \times 0.866 \approx 1.616</span>.</li>
       <li><span class="m" data-tex="dz/dt = -1.116 + 1.616 = 0.5">dz/dt = -1.116 + 1.616 = 0.5</span> °C/s. Check by substituting first: <span class="m" data-tex="z(t) = 1 + \tfrac12\sin 2t">z(t) = 1 + \tfrac12\sin 2t</span>, <span class="m" data-tex="dz/dt = \cos 2t = \cos(\pi/3) = 0.5">dz/dt = \cos 2t = \cos(\pi/3) = 0.5</span>. Around the circle the temperature swings between 0.5 and 1.5.</li>
     </ol></div>
   <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §4.5</b> (The Chain Rule).</p>
@@ -100,19 +100,19 @@
   <div class="stage">
     <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
       <li>The black curve is <span class="m" data-tex="x^2 + xy + y^2 = c">x^2 + xy + y^2 = c</span>, never solved for y. Drag P along it. The dashed violet line is the tangent; one orange step (run) and the green step (rise) give the slope <span class="m" data-tex="-F_x/F_y">-F_x/F_y</span>.</li>
-      <li>Near the top (−1, 2) the slope is 0; at the rightmost point <span class="m" data-tex="F_y = 0">F_y = 0</span> and the tangent is vertical.</li>
+      <li>For c = 3, near the top (−1, 2) the slope is 0; at the rightmost point <span class="m" data-tex="F_y = 0">F_y = 0</span> and the tangent is vertical.</li>
       <li>The red arrow <span class="m" data-tex="\nabla F = (F_x, F_y)">\nabla F = (F_x, F_y)</span> is always at right angles to the tangent (§5 shows why).</li>
     </ol></div>
     <div class="ctl"><label>c <input type="range" id="i2c" min="1" max="7" step="0.5" value="3"><output id="o2c"></output></label></div>
     <canvas id="cv2" aria-label="A point on the level curve x² + xy + y² = c with its tangent and slope"></canvas>
     <div class="read" id="r2" aria-live="polite"></div>
   </div>
-  <p class="say">In words: along the curve <span class="m" data-tex="F(x, y) = 0">F(x, y) = 0</span> the value of F is always 0, so its change is 0. Writing that change with §1's chain rule gives 'x route's share <span class="m" data-tex="F_x">F_x</span> + y route's share <span class="m" data-tex="F_y\,dy/dx">F_y\,dy/dx</span> = 0'; solve for dy/dx and you are done, with no need to solve the equation for y. With two parameters the rule is the same: collect the routes in the tree diagram that end at s, and add them.</p>
+  <p class="say">In words: along the curve <span class="m" data-tex="F(x, y) = 0">F(x, y) = 0</span> the value of F is always 0, so its change is 0. Writing that change with §1's chain rule gives 'x route's contribution <span class="m" data-tex="F_x\cdot dx/dx = F_x">F_x\cdot dx/dx = F_x</span> (x differentiated by x is 1) + y route's contribution <span class="m" data-tex="F_y\,dy/dx">F_y\,dy/dx</span> = 0'; solve for dy/dx and you are done, with no need to solve the equation for y. With two parameters the rule is the same: collect the routes in the tree diagram that end at s, and add them.</p>
   <div class="ex"><p class="tag">WORKED EXAMPLES</p>
     <ol>
-      <li>Polar: <span class="m" data-tex="z = x^2 + xy + y^2">z = x^2 + xy + y^2</span>, <span class="m" data-tex="r = 2">r = 2</span>, <span class="m" data-tex="\theta = \pi/6">\theta = \pi/6</span> → <span class="m" data-tex="(x, y) = (\sqrt3, 1)">(x, y) = (\sqrt3, 1)</span>, <span class="m" data-tex="f_x = 2\sqrt3 + 1 \approx 4.464">f_x = 2\sqrt3 + 1 \approx 4.464</span>, <span class="m" data-tex="f_y = \sqrt3 + 2 \approx 3.732">f_y = \sqrt3 + 2 \approx 3.732</span>. <span class="m" data-tex="\partial z/\partial r = f_x\cos\theta + f_y\sin\theta = 3.866 + 1.866 = 5.732">\partial z/\partial r = f_x\cos\theta + f_y\sin\theta = 3.866 + 1.866 = 5.732</span>, <span class="m" data-tex="\partial z/\partial\theta = -f_x r\sin\theta + f_y r\cos\theta = -4.464 + 6.464 = 2">\partial z/\partial\theta = -f_x r\sin\theta + f_y r\cos\theta = -4.464 + 6.464 = 2</span>. Check: <span class="m" data-tex="z = r^2(1 + \tfrac12\sin 2\theta)">z = r^2(1 + \tfrac12\sin 2\theta)</span> → <span class="m" data-tex="2r(1 + \tfrac12\sin 2\theta) = 4 + \sqrt3 \approx 5.732">2r(1 + \tfrac12\sin 2\theta) = 4 + \sqrt3 \approx 5.732</span>, <span class="m" data-tex="r^2\cos 2\theta = 2">r^2\cos 2\theta = 2</span>.</li>
+      <li>Polar: <span class="m" data-tex="z = x^2 + xy + y^2">z = x^2 + xy + y^2</span>, <span class="m" data-tex="r = 2">r = 2</span>, <span class="m" data-tex="\theta = \pi/6">\theta = \pi/6</span> → <span class="m" data-tex="(x, y) = (\sqrt3, 1)">(x, y) = (\sqrt3, 1)</span>, <span class="m" data-tex="f_x = 2\sqrt3 + 1 \approx 4.464">f_x = 2\sqrt3 + 1 \approx 4.464</span>, <span class="m" data-tex="f_y = \sqrt3 + 2 \approx 3.732">f_y = \sqrt3 + 2 \approx 3.732</span>. <span class="m" data-tex="\partial z/\partial r = f_x\cos\theta + f_y\sin\theta \approx 3.866 + 1.866 \approx 5.732">\partial z/\partial r = f_x\cos\theta + f_y\sin\theta \approx 3.866 + 1.866 \approx 5.732</span>, <span class="m" data-tex="\partial z/\partial\theta = -f_x r\sin\theta + f_y r\cos\theta = -(2\sqrt3 + 1) + (3 + 2\sqrt3) = 2">\partial z/\partial\theta = -f_x r\sin\theta + f_y r\cos\theta = -(2\sqrt3 + 1) + (3 + 2\sqrt3) = 2</span>. Check: <span class="m" data-tex="z = r^2(1 + \tfrac12\sin 2\theta)">z = r^2(1 + \tfrac12\sin 2\theta)</span> → <span class="m" data-tex="2r(1 + \tfrac12\sin 2\theta) = 4 + \sqrt3 \approx 5.732">2r(1 + \tfrac12\sin 2\theta) = 4 + \sqrt3 \approx 5.732</span>, <span class="m" data-tex="r^2\cos 2\theta = 2">r^2\cos 2\theta = 2</span>.</li>
       <li>Implicit: <span class="m" data-tex="x^2 + xy + y^2 = 3">x^2 + xy + y^2 = 3</span> at (1, 1): <span class="m" data-tex="F_x = 2x + y = 3">F_x = 2x + y = 3</span>, <span class="m" data-tex="F_y = x + 2y = 3">F_y = x + 2y = 3</span> → <span class="m" data-tex="dy/dx = -1">dy/dx = -1</span>. At (−1, 2): <span class="m" data-tex="F_x = 0">F_x = 0</span> → slope 0 (the top of the curve). At <span class="m" data-tex="(\sqrt3, 0)">(\sqrt3, 0)</span>: <span class="m" data-tex="F_x = 2\sqrt3">F_x = 2\sqrt3</span>, <span class="m" data-tex="F_y = \sqrt3">F_y = \sqrt3</span> → <span class="m" data-tex="-2">-2</span>.</li>
-      <li>Three variables: on the sphere <span class="m" data-tex="x^2 + y^2 + z^2 = 9">x^2 + y^2 + z^2 = 9</span> at (1, 2, 2): <span class="m" data-tex="\partial z/\partial x = -F_x/F_z = -x/z = -0.5">\partial z/\partial x = -F_x/F_z = -x/z = -0.5</span>, <span class="m" data-tex="\partial z/\partial y = -y/z = -1">\partial z/\partial y = -y/z = -1</span>.</li>
+      <li>Three variables: on the sphere <span class="m" data-tex="x^2 + y^2 + z^2 = 9">x^2 + y^2 + z^2 = 9</span> at (1, 2, 2): <span class="m" data-tex="\partial z/\partial x = -F_x/F_z = -x/z = -0.5">\partial z/\partial x = -F_x/F_z = -x/z = -0.5</span>, <span class="m" data-tex="\partial z/\partial y = -y/z = -1">\partial z/\partial y = -y/z = -1</span> (hold y fixed and differentiate <span class="m" data-tex="F = 9">F = 9</span> in x: <span class="m" data-tex="F_x + F_z\,\partial z/\partial x = 0">F_x + F_z\,\partial z/\partial x = 0</span>).</li>
     </ol></div>
   <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §4.5</b> (The Chain Rule).</p>
   <p class="key"><b>One line to remember.</b> Along F = 0 the change is 0 → <span class="m" data-tex="dy/dx = -F_x/F_y">dy/dx = -F_x/F_y</span>: the slope without solving the equation.</p>
@@ -123,14 +123,14 @@
   <h2 data-short="Directional derivative"><span class="no">3</span>Directional derivatives: the slope in any direction</h2>
   <div class="ask"><p class="tag">QUESTION</p><p>On the hill <span class="m" data-tex="h(x, y)">h(x, y)</span>, walking east from a point has slope <span class="m" data-tex="h_x">h_x</span> and walking north has slope <span class="m" data-tex="h_y">h_y</span>. What is the slope in any other direction, say south-east?</p></div>
   <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
-    <dt>u = (<span class="m" data-tex="u_1">u₁</span>, <span class="m" data-tex="u_2">u₂</span>)</dt><dd>The unit vector of the walking direction (length 1); one step = length 1 on the floor.</dd>
-    <dt><span class="m" data-tex="D_u">D_u</span> f</dt><dd>Directional derivative: the height change per step in direction u (the slope of the slice in that direction).</dd>
+    <dt>u = (<span class="m" data-tex="u_1">u₁</span>, <span class="m" data-tex="u_2">u₂</span>)</dt><dd>The unit vector of the walking direction (length 1); with the direction angle φ measured from the x axis, <span class="m" data-tex="\mathbf u = (\cos\varphi, \sin\varphi)">\mathbf u = (\cos\varphi, \sin\varphi)</span>.</dd>
+    <dt><span class="m" data-tex="D_u">D_u</span> f</dt><dd>Directional derivative: the rate at which the height changes walking in direction u (the slope of the slice in that direction); a short distance s changes the height by about <span class="m" data-tex="(D_{\mathbf u}f)\,s">(D_{\mathbf u}f)\,s</span>.</dd>
     <dt>∇f</dt><dd>The gradient (nabla f): the vector <span class="m" data-tex="(f_x, f_y)">(f_x, f_y)</span> made of the two partial derivatives.</dd>
     <dt>θ</dt><dd>The angle between ∇f and u.</dd>
   </dl></div>
-  <div class="derive" aria-label="Directional-derivative derivation strip: the slice of an upright plane, the chain rule along a line, the dot product">
+  <div class="derive" aria-label="Directional-derivative derivation figure: the slice of an upright plane, the chain rule along a line, the dot product">
     <div class="dstep"><span class="dn">1</span><canvas id="d3a" aria-label="The slice cut from the hill by an upright plane along u"></canvas>
-      <p class="dt">An upright plane through P along u cuts the hill in a slice curve g(s); its slope is <span class="m" data-tex="D_{\mathbf u}h">D_{\mathbf u}h</span>.</p>
+      <p class="dt">An upright plane through P = (a, b) along u cuts the hill in a slice curve: g(s) is the height at the point <span class="m" data-tex="(a + u_1 s,\ b + u_2 s)">(a + u_1 s,\ b + u_2 s)</span>, a distance s from P along u; its slope is <span class="m" data-tex="D_{\mathbf u}h">D_{\mathbf u}h</span>.</p>
       <div class="dm" data-tex="g(s) = h(a + s\,\Cv{u_1},\ b + s\,\Cv{u_2})"></div></div>
     <div class="dstep"><span class="dn">2</span><canvas id="d3b" aria-label="The floor line and the two components of u"></canvas>
       <p class="dt">Seen from above it is a line: when s grows by 1, x grows by <span class="m" data-tex="u_1">u₁</span> and y by <span class="m" data-tex="u_2">u₂</span>. Apply §1's chain rule as it is.</p>
@@ -150,11 +150,11 @@
     <canvas id="cv3" aria-label="The hill sliced by a plane along u, with the slice's tangent"></canvas>
     <div class="read" id="r3" aria-live="polite"></div>
   </div>
-  <p class="say">In words: one step in direction u changes x by <span class="m" data-tex="u_1">u₁</span> and y by <span class="m" data-tex="u_2">u₂</span>, so the height changes by <span class="m" data-tex="h_x u_1 + h_y u_2">h_x u_1 + h_y u_2</span>. East (u = (1, 0)) gives <span class="m" data-tex="h_x">h_x</span>, north gives <span class="m" data-tex="h_y">h_y</span>: the partial derivatives are two special cases of the directional derivative.</p>
+  <p class="say">In words: a short distance s in direction u changes x by <span class="m" data-tex="u_1 s">u_1 s</span> and y by <span class="m" data-tex="u_2 s">u_2 s</span>, so the height changes by about <span class="m" data-tex="(h_x u_1 + h_y u_2)\,s">(h_x u_1 + h_y u_2)\,s</span>. East (u = (1, 0)) gives <span class="m" data-tex="h_x">h_x</span>, north gives <span class="m" data-tex="h_y">h_y</span>: the partial derivatives are two special cases of the directional derivative.</p>
   <div class="ex"><p class="tag">WORKED EXAMPLE</p>
     <ol>
       <li>Hill <span class="m" data-tex="h = 9 - x^2 - xy - y^2">h = 9 - x^2 - xy - y^2</span> at P(1, 2): <span class="m" data-tex="h(P) = 2">h(P) = 2</span>, <span class="m" data-tex="\nabla h = (-2x - y,\ -x - 2y) = (-4, -5)">\nabla h = (-2x - y,\ -x - 2y) = (-4, -5)</span>.</li>
-      <li><span class="m" data-tex="\mathbf u = (3/5, -4/5)">\mathbf u = (3/5, -4/5)</span> (south-east, φ ≈ 307°): <span class="m" data-tex="D_{\mathbf u}h = (-4)(0.6) + (-5)(-0.8) = -2.4 + 4 = 1.6">D_{\mathbf u}h = (-4)(0.6) + (-5)(-0.8) = -2.4 + 4 = 1.6</span>: a climb of 1.6 per step.</li>
+      <li><span class="m" data-tex="\mathbf u = (3/5, -4/5)">\mathbf u = (3/5, -4/5)</span> (south-east, φ ≈ 307°): <span class="m" data-tex="D_{\mathbf u}h = (-4)(0.6) + (-5)(-0.8) = -2.4 + 4 = 1.6">D_{\mathbf u}h = (-4)(0.6) + (-5)(-0.8) = -2.4 + 4 = 1.6</span>: the climb rate is 1.6, so a short distance s gains about 1.6s (going all the way to s = 1 actually gains <span class="m" data-tex="g(1) - g(0) = 1.08">g(1) - g(0) = 1.08</span>, because of the <span class="m" data-tex="s^2">s^2</span> term below).</li>
       <li>Check with the slice itself: <span class="m" data-tex="g(s) = h(1 + 0.6s,\ 2 - 0.8s) = 2 + 1.6s - 0.52s^2">g(s) = h(1 + 0.6s,\ 2 - 0.8s) = 2 + 1.6s - 0.52s^2</span> → <span class="m" data-tex="g'(0) = 1.6">g'(0) = 1.6</span>. East gives <span class="m" data-tex="-4">-4</span>, north <span class="m" data-tex="-5">-5</span>, south <span class="m" data-tex="+5">+5</span> (P lies north of the summit, so going south climbs).</li>
     </ol></div>
   <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §4.6</b> (Directional Derivatives and the Gradient).</p>
@@ -168,7 +168,7 @@
   <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
     <dt>|∇f|</dt><dd>The length of the gradient = the largest slope at that point.</dd>
     <dt>steepest ascent</dt><dd>The direction of steepest climb = the direction of ∇f; the opposite (−∇f) is the steepest descent.</dd>
-    <dt>level direction</dt><dd>The two directions with <span class="m" data-tex="D_{\mathbf u}f = 0">D_{\mathbf u}f = 0</span> (perpendicular to ∇f): the height stays the same.</dd>
+    <dt>level direction</dt><dd>The two directions with <span class="m" data-tex="D_{\mathbf u}f = 0">D_{\mathbf u}f = 0</span> (perpendicular to ∇f): the slope is 0 at the moment you set off that way.</dd>
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
@@ -180,7 +180,7 @@
     <div class="read" id="r4" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="D_{\mathbf u} f = |\Cr{\nabla f}|\cos\theta \quad\Longrightarrow\quad \max D_{\mathbf u}f = |\Cr{\nabla f}|\ (\theta = 0), \qquad \min D_{\mathbf u}f = -|\Cr{\nabla f}|\ (\theta = \pi), \qquad D_{\mathbf u}f = 0\ (\theta = \pm\tfrac{\pi}{2})"></div>
-  <p class="say">In words: turning the direction once around makes <span class="m" data-tex="D_{\mathbf u}f">D_{\mathbf u}f</span> trace a cos θ curve. Its peak (θ = 0) comes when u points along ∇f, with value |∇f|. The opposite direction is the steepest way down, and the two perpendicular directions keep the height level. So the single vector ∇f holds both 'which way' and 'how steep'.</p>
+  <p class="say">In words: turning the direction once around makes <span class="m" data-tex="D_{\mathbf u}f">D_{\mathbf u}f</span> trace a cos θ curve. Its peak (θ = 0) comes when u points along ∇f, with value |∇f|. The opposite direction is the steepest way down, and the two perpendicular directions have slope 0 at the start (the path that keeps the height level all the way is the level curve: §5). So the single vector ∇f holds both 'which way' and 'how steep'.</p>
   <div class="ex"><p class="tag">WORKED EXAMPLE</p>
     <ol>
       <li>At P(1, 2): <span class="m" data-tex="|\nabla h| = \sqrt{16 + 25} = \sqrt{41} \approx 6.403">|\nabla h| = \sqrt{16 + 25} = \sqrt{41} \approx 6.403</span>, steepest direction <span class="m" data-tex="(-4, -5)/\sqrt{41} \approx (-0.625, -0.781)">(-4, -5)/\sqrt{41} \approx (-0.625, -0.781)</span> (φ ≈ 231.3°).</li>
@@ -200,7 +200,7 @@
     <dt>r(t), r′(t)</dt><dd>A point walking along a curve and its velocity, which points along the curve (chapter 4).</dd>
     <dt>steepest-ascent path</dt><dd>The path that always walks along ∇f; it crosses every contour at a right angle.</dd>
   </dl></div>
-  <div class="derive" aria-label="Derivation strip: why ∇f is perpendicular to the level curve">
+  <div class="derive" aria-label="Derivation figure: why ∇f is perpendicular to the level curve">
     <div class="dstep"><span class="dn">1</span><canvas id="d5a" aria-label="A point walking along a contour, with its tangent direction"></canvas>
       <p class="dt">A path r(t) walking along the contour <span class="m" data-tex="h = 2">h = 2</span>; r′(t) points along the contour.</p>
       <div class="dm" data-tex="h(\mathbf r(t)) = 2"></div></div>
@@ -222,7 +222,7 @@
   </div>
   <p class="say">In words: walking along a contour keeps the height fixed, so the slope in that direction is 0, and by §4 the zero-slope directions are perpendicular to ∇f. Hence ∇f ⟂ contour. The steepest path (the way rain runs down, reversed) crosses every contour at a right angle, so it bends away from the straight line to the summit.</p>
   <div class="ex"><p class="tag">WORKED EXAMPLE</p>
-    <p>The contour through P(1, 2) is <span class="m" data-tex="h = 2">h = 2</span>, i.e. <span class="m" data-tex="x^2 + xy + y^2 = 7">x^2 + xy + y^2 = 7</span>. By §2 its slope is <span class="m" data-tex="-F_x/F_y = -4/5 = -0.8">-F_x/F_y = -4/5 = -0.8</span>, tangent direction (5, −4), and <span class="m" data-tex="\nabla h\cdot(5, -4) = -20 + 20 = 0">\nabla h\cdot(5, -4) = -20 + 20 = 0</span> ✓. The steepest path from P reaches the summit after about 2.373, 6% longer than the straight distance <span class="m" data-tex="\sqrt5 \approx 2.236">\sqrt5 \approx 2.236</span>, but never less steep. The climb is 9 − 2 = 7.</p></div>
+    <p>The contour through P(1, 2) is <span class="m" data-tex="h = 2">h = 2</span>, i.e. <span class="m" data-tex="x^2 + xy + y^2 = 7">x^2 + xy + y^2 = 7</span>. By §2 its slope is <span class="m" data-tex="-F_x/F_y = -4/5 = -0.8">-F_x/F_y = -4/5 = -0.8</span>, tangent direction (5, −4), and <span class="m" data-tex="\nabla h\cdot(5, -4) = -20 + 20 = 0">\nabla h\cdot(5, -4) = -20 + 20 = 0</span> ✓. The steepest path from P reaches the summit after about 2.373, about 6% longer than the straight distance <span class="m" data-tex="\sqrt5 \approx 2.236">\sqrt5 \approx 2.236</span>. The climb is 9 − 2 = 7 by any path.</p></div>
   <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §4.6</b> (Directional Derivatives and the Gradient).</p>
   <p class="key"><b>One line to remember.</b> ∇f ⟂ contour: the level direction and the steepest direction meet at a right angle.</p>
 </section>
@@ -239,22 +239,22 @@
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
-      <li>Move P over the ellipsoid with θ (longitude) and φ (latitude). The orange curve (a parallel) and the green curve (a meridian) pass through P, and their two tangent arrows lie in the violet tangent plane.</li>
+      <li>Move P over the ellipsoid with the longitude and latitude sliders. The orange curve (a parallel) and the green curve (a meridian) pass through P, and their two tangent arrows lie in the violet tangent plane.</li>
       <li>The red ∇F is at right angles to both tangents, so it is the plane's normal (the two dot products below are 0).</li>
     </ol></div>
     <div class="ctl">
-      <label>θ <input type="range" id="i6t" min="0" max="360" step="0.01" value="54.74"><output id="o6t"></output></label>
-      <label>φ <input type="range" id="i6p" min="-80" max="80" step="1" value="45"><output id="o6p"></output></label>
+      <label>longitude <input type="range" id="i6t" min="0" max="360" step="0.01" value="54.74"><output id="o6t"></output></label>
+      <label>latitude <input type="range" id="i6p" min="-80" max="80" step="1" value="45"><output id="o6p"></output></label>
     </div>
     <canvas id="cv6" aria-label="A point on the ellipsoid, two curves through it, the tangent plane and ∇F"></canvas>
     <div class="read" id="r6" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="\Cr{\nabla F}(P)\cdot(\mathbf r - P) = 0 \iff \Co{F_x}(x - x_0) + \Cg{F_y}(y - y_0) + \Cb{F_z}(z - z_0) = 0 \qquad z = f(x,y):\ F = f - z,\ \Cr{\nabla F} = (\Co{f_x}, \Cg{f_y}, \Cb{-1})"></div>
-  <p class="say">In words: along any curve on the surface F stays k (the same argument as §5), so <span class="m" data-tex="\nabla F\cdot\mathbf r' = 0">\nabla F\cdot\mathbf r' = 0</span>. Hence ∇F is perpendicular to the tangent of every curve through P: it is the tangent plane's normal. Writing z = f(x, y) as <span class="m" data-tex="F = f(x, y) - z = 0">F = f(x, y) - z = 0</span>, the same formula gives chapter 7's tangent plane.</p>
+  <p class="say">In words: along any curve on the surface F stays k (the same argument as §5), so <span class="m" data-tex="\nabla F\cdot\mathbf r' = 0">\nabla F\cdot\mathbf r' = 0</span>. Hence ∇F is perpendicular to the tangent of every curve through P: it is the tangent plane's normal. Writing z = f(x, y) as <span class="m" data-tex="F = f(x, y) - z = 0">F = f(x, y) - z = 0</span>, the same formula gives chapter 7's tangent plane. With three variables §1–§4 carry over unchanged: the chain rule gains one term (<span class="m" data-tex="F_x x' + F_y y' + F_z z'">F_x x' + F_y y' + F_z z'</span>), <span class="m" data-tex="D_{\mathbf u}F = \nabla F\cdot\mathbf u">D_{\mathbf u}F = \nabla F\cdot\mathbf u</span>, and the largest slope is |∇F|.</p>
   <div class="ex"><p class="tag">WORKED EXAMPLE</p>
     <ol>
-      <li><span class="m" data-tex="x^2 + 2y^2 + 3z^2 = 6">x^2 + 2y^2 + 3z^2 = 6</span> at P(1, 1, 1): <span class="m" data-tex="\nabla F = (2x, 4y, 6z) = (2, 4, 6)">\nabla F = (2x, 4y, 6z) = (2, 4, 6)</span> → <span class="m" data-tex="2(x - 1) + 4(y - 1) + 6(z - 1) = 0">2(x - 1) + 4(y - 1) + 6(z - 1) = 0</span>, i.e. <span class="m" data-tex="x + 2y + 3z = 6">x + 2y + 3z = 6</span>. Normal line <span class="m" data-tex="(1 + t,\ 1 + 2t,\ 1 + 3t)">(1 + t,\ 1 + 2t,\ 1 + 3t)</span>.</li>
-      <li>Tangents of the parallel and the meridian through P, (−1.414, 0.707, 0) and (−1, −1, 1): both have dot product 0 with ∇F.</li>
+      <li><span class="m" data-tex="x^2 + 2y^2 + 3z^2 = 6">x^2 + 2y^2 + 3z^2 = 6</span> at P(1, 1, 1): <span class="m" data-tex="\nabla F = (2x, 4y, 6z) = (2, 4, 6)">\nabla F = (2x, 4y, 6z) = (2, 4, 6)</span> → <span class="m" data-tex="2(x - 1) + 4(y - 1) + 6(z - 1) = 0">2(x - 1) + 4(y - 1) + 6(z - 1) = 0</span>, i.e. <span class="m" data-tex="x + 2y + 3z = 6">x + 2y + 3z = 6</span>. The normal line, using (1, 2, 3) (parallel to ∇F = (2, 4, 6)) as its direction, is <span class="m" data-tex="(1 + t,\ 1 + 2t,\ 1 + 3t)">(1 + t,\ 1 + 2t,\ 1 + 3t)</span>.</li>
+      <li>Two slice curves through P (easier to compute than the figure's parallel and meridian): the slice <span class="m" data-tex="y = 1">y = 1</span>, <span class="m" data-tex="x^2 + 3z^2 = 3">x^2 + 3z^2 = 3</span>, has tangent direction (3, 0, −1) (<span class="m" data-tex="2x\,dx + 6z\,dz = 6 - 6 = 0">2x\,dx + 6z\,dz = 6 - 6 = 0</span>); the slice <span class="m" data-tex="x = 1">x = 1</span>, <span class="m" data-tex="2y^2 + 3z^2 = 5">2y^2 + 3z^2 = 5</span>, has tangent direction (0, 3, −2) (<span class="m" data-tex="4y\,dy + 6z\,dz = 12 - 12 = 0">4y\,dy + 6z\,dz = 12 - 12 = 0</span>). Both have dot product 0 with ∇F: <span class="m" data-tex="6 - 6 = 0">6 - 6 = 0</span> and <span class="m" data-tex="12 - 12 = 0">12 - 12 = 0</span>.</li>
       <li>Graph form: on the hill <span class="m" data-tex="z = h(x, y)">z = h(x, y)</span> at (1, 2, 2), <span class="m" data-tex="F = h - z">F = h - z</span>, <span class="m" data-tex="\nabla F = (-4, -5, -1)">\nabla F = (-4, -5, -1)</span> → <span class="m" data-tex="z = 2 - 4(x - 1) - 5(y - 2) = 16 - 4x - 5y">z = 2 - 4(x - 1) - 5(y - 2) = 16 - 4x - 5y</span>.</li>
     </ol></div>
   <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §4.6</b> (Directional Derivatives and the Gradient).</p>
@@ -275,7 +275,7 @@
   <div class="prob"><p class="q"><b>P5.</b> Room temperature <span class="m" data-tex="T = 100 - x^2 - 2y^2 - 3z^2">T = 100 - x^2 - 2y^2 - 3z^2</span>. At (1, 1, 1), in which direction does it warm fastest and how fast, and what is the rate toward the origin?</p>
     <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="\nabla T = (-2x, -4y, -6z) = (-2, -4, -6)">\nabla T = (-2x, -4y, -6z) = (-2, -4, -6)</span>: that direction, at rate <span class="m" data-tex="\sqrt{56} \approx 7.483">\sqrt{56} \approx 7.483</span>.</li><li>Toward the origin, <span class="m" data-tex="\mathbf u = -(1, 1, 1)/\sqrt3">\mathbf u = -(1, 1, 1)/\sqrt3</span>: <span class="m" data-tex="D = 12/\sqrt3 \approx 6.928">D = 12/\sqrt3 \approx 6.928</span>.</li></ol></details></div>
   <div class="prob"><p class="q"><b>P6.</b> Find the tangent plane and normal line of the hyperboloid <span class="m" data-tex="x^2 + y^2 - z^2 = 1">x^2 + y^2 - z^2 = 1</span> at (1, 1, 1).</p>
-    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="\nabla F = (2x, 2y, -2z) = (2, 2, -2)">\nabla F = (2x, 2y, -2z) = (2, 2, -2)</span>.</li><li>Plane <span class="m" data-tex="2(x - 1) + 2(y - 1) - 2(z - 1) = 0">2(x - 1) + 2(y - 1) - 2(z - 1) = 0</span> → <span class="m" data-tex="x + y - z = 1">x + y - z = 1</span>. Normal line <span class="m" data-tex="(1 + t,\ 1 + t,\ 1 - t)">(1 + t,\ 1 + t,\ 1 - t)</span>.</li></ol></details></div>
+    <details><summary>Show the solution</summary><ol class="stepsol"><li><span class="m" data-tex="\nabla F = (2x, 2y, -2z) = (2, 2, -2)">\nabla F = (2x, 2y, -2z) = (2, 2, -2)</span>.</li><li>Plane <span class="m" data-tex="2(x - 1) + 2(y - 1) - 2(z - 1) = 0">2(x - 1) + 2(y - 1) - 2(z - 1) = 0</span> → <span class="m" data-tex="x + y - z = 1">x + y - z = 1</span>. The normal line, with direction (1, 1, −1) parallel to (2, 2, −2), is <span class="m" data-tex="(1 + t,\ 1 + t,\ 1 - t)">(1 + t,\ 1 + t,\ 1 - t)</span>.</li></ol></details></div>
   <div class="prob"><p class="q"><b>P7.</b> At some point <span class="m" data-tex="\nabla f = (3, 4)">\nabla f = (3, 4)</span>. In which directions is the slope 0? At what angle from ∇f is the slope 2.5?</p>
     <details><summary>Show the solution</summary><ol class="stepsol"><li>Perpendicular to ∇f: <span class="m" data-tex="\mathbf u = \pm(4, -3)/5">\mathbf u = \pm(4, -3)/5</span>.</li><li><span class="m" data-tex="|\nabla f| = 5">|\nabla f| = 5</span>, <span class="m" data-tex="5\cos\theta = 2.5">5\cos\theta = 2.5</span> → <span class="m" data-tex="\cos\theta = 0.5">\cos\theta = 0.5</span> → θ = 60° (two directions, one on each side).</li></ol></details></div>
 </section>
@@ -323,7 +323,7 @@
       <li>(c) <span class="m" data-tex="z = 0">z = 0</span> → <span class="m" data-tex="t = -1">t = -1</span> → (−4, −2, 0).</li>
     </ol><p class="pitfall"><b>Common mistake</b> Struggling to solve the surface for z; for a level surface ∇F is the normal directly.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: show that (curve families meeting at right angles)</span><span class="chip lvl">★★</span><span class="chip">about 6 min</span></p>
-    <p class="q"><b>E5.</b> Consider the level curves <span class="m" data-tex="x^2 - y^2 = c">x^2 - y^2 = c</span> and <span class="m" data-tex="xy = k">xy = k</span>.</p>
+    <p class="q"><b>E5.</b> Consider the level curves <span class="m" data-tex="x^2 - y^2 = c">x^2 - y^2 = c</span> and <span class="m" data-tex="xy = k">xy = k</span> (the collections obtained by varying c and k are families of curves).</p>
     <ol class="parts"><li>Show that wherever a curve of one family meets a curve of the other (away from the origin), they cross at a right angle.</li><li>Write the two curves through (2, 1) and check with their gradients there.</li></ol>
     <details><summary>Show the solution</summary><ol class="stepsol">
       <li>(a) Each curve's normal is its function's gradient: <span class="m" data-tex="\nabla(x^2 - y^2) = (2x, -2y)">\nabla(x^2 - y^2) = (2x, -2y)</span>, <span class="m" data-tex="\nabla(xy) = (y, x)">\nabla(xy) = (y, x)</span>, with dot product <span class="m" data-tex="2xy - 2xy = 0">2xy - 2xy = 0</span>. The normals are perpendicular, so the tangents are too.</li>
@@ -334,25 +334,25 @@
     <ol class="parts"><li>Find ∂z/∂x and ∂z/∂y at (1, 1).</li><li>Use (a) to estimate z at (x, y) = (1.1, 0.95).</li><li>Find every z satisfying the equation when x = y = 1, and explain why (a) refers to the branch through z = 1.</li></ol>
     <details><summary>Show the solution</summary><ol class="stepsol">
       <li>(a) <span class="m" data-tex="F_x = 2x + yz = 3">F_x = 2x + yz = 3</span>, <span class="m" data-tex="F_y = 2y + xz = 3">F_y = 2y + xz = 3</span>, <span class="m" data-tex="F_z = 2z + xy = 3">F_z = 2z + xy = 3</span> → <span class="m" data-tex="\partial z/\partial x = -F_x/F_z = -1">\partial z/\partial x = -F_x/F_z = -1</span>, <span class="m" data-tex="\partial z/\partial y = -1">\partial z/\partial y = -1</span>.</li>
-      <li>(b) <span class="m" data-tex="\Delta z \approx (-1)(0.1) + (-1)(-0.05) = -0.05">\Delta z \approx (-1)(0.1) + (-1)(-0.05) = -0.05</span> → <span class="m" data-tex="z \approx 0.95">z \approx 0.95</span> (solving the equation directly gives 0.9474).</li>
-      <li>(c) <span class="m" data-tex="2 + z^2 + z = 4">2 + z^2 + z = 4</span> → <span class="m" data-tex="z^2 + z - 2 = 0">z^2 + z - 2 = 0</span> → z = 1 or −2. Two sheets lie over the same (x, y); the slopes in (a) belong to the sheet through P(1, 1, 1) (on the z = −2 sheet <span class="m" data-tex="F_z = -3">F_z = -3</span> and both slopes are +1).</li>
+      <li>(b) <span class="m" data-tex="\Delta z \approx (-1)(0.1) + (-1)(-0.05) = -0.05">\Delta z \approx (-1)(0.1) + (-1)(-0.05) = -0.05</span> → <span class="m" data-tex="z \approx 0.95">z \approx 0.95</span> (solving the equation directly gives about 0.9474).</li>
+      <li>(c) <span class="m" data-tex="2 + z^2 + z = 4">2 + z^2 + z = 4</span> → <span class="m" data-tex="z^2 + z - 2 = 0">z^2 + z - 2 = 0</span> → z = 1 or −2. Two sheets lie over the same (x, y); the slopes in (a) belong to the sheet through P(1, 1, 1) (on the z = −2 sheet <span class="m" data-tex="F_x = 2 - 2 = 0">F_x = 2 - 2 = 0</span>, <span class="m" data-tex="F_y = 0">F_y = 0</span>, <span class="m" data-tex="F_z = -3">F_z = -3</span>, so both slopes are 0).</li>
     </ol><p class="pitfall"><b>Common mistake</b> Dropping the minus sign in <span class="m" data-tex="\partial z/\partial x = -F_x/F_z">\partial z/\partial x = -F_x/F_z</span>.</p></details></div>
 </section>
 
 <!-- 9 -->
 <section id="sm">
   <h2 data-short="MATLAB practice"><span class="no">9</span>MATLAB practice</h2>
-  <p class="note">Paste the code below into MATLAB. The expected values were checked by doing the same calculation in Python (tools/ch08_numbers.py); MATLAB itself was not available here, so check the plots yourself.</p>
+  <p class="note">Paste the code below into MATLAB. The expected values were checked by doing the same calculation in Python; check the plots in MATLAB yourself.</p>
   <div class="prob"><p class="q"><b>M1.</b> <b class="qt">Checking the chain rule numerically</b> Differentiate the temperature along the circle numerically and compare with the chain-rule value.</p>
     <div class="codebox"><pre>f  = @(x,y) x.^2 + x.*y + y.^2;
 z  = @(t) f(cos(t), sin(t));             % temperature on the circle
-t0 = pi/6;  h = 1e-5;
-num = (z(t0+h) - z(t0-h)) / (2*h)        % central difference
+t0 = pi/6;  dt = 1e-5;
+num = (z(t0+dt) - z(t0-dt)) / (2*dt)        % central difference
 fx = 2*cos(t0) + sin(t0);  fy = cos(t0) + 2*sin(t0);
 chain = fx*(-sin(t0)) + fy*cos(t0)       % sum of the two paths</pre></div>
     <details><summary>Expected results</summary><p class="mlout">num = 0.5000
 chain = 0.5000</p></details></div>
-  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">Gradient field and contours</b> Draw gradient arrows on the contours of the hill h and read the value at (1, 2).</p>
+  <div class="prob"><p class="q"><b>M2.</b> <b class="qt">Gradient field and contours</b> Draw gradient arrows on the contours of the hill h (the ∇h of each point drawn at that point: a gradient field) and read the value at (1, 2).</p>
     <div class="codebox"><pre>[X, Y] = meshgrid(-3:0.25:3);
 H = 9 - X.^2 - X.*Y - Y.^2;
 [Hx, Hy] = gradient(H, 0.25);            % central differences
@@ -370,7 +370,7 @@ gnorm = norm([-4 -5])                    % largest slope = |grad h|
 plot(rad2deg(phi), D); grid on; xlabel('\phi (deg)'); ylabel('D_u h')</pre></div>
     <details><summary>Expected results</summary><p class="mlout">angle = 231
 Dmax = 6.4030
-gnorm = 6.4031</p><p>With 1° steps the result is very close to the exact 231.34° and √41 = 6.4031.</p></details></div>
+gnorm = 6.4031</p><p>With 1° steps the result is very close to the exact values 231.34° and √41 ≈ 6.4031.</p></details></div>
 </section>
 
 <!-- 10 -->
@@ -395,17 +395,17 @@ gnorm = 6.4031</p><p>With 1° steps the result is very close to the exact 231.34
       <tr><td>dz/dt</td><td>chain rule</td><td>the rate passed along the paths</td></tr>
       <tr><td>z → x, y → t</td><td>tree diagram</td><td>the tree of dependencies</td></tr>
       <tr><td>dy/dx = −<span class="m" data-tex="F_x">F_x</span>/<span class="m" data-tex="F_y">F_y</span></td><td>implicit differentiation</td><td>a slope without solving the equation</td></tr>
-      <tr><td><span class="m" data-tex="D_u">D_u</span> f</td><td>directional derivative</td><td>height change per step along u</td></tr>
+      <tr><td><span class="m" data-tex="D_u">D_u</span> f</td><td>directional derivative</td><td>rate of change of height along u</td></tr>
       <tr><td>∇f</td><td>gradient (nabla f)</td><td>(<span class="m" data-tex="f_x">f_x</span>, <span class="m" data-tex="f_y">f_y</span>): steepest direction and slope</td></tr>
       <tr><td>u</td><td>unit vector</td><td>a direction of length 1</td></tr>
       <tr><td>steepest ascent</td><td>steepest ascent</td><td>the steepest climb (along ∇f)</td></tr>
       <tr><td>f = c</td><td>level curve, contour</td><td>a curve of equal height</td></tr>
-      <tr><td>F(x, y, z) = k</td><td>level surface</td><td>a contour surface of three variables</td></tr>
+      <tr><td>F(x, y, z) = k</td><td>level surface</td><td>the surface where a function of three variables is constant</td></tr>
       <tr><td>∇F</td><td>normal vector</td><td>the tangent plane's normal</td></tr>
       <tr><td>P + t∇F</td><td>normal line</td><td>the line along the normal</td></tr>
     </tbody>
   </table></div>
-  <p class="note">Next: chapter 9, extrema and Lagrange multipliers. Peaks and valleys are found where ∇f = 0, and this chapter's '∇f ⟂ contour' gives ∇f = λ∇g at the moment a constraint curve touches a contour.</p>
+  <p class="note">Next: chapter 9, extrema and Lagrange multipliers. Peaks and valleys are found where ∇f = 0, and this chapter's '∇f ⟂ contour' shows that when the curve g = 0 describing the condition (the constraint curve) touches a contour, the two gradients are parallel: ∇f = λ∇g for some number λ.</p>
 </section>
 </main>
 </div>

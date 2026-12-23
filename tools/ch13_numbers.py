@@ -109,3 +109,13 @@ F6 = (y, x**2)
 W6 = line_int(F6, (2 * t, 4 * t), 0, 1); W6b = line_int(F6, (2 - 2 * t, 4 - 4 * t), 0, 1); W6c = line_int(F6, (2 * t**2, 4 * t**2), 0, 1)
 S6 = scal_int(x, (2 * t, 4 * t), 0, 1); S6b = scal_int(x, (2 - 2 * t, 4 - 4 * t), 0, 1)
 print(" E6 C1:", W6, "=", float(W6), " C2 (reversed):", W6b, " C3 (t²):", W6c, "  ∫x ds C1:", S6, "=", float(S6), " C2:", S6b)
+
+# 학습자 검토 (2026-12-23) 때 고친 값 / values touched in the learner review (2026-12-23)
+print("review")
+from scipy.integrate import quad as _q
+print(" s3 wind W =", _q(lambda t: 1 - 4 * t * t, 0, 1)[0], -1 / 3)
+print(" s4 accel integrand at u = 0.5:", 4 * np.pi * 0.5, " area", _q(lambda u: 4 * np.pi * u, 0, 1)[0], 2 * np.pi)
+G = lambda x, y: np.array([-y, x])
+leg1 = _q(lambda x: G(x, 0) @ [1, 0], 0, 1)[0]; leg2 = _q(lambda y: G(1, y) @ [0, 1], 0, 2)[0]
+print(" s5 G on (0,0)→(1,0)→(1,2):", leg1 + leg2, " other corner:", _q(lambda y: G(0, y) @ [0, 1], 0, 2)[0] + _q(lambda x: G(x, 2) @ [1, 0], 0, 1)[0])
+print(" s10 P7 curl·area:", 2 * np.pi)

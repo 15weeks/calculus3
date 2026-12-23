@@ -86,3 +86,13 @@ fn = lambda X, Y: X * Y / (X**2 + Y**2)
 print(" M3 f(t, 0) =", fn(tt, 0 * tt))
 print("    f(t, t) =", fn(tt, tt))
 print("    f(t, 2t) =", fn(tt, 2 * tt))
+
+# 학습자 검토 (2026-12-23) 때 고친 값 / values touched in the learner review (2026-12-23)
+print("review")
+r = [np.sqrt(4 - c) for c in (0, 1, 2, 3, 4)]; print(" s3 radii", np.round(r, 3), " gaps", np.round(-np.diff(r), 3))
+for m in (0.5, 1, 2):
+    x = 1e-4; print(f" s6 f3 on y = {m}x²:", x * x * (m * x * x) / (x**4 + (m * x * x)**2), " m/(1+m²) =", m / (1 + m * m))
+th = np.linspace(0, 2 * np.pi, 100001); print(" E5(b) max|cos³θ + sin³θ| =", np.abs(np.cos(th)**3 + np.sin(th)**3).max(), "(≤ 2)")
+print(" E3 semi-axes c = 36:", np.sqrt(36 / 1), np.sqrt(36 / 4), np.sqrt(36 / 9), " M2 radius_at_z2 =", np.sqrt(1 + 2**2))
+for x in (0.5, 1.5):
+    print(f" P2 perpendicular gap near x = {x}: Δy·cosφ =", 1 / np.sqrt(1 + (2 * x)**2))

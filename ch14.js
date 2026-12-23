@@ -1,12 +1,12 @@
 /* 14장 Green's theorem, curl, divergence: 그림 code (c3.js, c3d.js 다음에 읽는다)
    Chapter 14, Green's theorem, curl and divergence: figure code (loaded after c3.js and c3d.js)
-   색 약속 / colour code: P (x 성분) 주황 c.miss, Q (y 성분) 초록 c.ok, 순환·curl 빨강 c.fa, flux·divergence 보라 c.vio,
+   색 약속 / colour code: P (x 성분) 주황 c.miss, Q (y 성분) 초록 c.ok, circulation·curl 빨강 c.fa, flux·divergence 보라 c.vio,
    + 넓이 파랑 c.sig, − 넓이 주황 c.miss, field 화살표 회색 c.muted */
 "use strict";
 
 const H2 = w => Math.round(Math.min(460, Math.max(300, w * 0.6)));    // 2D 그림 높이 / 2D figure height
 const H3 = w => Math.round(Math.min(440, Math.max(300, w * 0.6)));    // 3D 그림 높이 / 3D figure height
-const HS = w => Math.round(Math.min(220, Math.max(170, w * 0.8)));    // 유도 띠 그림 높이 / derivation-strip picture height
+const HS = w => Math.round(Math.min(220, Math.max(170, w * 0.8)));    // 유도 그림 그림 높이 / derivation-strip picture height
 const snap = (v, st = 0.1) => Math.round(v / st) * st;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const setText = (id, s) => { const el = document.getElementById(id); if (el) el.textContent = s; };
@@ -47,7 +47,7 @@ function quiver2(ctx, c, T, w, h, F, o = {}) {
   }
   ctx.restore();
 }
-/* 원 둘레의 순환과 바깥 flux (가운데점 규칙) / circulation and outward flux around a circle (midpoint rule) */
+/* 원 둘레의 circulation과 바깥 flux (가운데점 규칙) / circulation and outward flux around a circle (midpoint rule) */
 function loopInt(F, C, R, N = 1440) {
   let cir = 0, flx = 0; const ds = TAU * R / N;
   for (let k = 0; k < N; k++) {
@@ -71,7 +71,7 @@ function near2(T, pts, px, py, rad = 16) {
   return best;
 }
 
-/* ---------- §1 순환과 flux / circulation and flux ---------- */
+/* ---------- §1 circulation과 flux / circulation and flux ---------- */
 (function () {
   const FL = {
     spiral: (x, y) => [0.5 * x - y, x + 0.5 * y], rot: (x, y) => [-y, x], src: (x, y) => [x, y],
@@ -113,8 +113,8 @@ function near2(T, pts, px, py, rad = 16) {
   function upd() {
     const [cir, flx] = loopInt(FL[key], C, R);
     setText("r1", tr(
-      `F = ${NAME[key]} · 원: 중심 (${fx(C[0], 1)}, ${fx(C[1], 1)}), 반지름 ${fx(R, 1)}\n순환 ∮ F·T ds = ${fx(cir, 3)} · flux ∮ F·n ds = ${fx(flx, 3)}`,
-      `F = ${NAME[key]} · circle: center (${fx(C[0], 1)}, ${fx(C[1], 1)}), radius ${fx(R, 1)}\ncirculation ∮ F·T ds = ${fx(cir, 3)} · flux ∮ F·n ds = ${fx(flx, 3)}`));
+      `F = ${NAME[key]} · 원: 중심 (${fx(C[0], 1)}, ${fx(C[1], 1)}), 반지름 ${fx(R, 1)}\ncirculation ∮ F·T ds${eqT(cir, 3)}${fx(cir, 3)} · flux ∮ F·n ds${eqT(flx, 3)}${fx(flx, 3)}`,
+      `F = ${NAME[key]} · circle: center (${fx(C[0], 1)}, ${fx(C[1], 1)}), radius ${fx(R, 1)}\ncirculation ∮ F·T ds${eqT(cir, 3)}${fx(cir, 3)} · flux ∮ F·n ds${eqT(flx, 3)}${fx(flx, 3)}`));
     f.repaint ? f.repaint() : paint(f);
   }
   bindSeg("i1f", v => { key = v; upd(); });
@@ -122,7 +122,7 @@ function near2(T, pts, px, py, rad = 16) {
   upd();
 })();
 
-/* ---------- §2 Green's theorem 유도 띠 / Green's theorem derivation strip ---------- */
+/* ---------- §2 Green's theorem 유도 그림 / Green's theorem derivation figure ---------- */
 (function () {
   // 한 사각형: 세계 좌표 [0, 1]², 변의 화살표는 조금 안쪽에 / one square in world [0, 1]²; edge arrows drawn slightly inset
   const sqEdges = (x0, y0, h, ins) => [
@@ -227,8 +227,8 @@ function near2(T, pts, px, py, rad = 16) {
       riem += Fd.curl(x0 + h / 2, y0 + h / 2) * h * h;
     });
     setText("r2", tr(
-      `작은 사각형 ${out.length}개 · 지워지는 공유 변 ${inner / 2}개 (양쪽에서 한 번씩)\nΣ 작은 사각형의 순환 = ${fx(sumSq, 4)} = 계단 경계의 순환 ${fx(stair, 4)}\nΣ curl(가운데) ΔA = ${fx(riem, 4)} · 원의 값 ∮_C = ∬_D (Q_x − P_y) dA = ${fx(Fd.exact, 4)}`,
-      `${out.length} small squares · ${inner / 2} shared edges cancel (once from each side)\nΣ circulation of the small squares = ${fx(sumSq, 4)} = circulation of the staircase boundary ${fx(stair, 4)}\nΣ curl(center) ΔA = ${fx(riem, 4)} · the circle's value ∮_C = ∬_D (Q_x − P_y) dA = ${fx(Fd.exact, 4)}`));
+      `작은 사각형 ${out.length}개 · 지워지는 공유 변 ${inner / 2}개 (양쪽에서 한 번씩)\nΣ 작은 사각형의 circulation${eqT(sumSq, 4)}${fx(sumSq, 4)} = 계단 경계의 circulation ${fx(stair, 4)}\nΣ curl(가운데) ΔA${eqT(riem, 4)}${fx(riem, 4)} · 원의 값 ∮_C = ∬_D (Q_x − P_y) dA${eqT(Fd.exact, 4)}${fx(Fd.exact, 4)}`,
+      `${out.length} small squares · ${inner / 2} shared edges cancel (once from each side)\nΣ circulation of the small squares${eqT(sumSq, 4)}${fx(sumSq, 4)} = circulation of the staircase boundary ${fx(stair, 4)}\nΣ curl(center) ΔA${eqT(riem, 4)}${fx(riem, 4)} · the circle's value ∮_C = ∬_D (Q_x − P_y) dA${eqT(Fd.exact, 4)}${fx(Fd.exact, 4)}`));
     paint(f);
   }
   bindSeg("i2f", v => { key = v; upd(); });
@@ -236,7 +236,7 @@ function near2(T, pts, px, py, rad = 16) {
   upd();
 })();
 
-/* ---------- §3 넓이 공식 유도 띠 / area-formula derivation strip ---------- */
+/* ---------- §3 넓이 공식 유도 그림 / area-formula derivation figure ---------- */
 (function () {
   const Vq = [[1, 0], [4, 1], [3, 4], [0, 3]];
   const poly = (ctx, T, pts, fill, stroke, lw = 1.6) => poly2(ctx, pts.map(p => [T.X(p[0]), T.Y(p[1])]), fill, stroke, lw);
@@ -308,12 +308,12 @@ function near2(T, pts, px, py, rad = 16) {
     const m = Vs.length, terms = Vs.map((p, i) => term(O, p, Vs[(i + 1) % m]));
     const tot = terms.reduce((s, t) => s + t, 0);
     let s = tr("항 x_i y_{i+1} − x_{i+1} y_i (O 기준): ", "terms x_i y_{i+1} − x_{i+1} y_i (relative to O): ") + terms.map(t => fx(t, 2)).join(", ") + "\n";
-    s += tr(`넓이 = ½ × ${fx(tot, 2)} = ${fx(tot / 2, 3)}`, `area = ½ × ${fx(tot, 2)} = ${fx(tot / 2, 3)}`);
+    s += tr(`넓이 = ½ × ${fx(tot, 2)}${eqT(tot / 2, 3)}${fx(tot / 2, 3)}`, `area = ½ × ${fx(tot, 2)}${eqT(tot / 2, 3)}${fx(tot / 2, 3)}`);
     if (tot < 0) s += tr(" (시계 방향으로 돌아 음수)", " (negative: the vertices run clockwise)");
     if (prog !== null && prog < m) {
       const i = Math.floor(prog), fr = prog - i, p = Vs[i], q = Vs[(i + 1) % m], z = [p[0] + (q[0] - p[0]) * fr, p[1] + (q[1] - p[1]) * fr];
       let run = 0; for (let k = 0; k < i; k++) run += terms[k]; run += term(O, p, z);
-      s += "\n" + tr(`planimeter: 지금까지 ½∮(x dy − y dx) = ${fx(run / 2, 3)}`, `planimeter: ½∮(x dy − y dx) so far = ${fx(run / 2, 3)}`);
+      s += "\n" + tr(`planimeter: 지금까지 ½∮(x dy − y dx)${eqT(run / 2, 3)}${fx(run / 2, 3)}`, `planimeter: ½∮(x dy − y dx) so far${eqT(run / 2, 3)}${fx(run / 2, 3)}`);
     }
     setText("r3", s); paint(f);
   }
@@ -322,7 +322,7 @@ function near2(T, pts, px, py, rad = 16) {
   upd();
 })();
 
-/* ---------- §4 flux 형태 유도 띠 / flux-form derivation strip ---------- */
+/* ---------- §4 flux 형태 유도 그림 / flux-form derivation figure ---------- */
 (function () {
   const outline = (ctx, T, x0, y0, hh, color) => { ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = 1.4; ctx.strokeRect(T.X(x0), T.Y(y0 + hh), hh * T.s, hh * T.s); ctx.restore(); };
   fig("d4a", HS, (ctx, w, h, c) => {
@@ -402,8 +402,8 @@ function near2(T, pts, px, py, rad = 16) {
     const cu = FL[key].curl(P[0], P[1]), om = cu / 2;
     const dir = Math.abs(om) < 1e-9 ? tr("안 돎", "no spin") : om > 0 ? tr("반시계", "counterclockwise") : tr("시계 방향", "clockwise");
     setText("r5", tr(
-      `물레방아 위치 (${fx(P[0], 2)}, ${fx(P[1], 2)}) · curl = Q_x − P_y = ${fx(cu, 2)}\n물레방아 각속도 ω = curl/2 = ${fx(om, 2)} rad/s (${dir})${drift ? " · 띄움: 흐름을 따라 이동" : ""}`,
-      `wheel at (${fx(P[0], 2)}, ${fx(P[1], 2)}) · curl = Q_x − P_y = ${fx(cu, 2)}\nwheel angular velocity ω = curl/2 = ${fx(om, 2)} rad/s (${dir})${drift ? " · floating: carried by the flow" : ""}`));
+      `물레방아 위치 (${fx(P[0], 2)}, ${fx(P[1], 2)}) · curl = Q_x − P_y${eqT(cu, 2)}${fx(cu, 2)}\n물레방아 angular velocity ω = curl/2${eqT(om, 2)}${fx(om, 2)} rad/s (${dir})${drift ? " · 띄움: 흐름을 따라 이동" : ""}`,
+      `wheel at (${fx(P[0], 2)}, ${fx(P[1], 2)}) · curl = Q_x − P_y${eqT(cu, 2)}${fx(cu, 2)}\nwheel angular velocity ω = curl/2${eqT(om, 2)}${fx(om, 2)} rad/s (${dir})${drift ? " · floating: carried by the flow" : ""}`));
     if (rep) paint(f);
   }
   const bp = document.getElementById("b5p");
@@ -439,8 +439,8 @@ function near2(T, pts, px, py, rad = 16) {
   function upd() {
     const n = nv(), s = 0.5 * V3.dot(CU, n);
     setText("r5b", tr(
-      `n = ${vecStr(n, 2)} · curl F = ⟨0, 1.2, 1.6⟩ (|curl F| = 2)\n물레방아 각속도 ½ (curl F)·n = ${fx(s, 3)} rad/s${Math.abs(s) < 0.005 ? " (n ⟂ curl: 안 돎)" : Math.abs(s - 1) < 0.005 ? " (n ∥ curl: 가장 빠름)" : ""}`,
-      `n = ${vecStr(n, 2)} · curl F = ⟨0, 1.2, 1.6⟩ (|curl F| = 2)\nwheel angular velocity ½ (curl F)·n = ${fx(s, 3)} rad/s${Math.abs(s) < 0.005 ? " (n ⟂ curl: no spin)" : Math.abs(s - 1) < 0.005 ? " (n ∥ curl: fastest)" : ""}`));
+      `n${eqV(n, 2)}${vecStr(n, 2)} · curl F = ⟨0, 1.2, 1.6⟩ (|curl F| = 2)\n물레방아 angular velocity ½ (curl F)·n${eqT(s, 3)}${fx(s, 3)} rad/s${Math.abs(s) < 0.005 ? " (n ⟂ curl: 안 돎)" : Math.abs(s - 1) < 0.005 ? " (n ∥ curl: 가장 빠름)" : ""}`,
+      `n${eqV(n, 2)}${vecStr(n, 2)} · curl F = ⟨0, 1.2, 1.6⟩ (|curl F| = 2)\nwheel angular velocity ½ (curl F)·n${eqT(s, 3)}${fx(s, 3)} rad/s${Math.abs(s) < 0.005 ? " (n ⟂ curl: no spin)" : Math.abs(s - 1) < 0.005 ? " (n ∥ curl: fastest)" : ""}`));
     f.repaint();
   }
   bindRange("i5t", "o5t", v => v + "°", v => { th = v; upd(); });
@@ -479,7 +479,7 @@ function near2(T, pts, px, py, rad = 16) {
     poly2(ctx, bd.map(p => [T.X(p[0]), T.Y(p[1])]), alphac(c.fa, 0.25), c.fa, 2);
     const g = bd.reduce((s, p) => [s[0] + p[0] / bd.length, s[1] + p[1] / bd.length], [0, 0]);
     txt(ctx, "A(t)", T.X(g[0]), T.Y(g[1]) + 4, { color: c.fa, size: 12, w: "700", align: "center", halo: c.bg });
-    txt(ctx, "F = " + Fd.name + " · div F = " + fx(Fd.div, 0), 10, 18, { color: c.ink, size: 12.5, w: "600", halo: c.bg });
+    txt(ctx, "F = " + Fd.name + " · div F" + eqT(Fd.div, 0) + fx(Fd.div, 0), 10, 18, { color: c.ink, size: 12.5, w: "600", halo: c.bg });
   });
   const A = anim(f, dt => {
     const n = 3; for (let k = 0; k < n; k++) bd = bd.map(p => step(p, dt / n));
@@ -496,8 +496,8 @@ function near2(T, pts, px, py, rad = 16) {
   function upd(rep = true) {
     const r = area(bd) / A0, d = FL[key].div;
     setText("r6", tr(
-      `t = ${fx(t, 2)} · 넓이 비 A(t)/A(0) = ${fx(r, 3)} · e^(div·t) = ${fx(Math.exp(d * t), 3)} · div F = ${d}`,
-      `t = ${fx(t, 2)} · area ratio A(t)/A(0) = ${fx(r, 3)} · e^(div·t) = ${fx(Math.exp(d * t), 3)} · div F = ${d}`));
+      `t${eqT(t, 2)}${fx(t, 2)} · 넓이 비 A(t)/A(0)${eqT(r, 3)}${fx(r, 3)} · e^(div·t)${eqT(Math.exp(d * t), 3)}${fx(Math.exp(d * t), 3)} · div F = ${d}`,
+      `t${eqT(t, 2)}${fx(t, 2)} · area ratio A(t)/A(0)${eqT(r, 3)}${fx(r, 3)} · e^(div·t)${eqT(Math.exp(d * t), 3)}${fx(Math.exp(d * t), 3)} · div F = ${d}`));
     if (rep) paint(f);
   }
   const bp = document.getElementById("b6p");
@@ -537,11 +537,11 @@ function near2(T, pts, px, py, rad = 16) {
   function upd() {
     const d0 = Math.hypot(C[0], C[1]);
     let s;
-    if (Math.abs(d0 - R) < 0.05) s = tr("고리가 원점 (F가 정의되지 않는 점)을 지나 순환을 정할 수 없습니다.", "The loop passes through the origin, where F is undefined, so the circulation is not defined.");
+    if (Math.abs(d0 - R) < 0.05) s = tr("고리가 원점 (F가 정의되지 않는 점)을 지나 circulation을 정할 수 없습니다.", "The loop passes through the origin, where F is undefined, so the circulation is not defined.");
     else {
       const [cir] = loopInt(F, C, R, 4000);
-      s = tr(`∮ F·dr = ${fx(cir, 3)} (${d0 < R ? "원점을 감쌈 → 2π" : "원점을 감싸지 않음 → 0"})\n고리 안 어디서나 curl = 0${d0 < R ? ", 단 원점에는 F가 없어 Green's theorem을 쓸 수 없음" : " → Green's theorem으로 순환 0"}`,
-        `∮ F·dr = ${fx(cir, 3)} (${d0 < R ? "encloses the origin → 2π" : "does not enclose the origin → 0"})\ncurl = 0 everywhere in the loop${d0 < R ? ", but F is missing at the origin, so Green's theorem does not apply" : " → Green's theorem gives circulation 0"}`);
+      s = tr(`∮ F·dr${eqT(cir, 3)}${fx(cir, 3)} (${d0 < R ? "원점을 감쌈 → 2π" : "원점을 감싸지 않음 → 0"})\n고리 안 어디서나 curl = 0${d0 < R ? ", 단 원점에는 F가 없어 Green's theorem을 쓸 수 없음" : " → Green's theorem으로 circulation 0"}`,
+        `∮ F·dr${eqT(cir, 3)}${fx(cir, 3)} (${d0 < R ? "encloses the origin → 2π" : "does not enclose the origin → 0"})\ncurl = 0 everywhere in the loop${d0 < R ? ", but F is missing at the origin, so Green's theorem does not apply" : " → Green's theorem gives circulation 0"}`);
     }
     setText("r7", s); paint(f);
   }

@@ -103,3 +103,16 @@ print(" M2 L(1,1) =", Lf(1, 1), " f(1,1) =", fn(1, 1))
 for s in (0.1, 0.01, 0.001):
     err = fn(1 + s, 1 + 2 * s) - Lf(1 + s, 1 + 2 * s)
     print(f" M3 s = {s}: err = {err:.3e}, err/s^2 = {err / s**2:.4f}")
+
+# 학습자 검토 (2026-12-23) 때 고친 값 / values touched in the learner review (2026-12-23)
+print("review")
+g = lambda x, y: x**3 * y**2 - 3 * x * y; h = k = 0.01
+print(" s2 four-corner at (1, 2), h = k = 0.01:", (g(1 + h, 2 + k) - g(1 + h, 2) - g(1, 2 + k) + g(1, 2)) / (h * k))
+f4 = lambda x, y: 4 - x * x - 2 * y * y
+for w in (0.1, 0.01):
+    dx, dy = 0.6 * w, 0.5 * w; print(f" s4 figure w = {w}: (Δz − dz)/w² =", (f4(0.5 + dx, 0.5 + dy) - f4(0.5, 0.5) - (-1 * dx - 2 * dy)) / w**2)
+print(" s4 example gap:", f4(1.05, 1.1) - f4(1, 1) - (-0.5), " −(dx² + 2dy²) =", -(0.05**2 + 2 * 0.1**2))
+r, hh, dr, dh = 10, 25, 0.1, 0.1
+ring = np.pi * (2 * r * dr + dr**2) * dh; extra = np.pi * hh * dr**2; DV = np.pi * ((r + dr)**2 * (hh + dh) - r * r * hh); dV = 60 * np.pi
+print(" s6 ring + shell extra =", ring + extra, " ΔV − dV =", DV - dV, " ratio/π =", (ring + extra) / np.pi)
+print(" E3 29/12 π =", 29 / 12 * np.pi, " 24/29 =", 24 / 29, " P4 √24.8813 =", np.sqrt(3.02**2 + 3.97**2), 3.02**2 + 3.97**2)

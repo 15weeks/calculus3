@@ -204,7 +204,7 @@ class Scene {
     const nx = o.nx || o.n || 28, ny = o.ny || o.n || 28;
     return this.psurf((u, v) => [u, v, f(u, v)], xr, yr, { ...o, nu: nx, nv: ny, domain: o.domain ? (u, v, p) => o.domain(p[0], p[1]) : null });
   }
-  /* 매개 곡면 R(u, v) / parametric surface R(u, v). o: nu, nv, color, alpha, mesh, zclip, colorBy ("z" 또는 함수 (p, u, v) → 0..1 / or a function), domain(u, v, p) */
+  /* parametric surface R(u, v) / parametric surface R(u, v). o: nu, nv, color, alpha, mesh, zclip, colorBy ("z" 또는 함수 (p, u, v) → 0..1 / or a function), domain(u, v, p) */
   psurf(R, ur, vr, o = {}) {
     const c = this.c, nu = o.nu || o.n || 28, nv = o.nv || o.n || 28, base = o.color || c.sig, mesh = o.mesh ?? 4;
     const G = [];
@@ -257,7 +257,7 @@ class Scene {
       this.arrow(p, V3.add(p, V3.mul(v, s)), { color: typeof o.color === "function" ? o.color(p, v) : (o.color || this.c.sig), lw: o.lw || 1.6, head: o.head || 7, alpha: o.alpha });
     });
   }
-  /* 등고선 (marching squares) / contour lines. f(x, y), levels [...], o: n, z (높이; 숫자 또는 level → 높이 함수, 기본 바닥 0 / height: number or level → height, default floor 0), color (또는 level → 색 / or level → colour), lw */
+  /* level curve (marching squares) / contour lines. f(x, y), levels [...], o: n, z (높이; 숫자 또는 level → 높이 함수, 기본 바닥 0 / height: number or level → height, default floor 0), color (또는 level → 색 / or level → colour), lw */
   contour(f, levels, xr, yr, o = {}) {
     const n = o.n || 48, hx = (xr[1] - xr[0]) / n, hy = (yr[1] - yr[0]) / n, Z = [];
     for (let i = 0; i <= n; i++) { Z.push([]); for (let j = 0; j <= n; j++) Z[i].push(f(xr[0] + i * hx, yr[0] + j * hy)); }

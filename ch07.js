@@ -4,7 +4,7 @@
 "use strict";
 
 const H3 = w => Math.round(Math.min(470, Math.max(300, w * 0.64)));   // 3D 그림 높이 / 3D figure height
-const HS = w => Math.round(Math.min(230, Math.max(180, w * 0.86)));   // 유도 띠 그림 높이 / derivation-strip picture height
+const HS = w => Math.round(Math.min(230, Math.max(180, w * 0.86)));   // 유도 그림 그림 높이 / derivation-strip picture height
 const H2 = w => Math.round(Math.min(400, Math.max(270, w * 0.92)));   // 나란한 두 그림 / side-by-side figures
 const snap = (v, st = 0.1) => Math.round(v / st) * st;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -20,7 +20,7 @@ function dome(S, c, o = {}) {   // 타원 바닥 위의 돔 (z ≥ 0) / the dome
 const xSlice = (b, ext = 0) => { const m = Math.sqrt(Math.max(0, 4 - 2 * b * b)) + ext; return lin(-m, m, 50).map(x => [x, b, F(x, b)]); };
 const ySlice = (a, ext = 0) => { const m = Math.sqrt(Math.max(0, (4 - a * a) / 2)) + ext; return lin(-m, m, 50).map(y => [a, y, F(a, y)]); };
 
-/* ---------- §1 partial derivative 유도 띠 / partial-derivative derivation strip ---------- */
+/* ---------- §1 partial derivative 유도 그림 / partial-derivative derivation figure ---------- */
 (function () {
   const A = [1, 1, 1], h = 0.5, B = [1 + h, 1, F(1 + h, 1)];
   const opt = { az: -78, el: 16, range: 2.4, center: [0.1, 0.6, 1.2], hint: false };
@@ -88,18 +88,18 @@ const ySlice = (a, ext = 0) => { const m = Math.sqrt(Math.max(0, (4 - a * a) / 2
       txt(ctx, name[1], box.l + 4, box.t - 8, { color: col, size: 12, w: "600" });
       txt(ctx, slTxt, box.l + box.w, box.t - 8, { color: col, size: 12, w: "700", align: "right" });
     };
-    draw(P1, [-2, 2], x => F(x, b), a, Fx(a), c.miss, ["x", tr(`z = f(x, ${fx(b, 1)})  (y 고정)`, `z = f(x, ${fx(b, 1)})  (y fixed)`)], `f_x = ${fx(Fx(a), 2)}`);
-    draw(P2, [-1.5, 1.5], y => F(a, y), b, Fy(b), c.ok, ["y", tr(`z = f(${fx(a, 1)}, y)  (x 고정)`, `z = f(${fx(a, 1)}, y)  (x fixed)`)], `f_y = ${fx(Fy(b), 2)}`);
+    draw(P1, [-2, 2], x => F(x, b), a, Fx(a), c.miss, ["x", tr(`z = f(x, ${fx(b, 1)})  (y 고정)`, `z = f(x, ${fx(b, 1)})  (y fixed)`)], `f_x${eqT(Fx(a), 2)}${fx(Fx(a), 2)}`);
+    draw(P2, [-1.5, 1.5], y => F(a, y), b, Fy(b), c.ok, ["y", tr(`z = f(${fx(a, 1)}, y)  (x 고정)`, `z = f(${fx(a, 1)}, y)  (x fixed)`)], `f_y${eqT(Fy(b), 2)}${fx(Fy(b), 2)}`);
   });
   function upd() {
-    setText("r1", tr(`P = (${fx(a, 1)}, ${fx(b, 1)}) · f = 4 − ${fx(a * a, 2)} − 2(${fx(b * b, 2)}) = ${fx(F(a, b), 3)}\nf_x = −2x = ${fx(Fx(a), 2)} (주황 단면의 기울기) · f_y = −4y = ${fx(Fy(b), 2)} (초록 단면의 기울기)`,
-      `P = (${fx(a, 1)}, ${fx(b, 1)}) · f = 4 − ${fx(a * a, 2)} − 2(${fx(b * b, 2)}) = ${fx(F(a, b), 3)}\nf_x = −2x = ${fx(Fx(a), 2)} (slope of the orange slice) · f_y = −4y = ${fx(Fy(b), 2)} (slope of the green slice)`));
+    setText("r1", tr(`P = (${fx(a, 1)}, ${fx(b, 1)}) · f = 4 − ${fx(a * a, 2)} − 2(${fx(b * b, 2)})${eqT(F(a, b), 3)}${fx(F(a, b), 3)}\nf_x(a, b) = −2a${eqT(Fx(a), 2)}${fx(Fx(a), 2)} (주황 단면의 기울기) · f_y(a, b) = −4b${eqT(Fy(b), 2)}${fx(Fy(b), 2)} (초록 단면의 기울기)`,
+      `P = (${fx(a, 1)}, ${fx(b, 1)}) · f = 4 − ${fx(a * a, 2)} − 2(${fx(b * b, 2)})${eqT(F(a, b), 3)}${fx(F(a, b), 3)}\nf_x(a, b) = −2a${eqT(Fx(a), 2)}${fx(Fx(a), 2)} (slope of the orange slice) · f_y(a, b) = −4b${eqT(Fy(b), 2)}${fx(Fy(b), 2)} (slope of the green slice)`));
     f1.repaint(); paint(f2);
   }
   upd();
 })();
 
-/* ---------- §2 Clairaut 유도 띠 (z = xy) / Clairaut derivation strip (z = xy) ---------- */
+/* ---------- §2 Clairaut 유도 그림 (z = xy) / Clairaut derivation figure (z = xy) ---------- */
 (function () {
   const g = (x, y) => x * y, a = 0.5, b = 0.5, h = 1, k = 1;
   const opt = { az: -68, el: 14, range: 1.55, center: [0.8, 0.8, 1.05], hint: false };
@@ -133,7 +133,7 @@ const ySlice = (a, ext = 0) => { const m = Math.sqrt(Math.max(0, (4 - a * a) / 2
   link3([fa, fb, fc]);
 })();
 
-/* ---------- §3 tangent plane 유도 띠 / tangent-plane derivation strip ---------- */
+/* ---------- §3 tangent plane 유도 그림 / tangent-plane derivation figure ---------- */
 (function () {
   const P = [1, 1, 1], u = [1, 0, -2], v = [0, 1, -4], n = V3.cross(u, v);   // n = (2, 4, 1)
   const su = V3.mul(u, 0.32), sv = V3.mul(v, 0.28), sn = V3.mul(n, 0.24);
@@ -189,8 +189,8 @@ const ySlice = (a, ext = 0) => { const m = Math.sqrt(Math.max(0, (4 - a * a) / 2
   function upd() {
     const z0 = F(a, b), fxv = Fx(a), fyv = Fy(b), c0 = z0 - fxv * a - fyv * b;
     const eq = (fx(c0, 2) + term(fxv, "x") + term(fyv, "y"));
-    setText("r3", tr(`P = (${fx(a, 1)}, ${fx(b, 1)}, ${fx(z0, 3)}) · f_x = ${fx(fxv, 2)} · f_y = ${fx(fyv, 2)}\ntangent plane: z = ${fx(z0, 3)}${term(fxv, "(x − " + fx(a, 1) + ")")}${term(fyv, "(y − " + fx(b, 1) + ")")} = ${eq}\n법선 n = ⟨−f_x, −f_y, 1⟩ = ⟨${fx(-fxv, 2)}, ${fx(-fyv, 2)}, 1⟩`,
-      `P = (${fx(a, 1)}, ${fx(b, 1)}, ${fx(z0, 3)}) · f_x = ${fx(fxv, 2)} · f_y = ${fx(fyv, 2)}\ntangent plane: z = ${fx(z0, 3)}${term(fxv, "(x − " + fx(a, 1) + ")")}${term(fyv, "(y − " + fx(b, 1) + ")")} = ${eq}\nnormal n = ⟨−f_x, −f_y, 1⟩ = ⟨${fx(-fxv, 2)}, ${fx(-fyv, 2)}, 1⟩`));
+    setText("r3", tr(`P = (${fx(a, 1)}, ${fx(b, 1)}, ${fx(z0, 3)}) · f_x${eqT(fxv, 2)}${fx(fxv, 2)} · f_y${eqT(fyv, 2)}${fx(fyv, 2)}\ntangent plane: z${eqT(z0, 3)}${fx(z0, 3)}${term(fxv, "(x − " + fx(a, 1) + ")")}${term(fyv, "(y − " + fx(b, 1) + ")")} = ${eq}\nnormal n = ⟨−f_x, −f_y, 1⟩ = ⟨${fx(-fxv, 2)}, ${fx(-fyv, 2)}, 1⟩`,
+      `P = (${fx(a, 1)}, ${fx(b, 1)}, ${fx(z0, 3)}) · f_x${eqT(fxv, 2)}${fx(fxv, 2)} · f_y${eqT(fyv, 2)}${fx(fyv, 2)}\ntangent plane: z${eqT(z0, 3)}${fx(z0, 3)}${term(fxv, "(x − " + fx(a, 1) + ")")}${term(fyv, "(y − " + fx(b, 1) + ")")} = ${eq}\nnormal n = ⟨−f_x, −f_y, 1⟩ = ⟨${fx(-fxv, 2)}, ${fx(-fyv, 2)}, 1⟩`));
     f.repaint();
   }
   upd();
@@ -214,13 +214,13 @@ const ySlice = (a, ext = 0) => { const m = Math.sqrt(Math.max(0, (4 - a * a) / 2
     S.label([QX, QY, zs], "Δz", { color: c.sig, size: 12.5, w: "700", dx: -30 }); S.label([QX + 0.06, QY, zp], "dz", { color: c.fa, size: 12.5, w: "700", dx: 8, dy: 12 });
     S.point([0, 0, 0], { r: 5, fill: c.ink, bias: 2 }); S.label([0, 0, 0], "P", { color: c.ink, size: 12, w: "700", dx: -16 });
     S.point([QX, QY, 0], { r: 3, fill: c.muted }); S.label([QX, QY, 0], "Q", { color: c.muted, size: 12, dx: 6, dy: 14 });
-    S.text2d(10, 18, tr(`창 반폭 w = ${fx(w, 4)} (x, y, z 같은 배율)`, `window half-width w = ${fx(w, 4)} (same scale in x, y, z)`), { color: c.muted, size: 11 });
+    S.text2d(10, 18, tr(`보이는 범위의 절반 너비 w${eqT(w, 4)}${fx(w, 4)} (x, y, z 같은 배율)`, `window half-width w${eqT(w, 4)}${fx(w, 4)} (same scale in x, y, z)`), { color: c.muted, size: 11 });
   }, { az: -12, el: 18, range: 2.3, center: [0, 0, -0.5] });
   function upd() {
     const w = W(), dx = QX * w, dy = QY * w, dz = fxv * dx + fyv * dy, Dz = F(a + dx, b + dy) - f0, gap = Dz - dz;
     setText("o4z", "×" + fx(Math.pow(10, s), 1));
-    setText("r4", tr(`P = (0.5, 0.5), f = 3.25, f_x = −1, f_y = −2 · Q = P + (${fx(dx, 4)}, ${fx(dy, 4)})\ndz = ${fx(dz, 5)} · Δz = ${fx(Dz, 5)} · Δz − dz = ${fx(gap, 6)} · (Δz − dz)/w² = ${fx(gap / (w * w), 3)}`,
-      `P = (0.5, 0.5), f = 3.25, f_x = −1, f_y = −2 · Q = P + (${fx(dx, 4)}, ${fx(dy, 4)})\ndz = ${fx(dz, 5)} · Δz = ${fx(Dz, 5)} · Δz − dz = ${fx(gap, 6)} · (Δz − dz)/w² = ${fx(gap / (w * w), 3)}`));
+    setText("r4", tr(`P = (0.5, 0.5), f = 3.25, f_x = −1, f_y = −2 · Q = P + (${fx(dx, 4)}, ${fx(dy, 4)})\ndz${eqT(dz, 5)}${fx(dz, 5)} · Δz${eqT(Dz, 5)}${fx(Dz, 5)} · Δz − dz${eqT(gap, 6)}${fx(gap, 6)} · (Δz − dz)/w²${eqT(gap / (w * w), 3)}${fx(gap / (w * w), 3)}`,
+      `P = (0.5, 0.5), f = 3.25, f_x = −1, f_y = −2 · Q = P + (${fx(dx, 4)}, ${fx(dy, 4)})\ndz${eqT(dz, 5)}${fx(dz, 5)} · Δz${eqT(Dz, 5)}${fx(Dz, 5)} · Δz − dz${eqT(gap, 6)}${fx(gap, 6)} · (Δz − dz)/w²${eqT(gap / (w * w), 3)}${fx(gap / (w * w), 3)}`));
     f.repaint();
   }
   const sl = document.getElementById("i4z");
@@ -238,15 +238,15 @@ const ySlice = (a, ext = 0) => { const m = Math.sqrt(Math.max(0, (4 - a * a) / 2
     S.plane([0, 0, 0], [0, 0, 1], 1, { color: c.ink, alpha: 0.14, n: 2, edgeColor: c.muted, shade: false });
     const diag = Math.min(3, 0.5 / w);
     S.seg([0.7, 0.7, 0], [0.7, 0.7, diag], { color: c.fa, lw: 3.2, bias: 2 });
-    S.label([0.7, 0.7, diag], tr(`y = x: 높이 1/(2w) = ${fx(0.5 / w, 2)}`, `y = x: height 1/(2w) = ${fx(0.5 / w, 2)}`), { color: c.fa, size: 12, w: "700" });
+    S.label([0.7, 0.7, diag], tr(`y = x: 높이 1/(2w)${eqT(0.5 / w, 2)}${fx(0.5 / w, 2)}`, `y = x: height 1/(2w)${eqT(0.5 / w, 2)}${fx(0.5 / w, 2)}`), { color: c.fa, size: 12, w: "700" });
     S.point([0, 0, 0], { r: 4.5, fill: c.ink, bias: 2 });
     S.text2d(10, 18, tr("회색 = partial derivative가 말하는 평면 z = 0", "grey = the plane z = 0 suggested by the partials"), { color: c.muted, size: 11 });
   }, { az: 24, el: 26, range: 1.9, center: [0, 0, 0.4] });
   function upd() {
     const w = W();
     setText("o5z", "×" + fx(Math.pow(10, s), 1));
-    setText("r5", tr(`창 반폭 w = ${fx(w, 4)} (x, y, z 같은 배율) → y = x 위의 높이 0.5를 w로 나눈 ${fx(0.5 / w, 3)}\n§4의 곡면은 확대할수록 평면에 붙었지만, 이 곡면은 점점 가팔라집니다: derivative 불가능 (f_x(0, 0) = f_y(0, 0) = 0인데도)`,
-      `window half-width w = ${fx(w, 4)} (same scale in x, y, z) → the height 0.5 on y = x divided by w gives ${fx(0.5 / w, 3)}\nThe §4 surface hugged its plane as we zoomed; this one only gets steeper: not differentiable (even though f_x(0, 0) = f_y(0, 0) = 0)`));
+    setText("r5", tr(`보이는 범위의 절반 너비 w${eqT(w, 4)}${fx(w, 4)} (x, y, z 같은 배율) → y = x 위의 높이 0.5를 w로 나눈 ${fx(0.5 / w, 3)}\n§4의 곡면은 확대할수록 평면에 붙었지만, 이 곡면은 점점 가팔라집니다: differentiable하지 않음 (f_x(0, 0) = f_y(0, 0) = 0인데도)`,
+      `window half-width w${eqT(w, 4)}${fx(w, 4)} (same scale in x, y, z) → the height 0.5 on y = x divided by w gives ${fx(0.5 / w, 3)}\nThe §4 surface hugged its plane as we zoomed; this one only gets steeper: not differentiable (even though f_x(0, 0) = f_y(0, 0) = 0)`));
     f.repaint();
   }
   const sl = document.getElementById("i5z");
@@ -284,8 +284,8 @@ const ySlice = (a, ext = 0) => { const m = Math.sqrt(Math.max(0, (4 - a * a) / 2
   function upd() {
     const V0 = Math.PI * r0 * r0 * h0, sh = 2 * Math.PI * r0 * h0 * dr, lid = Math.PI * r0 * r0 * dh, dV = sh + lid;
     const DV = Math.PI * ((r0 + dr) ** 2 * (h0 + dh) - r0 * r0 * h0);
-    setText("r6", tr(`V = π·10²·25 = ${fx(V0, 2)} cm³\ndV = 껍질 ${fx(sh, 2)} + 뚜껑 ${fx(lid, 2)} = ${fx(dV, 2)} · 실제 ΔV = ${fx(DV, 2)} · 차이 (모서리 조각) ${fx(DV - dV, 2)}\n상대 오차 dV/V = ${fx(dV / V0 * 100, 2)}% = 2(${fx(dr, 2)}/10) + ${fx(dh, 2)}/25`,
-      `V = π·10²·25 = ${fx(V0, 2)} cm³\ndV = shell ${fx(sh, 2)} + lid ${fx(lid, 2)} = ${fx(dV, 2)} · actual ΔV = ${fx(DV, 2)} · gap (corner piece) ${fx(DV - dV, 2)}\nrelative error dV/V = ${fx(dV / V0 * 100, 2)}% = 2(${fx(dr, 2)}/10) + ${fx(dh, 2)}/25`));
+    setText("r6", tr(`V = π·10²·25${eqT(V0, 2)}${fx(V0, 2)} cm³\ndV = 껍질 ${fx(sh, 2)} + 뚜껑 ${fx(lid, 2)}${eqT(dV, 2)}${fx(dV, 2)} · 실제 ΔV${eqT(DV, 2)}${fx(DV, 2)} · 차이 (모서리 고리 + 껍질의 dr² 부분) ${fx(DV - dV, 2)}\nrelative error dV/V${eqT(dV / V0 * 100, 2)}${fx(dV / V0 * 100, 2)}% = 2(${fx(dr, 2)}/10) + ${fx(dh, 2)}/25`,
+      `V = π·10²·25${eqT(V0, 2)}${fx(V0, 2)} cm³\ndV = shell ${fx(sh, 2)} + lid ${fx(lid, 2)}${eqT(dV, 2)}${fx(dV, 2)} · actual ΔV${eqT(DV, 2)}${fx(DV, 2)} · gap (corner ring + the shell's dr² part) ${fx(DV - dV, 2)}\nrelative error dV/V${eqT(dV / V0 * 100, 2)}${fx(dV / V0 * 100, 2)}% = 2(${fx(dr, 2)}/10) + ${fx(dh, 2)}/25`));
     f.repaint();
   }
   bindRange("i6r", "o6r", v => fx(v, 1), v => { dr = v; upd(); });

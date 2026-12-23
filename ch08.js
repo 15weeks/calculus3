@@ -5,7 +5,7 @@
 "use strict";
 
 const H3 = w => Math.round(Math.min(470, Math.max(300, w * 0.64)));   // 3D 그림 높이 / 3D figure height
-const HS = w => Math.round(Math.min(230, Math.max(180, w * 0.86)));   // 유도 띠 그림 높이 / derivation-strip picture height
+const HS = w => Math.round(Math.min(230, Math.max(180, w * 0.86)));   // 유도 그림 그림 높이 / derivation-strip picture height
 const HR = w => Math.round(Math.min(430, Math.max(280, w * 0.86)));   // 두 칸 그림 높이 / height of side-by-side canvases
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const O3 = [0, 0, 0];
@@ -24,7 +24,7 @@ function mapBox(w, h, xr, yr, pad) {
   const bw = s * (xr[1] - xr[0]), bh = s * (yr[1] - yr[0]);
   return { l: pad.l + (W - bw) / 2, t: pad.t + (H - bh) / 2, w: bw, h: bh, s };
 }
-/* 2D 등고선 (marching squares) / 2D contour lines (marching squares) */
+/* 2D level curve (marching squares) / 2D contour lines (marching squares) */
 function contour2(ctx, f, levels, xr, yr, X, Y, o = {}) {
   const n = o.n || 70, hx = (xr[1] - xr[0]) / n, hy = (yr[1] - yr[0]) / n, Z = [];
   for (let i = 0; i <= n; i++) { const row = new Float64Array(n + 1); for (let j = 0; j <= n; j++) row[j] = f(xr[0] + i * hx, yr[0] + j * hy); Z.push(row); }
@@ -54,7 +54,7 @@ function heat2(ctx, c, f, xr, yr, X, Y, lo, hi, base, n = 56, k = 0.55) {
 function rmark2(ctx, x, y, u, v, s, color) {
   line(ctx, [[x + u[0] * s, y + u[1] * s], [x + (u[0] + v[0]) * s, y + (u[1] + v[1]) * s], [x + v[0] * s, y + v[1] * s]], color, 1.3);
 }
-/* 2D 지도의 바탕: 산 h의 색과 등고선 / map background: tint and contours of the hill h */
+/* 2D 지도의 바탕: 산 h의 색과 level curve / map background: tint and contours of the hill h */
 function hillMap(ctx, c, xr, yr, X, Y, levels) {
   heat2(ctx, c, hH, xr, yr, X, Y, -6, 9, c.sig, 56, 0.3);
   contour2(ctx, hH, levels, xr, yr, X, Y, { color: c.muted, lw: 1, alpha: 0.75 });
@@ -92,8 +92,8 @@ function hillMap(ctx, c, xr, yr, X, Y, levels) {
     line(ctx, [Zn, Xn], c.miss, 2.6); line(ctx, [Zn, Yn], c.ok, 2.6); line(ctx, [Xn, T1], c.miss, 2.6); line(ctx, [Yn, T2], c.ok, 2.6);
     [[Zn, "z"], [Xn, "x"], [Yn, "y"], [T1, "t"], [T2, "t"]].forEach(([p, s]) => { dot(ctx, p[0], p[1], 14, c.bg, c.ink); txt(ctx, s, p[0], p[1] + 5, { color: c.ink, size: 15, align: "center", it: true, w: "600" }); });
     const lab = (a, b, s, col, side) => { const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2; txt(ctx, s, mx + side * 10, my + 4, { color: col, size: fs, align: side < 0 ? "right" : "left", halo: c.bg }); };
-    lab(Zn, Xn, "f_x = " + fx(g[0], 2), c.miss, -1); lab(Zn, Yn, "f_y = " + fx(g[1], 2), c.ok, 1);
-    lab(Xn, T1, "x′ = " + fx(xp, 2), c.miss, -1); lab(Yn, T2, "y′ = " + fx(yp, 2), c.ok, 1);
+    lab(Zn, Xn, "f_x" + eqT(g[0], 2) + fx(g[0], 2), c.miss, -1); lab(Zn, Yn, "f_y" + eqT(g[1], 2) + fx(g[1], 2), c.ok, 1);
+    lab(Xn, T1, "x′" + eqT(xp, 2) + fx(xp, 2), c.miss, -1); lab(Yn, T2, "y′" + eqT(yp, 2) + fx(yp, 2), c.ok, 1);
     txt(ctx, tr("곱", "product") + ": " + fx(p1, 2), T1[0], T1[1] + 34, { color: c.miss, size: fs, align: "center", w: "600" });
     txt(ctx, tr("곱", "product") + ": " + fx(p2, 2), T2[0], T2[1] + 34, { color: c.ok, size: fs, align: "center", w: "600" });
     // 수직선 위의 덧셈 / the sum on a number line
@@ -103,13 +103,13 @@ function hillMap(ctx, c, xr, yr, X, Y, levels) {
     if (Math.abs(p1) > 0.02) arrow(ctx, X(0), yl - 8, X(p1), yl - 8, c.miss, 3, 9);
     if (Math.abs(p2) > 0.02) arrow(ctx, X(p1), yl - 16, X(p1 + p2), yl - 16, c.ok, 3, 9);
     dot(ctx, X(dz), yl, 5.5, c.ink, c.bg);
-    txt(ctx, "dz/dt = " + fx(dz, 3), X(dz), yl - 26, { color: c.ink, size: fs, align: "center", w: "700", halo: c.bg });
+    txt(ctx, "dz/dt" + eqT(dz, 3) + fx(dz, 3), X(dz), yl - 26, { color: c.ink, size: fs, align: "center", w: "700", halo: c.bg });
     txt(ctx, tr("가지마다 곱하고, 길마다 더한다", "multiply along branches, add over paths"), w / 2, h - 8, { color: c.muted, size: 11, align: "center" });
   });
   function upd() {
     const x = Math.cos(t), y = Math.sin(t), g = gB(x, y), xp = -Math.sin(t), yp = Math.cos(t), p1 = g[0] * xp, p2 = g[1] * yp;
     document.getElementById("i1t").value = t.toFixed(2); setText("o1t", fx(t, 2));
-    setText("r1", `t = ${fx(t, 2)} · (x, y) = ${pt2([x, y], 3)} · z = ${fx(fB(x, y), 3)}\nf_x = ${fx(g[0], 3)}, f_y = ${fx(g[1], 3)} · x′ = ${fx(xp, 3)}, y′ = ${fx(yp, 3)}\ndz/dt = f_x x′ + f_y y′ = ${fx(p1, 3)} + ${fx(p2, 3)} = ${fx(p1 + p2, 3)}  (cos 2t = ${fx(Math.cos(2 * t), 3)})`);
+    setText("r1", `t${eqT(t, 2)}${fx(t, 2)} · (x, y) = ${pt2([x, y], 3)} · z${eqT(fB(x, y), 3)}${fx(fB(x, y), 3)}\nf_x${eqT(g[0], 3)}${fx(g[0], 3)}, f_y${eqT(g[1], 3)}${fx(g[1], 3)} · x′${eqT(xp, 3)}${fx(xp, 3)}, y′${eqT(yp, 3)}${fx(yp, 3)}\ndz/dt = f_x x′ + f_y y′${eqT(p1, 3)}${fx(p1, 3)} + ${fx(p2, 3)}${eqT(p1 + p2, 3)}${fx(p1 + p2, 3)}  (cos 2t${eqT(Math.cos(2 * t), 3)}${fx(Math.cos(2 * t), 3)})`);
     f1.repaint(); paint(f2);
   }
   bindRange("i1t", "o1t", v => fx(v, 2), v => { t = v; upd(); });
@@ -121,7 +121,7 @@ function hillMap(ctx, c, xr, yr, X, Y, levels) {
   upd();
 })();
 
-/* ---------- §1 chain rule 유도 띠 / chain-rule derivation strip ---------- */
+/* ---------- §1 chain rule 유도 그림 / chain-rule derivation figure ---------- */
 (function () {
   const t0 = Math.PI / 6, dt = 0.35;
   const A = [Math.cos(t0), Math.sin(t0)], B = [Math.cos(t0 + dt), Math.sin(t0 + dt)];
@@ -170,7 +170,7 @@ function hillMap(ctx, c, xr, yr, X, Y, levels) {
     line(ctx, [[X(t0 - 0.45), Y(z(t0) - 0.5 * 0.45)], [X(t0 + 0.4), Y(z(t0) + 0.5 * 0.4)]], c.ink, 2);
     ctx.restore();
     dot(ctx, X(t0), Y(z(t0)), 4.5, c.ink);
-    // 할선 기울기 범례 / legend of secant slopes
+    // secant 기울기 범례 / legend of secant slopes
     const lx = X(0.62), ly = Y(1.13);
     txt(ctx, "Δt → Δz/Δt", lx, ly, { color: c.muted, size: 10.5 });
     sec.forEach(([d, al], i) => { const m = (z(t0 + d) - z(t0)) / d; txt(ctx, `${fx(d, 2)} → ${fx(m, 2)}`, lx, ly + 13 * (i + 1), { color: c.vio, size: 10.5, mono: true }); });
@@ -179,7 +179,7 @@ function hillMap(ctx, c, xr, yr, X, Y, levels) {
   });
 })();
 
-/* ---------- §2 implicit function: 등고선 위의 기울기 / implicit curve: slope on a level curve ---------- */
+/* ---------- §2 implicit function: level curve 위의 기울기 / implicit curve: slope on a level curve ---------- */
 (function () {
   let c0 = 3, al = Math.PI / 4;
   const rOf = (a, c) => Math.sqrt(c / (1 + Math.cos(a) * Math.sin(a)));
@@ -201,15 +201,15 @@ function hillMap(ctx, c, xr, yr, X, Y, levels) {
       if (Math.abs(rise) < 2.4) {
         arrow(ctx, X(P[0]), Y(P[1]), X(P[0] + run), Y(P[1]), c.miss, 2.6, 9);
         arrow(ctx, X(P[0] + run), Y(P[1]), X(P[0] + run), Y(P[1] + rise), c.ok, 2.6, 9);
-        txt(ctx, "Δx = " + fx(run, 1), X(P[0] + run / 2), Y(P[1]) + (rise > 0 ? 16 : -10), { color: c.miss, size: 11.5, align: "center", halo: c.bg });
-        txt(ctx, "Δy = " + fx(rise, 2), X(P[0] + run) + (run > 0 ? 6 : -6), Y(P[1] + rise / 2) + 4, { color: c.ok, size: 11.5, align: run > 0 ? "left" : "right", halo: c.bg });
+        txt(ctx, "Δx" + eqT(run, 1) + fx(run, 1), X(P[0] + run / 2), Y(P[1]) + (rise > 0 ? 16 : -10), { color: c.miss, size: 11.5, align: "center", halo: c.bg });
+        txt(ctx, "Δy" + eqT(rise, 2) + fx(rise, 2), X(P[0] + run) + (run > 0 ? 6 : -6), Y(P[1] + rise / 2) + 4, { color: c.ok, size: 11.5, align: run > 0 ? "left" : "right", halo: c.bg });
       }
     }
     arrow(ctx, X(P[0]), Y(P[1]), X(P[0] + 0.17 * Fx), Y(P[1] + 0.17 * Fy), c.fa, 2.6, 10);
     txt(ctx, "∇F", X(P[0] + 0.17 * Fx) + 6, Y(P[1] + 0.17 * Fy) - 4, { color: c.fa, size: 13, w: "700", halo: c.bg });
     dot(ctx, X(P[0]), Y(P[1]), 6, c.ink, c.bg);
     txt(ctx, "P", X(P[0]) - 10, Y(P[1]) - 8, { color: c.ink, size: 13, w: "700", align: "right", halo: c.bg });
-    txt(ctx, `x² + xy + y² = ${fx(c0, 1)}`, box.l + 6, box.t + 16, { color: c.ink, size: 12, w: "600", halo: c.bg });
+    txt(ctx, `x² + xy + y²${eqT(c0, 1)}${fx(c0, 1)}`, box.l + 6, box.t + 16, { color: c.ink, size: 12, w: "600", halo: c.bg });
   });
   dragOn(f, (sx, sy) => {
     if (!geo) return null;
@@ -221,15 +221,15 @@ function hillMap(ctx, c, xr, yr, X, Y, levels) {
   });
   function upd() {
     const r = rOf(al, c0), P = [r * Math.cos(al), r * Math.sin(al)], Fx = 2 * P[0] + P[1], Fy = P[0] + 2 * P[1];
-    const slope = Math.abs(Fy) < 1e-3 ? tr("F_y = 0 → tangent line이 수직 (dy/dx 없음)", "F_y = 0 → vertical tangent (no dy/dx)") : `dy/dx = −F_x/F_y = ${fx(-Fx / Fy, 3)}`;
-    setText("r2", `c = ${fx(c0, 1)} · P = ${pt2(P, 3)}\nF_x = 2x + y = ${fx(Fx, 3)}, F_y = x + 2y = ${fx(Fy, 3)} → ${slope}`);
+    const slope = Math.abs(Fy) < 1e-3 ? tr("F_y = 0 → tangent line이 수직 (dy/dx 없음)", "F_y = 0 → vertical tangent (no dy/dx)") : `dy/dx = −F_x/F_y${eqT(-Fx / Fy, 3)}${fx(-Fx / Fy, 3)}`;
+    setText("r2", `c${eqT(c0, 1)}${fx(c0, 1)} · P = ${pt2(P, 3)}\nF_x = 2x + y${eqT(Fx, 3)}${fx(Fx, 3)}, F_y = x + 2y${eqT(Fy, 3)}${fx(Fy, 3)} → ${slope}`);
     paint(f);
   }
   bindRange("i2c", "o2c", v => fx(v, 1), v => { c0 = v; upd(); });
   upd();
 })();
 
-/* 산을 u 방향 세운 평면으로 자른 단면 그리기 (§3 유도 띠와 그림이 같이 씀) / slice of the hill by an upright plane along u (shared by the §3 strip and figure) */
+/* 산을 u 방향 세운 평면으로 자른 단면 그리기 (§3 유도 그림과 그림이 같이 씀) / slice of the hill by an upright plane along u (shared by the §3 strip and figure) */
 function hillSurface(S, c) {
   S.psurf((r, a) => { const x = r * Math.cos(a), y = r * Math.sin(a); return [x, y, zd(hH(x, y))]; }, [0, 3], [0, 2 * Math.PI], { nu: 14, nv: 48, color: c.sig, alpha: 0.5, colorBy: "z", mesh: 4 });
 }
@@ -258,7 +258,7 @@ function drawSlice(S, c, P, u, o = {}) {
   return { D, zP };
 }
 
-/* ---------- §3 방향 derivative 유도 띠 / directional-derivative derivation strip ---------- */
+/* ---------- §3 directional derivative 유도 그림 / directional-derivative derivation figure ---------- */
 (function () {
   const P = [1, 2], u = [0.6, -0.8], g = gH(1, 2);
   fig3("d3a", HS, (S, c) => {
@@ -323,7 +323,7 @@ function drawSlice(S, c, P, u, o = {}) {
   function upd() {
     const u = [Math.cos(phi * DEG), Math.sin(phi * DEG)], g = gH(P[0], P[1]), D = g[0] * u[0] + g[1] * u[1], G = Math.hypot(g[0], g[1]);
     const th = G > 1e-9 ? Math.acos(clamp(D / G, -1, 1)) / DEG : 0;
-    setText("r3", `P = ${pt2(P, 1)} · h(P) = ${fx(hH(P[0], P[1]), 2)} · ∇h = ${pt2(g, 2)}\nφ = ${fx(phi, 1)}° · u = ${pt2(u, 3)}\nD_u h = h_x u₁ + h_y u₂ = ${fx(g[0] * u[0], 3)} + ${fx(g[1] * u[1], 3)} = ${fx(D, 3)} = |∇h| cos θ = ${fx(G, 3)} × cos ${fx(th, 1)}°`);
+    setText("r3", `P = ${pt2(P, 1)} · h(P)${eqT(hH(P[0], P[1]), 2)}${fx(hH(P[0], P[1]), 2)} · ∇h = ${pt2(g, 2)}\nφ${eqT(phi, 1)}${fx(phi, 1)}° · u = ${pt2(u, 3)}\nD_u h = h_x u₁ + h_y u₂${eqT(g[0] * u[0], 3)}${fx(g[0] * u[0], 3)} + ${fx(g[1] * u[1], 3)}${eqT(D, 3)}${fx(D, 3)} = |∇h| cos θ${eqT(G, 3)}${fx(G, 3)} × cos ${fx(th, 1)}°`);
     f.repaint();
   }
   bindRange("i3p", "o3p", v => fx(v, 1) + "°", v => { phi = v; upd(); });
@@ -360,7 +360,7 @@ function drawSlice(S, c, P, u, o = {}) {
     txt(ctx, "u", X(P[0] + rr * u[0]) + 9, Y(P[1] + rr * u[1]) - 6, { color: c.vio, size: 13, bold: true, halo: c.bg });
     txt(ctx, "P(1, 2)", X(P[0]) + 8, Y(P[1]) - 8, { color: c.ink, size: 12, w: "600", halo: c.bg });
     txt(ctx, tr("꼭대기 쪽 (점선)", "toward the summit (dashed)"), box.l + 6, box.t + box.h - 8, { color: c.muted, size: 11, halo: c.bg });
-    txt(ctx, tr("지도: 산 h의 등고선", "map: contours of the hill h"), L.x + 8, 15, { color: c.muted, size: 11 });
+    txt(ctx, tr("지도: 산 h의 level curve", "map: contours of the hill h"), L.x + 8, 15, { color: c.muted, size: 11 });
     // 오른쪽 그래프 / right graph
     const gb = { l: R.x + 40, t: R.y + 24, w: R.w - 52, h: R.h - 58 };
     const ax = axes(ctx, c, gb, [0, 360], [-7.2, 7.2], { xt: [0, 90, 180, 270, 360], yt: [-6, -3, 0, 3, 6], xlabel: "φ (°)" });
@@ -375,7 +375,7 @@ function drawSlice(S, c, P, u, o = {}) {
     dot(ctx, ax.X(phiTop), ax.Y(Dt), 4, c.bg, c.muted);
     line(ctx, [[ax.X(phi), gb.t], [ax.X(phi), gb.t + gb.h]], c.vio, 1.2, [3, 3]);
     dot(ctx, ax.X(phi), ax.Y(D), 6, c.vio, c.bg);
-    txt(ctx, "D_u h = " + fx(D, 2), ax.X(phi) + (phi > 250 ? -8 : 8), ax.Y(D) + (D > 4 ? 16 : -8), { color: c.vio, size: 12, w: "600", align: phi > 250 ? "right" : "left", halo: c.bg });
+    txt(ctx, "D_u h" + eqT(D, 2) + fx(D, 2), ax.X(phi) + (phi > 250 ? -8 : 8), ax.Y(D) + (D > 4 ? 16 : -8), { color: c.vio, size: 12, w: "600", align: phi > 250 ? "right" : "left", halo: c.bg });
     txt(ctx, "D_u h = |∇h| cos θ", gb.l, R.y + 14, { color: c.ink, size: 11.5, w: "600" });
     geo = { P, X, Y, box, rr, R, gb, ax };
   });
@@ -392,14 +392,14 @@ function drawSlice(S, c, P, u, o = {}) {
   function upd() {
     const u = [Math.cos(phi * DEG), Math.sin(phi * DEG)], D = g[0] * u[0] + g[1] * u[1], th = Math.acos(clamp(D / G, -1, 1)) / DEG;
     setText("r4", tr(
-      `φ = ${fx(phi, 1)}° · u = ${pt2(u, 3)} · θ = ${fx(th, 1)}°\nD_u h = ∇h · u = (−4)(${fx(u[0], 3)}) + (−5)(${fx(u[1], 3)}) = ${fx(D, 3)} = 6.403 × cos ${fx(th, 1)}°\n최대 6.403 (φ = 231.3°) · 꼭대기 쪽 6.261 (φ = 243.4°) · 0인 방향 φ = 141.3°, 321.3°`,
-      `φ = ${fx(phi, 1)}° · u = ${pt2(u, 3)} · θ = ${fx(th, 1)}°\nD_u h = ∇h · u = (−4)(${fx(u[0], 3)}) + (−5)(${fx(u[1], 3)}) = ${fx(D, 3)} = 6.403 × cos ${fx(th, 1)}°\nmaximum 6.403 (φ = 231.3°) · toward the summit 6.261 (φ = 243.4°) · zero at φ = 141.3°, 321.3°`));
+      `φ${eqT(phi, 1)}${fx(phi, 1)}° · u = ${pt2(u, 3)} · θ${eqT(th, 1)}${fx(th, 1)}°\nD_u h = ∇h · u = (−4)(${fx(u[0], 3)}) + (−5)(${fx(u[1], 3)})${eqT(D, 3)}${fx(D, 3)} = 6.403 × cos ${fx(th, 1)}°\n최대 6.403 (φ = 231.3°) · 꼭대기 쪽 6.261 (φ = 243.4°) · 0인 방향 φ = 141.3°, 321.3°`,
+      `φ${eqT(phi, 1)}${fx(phi, 1)}° · u = ${pt2(u, 3)} · θ${eqT(th, 1)}${fx(th, 1)}°\nD_u h = ∇h · u = (−4)(${fx(u[0], 3)}) + (−5)(${fx(u[1], 3)})${eqT(D, 3)}${fx(D, 3)} = 6.403 × cos ${fx(th, 1)}°\nmaximum 6.403 (φ = 231.3°) · toward the summit 6.261 (φ = 243.4°) · zero at φ = 141.3°, 321.3°`));
     paint(f);
   }
   upd();
 })();
 
-/* ---------- §5 ∇f ⟂ 등고선 유도 띠 / strip: ∇f ⟂ level curve ---------- */
+/* ---------- §5 ∇f ⟂ level curve 유도 그림 / strip: ∇f ⟂ level curve ---------- */
 (function () {
   const P = [1, 2], g = gH(1, 2), T = [5 / Math.sqrt(41), -4 / Math.sqrt(41)];
   const rOf = a => Math.sqrt(7 / (1 + Math.cos(a) * Math.sin(a)));
@@ -420,7 +420,7 @@ function drawSlice(S, c, P, u, o = {}) {
     const circ = []; for (let i = 0; i <= 120; i++) { const a = 6.2832 * i / 120; circ.push([X(a), Y(4 - 2.5 * Math.sin(2 * a))]); }
     line(ctx, circ, c.muted, 1.6, [5, 4]);
     line(ctx, [[X(0), Y(2)], [X(6.2832), Y(2)]], c.ink, 3);
-    txt(ctx, tr("등고선 위: h = 2 (기울기 0)", "on the contour: h = 2 (slope 0)"), X(0.2), Y(2) + 16, { color: c.ink, size: 11.5, w: "600", halo: c.bg });
+    txt(ctx, tr("level curve 위: h = 2 (기울기 0)", "on the contour: h = 2 (slope 0)"), X(0.2), Y(2) + 16, { color: c.ink, size: 11.5, w: "600", halo: c.bg });
     txt(ctx, tr("원 위: 오르내림", "on a circle: ups and downs"), X(6.1), Y(6.8), { color: c.muted, size: 11, align: "right", halo: c.bg });
     txt(ctx, tr("걷는 동안의 높이", "height during the walk"), 48, 14, { color: c.muted, size: 11 });
   });
@@ -482,8 +482,8 @@ function drawSlice(S, c, P, u, o = {}) {
     climb();
     const d = Math.hypot(Sp[0], Sp[1]);
     setText("r5", tr(
-      `S = ${pt2(Sp, 1)} · h(S) = ${fx(hH(Sp[0], Sp[1]), 2)} · 오르는 높이 ${fx(9 - hH(Sp[0], Sp[1]), 2)}\n가장 가파른 길 ${fx(plen, 3)} · 꼭대기까지 직선 ${fx(d, 3)} (${fx(d > 1e-9 ? (plen / d - 1) * 100 : 0, 1)}% 더 김)`,
-      `S = ${pt2(Sp, 1)} · h(S) = ${fx(hH(Sp[0], Sp[1]), 2)} · climb ${fx(9 - hH(Sp[0], Sp[1]), 2)}\nsteepest path ${fx(plen, 3)} · straight line to the summit ${fx(d, 3)} (${fx(d > 1e-9 ? (plen / d - 1) * 100 : 0, 1)}% longer)`));
+      `S = ${pt2(Sp, 1)} · h(S)${eqT(hH(Sp[0], Sp[1]), 2)}${fx(hH(Sp[0], Sp[1]), 2)} · 오르는 높이 ${fx(9 - hH(Sp[0], Sp[1]), 2)}\n가장 가파른 길 ${fx(plen, 3)} · 꼭대기까지 직선 ${fx(d, 3)} (${fx(d > 1e-9 ? (plen / d - 1) * 100 : 0, 1)}% 더 김)`,
+      `S = ${pt2(Sp, 1)} · h(S)${eqT(hH(Sp[0], Sp[1]), 2)}${fx(hH(Sp[0], Sp[1]), 2)} · climb ${fx(9 - hH(Sp[0], Sp[1]), 2)}\nsteepest path ${fx(plen, 3)} · straight line to the summit ${fx(d, 3)} (${fx(d > 1e-9 ? (plen / d - 1) * 100 : 0, 1)}% longer)`));
     paint(f);
   }
   upd();
@@ -517,8 +517,8 @@ function drawSlice(S, c, P, u, o = {}) {
     const Tt = [-A * Math.cos(p) * Math.sin(t), B * Math.cos(p) * Math.cos(t), 0], Tp = [-A * Math.sin(p) * Math.cos(t), -B * Math.sin(p) * Math.sin(t), C * Math.cos(p)];
     const z0 = v => (Math.abs(v) < 5e-4 ? 0 : v);
     setText("r6", tr(
-      `P = ${pt2(P, 3)} · ∇F = (2x, 4y, 6z) = ${pt2(g, 3)}\n평면: ${fx(g[0], 3)}(x − ${fx(P[0], 3)}) + ${fx(g[1], 3)}(y − ${fx(P[1], 3)}) + ${fx(g[2], 3)}(z − ${fx(P[2], 3)}) = 0\n∇F · (위선 tangent line) = ${fx(z0(V3.dot(g, Tt)), 3)} · ∇F · (경선 tangent line) = ${fx(z0(V3.dot(g, Tp)), 3)}`,
-      `P = ${pt2(P, 3)} · ∇F = (2x, 4y, 6z) = ${pt2(g, 3)}\nplane: ${fx(g[0], 3)}(x − ${fx(P[0], 3)}) + ${fx(g[1], 3)}(y − ${fx(P[1], 3)}) + ${fx(g[2], 3)}(z − ${fx(P[2], 3)}) = 0\n∇F · (parallel tangent) = ${fx(z0(V3.dot(g, Tt)), 3)} · ∇F · (meridian tangent) = ${fx(z0(V3.dot(g, Tp)), 3)}`));
+      `P = ${pt2(P, 3)} · ∇F = (2x, 4y, 6z) = ${pt2(g, 3)}\n평면: ${fx(g[0], 3)}(x − ${fx(P[0], 3)}) + ${fx(g[1], 3)}(y − ${fx(P[1], 3)}) + ${fx(g[2], 3)}(z − ${fx(P[2], 3)}) = 0\n∇F · (위도선 tangent line)${eqT(z0(V3.dot(g, Tt)), 3)}${fx(z0(V3.dot(g, Tt)), 3)} · ∇F · (경도선 tangent line)${eqT(z0(V3.dot(g, Tp)), 3)}${fx(z0(V3.dot(g, Tp)), 3)}`,
+      `P = ${pt2(P, 3)} · ∇F = (2x, 4y, 6z) = ${pt2(g, 3)}\nplane: ${fx(g[0], 3)}(x − ${fx(P[0], 3)}) + ${fx(g[1], 3)}(y − ${fx(P[1], 3)}) + ${fx(g[2], 3)}(z − ${fx(P[2], 3)}) = 0\n∇F · (parallel tangent)${eqT(z0(V3.dot(g, Tt)), 3)}${fx(z0(V3.dot(g, Tt)), 3)} · ∇F · (meridian tangent)${eqT(z0(V3.dot(g, Tp)), 3)}${fx(z0(V3.dot(g, Tp)), 3)}`));
     f.repaint();
   }
   bindRange("i6t", "o6t", v => fx(v, 1) + "°", v => { th = v; upd(); });

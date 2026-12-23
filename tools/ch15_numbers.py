@@ -160,3 +160,16 @@ print("MATLAB")
 print(" M1 hemisphere mass ∬ z dS = π =", float(pi))
 print(" M2 paraboloid flux <y,x,z> = 8π =", float(8 * pi))
 print(" M3 cube <x, y², z>: faces 16, ∭ (2 + 2y) dV = 16")
+
+# 학습자 검토 (2026-12-23) 때 고친 값 / values touched in the learner review (2026-12-23)
+print("review")
+from scipy.integrate import quad as _q
+inner = _q(lambda r: np.sqrt(1 + 4 * r * r) * r, 0, 1)[0]
+print(" s1 paraboloid inner", inner, (5 * np.sqrt(5) - 1) / 12, " area", 2 * np.pi * inner, np.pi / 6 * (5 * np.sqrt(5) - 1))
+print(" s1 average height", np.pi / (2 * np.pi))
+F = np.array([2, 0, 1]); n = np.array([0.6, 0, 0.8]); print(" s2 F·n", F @ n, " flux m³/s", F @ n * 3, " alpha deg", np.degrees(np.arccos(F @ n / np.linalg.norm(F))))
+print(" s5 inner faces N=4:", 3 * 4**2 * 3, " boxes", 4**3)
+gx, gy = -1, -1; print(" s4 triangle n dS", [-gx, -gy, 1], " 3·½ =", 3 * 0.5)
+rho = lambda x, y, z: np.sqrt(x*x + y*y + z*z); h = 1e-6; x0 = (0.3, -0.7, 0.5)
+d = sum(((np.array(x0) + h * e)[k] / rho(*(np.array(x0) + h * e))**3 - (np.array(x0) - h * e)[k] / rho(*(np.array(x0) - h * e))**3) / (2 * h) for k, e in enumerate(np.eye(3)))
+print(" E5 div r/|r|^3 at", x0, round(d, 6))

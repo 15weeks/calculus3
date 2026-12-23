@@ -13,7 +13,7 @@
 <div class="page">
 <main>
 <header class="ch-head">
-  <p class="kicker">MATH241 CALCULUS III · CHAPTER 13 · PART V · WEEK 13</p>
+  <p class="kicker">MATH241 CALCULUS III · CHAPTER 13 · PART V</p>
   <h1>Vector Fields and Line Integrals</h1>
   <p class="topic">Vector fields and gradient fields, scalar line integrals ∫ f ds, vector line integrals as work ∫ F · dr, orientation and parametrization, conservative fields and potentials, the fundamental theorem for line integrals, the path-independence test</p>
   <p class="lead">So far we added areas, volumes and masses over regions. This chapter adds along curves, in two ways: the scalar line integral adds 'length of a piece × density', like the mass of a wire, and the vector line integral adds 'force · displacement', like walking through wind (work). The key picture for the second is a single one: during a short move <span class="m" data-tex="\Delta\mathbf r">\Delta\mathbf r</span> a force does work <span class="m" data-tex="\mathbf F\cdot\Delta\mathbf r">\mathbf F\cdot\Delta\mathbf r</span> (chapter 2's dot product). Finally, when the force is the gradient of a function f (a potential, like the height of a mountain), the work does not depend on the path, only on the height difference of the two end points: the fundamental theorem for line integrals. In this chapter the field (force) <span class="m" data-tex="\mathbf F">\mathbf F</span> and functions f are <span class="c-fa"><span class="ck"></span>red</span>, displacements and tangents <span class="c-vio"><span class="ck"></span>violet</span>, results (work, height differences) black, and components as in chapter 1: x <span class="c-miss"><span class="ck"></span>orange</span>, y <span class="c-ok"><span class="ck"></span>green</span>. Lines and dots called 'black' in the figures appear white in dark mode.</p>
@@ -80,7 +80,9 @@
   <div class="ask"><p class="tag">QUESTION</p><p>What is the mass of a bent wire whose density varies from place to place? What does it take to add 'per unit of length' along a curve?</p></div>
   <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
     <dt>ds</dt><dd>The arc-length element <span class="m" data-tex="ds = |\mathbf r'(t)|\,dt">ds = |\mathbf r'(t)|\,dt</span> (speed × time, chapter 5).</dd>
-    <dt>∫_C f ds</dt><dd>The scalar line integral: 'f × length' added along the curve C. With f = 1 it is the length; with f = density, the mass.</dd>
+    <dt><span class="m" data-tex="\int_C f\,ds">\int_C f\,ds</span></dt><dd>The scalar line integral: 'f × length' added along the curve C. With f = 1 it is the length; with f = density, the mass.</dd>
+    <dt>Δ<span class="m" data-tex="s_i">s_i</span></dt><dd>The length of the i-th of n pieces of the curve (from <span class="m" data-tex="t_{i-1}">t_{i-1}</span> to <span class="m" data-tex="t_i">t_i</span>).</dd>
+    <dt>centre of mass of a wire</dt><dd>As in chapter 11, 'sum of position × mass ÷ mass': <span class="m" data-tex="\bar x = \frac1M\int_C x\,\delta\,ds">\bar x = \frac1M\int_C x\,\delta\,ds</span>, <span class="m" data-tex="\bar y = \frac1M\int_C y\,\delta\,ds">\bar y = \frac1M\int_C y\,\delta\,ds</span>, <span class="m" data-tex="M = \int_C \delta\,ds">M = \int_C \delta\,ds</span>.</dd>
     <dt>fence picture</dt><dd>A fence standing on the curve with height f; its area is <span class="m" data-tex="\int_C f\,ds">\int_C f\,ds</span> (when f ≥ 0).</dd>
   </dl></div>
   <div class="stage">
@@ -99,7 +101,7 @@
     <canvas id="cv2" aria-label="A fence of height f on a curve and its Riemann boards"></canvas>
     <div class="read" id="r2" aria-live="polite"></div>
   </div>
-  <div class="eq" data-tex="\int_C \Cr{f}\,ds = \lim_{n\to\infty}\sum_{i=1}^{n} \Cr{f(P_i)}\,\Cv{\Delta s_i} = \int_a^b \Cr{f(\mathbf r(t))}\,\Cv{|\mathbf r'(t)|}\,dt"></div>
+  <div class="eq" data-tex="\int_C \Cr{f}\,ds = \lim_{n\to\infty}\sum_{i=1}^{n} \Cr{f(\mathbf r(t_i))}\,\Cv{\Delta s_i} = \int_a^b \Cr{f(\mathbf r(t))}\,\Cv{|\mathbf r'(t)|}\,dt"></div>
   <p class="say">In words: cut the curve into short pieces and add 'f there × the piece's length'. Stand f up as a height and you get a fence on the curve whose area is ∫f ds. With f = 1 this is the length of the curve (chapter 5); with f = density it is the mass of a wire. A piece's length is <span class="m" data-tex="|\mathbf r'(t)|\,\Delta t">|\mathbf r'(t)|\,\Delta t</span> (speed × time).</p>
   <div class="ex"><p class="tag">WORKED EXAMPLE</p>
     <p>C: the quarter circle of radius 2, <span class="m" data-tex="\mathbf r(t) = \langle 2\cos t, 2\sin t\rangle">\mathbf r(t) = \langle 2\cos t, 2\sin t\rangle</span>, <span class="m" data-tex="0 \le t \le \pi/2">0 \le t \le \pi/2</span>, with <span class="m" data-tex="f = 1 + xy">f = 1 + xy</span> (height 1 at both ends, 3 in the middle). Since <span class="m" data-tex="|\mathbf r'(t)| = 2">|\mathbf r'(t)| = 2</span>, <span class="m" data-tex="\int_C f\,ds = \int_0^{\pi/2} (1 + 4\cos t\sin t) \cdot 2\,dt = \pi + 4 \approx 7.142">\int_C f\,ds = \int_0^{\pi/2} (1 + 4\cos t\sin t) \cdot 2\,dt = \pi + 4 \approx 7.142</span>. The midpoint sums for n = 4, 8, 16 are 7.246, 7.167, 7.148. With f = 1 it is the length π ≈ 3.142.</p></div>
@@ -113,25 +115,25 @@
   <div class="ask"><p class="tag">QUESTION</p><p>Walking a curved path in the wind, how much work does the wind do? Why does only the wind's component along the path count?</p></div>
   <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
     <dt>work W</dt><dd>For a straight move d under a constant force F the work is <span class="m" data-tex="\mathbf F\cdot\mathbf d">\mathbf F\cdot\mathbf d</span> (chapter 2); on a curved path, add it piece by piece.</dd>
-    <dt>∫_C F · dr</dt><dd>The vector line integral, also written <span class="m" data-tex="\int_C P\,dx + Q\,dy">\int_C P\,dx + Q\,dy</span>.</dd>
-    <dt>F · T</dt><dd>The tangential component of the force (T = unit tangent); the work is <span class="m" data-tex="\int_C \mathbf F\cdot\mathbf T\,ds">\int_C \mathbf F\cdot\mathbf T\,ds</span>.</dd>
+    <dt><span class="m" data-tex="\int_C \mathbf F\cdot d\mathbf r">\int_C \mathbf F\cdot d\mathbf r</span></dt><dd>The vector line integral. Since <span class="m" data-tex="d\mathbf r = \langle dx, dy\rangle">d\mathbf r = \langle dx, dy\rangle</span> (<span class="m" data-tex="dx = x'(t)\,dt">dx = x'(t)\,dt</span>, <span class="m" data-tex="dy = y'(t)\,dt">dy = y'(t)\,dt</span>), <span class="m" data-tex="\mathbf F\cdot d\mathbf r = P\,dx + Q\,dy">\mathbf F\cdot d\mathbf r = P\,dx + Q\,dy</span>, so it is also written <span class="m" data-tex="\int_C P\,dx + Q\,dy">\int_C P\,dx + Q\,dy</span>.</dd>
+    <dt>F · T</dt><dd>The tangential component of the force (T = unit tangent); since <span class="m" data-tex="\mathbf r'\,dt = \mathbf T\,|\mathbf r'|\,dt = \mathbf T\,ds">\mathbf r'\,dt = \mathbf T\,|\mathbf r'|\,dt = \mathbf T\,ds</span>, the work is <span class="m" data-tex="\int_C \mathbf F\cdot\mathbf T\,ds">\int_C \mathbf F\cdot\mathbf T\,ds</span>.</dd>
   </dl></div>
-  <div class="derive" aria-label="Work derivation strip: work for a straight move, work piece by piece, the line integral">
+  <div class="derive" aria-label="Work derivation figure: work for a straight move, work piece by piece, the line integral">
     <div class="dstep"><span class="dn">1</span><canvas id="d3a" aria-label="A constant force, a straight move and the component along it"></canvas>
       <p class="dt">A straight move d under a constant force F: work = the component along the move × the distance (chapter 2). Example: F = ⟨3, 2⟩, d = ⟨4, 1⟩ gives 12 + 2 = 14.</p>
       <div class="dm" data-tex="W = \Cr{\mathbf F}\cdot\Cv{\mathbf d} = |\Cr{\mathbf F}|\cos\theta\,|\Cv{\mathbf d}|"></div></div>
     <div class="dstep"><span class="dn">2</span><canvas id="d3b" aria-label="The curved path cut into short pieces with the force on each"></canvas>
-      <p class="dt">Cut the curved path into short pieces: within a piece the force is nearly constant and the path nearly straight, so use ① on each piece. (wind field <span class="m" data-tex="\langle 1, -x\rangle">\langle 1, -x\rangle</span>, path <span class="m" data-tex="y = 2x^2">y = 2x^2</span>)</p>
-      <div class="dm" data-tex="\Delta W_i \approx \Cr{\mathbf F(P_i)}\cdot\Cv{\Delta\mathbf r_i}"></div></div>
+      <p class="dt">Cut the curved path into short pieces: within a piece the force is nearly constant and the path nearly straight, so use ① on each piece. (wind field <span class="m" data-tex="\langle 1, -x\rangle">\langle 1, -x\rangle</span>, path <span class="m" data-tex="\mathbf r(t) = \langle t, 2t^2\rangle">\mathbf r(t) = \langle t, 2t^2\rangle</span>, <span class="m" data-tex="0 \le t \le 1">0 \le t \le 1</span>)</p>
+      <div class="dm" data-tex="\Delta W_i \approx \Cr{\mathbf F(\mathbf r(t_i))}\cdot\Cv{\Delta\mathbf r_i}"></div></div>
     <div class="dstep last"><span class="dn">3</span><canvas id="d3c" aria-label="Tangents and forces on the smooth path, with the tangential components"></canvas>
-      <p class="dt">Replace <span class="m" data-tex="\Delta\mathbf r \approx \mathbf r'(t)\,\Delta t">\Delta\mathbf r \approx \mathbf r'(t)\,\Delta t</span> and refine the pieces without end: the limit is the line integral. Black bars = tangential components: forward at first (tailwind, +), backward later (headwind, −).</p>
+      <p class="dt">Replace <span class="m" data-tex="\Delta\mathbf r \approx \mathbf r'(t)\,\Delta t">\Delta\mathbf r \approx \mathbf r'(t)\,\Delta t</span> and refine the pieces without end: the limit is the line integral. Black bars = tangential components: forward at first (tailwind, +), backward later (headwind, −). Here <span class="m" data-tex="\mathbf F\cdot\mathbf r' = \langle 1, -t\rangle\cdot\langle 1, 4t\rangle = 1 - 4t^2">\mathbf F\cdot\mathbf r' = \langle 1, -t\rangle\cdot\langle 1, 4t\rangle = 1 - 4t^2</span> and <span class="m" data-tex="W = \int_0^1 (1 - 4t^2)\,dt = 1 - \frac43 = -\frac13">W = \int_0^1 (1 - 4t^2)\,dt = 1 - \frac43 = -\frac13</span>.</p>
       <div class="dm" data-tex="W = \int_a^b \Cr{\mathbf F(\mathbf r(t))}\cdot\Cv{\mathbf r'(t)}\,dt"></div></div>
   </div>
   <div class="eq" data-tex="W = \int_C \Cr{\mathbf F}\cdot d\Cv{\mathbf r} = \int_a^b \Cr{\mathbf F(\mathbf r(t))}\cdot\Cv{\mathbf r'(t)}\,dt = \int_C (\Cr{\mathbf F}\cdot\Cv{\mathbf T})\,ds = \int_C \Co{P}\,dx + \Cg{Q}\,dy"></div>
   <div class="stage">
     <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
       <li>Move the point with the t slider. Red = F there, violet = <span class="m" data-tex="\mathbf r'">\mathbf r'</span>, black bar = the tangential component. The shaded area under <span class="m" data-tex="\mathbf F\cdot\mathbf r'">\mathbf F\cdot\mathbf r'</span> on the right is the work so far.</li>
-      <li>In the rotation field, the 'quarter circle' and the 'segment' share their end points but give work 2π and 4. Switch to 'F with a potential' and the 'line' and 'parabola' give the same value (§5).</li>
+      <li>In the rotation field, the 'quarter circle' and the 'segment' share their end points but give work 2π and 4. Switch to 'F with a potential' (<span class="m" data-tex="\mathbf F = \langle 2xy + 1, x^2 + 2y\rangle">\mathbf F = \langle 2xy + 1, x^2 + 2y\rangle</span>, treated in §5) and the 'line' and 'parabola' from (0, 0) to (1, 2) give the same value.</li>
     </ol></div>
     <div class="ctl">
       <div class="seg" id="i3f"><span>field</span>
@@ -140,7 +142,7 @@
       </div>
       <div class="seg" id="i3p"><span>Path</span>
         <button type="button" data-v="arc" aria-pressed="true">quarter circle</button>
-        <button type="button" data-v="seg" aria-pressed="false">segment</button>
+        <button type="button" data-v="seg" aria-pressed="false">segment (2,0)→(0,2)</button>
         <button type="button" data-v="line" aria-pressed="false">line (0,0)→(1,2)</button>
         <button type="button" data-v="par" aria-pressed="false">parabola</button>
       </div>
@@ -151,7 +153,7 @@
   </div>
   <p class="say">In words: cut the path into short pieces and add 'force · displacement' for each. A force along the path counts +, against it −, perpendicular to it 0. So the work equals the tangential component <span class="m" data-tex="\mathbf F\cdot\mathbf T">\mathbf F\cdot\mathbf T</span> integrated over length.</p>
   <div class="ex"><p class="tag">WORKED EXAMPLE</p>
-    <p><span class="m" data-tex="\mathbf G = \langle -y, x\rangle">\mathbf G = \langle -y, x\rangle</span> from (2, 0) to (0, 2): along the quarter circle <span class="m" data-tex="\mathbf r(t) = \langle 2\cos t, 2\sin t\rangle">\mathbf r(t) = \langle 2\cos t, 2\sin t\rangle</span>, <span class="m" data-tex="\mathbf G\cdot\mathbf r' = 4\sin^2 t + 4\cos^2 t = 4">\mathbf G\cdot\mathbf r' = 4\sin^2 t + 4\cos^2 t = 4</span>, so <span class="m" data-tex="W = 4 \cdot \pi/2 = 2\pi \approx 6.283">W = 4 \cdot \pi/2 = 2\pi \approx 6.283</span>. Along the straight segment <span class="m" data-tex="\mathbf r(t) = \langle 2 - 2t, 2t\rangle">\mathbf r(t) = \langle 2 - 2t, 2t\rangle</span>, <span class="m" data-tex="0 \le t \le 1">0 \le t \le 1</span>, <span class="m" data-tex="\mathbf G\cdot\mathbf r' = 4t + (4 - 4t) = 4">\mathbf G\cdot\mathbf r' = 4t + (4 - 4t) = 4</span>, so <span class="m" data-tex="W = 4">W = 4</span>. Same end points, different work (§5 shows why).</p></div>
+    <p>In this chapter the rotation field ⟨−y, x⟩ is called G and a field with a potential F. <span class="m" data-tex="\mathbf G = \langle -y, x\rangle">\mathbf G = \langle -y, x\rangle</span> from (2, 0) to (0, 2): along the quarter circle <span class="m" data-tex="\mathbf r(t) = \langle 2\cos t, 2\sin t\rangle">\mathbf r(t) = \langle 2\cos t, 2\sin t\rangle</span>, <span class="m" data-tex="\mathbf G\cdot\mathbf r' = 4\sin^2 t + 4\cos^2 t = 4">\mathbf G\cdot\mathbf r' = 4\sin^2 t + 4\cos^2 t = 4</span>, so <span class="m" data-tex="W = 4 \cdot \pi/2 = 2\pi \approx 6.283">W = 4 \cdot \pi/2 = 2\pi \approx 6.283</span>. Along the straight segment <span class="m" data-tex="\mathbf r(t) = \langle 2 - 2t, 2t\rangle">\mathbf r(t) = \langle 2 - 2t, 2t\rangle</span>, <span class="m" data-tex="0 \le t \le 1">0 \le t \le 1</span>, <span class="m" data-tex="\mathbf G\cdot\mathbf r' = 4t + (4 - 4t) = 4">\mathbf G\cdot\mathbf r' = 4t + (4 - 4t) = 4</span>, so <span class="m" data-tex="W = 4">W = 4</span>. Same end points, different work (§5 shows why).</p></div>
   <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §6.2</b> (vector line integrals, work).</p>
   <p class="key"><b>One line to remember.</b> Work = <span class="m" data-tex="\int_C \mathbf F\cdot d\mathbf r = \int_a^b \mathbf F(\mathbf r(t))\cdot\mathbf r'(t)\,dt">\int_C \mathbf F\cdot d\mathbf r = \int_a^b \mathbf F(\mathbf r(t))\cdot\mathbf r'(t)\,dt</span>: 'force · displacement' piece by piece.</p>
 </section>
@@ -162,13 +164,13 @@
   <div class="ask"><p class="tag">QUESTION</p><p>What if you walk the same path backwards? Or speed up along it? What happens to the line integral?</p></div>
   <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
     <dt>−C</dt><dd>The same curve traversed the other way (opposite orientation).</dd>
-    <dt>reparametrization</dt><dd>Traversing the same path on a different timetable, e.g. <span class="m" data-tex="t = \frac{\pi}{2}s^2">t = \frac{\pi}{2}s^2</span> (slow at first, fast later).</dd>
+    <dt>reparametrization</dt><dd>Traversing the same path on a different timetable, e.g. <span class="m" data-tex="t = \frac{\pi}{2}u^2">t = \frac{\pi}{2}u^2</span>, <span class="m" data-tex="0 \le u \le 1">0 \le u \le 1</span> (slow at first, fast later); the path in the new parameter u is <span class="m" data-tex="\mathbf r(t(u))">\mathbf r(t(u))</span>.</dd>
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
-      <li>Press '▶' and the point moves along the quarter circle; the violet arrow is the velocity <span class="m" data-tex="\mathbf r'(s)">\mathbf r'(s)</span>.</li>
+      <li>Press '▶' and the point moves along the quarter circle; the violet arrow is the velocity <span class="m" data-tex="\frac{d}{du}\mathbf r(t(u))">\frac{d}{du}\mathbf r(t(u))</span>.</li>
       <li>With 'speeding up' the integrand on the right becomes a triangle, yet its area stays 2π; with 'reversed' the area is −2π.</li>
-      <li>Dashed = the speed <span class="m" data-tex="|\mathbf r'(s)|">|\mathbf r'(s)|</span>; its area (the length π) is the same in all three cases.</li>
+      <li>Dashed = the speed (the size of the velocity); its area (the length π) is the same in all three cases.</li>
     </ol></div>
     <div class="ctl">
       <div class="seg" id="i4m"><span>Timetable</span>
@@ -177,7 +179,7 @@
         <button type="button" data-v="rev" aria-pressed="false">reversed</button>
       </div>
       <button type="button" id="b4p">▶ Walk</button>
-      <label>s <input type="range" id="i4s" min="0" max="1" step="0.01" value="1"><output id="o4s"></output></label>
+      <label>u <input type="range" id="i4s" min="0" max="1" step="0.01" value="1"><output id="o4s"></output></label>
     </div>
     <canvas id="cv4" aria-label="Three parametrizations of one path and the area under the integrand"></canvas>
     <div class="read" id="r4" aria-live="polite"></div>
@@ -185,9 +187,9 @@
   <div class="eq" data-tex="\int_{-C} \Cr{\mathbf F}\cdot d\Cv{\mathbf r} = -\int_C \Cr{\mathbf F}\cdot d\Cv{\mathbf r}, \qquad \int_{-C} \Cr{f}\,ds = \int_C \Cr{f}\,ds"></div>
   <p class="say">In words: work is 'force · displacement', so reversing the direction flips the sign. Mass (∫ f ds) only counts length, so it ignores direction. Walking fast or slowly along the same path gives the same value: walking faster makes <span class="m" data-tex="\mathbf r'">\mathbf r'</span> larger, but you spend correspondingly less time on each stretch.</p>
   <div class="ex"><p class="tag">WORKED EXAMPLE</p>
-    <p><span class="m" data-tex="\mathbf G = \langle -y, x\rangle">\mathbf G = \langle -y, x\rangle</span> on the quarter circle: the steady parametrization (<span class="m" data-tex="t = \frac{\pi}{2}s">t = \frac{\pi}{2}s</span>) has a constant integrand 2π; 'speeding up' (<span class="m" data-tex="t = \frac{\pi}{2}s^2">t = \frac{\pi}{2}s^2</span>) has <span class="m" data-tex="4\pi s">4\pi s</span>, growing, but both areas are <span class="m" data-tex="2\pi \approx 6.283">2\pi \approx 6.283</span>. Walking backwards gives <span class="m" data-tex="-2\pi">-2\pi</span>. The length <span class="m" data-tex="\int_C ds">\int_C ds</span> is π every time.</p></div>
+    <p><span class="m" data-tex="\mathbf G = \langle -y, x\rangle">\mathbf G = \langle -y, x\rangle</span> on the quarter circle: the steady parametrization (<span class="m" data-tex="t = \frac{\pi}{2}u">t = \frac{\pi}{2}u</span>) has a constant integrand <span class="m" data-tex="4 \cdot \frac{\pi}{2} = 2\pi">4 \cdot \frac{\pi}{2} = 2\pi</span>; 'speeding up' (<span class="m" data-tex="t = \frac{\pi}{2}u^2">t = \frac{\pi}{2}u^2</span>) multiplies <span class="m" data-tex="\mathbf G\cdot\mathbf r'(t) = 4">\mathbf G\cdot\mathbf r'(t) = 4</span> by <span class="m" data-tex="\frac{dt}{du} = \pi u">\frac{dt}{du} = \pi u</span>, giving <span class="m" data-tex="4\pi u">4\pi u</span>, growing, but both areas are <span class="m" data-tex="2\pi \approx 6.283">2\pi \approx 6.283</span>. Walking backwards gives <span class="m" data-tex="-2\pi">-2\pi</span>. The length <span class="m" data-tex="\int_C ds">\int_C ds</span> is π every time.</p></div>
   <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §6.2</b> (orientation of a curve).</p>
-  <p class="key"><b>One line to remember.</b> Reversing the direction flips the sign of <span class="m" data-tex="\int \mathbf F\cdot d\mathbf r">\int \mathbf F\cdot d\mathbf r</span> only; the timetable (parametrization) does not change the value.</p>
+  <p class="key"><b>One line to remember.</b> Reversing the direction flips the sign of <span class="m" data-tex="\int \mathbf F\cdot d\mathbf r">\int \mathbf F\cdot d\mathbf r</span> only; as long as the path is traversed once in the same direction, the timetable (parametrization) does not change the value.</p>
 </section>
 
 <!-- 5 -->
@@ -195,16 +197,16 @@
   <h2 data-short="Fundamental theorem"><span class="no">5</span>Conservative fields and the fundamental theorem</h2>
   <div class="ask"><p class="tag">QUESTION</p><p>On a mountain, whichever path you take from A to B, you climb the same height. In which fields is work fixed like that, independent of the path?</p></div>
   <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
-    <dt>potential</dt><dd>A function f with <span class="m" data-tex="\mathbf F = \nabla f">\mathbf F = \nabla f</span> (the field's 'height map'); the potential energy of physics is <span class="m" data-tex="U = -f">U = -f</span>.</dd>
+    <dt>potential</dt><dd>A function f with <span class="m" data-tex="\mathbf F = \nabla f">\mathbf F = \nabla f</span> (the field's 'height map').</dd>
     <dt>conservative field</dt><dd>A field that has a potential; its work depends only on the end points (path independence).</dd>
     <dt>∮</dt><dd>A line integral over a closed curve (start = end).</dd>
   </dl></div>
-  <div class="derive" aria-label="Fundamental-theorem derivation strip: the chain rule, the slope of the height curve, the fundamental theorem of calculus">
+  <div class="derive" aria-label="Fundamental-theorem derivation figure: the chain rule, the slope of the height curve, the fundamental theorem of calculus">
     <div class="dstep"><span class="dn">1</span><canvas id="d5a" aria-label="Contours of f, the path, the gradient and tangent at one point"></canvas>
       <p class="dt">The rate at which the height changes along the path is the chain rule (chapter 8). Example: <span class="m" data-tex="f = x^2y + x + y^2">f = x^2y + x + y^2</span> on the line <span class="m" data-tex="\langle t, 2t\rangle">\langle t, 2t\rangle</span> at t = 0.5: <span class="m" data-tex="\nabla f = \langle 2, 2.25\rangle">\nabla f = \langle 2, 2.25\rangle</span>, <span class="m" data-tex="\mathbf r' = \langle 1, 2\rangle">\mathbf r' = \langle 1, 2\rangle</span> → 6.5.</p>
       <div class="dm" data-tex="\frac{d}{dt}f(\mathbf r(t)) = \Cr{\nabla f}\cdot\Cv{\mathbf r'(t)}"></div></div>
     <div class="dstep"><span class="dn">2</span><canvas id="d5b" aria-label="The height along the path and its slope"></canvas>
-      <p class="dt">So the line integral of <span class="m" data-tex="\mathbf F = \nabla f">\mathbf F = \nabla f</span> integrates 'the slope of the height curve'. Here the height is <span class="m" data-tex="h(t) = f(\mathbf r(t)) = 2t^3 + 4t^2 + t">h(t) = f(\mathbf r(t)) = 2t^3 + 4t^2 + t</span>.</p>
+      <p class="dt">So the line integral of <span class="m" data-tex="\mathbf F = \nabla f">\mathbf F = \nabla f</span> integrates the slope <span class="m" data-tex="h'(t)">h'(t)</span> of the height along the path, <span class="m" data-tex="h(t) = f(\mathbf r(t))">h(t) = f(\mathbf r(t))</span>; here <span class="m" data-tex="h(t) = 2t^3 + 4t^2 + t">h(t) = 2t^3 + 4t^2 + t</span>.</p>
       <div class="dm" data-tex="\int_C \Cr{\nabla f}\cdot d\Cv{\mathbf r} = \int_a^b \frac{d}{dt}f(\mathbf r(t))\,dt"></div></div>
     <div class="dstep last"><span class="dn">3</span><canvas id="d5c" aria-label="Two paths with the same end points and the heights there"></canvas>
       <p class="dt">The fundamental theorem of calculus: integrating a slope gives end height − start height. Different paths, the same height difference: 0 → 7.</p>
@@ -228,7 +230,7 @@
   </div>
   <p class="say">In words: if F is the gradient of a function f, adding F · dr along a path adds up how much f rose along it. The total rise = final height − initial height. So the work is fixed by the two end points alone, and on a closed path back to the start it is 0.</p>
   <div class="ex"><p class="tag">WORKED EXAMPLE</p>
-    <p><span class="m" data-tex="\mathbf F = \langle 2xy + 1,\ x^2 + 2y\rangle = \nabla(x^2y + x + y^2)">\mathbf F = \langle 2xy + 1,\ x^2 + 2y\rangle = \nabla(x^2y + x + y^2)</span> from A(0, 0) to B(1, 2): the line <span class="m" data-tex="\langle t, 2t\rangle">\langle t, 2t\rangle</span>, the parabola <span class="m" data-tex="\langle t, 2t^2\rangle">\langle t, 2t^2\rangle</span> and the path along the two axes all give <span class="m" data-tex="7 = f(B) - f(A)">7 = f(B) - f(A)</span>. By contrast <span class="m" data-tex="\mathbf G = \langle -y, x\rangle">\mathbf G = \langle -y, x\rangle</span> gives 0, 2/3 ≈ 0.667 and 2 on the same three paths: it depends on the path, so G has no potential.</p></div>
+    <p><span class="m" data-tex="\mathbf F = \langle 2xy + 1,\ x^2 + 2y\rangle = \nabla(x^2y + x + y^2)">\mathbf F = \langle 2xy + 1,\ x^2 + 2y\rangle = \nabla(x^2y + x + y^2)</span> from A(0, 0) to B(1, 2): the line <span class="m" data-tex="\langle t, 2t\rangle">\langle t, 2t\rangle</span>, the parabola <span class="m" data-tex="\langle t, 2t^2\rangle">\langle t, 2t^2\rangle</span> and the path along the two axes, (0, 0) → (1, 0) → (1, 2), all give <span class="m" data-tex="7 = f(B) - f(A)">7 = f(B) - f(A)</span>. By contrast <span class="m" data-tex="\mathbf G = \langle -y, x\rangle">\mathbf G = \langle -y, x\rangle</span> gives 0, 2/3 ≈ 0.667 and 2 on the same three paths: it depends on the path, so G has no potential.</p></div>
   <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §6.3</b> (fundamental theorem for line integrals, conservative vector fields).</p>
   <p class="key"><b>One line to remember.</b> If <span class="m" data-tex="\mathbf F = \nabla f">\mathbf F = \nabla f</span>, then <span class="m" data-tex="\int_C \mathbf F\cdot d\mathbf r = f(B) - f(A)">\int_C \mathbf F\cdot d\mathbf r = f(B) - f(A)</span>: independent of the path, and 0 on a closed path.</p>
 </section>
@@ -239,8 +241,8 @@
   <div class="ask"><p class="tag">QUESTION</p><p>How can you tell quickly whether a given <span class="m" data-tex="\mathbf F = \langle P, Q\rangle">\mathbf F = \langle P, Q\rangle</span> is conservative? And if it is, how do you find the potential f?</p></div>
   <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
     <dt><span class="m" data-tex="P_y">P_y</span> = <span class="m" data-tex="Q_x">Q_x</span></dt><dd>The cross-partial test; if they differ, the field is not conservative.</dd>
-    <dt>simply connected</dt><dd>A region in one piece with no holes; there, <span class="m" data-tex="P_y = Q_x">P_y = Q_x</span> guarantees a conservative field.</dd>
-    <dt>g(y)</dt><dd>The 'function of y alone' left over when P is integrated in x (in place of a constant).</dd>
+    <dt>simply connected</dt><dd>A region in one piece with no holes; there, <span class="m" data-tex="P_y = Q_x">P_y = Q_x</span> guarantees a conservative field (with a hole it may fail: §8 E4, chapter 14).</dd>
+    <dt>g(y)</dt><dd>The 'function of y alone' that comes with integrating P in x: any function of y alone differentiates to 0 in x, so it takes the place of the usual constant.</dd>
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
@@ -325,15 +327,15 @@
     <details><summary>Show the solution</summary><ol class="stepsol">
       <li>(a) <span class="m" data-tex="P_y = \frac{-(x^2 + y^2) + 2y^2}{(x^2 + y^2)^2} = \frac{y^2 - x^2}{(x^2 + y^2)^2}">P_y = \frac{-(x^2 + y^2) + 2y^2}{(x^2 + y^2)^2} = \frac{y^2 - x^2}{(x^2 + y^2)^2}</span> and <span class="m" data-tex="Q_x = \frac{(x^2 + y^2) - 2x^2}{(x^2 + y^2)^2} = \frac{y^2 - x^2}{(x^2 + y^2)^2}">Q_x = \frac{(x^2 + y^2) - 2x^2}{(x^2 + y^2)^2} = \frac{y^2 - x^2}{(x^2 + y^2)^2}</span>: equal.</li>
       <li>(b) On the unit circle <span class="m" data-tex="x^2 + y^2 = 1">x^2 + y^2 = 1</span>, so <span class="m" data-tex="\mathbf F = \langle -\sin t, \cos t\rangle">\mathbf F = \langle -\sin t, \cos t\rangle</span>, <span class="m" data-tex="\mathbf F\cdot\mathbf r' = 1">\mathbf F\cdot\mathbf r' = 1</span> and <span class="m" data-tex="\oint = 2\pi">\oint = 2\pi</span>.</li>
-      <li>(c) '<span class="m" data-tex="P_y = Q_x">P_y = Q_x</span> ⇒ conservative' holds only on a region without holes. This F is undefined at the origin, so its domain has a hole, and the unit circle wraps around it. (F is in fact the gradient of the angle θ, which grows by 2π per lap and so is not a single-valued function.)</li>
+      <li>(c) '<span class="m" data-tex="P_y = Q_x">P_y = Q_x</span> ⇒ conservative' holds only on a region without holes. This F is undefined at the origin, so its domain has a hole, and the unit circle wraps around it. (F is in fact the gradient of the polar angle θ, the direction angle seen from the origin, which grows by 2π per lap and so is not a single-valued function.)</li>
     </ol><p class="pitfall"><b>Common mistake</b> Checking <span class="m" data-tex="P_y = Q_x">P_y = Q_x</span> and writing '0 because the path is closed' right away. First check whether the domain has a hole.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: direct computation + check with the fundamental theorem</span><span class="chip lvl">★</span><span class="chip">about 6 min</span></p>
-    <p class="q"><b>E5.</b> A force <span class="m" data-tex="\mathbf F = \langle 2xy^3,\ 3x^2y^2\rangle">\mathbf F = \langle 2xy^3,\ 3x^2y^2\rangle</span> (N) moves a particle.</p>
+    <p class="q"><b>E5.</b> A force <span class="m" data-tex="\mathbf F = \langle 2xy^3,\ 3x^2y^2\rangle">\mathbf F = \langle 2xy^3,\ 3x^2y^2\rangle</span> (N; x and y in m) moves a particle.</p>
     <ol class="parts"><li>Find the work along the parabola <span class="m" data-tex="y = x^2">y = x^2</span> from (0, 0) to (1, 1) directly, with a parametrization.</li><li>Find a potential and check (a).</li><li>What is the work once around the triangle (0, 0) → (1, 0) → (1, 1) → (0, 0)?</li></ol>
     <details><summary>Show the solution</summary><ol class="stepsol">
       <li>(a) <span class="m" data-tex="\mathbf r = \langle t, t^2\rangle">\mathbf r = \langle t, t^2\rangle</span>: <span class="m" data-tex="\mathbf F = \langle 2t^7, 3t^6\rangle">\mathbf F = \langle 2t^7, 3t^6\rangle</span>, <span class="m" data-tex="\mathbf r' = \langle 1, 2t\rangle">\mathbf r' = \langle 1, 2t\rangle</span>, so <span class="m" data-tex="\int_0^1 (2t^7 + 6t^7)\,dt = 1">\int_0^1 (2t^7 + 6t^7)\,dt = 1</span> J.</li>
-      <li>(b) <span class="m" data-tex="f = x^2y^3">f = x^2y^3</span> (<span class="m" data-tex="f_x = 2xy^3">f_x = 2xy^3</span>, <span class="m" data-tex="f_y = 3x^2y^2">f_y = 3x^2y^2</span>), so <span class="m" data-tex="f(1, 1) - f(0, 0) = 1">f(1, 1) - f(0, 0) = 1</span>.</li>
-      <li>(c) F is conservative on a domain without holes, so the closed path gives 0.</li>
+      <li>(b) <span class="m" data-tex="f = x^2y^3">f = x^2y^3</span> (<span class="m" data-tex="f_x = 2xy^3">f_x = 2xy^3</span>, <span class="m" data-tex="f_y = 3x^2y^2">f_y = 3x^2y^2</span>), so <span class="m" data-tex="f(1, 1) - f(0, 0) = 1">f(1, 1) - f(0, 0) = 1</span> J.</li>
+      <li>(c) The potential <span class="m" data-tex="f = x^2y^3">f = x^2y^3</span> is defined on the whole plane, and a closed path ends where it starts, so the work is <span class="m" data-tex="f(A) - f(A) = 0">f(A) - f(A) = 0</span>.</li>
     </ol><p class="pitfall"><b>Common mistake</b> Dropping the 2t in <span class="m" data-tex="\mathbf r' = \langle 1, 2t\rangle">\mathbf r' = \langle 1, 2t\rangle</span> and integrating <span class="m" data-tex="2t^7 + 3t^6">2t^7 + 3t^6</span>.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: orientation and parametrization, concept + computation</span><span class="chip lvl">★</span><span class="chip">about 6 min</span></p>
     <p class="q"><b>E6.</b> <span class="m" data-tex="C_1">C_1</span>: the segment from (0, 0) to (2, 4); <span class="m" data-tex="C_2">C_2</span>: the same segment backwards; <span class="m" data-tex="C_3">C_3</span>: <span class="m" data-tex="\mathbf r(t) = \langle 2t^2, 4t^2\rangle">\mathbf r(t) = \langle 2t^2, 4t^2\rangle</span>, <span class="m" data-tex="0 \le t \le 1">0 \le t \le 1</span>. <span class="m" data-tex="\mathbf F = \langle y, x^2\rangle">\mathbf F = \langle y, x^2\rangle</span>, <span class="m" data-tex="f = x">f = x</span>.</p>
@@ -348,7 +350,7 @@
 <!-- 9 -->
 <section id="sm">
   <h2 data-short="MATLAB practice"><span class="no">9</span>MATLAB practice</h2>
-  <p class="note">Copy the code below into MATLAB. The expected values were checked by doing the same calculation in Python (tools/ch13_numbers.py); MATLAB itself was not available here, so check the plots yourself.</p>
+  <p class="note">Copy the code below into MATLAB. The expected values were checked by doing the same calculation in Python; check the plots in MATLAB yourself.</p>
   <div class="prob"><p class="q"><b>M1.</b> <b class="qt">Drawing vector fields</b> Draw the rotation and source fields side by side with quiver and evaluate one point.</p>
     <div class="codebox"><pre>[x, y] = meshgrid(-3:0.5:3);
 subplot(1,2,1); quiver(x, y, -y, x); axis equal; title('&lt;-y, x&gt;')   % rotation
@@ -388,7 +390,7 @@ Wg2 = 0.6667</p></details></div>
       <tr><td class="num">1</td><td>A vector field = one arrow <span class="m" data-tex="\langle P, Q\rangle">\langle P, Q\rangle</span> per point; <span class="m" data-tex="\nabla f">\nabla f</span> points uphill fastest.</td></tr>
       <tr><td class="num">2</td><td><span class="m" data-tex="\int_C f\,ds = \int f(\mathbf r(t))|\mathbf r'(t)|\,dt">\int_C f\,ds = \int f(\mathbf r(t))|\mathbf r'(t)|\,dt</span>: fence area, wire mass.</td></tr>
       <tr><td class="num">3</td><td>Work <span class="m" data-tex="= \int_C \mathbf F\cdot d\mathbf r = \int \mathbf F(\mathbf r(t))\cdot\mathbf r'(t)\,dt">= \int_C \mathbf F\cdot d\mathbf r = \int \mathbf F(\mathbf r(t))\cdot\mathbf r'(t)\,dt</span>: force · displacement per piece.</td></tr>
-      <tr><td class="num">4</td><td>Reversed: only <span class="m" data-tex="\int \mathbf F\cdot d\mathbf r">\int \mathbf F\cdot d\mathbf r</span> flips sign; reparametrizing changes nothing.</td></tr>
+      <tr><td class="num">4</td><td>Reversed: only <span class="m" data-tex="\int \mathbf F\cdot d\mathbf r">\int \mathbf F\cdot d\mathbf r</span> flips sign; reparametrizing (same direction, once) changes nothing.</td></tr>
       <tr><td class="num">5</td><td><span class="m" data-tex="\mathbf F = \nabla f">\mathbf F = \nabla f</span> ⇒ <span class="m" data-tex="\int_C \mathbf F\cdot d\mathbf r = f(B) - f(A)">\int_C \mathbf F\cdot d\mathbf r = f(B) - f(A)</span>, and 0 on closed paths.</td></tr>
       <tr><td class="num">6</td><td>On a region without holes, <span class="m" data-tex="P_y = Q_x">P_y = Q_x</span> ⇔ conservative; potential = integrate, then fit g(y).</td></tr>
     </tbody>
@@ -400,8 +402,8 @@ Wg2 = 0.6667</p></details></div>
       <tr><td>F = ⟨P, Q⟩</td><td>vector field</td><td>one vector per point</td></tr>
       <tr><td>∇f</td><td>gradient field</td><td>where f grows fastest</td></tr>
       <tr><td>ds = |r′(t)| dt</td><td>arc-length element</td><td>length of a curve piece</td></tr>
-      <tr><td>∫_C f ds</td><td>scalar line integral</td><td>sum of f × length (mass)</td></tr>
-      <tr><td>∫_C F · dr</td><td>vector line integral, work</td><td>sum of force · displacement</td></tr>
+      <tr><td><span class="m" data-tex="\int_C f\,ds">\int_C f\,ds</span></td><td>scalar line integral</td><td>sum of f × length (mass)</td></tr>
+      <tr><td><span class="m" data-tex="\int_C \mathbf F\cdot d\mathbf r">\int_C \mathbf F\cdot d\mathbf r</span></td><td>vector line integral, work</td><td>sum of force · displacement</td></tr>
       <tr><td>F · T</td><td>tangential component</td><td>the force's component along the path</td></tr>
       <tr><td>−C</td><td>opposite orientation</td><td>the same path backwards</td></tr>
       <tr><td>f, F = ∇f</td><td>potential, conservative field</td><td>a height map and its gradient field</td></tr>
@@ -409,7 +411,7 @@ Wg2 = 0.6667</p></details></div>
       <tr><td><span class="m" data-tex="P_y">P_y</span> = <span class="m" data-tex="Q_x">Q_x</span></td><td>cross-partial test</td><td>the conservative test</td></tr>
     </tbody>
   </table></div>
-  <p class="note">Next: chapter 14, Green's theorem, curl and divergence. It shows where the '2π around a closed path' of P7 and E4 comes from: Green's theorem turns the circulation around a closed path into the sum of small rotations (curl) inside it.</p>
+  <p class="note">Next: chapter 14, Green's theorem, curl and divergence. Green's theorem turns the work once around a closed path (the circulation) into the sum, over the region inside, of how much the field turns at each point (the curl). P7's 2π is G's curl 2 × the disk's area π. E4's 2π is different: that field's curl is 0 everywhere except at the origin, and the 2π comes from the hole there (with a hole, Green's theorem cannot be used on the whole disk).</p>
 </section>
 </main>
 </div>

@@ -144,3 +144,15 @@ R_, w_ = sp.symbols("R omega", positive=True)
 r6 = sp.Matrix([R_ * sp.cos(w_ * t), R_ * sp.sin(w_ * t), 0]); a6 = r6.diff(t, 2)
 print(" E6 a + w^2 r =", list(sp.simplify(a6 + w_**2 * r6)), " |v|^2 / R =", sp.simplify(r6.diff(t).dot(r6.diff(t)) / R_), " |a| =", sp.simplify(sp.sqrt(a6.dot(a6))))
 print("    15 m/s, R = 45 m: |a| =", 15**2 / 45, "m/s^2 =", 15**2 / 45 / 9.8, "g")
+
+# 학습자 검토 (2026-12-23) 때 고친 값 / values touched in the learner review (2026-12-23)
+print("review")
+print(" s1 π/4, π/2, π/6, 3π/4 =", np.pi / 4, np.pi / 2, np.pi / 6, 3 * np.pi / 4, " √3 =", np.sqrt(3))
+for t_ in (2, 4):
+    print(f" s6 t = {t_}: speed √4.25·0.24t =", np.sqrt(4.25) * 0.24 * t_)
+v0, al, g = 20, np.radians(30), 9.8
+print(" s7 10√3 =", 10 * np.sqrt(3), " T =", 2 * v0 * np.sin(al) / g, " R = v0² sin2α/g =", v0**2 * np.sin(2 * al) / g,
+      " R = v0 cos α T =", v0 * np.cos(al) * 2 * v0 * np.sin(al) / g, " H =", (v0 * np.sin(al))**2 / (2 * g))
+print(" P6 v·a/|v| =", 12 / 3, " E6(c) 15²/45 =", 15**2 / 45, " ratio to g =", 15**2 / 45 / 9.8)
+t_ = 1.7; r_ = np.array([np.exp(t_) * np.cos(t_), np.exp(t_) * np.sin(t_), np.exp(t_)]); print(" E3 x²+y² − z² =", r_[0]**2 + r_[1]**2 - r_[2]**2)
+print(" E4(a) 4410/(v0² cos²35°) with v0 = 19.66:", 4410 / (19.66**2 * np.cos(np.radians(35))**2))

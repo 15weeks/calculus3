@@ -15,20 +15,20 @@
 <header class="ch-head">
   <p class="kicker">MATH241 CALCULUS III · 차례</p>
   <h1>다변수 calculus를 그림으로</h1>
-  <p class="lead">미국 대학 Calculus III (다변수 미적분)를 15장짜리 책으로 만든 공부 page입니다. 다루는 주제는 University of Maryland의 MATH 241 강의 소개 page에 있는 주제 목록 (XI 공간의 vector, 직선, 평면 · XII vector 함수 · XIII partial derivative · XIV multiple integral · XV vector field의 calculus)을 15주로 나눈 것입니다. 원칙은 두 가지입니다: <b>그림이 먼저</b> (3D 그림은 마우스로 돌려 봅니다), 그리고 <b>식은 개념에서 유도</b> (번호 붙은 단계 그림과, 같은 색으로 칠한 식). 장마다 질문 → 그림 → 유도 → 쉽게 말하면 → 계산 예제 → 연습 문제 → MATLAB 실습 순서입니다.</p>
+  <p class="lead">미국 대학 Calculus III (다변수 미적분)를 15장짜리 책으로 만든 공부 page입니다. 다루는 주제는 University of Maryland의 MATH 241 강의 소개 page에 있는 주제 목록 (XI 공간의 vector, 직선, 평면 · XII vector 함수 · XIII partial derivative · XIV multiple integral · XV vector field의 calculus)을 15장으로 나눈 것입니다. 원칙은 두 가지입니다: <b>그림이 먼저</b> (3D 그림은 마우스로 돌려 봅니다), 그리고 <b>식은 개념에서 유도</b> (번호 붙은 단계 그림과, 같은 색으로 칠한 식). 장마다 질문 → 그림 → 유도 → 쉽게 말하면 → 계산 예제 → 연습 문제 → MATLAB 실습 순서입니다.</p>
   <div class="stage mapstage" id="homeMap"></div>
 </header>
 
 <section id="plan">
   <h2 data-short="15장 계획"><span class="no">§</span>15장 계획</h2>
-  <p class="note">장 이름을 누르면 다루는 것, 목표, 주와 더 읽을 곳, MATLAB 실습, 절과 그림 목록이 펼쳐집니다.</p>
+  <p class="note">장 이름을 누르면 다루는 것, 목표, 더 읽을 곳, MATLAB 실습, 절과 그림 목록이 펼쳐집니다.</p>
   <div class="ctl"><button id="toggleAll" type="button">모두 펼치기</button></div>
   <div class="plan" id="planList"></div>
 </section>
 
 <section id="umd">
   <h2 data-short="UMD 주제와 장"><span class="no">§</span>UMD MATH 241 주제와 장</h2>
-  <p>UMD 강의 소개 page의 주제 목록 (by chapter, 2026-12-04 읽음)을 줄마다 어느 장에서 다루는지 적었습니다. 그 page에 따르면 모든 반이 MATLAB을 쓰므로 장마다 짧은 MATLAB 실습을 넣었습니다. UMD page는 교과서 이름을 적지 않아, 더 읽을 곳은 무료 교과서 OpenStax <i>Calculus Volume 3</i> (Strang, Herman)의 절 번호로 적었습니다.</p>
+  <p>UMD 강의 소개 page의 주제 목록 (by chapter)을 줄마다 어느 장에서 다루는지 적었습니다. 그 page에 따르면 모든 반이 MATLAB을 쓰므로 장마다 짧은 MATLAB 실습을 넣었습니다. UMD page는 교과서 이름을 적지 않아, 더 읽을 곳은 무료 교과서 OpenStax <i>Calculus Volume 3</i> (Strang, Herman)의 절 번호로 적었습니다.</p>
   <div class="tbl"><table>
     <thead><tr><th>UMD 주제</th><th>세부 주제</th><th>장</th><th>OpenStax</th></tr></thead>
     <tbody>
@@ -56,7 +56,7 @@
   <div class="cmp">
     <div><h4>① 질문</h4><p>이 절이 답하는 물음 하나.</p></div>
     <div><h4>② 그림</h4><p>3D 그림은 끌어서 돌리고, 점은 끌어서 옮깁니다. '해 볼 것' 목록을 따라가세요.</p></div>
-    <div><h4>③ 유도 띠</h4><p>식이 나오는 길을 ①②③ 단계 그림으로. 단계마다의 식 조각이 아래 큰 식에서 같은 색입니다.</p></div>
+    <div><h4>③ 유도 그림</h4><p>식이 나오는 길을 ①②③ 단계 그림으로. 단계마다의 식 조각이 아래 큰 식에서 같은 색입니다.</p></div>
     <div><h4>④ 쉽게 말하면</h4><p>식을 문장으로 다시 읽습니다.</p></div>
     <div><h4>⑤ 계산 예제</h4><p>숫자를 넣은 계산. 모든 숫자는 <code>tools/chNN_numbers.py</code> (Python)로 다시 계산했습니다.</p></div>
     <div><h4>⑥ 기억할 한 줄</h4><p>절의 결론. 장 끝의 정리에 다시 모읍니다.</p></div>

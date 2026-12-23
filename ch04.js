@@ -6,7 +6,7 @@
 
 const H3 = w => Math.round(Math.min(470, Math.max(300, w * 0.64)));   // 3D 그림 높이 / 3D figure height
 const HR = w => Math.round(Math.min(430, Math.max(280, w * 0.92)));   // 두 칸짜리 그림 높이 / height of a half-width figure
-const HS = w => Math.round(Math.min(230, Math.max(180, w * 0.86)));   // 유도 띠 그림 높이 / derivation-strip picture height
+const HS = w => Math.round(Math.min(230, Math.max(180, w * 0.86)));   // 유도 그림 그림 높이 / derivation-strip picture height
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const O3 = [0, 0, 0];
 const TAU = 2 * Math.PI;
@@ -78,7 +78,7 @@ CURVES.trefoil.dr = t => d1(CURVES.trefoil.r, t);
   function upd() {
     const cv = C(), t = tOf(), p = cv.r(t);
     sl.value = Math.round(s * 1000); setText("o1t", fx(t, 2));
-    setText("r1", `r(t) = ${cv.f}\nt = ${fx(t, 3)} → r(t) = ⟨${p.map(v => fx(v, 3)).join(", ")}⟩`);
+    setText("r1", `r(t) = ${cv.f}\nt${eqT(t, 3)}${fx(t, 3)} → r(t) = ⟨${p.map(v => fx(v, 3)).join(", ")}⟩`);
     g.repaint ? g.repaint() : paint(g);
   }
   const A = anim(f, dt => { s += dt / 9; if (s > 1) s -= 1; upd(); return true; });
@@ -112,8 +112,8 @@ CURVES.trefoil.dr = t => d1(CURVES.trefoil.r, t);
     const p = r(t), d = V3.sub(p, L).map(Math.abs), dist = Math.hypot(...d);
     sl.value = t; setText("o2t", fx(t, 3));
     setText("r2", tr(
-      `t = ${fx(t, 3)}: r(t) = ⟨${p.map(v => fx(v, 4)).join(", ")}⟩\n|Δx| = ${fx(d[0], 4)}, |Δy| = ${fx(d[1], 4)}, |Δz| = ${fx(d[2], 4)}\n가장 큰 걸음 ${fx(Math.max(...d), 4)} ≤ 거리 |r − L| = ${fx(dist, 4)} ≤ 세 걸음의 합 ${fx(d[0] + d[1] + d[2], 4)}`,
-      `t = ${fx(t, 3)}: r(t) = ⟨${p.map(v => fx(v, 4)).join(", ")}⟩\n|Δx| = ${fx(d[0], 4)}, |Δy| = ${fx(d[1], 4)}, |Δz| = ${fx(d[2], 4)}\nlargest walk ${fx(Math.max(...d), 4)} ≤ distance |r − L| = ${fx(dist, 4)} ≤ sum of walks ${fx(d[0] + d[1] + d[2], 4)}`));
+      `t${eqT(t, 3)}${fx(t, 3)}: r(t) = ⟨${p.map(v => fx(v, 4)).join(", ")}⟩\n|Δx|${eqT(d[0], 4)}${fx(d[0], 4)}, |Δy|${eqT(d[1], 4)}${fx(d[1], 4)}, |Δz|${eqT(d[2], 4)}${fx(d[2], 4)}\n가장 큰 걸음 ${fx(Math.max(...d), 4)} ≤ 거리 |r − L|${eqT(dist, 4)}${fx(dist, 4)} ≤ 세 걸음의 합 ${fx(d[0] + d[1] + d[2], 4)}`,
+      `t${eqT(t, 3)}${fx(t, 3)}: r(t) = ⟨${p.map(v => fx(v, 4)).join(", ")}⟩\n|Δx|${eqT(d[0], 4)}${fx(d[0], 4)}, |Δy|${eqT(d[1], 4)}${fx(d[1], 4)}, |Δz|${eqT(d[2], 4)}${fx(d[2], 4)}\nlargest walk ${fx(Math.max(...d), 4)} ≤ distance |r − L|${eqT(dist, 4)}${fx(dist, 4)} ≤ sum of walks ${fx(d[0] + d[1] + d[2], 4)}`));
   }
   const A = anim(f, dt => { t *= Math.pow(0.35, dt); if (Math.abs(t) < 0.004) { t = Math.sign(t) * 0.004; upd(); return false; } upd(); return true; });
   document.getElementById("b2a").addEventListener("click", () => { if (Math.abs(t) < 0.01) t = 1.2; A.play(); });
@@ -121,7 +121,7 @@ CURVES.trefoil.dr = t => d1(CURVES.trefoil.r, t);
   upd();
 })();
 
-/* ---------- §3 유도 띠: 할선 → tangent / derivation strip: secant → tangent ---------- */
+/* ---------- §3 유도 그림: secant → tangent / derivation figure: secant → tangent ---------- */
 (function () {
   const cv = CURVES.helix, t0 = Math.PI / 3, P = cv.r(t0), R1 = cv.r(t0 + 1), R5 = cv.r(t0 + 0.5), D = cv.dr(t0);
   const arc = samp(cv.r, t0 - 1.1, t0 + 1.5, 90);
@@ -153,7 +153,7 @@ CURVES.trefoil.dr = t => d1(CURVES.trefoil.r, t);
   link3([fa, fb, fc]);
 })();
 
-/* ---------- §3 h를 줄이며 할선 → tangent / shrinking h: secant → tangent ---------- */
+/* ---------- §3 h를 줄이며 secant → tangent / shrinking h: secant → tangent ---------- */
 (function () {
   let key = "helix", s = 0.2, lh = 0;   // h = 10^lh
   const C = () => CURVES[key], tOf = () => (key === "helix" ? 0.3 + (2 * Math.PI - 0.6) * s : -1.2 + 2.0 * s);
@@ -180,8 +180,8 @@ CURVES.trefoil.dr = t => d1(CURVES.trefoil.r, t);
     setText("o3t", fx(t, 2)); setText("o3h", fx(h, 3));
     f.view.center = V3.add(P, V3.mul(D, 0.35));   // 그림이 지금 점을 따라간다 / the view follows the current point
     setText("r3", tr(
-      `t = ${fx(t, 3)}, h = ${fx(h, 3)}\nΔr/h = ${vtx(sec)}\nr′(t) = ${vtx(D)} (|r′| = ${fx(V3.len(D), 3)})\n차이 |Δr/h − r′| = ${fx(V3.len(V3.sub(sec, D)), 4)}`,
-      `t = ${fx(t, 3)}, h = ${fx(h, 3)}\nΔr/h = ${vtx(sec)}\nr′(t) = ${vtx(D)} (|r′| = ${fx(V3.len(D), 3)})\ngap |Δr/h − r′| = ${fx(V3.len(V3.sub(sec, D)), 4)}`));
+      `t${eqT(t, 3)}${fx(t, 3)}, h${eqT(h, 3)}${fx(h, 3)}\nΔr/h = ${vtx(sec)}\nr′(t) = ${vtx(D)} (|r′|${eqT(V3.len(D), 3)}${fx(V3.len(D), 3)})\n차이 |Δr/h − r′|${eqT(V3.len(V3.sub(sec, D)), 4)}${fx(V3.len(V3.sub(sec, D)), 4)}`,
+      `t${eqT(t, 3)}${fx(t, 3)}, h${eqT(h, 3)}${fx(h, 3)}\nΔr/h = ${vtx(sec)}\nr′(t) = ${vtx(D)} (|r′|${eqT(V3.len(D), 3)}${fx(V3.len(D), 3)})\ngap |Δr/h − r′|${eqT(V3.len(V3.sub(sec, D)), 4)}${fx(V3.len(V3.sub(sec, D)), 4)}`));
     f.repaint();
   }
   bindSeg("i3c", v => { key = v; f.view.range = key === "helix" ? 2.6 : 2.3; upd(); });
@@ -190,7 +190,7 @@ CURVES.trefoil.dr = t => d1(CURVES.trefoil.r, t);
   upd();
 })();
 
-/* ---------- §4 유도 띠: 길이 일정 ⇒ 수직 / derivation strip: constant length ⇒ perpendicular ---------- */
+/* ---------- §4 유도 그림: 길이 일정 ⇒ 수직 / derivation figure: constant length ⇒ perpendicular ---------- */
 const SPH = {
   r: t => { const ph = 0.45 * Math.sin(3 * t); return [2 * Math.cos(ph) * Math.cos(t), 2 * Math.cos(ph) * Math.sin(t), 2 * Math.sin(ph)]; }
 };
@@ -250,8 +250,8 @@ function sphereShell(S, c, alpha) {
     const C = cur(), p = C.r(t), d = C.dr(t), dt = V3.dot(p, d), ang = Math.acos(clamp(dt / (V3.len(p) * V3.len(d)), -1, 1)) * 180 / Math.PI;
     sl.value = Math.round(t * 100); setText("o4t", fx(t, 2));
     setText("r4", tr(
-      `t = ${fx(t, 2)} · |r| = ${fx(V3.len(p), 3)} · r · r′ = ${fx(dt, 3)} · r와 r′ 사이 각 ${fx(ang, 1)}°` + (mode === "sphere" ? "\n|r|이 늘 2 → r · r′ = 0 (수직)" : "\nhelix: r · r′ = t/4 = " + fx(t / 4, 3) + " → |r|이 커지는 중이라 수직이 아님"),
-      `t = ${fx(t, 2)} · |r| = ${fx(V3.len(p), 3)} · r · r′ = ${fx(dt, 3)} · angle between r and r′ ${fx(ang, 1)}°` + (mode === "sphere" ? "\n|r| stays 2 → r · r′ = 0 (perpendicular)" : "\nhelix: r · r′ = t/4 = " + fx(t / 4, 3) + " → |r| is growing, so not perpendicular")));
+      `t${eqT(t, 2)}${fx(t, 2)} · |r|${eqT(V3.len(p), 3)}${fx(V3.len(p), 3)} · r · r′${eqT(dt, 3)}${fx(dt, 3)} · r와 r′ 사이 각 ${fx(ang, 1)}°` + (mode === "sphere" ? "\n|r|이 늘 2 → r · r′ = 0 (수직)" : "\nhelix: r · r′ = t/4" + eqT(t / 4, 3) + fx(t / 4, 3) + " → |r|이 커지는 중이라 수직이 아님"),
+      `t${eqT(t, 2)}${fx(t, 2)} · |r|${eqT(V3.len(p), 3)}${fx(V3.len(p), 3)} · r · r′${eqT(dt, 3)}${fx(dt, 3)} · angle between r and r′ ${fx(ang, 1)}°` + (mode === "sphere" ? "\n|r| stays 2 → r · r′ = 0 (perpendicular)" : "\nhelix: r · r′ = t/4" + eqT(t / 4, 3) + fx(t / 4, 3) + " → |r| is growing, so not perpendicular")));
   }
   const A = anim(f, dt => { t += dt * 0.45; if (t > TAU) t -= TAU; upd(); return true; });
   const pb = document.getElementById("b4p");
@@ -283,8 +283,8 @@ function sphereShell(S, c, alpha) {
     for (let k = 0; k < n; k++) p = V3.add(p, V3.mul(HX.dr(k * dt), dt));
     const err = V3.len(V3.sub(p, END));
     setText("r5", tr(
-      `n = ${n}, Δt = ${fx(dt, 4)}\n합의 끝 ${pt(p, 4)} · 실제 끝 ${pt(END, 4)}\n오차 ${fx(err, 4)} (n을 두 배로 하면 약 절반)`,
-      `n = ${n}, Δt = ${fx(dt, 4)}\nsum's end ${pt(p, 4)} · true end ${pt(END, 4)}\nerror ${fx(err, 4)} (about half when n doubles)`));
+      `n = ${n}, Δt${eqT(dt, 4)}${fx(dt, 4)}\n합의 끝 ${pt(p, 4)} · 실제 끝 ${pt(END, 4)}\n오차 ${fx(err, 4)} (n을 두 배로 하면 약 절반)`,
+      `n = ${n}, Δt${eqT(dt, 4)}${fx(dt, 4)}\nsum's end ${pt(p, 4)} · true end ${pt(END, 4)}\nerror ${fx(err, 4)} (about half when n doubles)`));
     f.repaint();
   }
   bindRange("i5n", "o5n", v => String(v), v => { n = v; upd(); });
@@ -315,8 +315,8 @@ function sphereShell(S, c, alpha) {
     const ang = sp > 1e-9 && am > 1e-9 ? Math.acos(clamp(va / (sp * am), -1, 1)) * 180 / Math.PI : NaN;
     sl.value = t; setText("o6t", fx(t, 2));
     setText("r6", tr(
-      `t = ${fx(t, 2)} · v = ${vtx(v)} · 속력 |v| = ${fx(sp, 3)}\na = ${vtx(a)} · |a| = ${fx(am, 3)} · v · a = ${fx(va, 3)}${isFinite(ang) ? " · v와 a 사이 " + fx(ang, 1) + "°" : ""}\n` + (mode === "uni" ? "속력 일정 → a ⟂ v, a는 수평으로 z축을 향함" : (va > 1e-9 ? "v · a > 0 → 빨라지는 중 (a에 앞쪽 몫이 있음)" : "출발 순간")),
-      `t = ${fx(t, 2)} · v = ${vtx(v)} · speed |v| = ${fx(sp, 3)}\na = ${vtx(a)} · |a| = ${fx(am, 3)} · v · a = ${fx(va, 3)}${isFinite(ang) ? " · angle between v and a " + fx(ang, 1) + "°" : ""}\n` + (mode === "uni" ? "constant speed → a ⟂ v, a points horizontally at the z axis" : (va > 1e-9 ? "v · a > 0 → speeding up (a has a forward share)" : "the starting instant"))));
+      `t${eqT(t, 2)}${fx(t, 2)} · v = ${vtx(v)} · 속력 |v|${eqT(sp, 3)}${fx(sp, 3)}\na = ${vtx(a)} · |a|${eqT(am, 3)}${fx(am, 3)} · v · a${eqT(va, 3)}${fx(va, 3)}${isFinite(ang) ? " · v와 a 사이 " + fx(ang, 1) + "°" : ""}\n` + (mode === "uni" ? "속력 일정 → a ⟂ v, a는 수평으로 z축을 향함" : (va > 1e-9 ? "v · a > 0 → 빨라지는 중 (a에 앞쪽 component가 있음)" : "출발 순간")),
+      `t${eqT(t, 2)}${fx(t, 2)} · v = ${vtx(v)} · speed |v|${eqT(sp, 3)}${fx(sp, 3)}\na = ${vtx(a)} · |a|${eqT(am, 3)}${fx(am, 3)} · v · a${eqT(va, 3)}${fx(va, 3)}${isFinite(ang) ? " · angle between v and a " + fx(ang, 1) + "°" : ""}\n` + (mode === "uni" ? "constant speed → a ⟂ v, a points horizontally at the z axis" : (va > 1e-9 ? "v · a > 0 → speeding up (a has a forward share)" : "the starting instant"))));
   }
   const A = anim(f, dt => { t += dt * 0.8; if (t > 8) t = 0; upd(); return true; });
   const pb = document.getElementById("b6p");
@@ -326,7 +326,7 @@ function sphereShell(S, c, alpha) {
   upd();
 })();
 
-/* ---------- §7 포물체 유도 띠 (2D) / projectile derivation strip (2D) ---------- */
+/* ---------- §7 projectile 유도 그림 (2D) / projectile derivation figure (2D) ---------- */
 (function () {
   const g = 9.8, v0 = 20, al = 60 * Math.PI / 180, vx = v0 * Math.cos(al), vy = v0 * Math.sin(al), T = 2 * vy / g;
   const pos = t => [vx * t, vy * t - 0.5 * g * t * t];
@@ -360,7 +360,7 @@ function sphereShell(S, c, alpha) {
   });
 })();
 
-/* ---------- §7 포물체 실험 / projectile explorer ---------- */
+/* ---------- §7 projectile 실험 / projectile explorer ---------- */
 (function () {
   const g = 9.8;
   let al = 30, v0 = 20, h0 = 0, tf = 0.2;   // tf = 지금 시각 / 날아간 시간 / current time as a fraction of the flight
@@ -382,8 +382,8 @@ function sphereShell(S, c, alpha) {
     if (h0 > 0) line(ctx, [[A.X(0), A.Y(0)], [A.X(0), A.Y(h0)]], c.muted, 3);
     // 최고점과 떨어진 곳 / top and landing point
     const top = P(cur, cur.tH);
-    if (cur.tH > 0) { line(ctx, [[A.X(top[0]), A.Y(top[1])], [A.X(top[0]), A.Y(0)]], c.muted, 1, [2, 3]); txt(ctx, "H = " + fx(cur.H, 2) + " m", A.X(top[0]), A.Y(top[1]) - 14, { color: c.ink, size: 11.5, align: "center", halo: c.bg }); }
-    dot(ctx, A.X(cur.R), A.Y(0), 4.5, c.ink); txt(ctx, "R = " + fx(cur.R, 2) + " m", A.X(cur.R) + 8, A.Y(0) - 8, { color: c.ink, size: 11.5, halo: c.bg });
+    if (cur.tH > 0) { line(ctx, [[A.X(top[0]), A.Y(top[1])], [A.X(top[0]), A.Y(0)]], c.muted, 1, [2, 3]); txt(ctx, "H" + eqT(cur.H, 2) + fx(cur.H, 2) + " m", A.X(top[0]), A.Y(top[1]) - 14, { color: c.ink, size: 11.5, align: "center", halo: c.bg }); }
+    dot(ctx, A.X(cur.R), A.Y(0), 4.5, c.ink); txt(ctx, "R" + eqT(cur.R, 2) + fx(cur.R, 2) + " m", A.X(cur.R) + 8, A.Y(0) - 8, { color: c.ink, size: 11.5, halo: c.bg });
     if (al !== 45) { const q = P(ref, ref.T * 0.93); txt(ctx, "45°", A.X(q[0]) + 6, A.Y(q[1]) - 4, { color: c.muted, size: 11, halo: c.bg }); }
     // 지금 공의 속도와 component / the ball's velocity and its components now
     const t = cur.T * tf, p = P(cur, t), x = A.X(p[0]), y = A.Y(p[1]), k = 2.0 * s / 6, vyt = cur.vy - g * t;
@@ -397,8 +397,8 @@ function sphereShell(S, c, alpha) {
   function upd() {
     const o = flight(al, v0, h0), t = o.T * tf, vyt = o.vy - g * t;
     setText("r7", tr(
-      `α = ${al}°, v₀ = ${fx(v0, 1)} m/s, h₀ = ${fx(h0, 1)} m → v₀cos α = ${fx(o.vx, 2)}, v₀sin α = ${fx(o.vy, 2)} m/s\n날아간 시간 T = ${fx(o.T, 3)} s · 거리 R = ${fx(o.R, 2)} m · 최고 높이 H = ${fx(o.H, 2)} m\nt = ${fx(t, 2)} s: v = ⟨${fx(o.vx, 2)}, ${fx(vyt, 2)}⟩, 속력 ${fx(Math.hypot(o.vx, vyt), 2)} m/s`,
-      `α = ${al}°, v₀ = ${fx(v0, 1)} m/s, h₀ = ${fx(h0, 1)} m → v₀cos α = ${fx(o.vx, 2)}, v₀sin α = ${fx(o.vy, 2)} m/s\ntime of flight T = ${fx(o.T, 3)} s · range R = ${fx(o.R, 2)} m · max height H = ${fx(o.H, 2)} m\nt = ${fx(t, 2)} s: v = ⟨${fx(o.vx, 2)}, ${fx(vyt, 2)}⟩, speed ${fx(Math.hypot(o.vx, vyt), 2)} m/s`));
+      `α = ${al}°, v₀${eqT(v0, 1)}${fx(v0, 1)} m/s, h₀${eqT(h0, 1)}${fx(h0, 1)} m → v₀cos α${eqT(o.vx, 2)}${fx(o.vx, 2)}, v₀sin α${eqT(o.vy, 2)}${fx(o.vy, 2)} m/s\n날아간 시간 T${eqT(o.T, 3)}${fx(o.T, 3)} s · 거리 R${eqT(o.R, 2)}${fx(o.R, 2)} m · 최고 높이 H${eqT(o.H, 2)}${fx(o.H, 2)} m\nt${eqT(t, 2)}${fx(t, 2)} s: v = ⟨${fx(o.vx, 2)}, ${fx(vyt, 2)}⟩, 속력 ${fx(Math.hypot(o.vx, vyt), 2)} m/s`,
+      `α = ${al}°, v₀${eqT(v0, 1)}${fx(v0, 1)} m/s, h₀${eqT(h0, 1)}${fx(h0, 1)} m → v₀cos α${eqT(o.vx, 2)}${fx(o.vx, 2)}, v₀sin α${eqT(o.vy, 2)}${fx(o.vy, 2)} m/s\ntime of flight T${eqT(o.T, 3)}${fx(o.T, 3)} s · range R${eqT(o.R, 2)}${fx(o.R, 2)} m · max height H${eqT(o.H, 2)}${fx(o.H, 2)} m\nt${eqT(t, 2)}${fx(t, 2)} s: v = ⟨${fx(o.vx, 2)}, ${fx(vyt, 2)}⟩, speed ${fx(Math.hypot(o.vx, vyt), 2)} m/s`));
     paint(f);
   }
   const A = anim(f, dt => { tf += dt / 3; if (tf > 1) { tf = 1; upd(); return false; } upd(); return true; });

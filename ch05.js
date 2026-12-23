@@ -6,7 +6,7 @@
 
 const H3 = w => Math.round(Math.min(470, Math.max(300, w * 0.64)));   // 3D 그림 높이 / 3D figure height
 const HR = w => Math.round(Math.min(430, Math.max(280, w * 0.92)));   // 두 칸짜리 그림 높이 / height of a half-width figure
-const HS = w => Math.round(Math.min(230, Math.max(180, w * 0.86)));   // 유도 띠 그림 높이 / derivation-strip picture height
+const HS = w => Math.round(Math.min(230, Math.max(180, w * 0.86)));   // 유도 그림 그림 높이 / derivation-strip picture height
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const O3 = [0, 0, 0];
 const TAU = 2 * Math.PI;
@@ -33,11 +33,11 @@ const CU = { r: t => [t, t * t, 2 * t * t * t / 3], r1: t => [1, 2 * t, 2 * t * 
 const TRr = t => [(2 + Math.cos(3 * t)) * Math.cos(2 * t), (2 + Math.cos(3 * t)) * Math.sin(2 * t), Math.sin(3 * t)];
 const TR = { r: TRr, r1: t => d1(TRr, t), r2: t => d2(TRr, t), a: 0, b: TAU, center: [0, 0, 0], range: 3.3, ax: { x: [-3.3, 3.8], y: [-3.3, 3.8], z: [-1.5, 1.9] } };
 const CV = { helix: HX, cubic: CU, trefoil: TR };
-/* 세잎 매듭 길이 (수치 integral 대신 아주 잘게 나눈 현의 합) / trefoil length (a very fine chord sum in place of a numerical integral) */
+/* trefoil knot 길이 (수치 integral 대신 아주 잘게 나눈 chord의 합) / trefoil length (a very fine chord sum in place of a numerical integral) */
 const TR_LEN = (() => { const P = samp(TRr, 0, TAU, 8000); let L = 0; for (let i = 1; i < P.length; i++) L += V3.len(V3.sub(P[i], P[i - 1])); return L; })();
 const EXACT = { helix: 2 * Math.PI * Math.sqrt(4.25), cubic: 1.5 + 2 * Math.pow(1.5, 3) / 3, trefoil: TR_LEN };
 
-/* ---------- §1 유도 띠: 현의 합 → integral / derivation strip: chord sum → integral ---------- */
+/* ---------- §1 유도 그림: chord의 합 → integral / derivation figure: chord sum → integral ---------- */
 (function () {
   const opt = { az: -35, el: 24, range: 2.45, center: [0, 0, 1.57], hint: false };
   const chords = n => Array.from({ length: n + 1 }, (_, i) => HX.r(TAU * i / n));
@@ -81,8 +81,8 @@ const EXACT = { helix: 2 * Math.PI * Math.sqrt(4.25), cubic: 1.5 + 2 * Math.pow(
     const ex = EXACT[key];
     const how = key === "helix" ? "2π√4.25" : key === "cubic" ? "∫₀^1.5 (1 + 2t²) dt" : tr("수치 integral", "numerical integral");
     setText("r1", tr(
-      `n = ${n}: 꺾은선 길이 ${fx(L, 4)}\n적분 ${how} = ${fx(ex, 4)} · 차이 ${fx(ex - L, 4)} (현은 늘 호보다 짧다)`,
-      `n = ${n}: polygon length ${fx(L, 4)}\nintegral ${how} = ${fx(ex, 4)} · gap ${fx(ex - L, 4)} (a chord is never longer than its arc)`));
+      `n = ${n}: 꺾은선 길이 ${fx(L, 4)}\n적분 ${how}${eqT(ex, 4)}${fx(ex, 4)} · 차이 ${fx(ex - L, 4)} (chord는 늘 호보다 짧다)`,
+      `n = ${n}: polygon length ${fx(L, 4)}\nintegral ${how}${eqT(ex, 4)}${fx(ex, 4)} · gap ${fx(ex - L, 4)} (a chord is never longer than its arc)`));
     f.repaint();
   }
   bindSeg("i1c", v => { key = v; f.view.range = CV[key].range; f.view.center = CV[key].center; upd(); });
@@ -122,7 +122,7 @@ const EXACT = { helix: 2 * Math.PI * Math.sqrt(4.25), cubic: 1.5 + 2 * Math.pow(
   upd();
 })();
 
-/* ---------- §3 T와 단위구 위의 T / T on the curve and on the unit sphere ---------- */
+/* ---------- §3 T와 unit sphere 위의 T / T on the curve and on the unit sphere ---------- */
 (function () {
   let key = "helix", s = 0.15;
   const tOf = () => CV[key].a + (CV[key].b - CV[key].a) * s;
@@ -147,7 +147,7 @@ const EXACT = { helix: 2 * Math.PI * Math.sqrt(4.25), cubic: 1.5 + 2 * Math.pow(
     S.point(T, { r: 5, fill: c.fa, bias: 0.6 });
     S.point(O3, { r: 3.5, fill: c.ink });
     S.label(T, "T", { color: c.fa, bold: true, size: 14 });
-    S.text2d(S.v.w - 8, 18, tr("단위구 (반지름 1)", "unit sphere (radius 1)"), { color: c.muted, size: 11.5, align: "right" });
+    S.text2d(S.v.w - 8, 18, tr("unit sphere (반지름 1)", "unit sphere (radius 1)"), { color: c.muted, size: 11.5, align: "right" });
   }, { az: -35, el: 22, range: 1.3, center: [0, 0, 0], hint: false });
   link3([f, g]);
   const sl = document.getElementById("i3t");
@@ -155,8 +155,8 @@ const EXACT = { helix: 2 * Math.PI * Math.sqrt(4.25), cubic: 1.5 + 2 * Math.pow(
     const C = CV[key], t = tOf(), T = Tof(C, t);
     sl.value = Math.round(s * 1000); setText("o3t", fx(t, 2));
     setText("r3", tr(
-      `t = ${fx(t, 3)}: T = ${vtx(T)} · |T| = ${fx(V3.len(T), 3)}` + (key === "helix" ? "\nhelix: T의 z component는 늘 0.243 → 머리가 높이 0.243인 원을 돈다" : ""),
-      `t = ${fx(t, 3)}: T = ${vtx(T)} · |T| = ${fx(V3.len(T), 3)}` + (key === "helix" ? "\nhelix: T's z component stays 0.243 → its tip circles at height 0.243" : "")));
+      `t${eqT(t, 3)}${fx(t, 3)}: T = ${vtx(T)} · |T|${eqT(V3.len(T), 3)}${fx(V3.len(T), 3)}` + (key === "helix" ? "\nhelix: T의 z component는 늘 0.243 → 머리가 높이 0.243인 원을 돈다" : ""),
+      `t${eqT(t, 3)}${fx(t, 3)}: T = ${vtx(T)} · |T|${eqT(V3.len(T), 3)}${fx(V3.len(T), 3)}` + (key === "helix" ? "\nhelix: T's z component stays 0.243 → its tip circles at height 0.243" : "")));
     paint(g);
   }
   const A = anim(f, dt => { s += dt / 10; if (s > 1) s -= 1; upd(); return true; });
@@ -167,7 +167,7 @@ const EXACT = { helix: 2 * Math.PI * Math.sqrt(4.25), cubic: 1.5 + 2 * Math.pow(
   upd();
 })();
 
-/* ---------- §4 원의 curvature 유도 띠 (2D) / the curvature of a circle, strip (2D) ---------- */
+/* ---------- §4 원의 curvature 유도 그림 (2D) / the curvature of a circle, strip (2D) ---------- */
 (function () {
   const th1 = 0.55, dth = 0.75;
   const setup = (w, h, R) => { const s = Math.min(w, h) / (2 * R + 1.2) * 0.95; return { s, cx: w * 0.42, cy: h * 0.55, P: th => [w * 0.42 + R * s * Math.cos(th), h * 0.55 - R * s * Math.sin(th)] }; };
@@ -251,8 +251,8 @@ const EXACT = { helix: 2 * Math.PI * Math.sqrt(4.25), cubic: 1.5 + 2 * Math.pow(
     const d = C.r1(t), sp = Math.hypot(d[0], d[1]), T = [d[0] / sp, d[1] / sp], ks = kap(C, t), N = ks >= 0 ? [-T[1], T[0]] : [T[1], -T[0]];
     const cc = k > 1e-3 ? [p[0] + N[0] / k, p[1] + N[1] / k] : null;
     setText("r4", tr(
-      `점 (${fx(p[0], 3)}, ${fx(p[1], 3)}) · κ = ${fx(k, 4)} · ρ = 1/κ = ${k > 1e-3 ? fx(1 / k, 3) : "∞ (직선처럼)"}` + (cc ? `\n접촉원 중심 (${fx(cc[0], 3)}, ${fx(cc[1], 3)}) = 점 + N/κ` : "\nκ = 0: osculating circle이 직선이 됨 (변곡점)"),
-      `point (${fx(p[0], 3)}, ${fx(p[1], 3)}) · κ = ${fx(k, 4)} · ρ = 1/κ = ${k > 1e-3 ? fx(1 / k, 3) : "∞ (like a line)"}` + (cc ? `\nosculating circle centre (${fx(cc[0], 3)}, ${fx(cc[1], 3)}) = point + N/κ` : "\nκ = 0: the osculating circle becomes a line (inflection point)")));
+      `점 (${fx(p[0], 3)}, ${fx(p[1], 3)}) · κ${eqT(k, 4)}${fx(k, 4)} · ρ = 1/κ = ${k > 1e-3 ? fx(1 / k, 3) : "∞ (직선처럼)"}` + (cc ? `\n접촉원 중심 (${fx(cc[0], 3)}, ${fx(cc[1], 3)}) = 점 + N/κ` : "\nκ = 0: osculating circle이 직선이 됨 (변곡점)"),
+      `point (${fx(p[0], 3)}, ${fx(p[1], 3)}) · κ${eqT(k, 4)}${fx(k, 4)} · ρ = 1/κ = ${k > 1e-3 ? fx(1 / k, 3) : "∞ (like a line)"}` + (cc ? `\nosculating circle centre (${fx(cc[0], 3)}, ${fx(cc[1], 3)}) = point + N/κ` : "\nκ = 0: the osculating circle becomes a line (inflection point)")));
     paint(f); paint(g);
   }
   const A = anim(f, dt => { s += dt / 9; if (s > 1) s -= 1; upd(); return true; });
@@ -263,12 +263,12 @@ const EXACT = { helix: 2 * Math.PI * Math.sqrt(4.25), cubic: 1.5 + 2 * Math.pow(
   upd();
 })();
 
-/* ---------- §4 유도 띠: κ = |r′ × r″| / |r′|³ / derivation strip ---------- */
+/* ---------- §4 유도 그림: κ = |r′ × r″| / |r′|³ / derivation figure ---------- */
 (function () {
   const t0 = 1, P = CU.r(t0), k = 0.26;
   const r1 = CU.r1(t0), r2 = CU.r2(t0);              // ⟨1,2,2⟩, ⟨0,2,4⟩
   const T = V3.unit(r1), N = V3.mul([-2, -1, 2], 1 / 3);  // tools/ch05_numbers.py
-  const A1 = V3.add(P, V3.mul(r1, k)), A2 = V3.add(P, V3.mul(r2, k)), Tt = V3.add(P, V3.mul(T, 4 * k));   // r″의 T 몫 끝 / end of r″'s T share
+  const A1 = V3.add(P, V3.mul(r1, k)), A2 = V3.add(P, V3.mul(r2, k)), Tt = V3.add(P, V3.mul(T, 4 * k));   // r″의 T component 끝 / end of r″'s T component
   const opt = { az: -38, el: 24, range: 1.12, center: [0.95, 1.3, 1.1], hint: false };
   const base = (S, c) => { S.curve(samp(CU.r, 0.25, 1.55, 160), { color: c.ink, lw: 2 }); S.point(P, { r: 4.5, fill: c.ink, bias: 0.5 }); };
   const fa = fig3("d4d", HS, (S, c) => {
@@ -299,7 +299,7 @@ const EXACT = { helix: 2 * Math.PI * Math.sqrt(4.25), cubic: 1.5 + 2 * Math.pow(
   link3([fa, fb, fc]);
 })();
 
-/* ---------- §5 TNB 틀 / the TNB frame ---------- */
+/* ---------- §5 TNB frame / the TNB frame ---------- */
 (function () {
   let key = "helix", s = 0.4;   // T가 화면과 나란한 순간에서 시작 / start where T lies across the view
   const LF = { helix: 1.0, cubic: 0.45, trefoil: 0.9 };
@@ -328,7 +328,7 @@ const EXACT = { helix: 2 * Math.PI * Math.sqrt(4.25), cubic: 1.5 + 2 * Math.pow(
   function upd() {
     const K = C(), t = tOf(), F = frame(K, t);
     sl.value = Math.round(s * 1000); setText("o5t", fx(t, 2));
-    setText("r5", `t = ${fx(t, 3)} · κ = ${fx(F.kappa, 4)} · ρ = ${F.kappa > 1e-4 ? fx(1 / F.kappa, 3) : "∞"}\nT = ${vtx(F.T)}\nN = ${vtx(F.N)}\nB = ${vtx(F.B)}`);
+    setText("r5", `t${eqT(t, 3)}${fx(t, 3)} · κ${eqT(F.kappa, 4)}${fx(F.kappa, 4)} · ρ = ${F.kappa > 1e-4 ? fx(1 / F.kappa, 3) : "∞"}\nT = ${vtx(F.T)}\nN = ${vtx(F.N)}\nB = ${vtx(F.B)}`);
   }
   const A = anim(f, dt => { s += dt / 12; if (s > 1) s -= 1; upd(); return true; });
   const pb = document.getElementById("b5p");
@@ -365,21 +365,21 @@ const EXACT = { helix: 2 * Math.PI * Math.sqrt(4.25), cubic: 1.5 + 2 * Math.pow(
     const k = 12;   // px per m/s²
     ctx.save(); ctx.strokeStyle = c.muted; ctx.lineWidth = 1.2; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.arc(px, py, MU_G * k, 0, TAU); ctx.stroke(); ctx.restore();
     const at = [T[0] * aT, T[1] * aT], an = [N[0] * aN, N[1] * aN], tot = [at[0] + an[0], at[1] + an[1]], skid = Math.hypot(...tot) > MU_G;
-    // 전체 a를 먼저 굵고 옅게, 그 위에 두 몫 / the total a first, thick and pale, then the two shares on top
+    // 전체 a를 먼저 굵고 옅게, 그 위에 두 component / the total a first, thick and pale, then the two components on top
     arrow(ctx, px, py, px + k * tot[0], py - k * tot[1], skid ? c.fa : c.ink, 6, 14);
     if (Math.abs(aT) > 0.05) arrow(ctx, px, py, px + k * at[0], py - k * at[1], c.fa, 2.6, 10);
     arrow(ctx, px, py, px + k * an[0], py - k * an[1], c.vio, 2.6, 10);
     if (Math.abs(aT) > 0.05) txt(ctx, "a_T", px + k * at[0] + 6, py - k * at[1] - 4, { color: c.fa, size: 12, w: "700", halo: c.bg });
     txt(ctx, "a_N", px + k * an[0] * 0.55, py - k * an[1] * 0.55 - 10, { color: c.vio, size: 12, w: "700", halo: c.bg });
     txt(ctx, "a", px + k * tot[0] - 6, py - k * tot[1] + 18, { color: skid ? c.fa : c.ink, size: 13, bold: true, halo: c.bg });
-    txt(ctx, "ρ = " + fx(rho, 1) + " m", 10, 18, { color: c.miss, size: 12, w: "700" });
+    txt(ctx, "ρ" + eqT(rho, 1) + fx(rho, 1) + " m", 10, 18, { color: c.miss, size: 12, w: "700" });
     txt(ctx, tr("회색 점선 원 = 마찰 한계 0.8 g", "grey dashed circle = friction limit 0.8 g"), w - 10, h - 10, { color: c.muted, size: 11, align: "right" });
   });
   function upd() {
     const t = th * Math.PI / 180, kap = Ax * By / Math.pow(Ax * Ax * Math.sin(t) ** 2 + By * By * Math.cos(t) ** 2, 1.5), rho = 1 / kap, aN = v * v / rho, tot = Math.hypot(aN, aT);
     setText("r6", tr(
-      `ρ = ${fx(rho, 1)} m · 속력 ${fx(v, 1)} m/s (${fx(v * 3.6, 0)} km/h) · a_N = v²/ρ = ${fx(aN, 2)} m/s² · a_T = ${fx(aT, 1)} m/s²\n|a| = √(a_T² + a_N²) = ${fx(tot, 2)} m/s² = ${fx(tot / 9.8, 2)} g` + (tot > MU_G ? "\n⚠ 마찰 한계 (7.84 m/s²)를 넘음: 미끄러짐" : "\n마찰 한계 안 (7.84 m/s²)"),
-      `ρ = ${fx(rho, 1)} m · speed ${fx(v, 1)} m/s (${fx(v * 3.6, 0)} km/h) · a_N = v²/ρ = ${fx(aN, 2)} m/s² · a_T = ${fx(aT, 1)} m/s²\n|a| = √(a_T² + a_N²) = ${fx(tot, 2)} m/s² = ${fx(tot / 9.8, 2)} g` + (tot > MU_G ? "\n⚠ beyond the friction limit (7.84 m/s²): skid" : "\nwithin the friction limit (7.84 m/s²)")));
+      `ρ${eqT(rho, 1)}${fx(rho, 1)} m · 속력 ${fx(v, 1)} m/s (${fx(v * 3.6, 0)} km/h) · a_N = v²/ρ${eqT(aN, 2)}${fx(aN, 2)} m/s² · a_T${eqT(aT, 1)}${fx(aT, 1)} m/s²\n|a| = √(a_T² + a_N²)${eqT(tot, 2)}${fx(tot, 2)} m/s²${eqT(tot / 9.8, 2)}${fx(tot / 9.8, 2)} g` + (tot > MU_G ? "\n⚠ 마찰 한계 (7.84 m/s²)를 넘음: 미끄러짐" : "\n마찰 한계 안 (7.84 m/s²)"),
+      `ρ${eqT(rho, 1)}${fx(rho, 1)} m · speed ${fx(v, 1)} m/s (${fx(v * 3.6, 0)} km/h) · a_N = v²/ρ${eqT(aN, 2)}${fx(aN, 2)} m/s² · a_T${eqT(aT, 1)}${fx(aT, 1)} m/s²\n|a| = √(a_T² + a_N²)${eqT(tot, 2)}${fx(tot, 2)} m/s²${eqT(tot / 9.8, 2)}${fx(tot / 9.8, 2)} g` + (tot > MU_G ? "\n⚠ beyond the friction limit (7.84 m/s²): skid" : "\nwithin the friction limit (7.84 m/s²)")));
     paint(f);
   }
   bindRange("i6p", "o6p", v2 => v2 + "°", v2 => { th = v2; upd(); });

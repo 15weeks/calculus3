@@ -4,7 +4,7 @@
 "use strict";
 
 const H3 = w => Math.round(Math.min(470, Math.max(300, w * 0.64)));   // 3D 그림 높이 / 3D figure height
-const HS = w => Math.round(Math.min(230, Math.max(180, w * 0.86)));   // 유도 띠 그림 높이 / derivation-strip picture height
+const HS = w => Math.round(Math.min(230, Math.max(180, w * 0.86)));   // 유도 그림 그림 높이 / derivation-strip picture height
 const H2 = w => Math.round(Math.min(400, Math.max(270, w * 0.92)));   // 나란한 두 그림의 높이 / height of side-by-side figures
 const snap = (v, st = 0.25) => Math.round(v / st) * st;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -66,7 +66,7 @@ function isoSegs(G, ur, vr, n = 60) {
       const z = F.f(x, y);
       if (Math.abs(z) > 1e-6) S.arrow([x, y, 0], [x, y, z], { color: c.sig, lw: 3.6, head: 12 });
       S.point([x, y, z], { r: 5, fill: c.sig });
-      S.label([x, y, z], "z = " + fx(z, 3), { color: c.sig, size: 13, w: "700" });
+      S.label([x, y, z], "z" + eqT(z, 3) + fx(z, 3), { color: c.sig, size: 13, w: "700" });
     } else {
       const q = f.proj([x, y, 0]);
       S.draw2d(ctx => { ctx.save(); ctx.strokeStyle = c.fa; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(q[0] - 8, q[1] - 8); ctx.lineTo(q[0] + 8, q[1] + 8); ctx.moveTo(q[0] + 8, q[1] - 8); ctx.lineTo(q[0] - 8, q[1] + 8); ctx.stroke(); ctx.restore(); });
@@ -83,16 +83,16 @@ function isoSegs(G, ur, vr, n = 60) {
     let s;
     if (mode === "hemi") {
       const r2 = x * x + y * y;
-      s = ok ? tr(`입력 (${fx(x, 2)}, ${fx(y, 2)}): x² + y² = ${fx(r2, 4)} ≤ 9 → 정의됨\n출력 z = √(9 − ${fx(r2, 4)}) = ${fx(F.f(x, y), 3)}\n정의역: x² + y² ≤ 9 (반지름 3인 원판) · range: [0, 3]`,
-        `input (${fx(x, 2)}, ${fx(y, 2)}): x² + y² = ${fx(r2, 4)} ≤ 9 → defined\noutput z = √(9 − ${fx(r2, 4)}) = ${fx(F.f(x, y), 3)}\ndomain: x² + y² ≤ 9 (disk of radius 3) · range: [0, 3]`)
-        : tr(`입력 (${fx(x, 2)}, ${fx(y, 2)}): x² + y² = ${fx(r2, 4)} > 9 → √ 안이 음수 → 정의되지 않음 (빨간 ✕)\n정의역: x² + y² ≤ 9 · range: [0, 3]`,
-          `input (${fx(x, 2)}, ${fx(y, 2)}): x² + y² = ${fx(r2, 4)} > 9 → negative under √ → undefined (red ✕)\ndomain: x² + y² ≤ 9 · range: [0, 3]`);
+      s = ok ? tr(`입력 (${fx(x, 2)}, ${fx(y, 2)}): x² + y²${eqT(r2, 4)}${fx(r2, 4)} ≤ 9 → 정의됨\n출력 z = √(9 − ${fx(r2, 4)})${eqT(F.f(x, y), 3)}${fx(F.f(x, y), 3)}\ndomain: x² + y² ≤ 9 (반지름 3인 원판) · range: [0, 3]`,
+        `input (${fx(x, 2)}, ${fx(y, 2)}): x² + y²${eqT(r2, 4)}${fx(r2, 4)} ≤ 9 → defined\noutput z = √(9 − ${fx(r2, 4)})${eqT(F.f(x, y), 3)}${fx(F.f(x, y), 3)}\ndomain: x² + y² ≤ 9 (disk of radius 3) · range: [0, 3]`)
+        : tr(`입력 (${fx(x, 2)}, ${fx(y, 2)}): x² + y²${eqT(r2, 4)}${fx(r2, 4)} > 9 → √ 안이 음수 → 정의되지 않음 (빨간 ✕)\ndomain: x² + y² ≤ 9 · range: [0, 3]`,
+          `input (${fx(x, 2)}, ${fx(y, 2)}): x² + y²${eqT(r2, 4)}${fx(r2, 4)} > 9 → negative under √ → undefined (red ✕)\ndomain: x² + y² ≤ 9 · range: [0, 3]`);
     } else {
       const d = y - x * x;
-      s = ok ? tr(`입력 (${fx(x, 2)}, ${fx(y, 2)}): y − x² = ${fx(d, 4)} > 0 → 정의됨\n출력 z = ln(${fx(d, 4)}) = ${fx(F.f(x, y), 3)}\n정의역: y > x² (포물선 위쪽, 점선 경계는 제외) · range: 모든 실수`,
-        `input (${fx(x, 2)}, ${fx(y, 2)}): y − x² = ${fx(d, 4)} > 0 → defined\noutput z = ln(${fx(d, 4)}) = ${fx(F.f(x, y), 3)}\ndomain: y > x² (above the parabola, dashed boundary excluded) · range: all reals`)
-        : tr(`입력 (${fx(x, 2)}, ${fx(y, 2)}): y − x² = ${fx(d, 4)} ≤ 0 → log 안이 0 이하 → 정의되지 않음 (빨간 ✕)\n정의역: y > x² · range: 모든 실수`,
-          `input (${fx(x, 2)}, ${fx(y, 2)}): y − x² = ${fx(d, 4)} ≤ 0 → log of a non-positive number → undefined (red ✕)\ndomain: y > x² · range: all reals`);
+      s = ok ? tr(`입력 (${fx(x, 2)}, ${fx(y, 2)}): y − x²${eqT(d, 4)}${fx(d, 4)} > 0 → 정의됨\n출력 z = ln(${fx(d, 4)})${eqT(F.f(x, y), 3)}${fx(F.f(x, y), 3)}\ndomain: y > x² (포물선 위쪽, 점선 경계는 제외) · range: 모든 실수`,
+        `input (${fx(x, 2)}, ${fx(y, 2)}): y − x²${eqT(d, 4)}${fx(d, 4)} > 0 → defined\noutput z = ln(${fx(d, 4)})${eqT(F.f(x, y), 3)}${fx(F.f(x, y), 3)}\ndomain: y > x² (above the parabola, dashed boundary excluded) · range: all reals`)
+        : tr(`입력 (${fx(x, 2)}, ${fx(y, 2)}): y − x²${eqT(d, 4)}${fx(d, 4)} ≤ 0 → log 안이 0 이하 → 정의되지 않음 (빨간 ✕)\ndomain: y > x² · range: 모든 실수`,
+          `input (${fx(x, 2)}, ${fx(y, 2)}): y − x²${eqT(d, 4)}${fx(d, 4)} ≤ 0 → log of a non-positive number → undefined (red ✕)\ndomain: y > x² · range: all reals`);
     }
     setText("r1", s); f.repaint();
   }
@@ -149,7 +149,7 @@ function isoSegs(G, ur, vr, n = 60) {
   upd();
 })();
 
-/* ---------- §3 contour map 유도 띠 / contour-map derivation strip ---------- */
+/* ---------- §3 contour map 유도 그림 / contour-map derivation figure ---------- */
 (function () {
   const F = (x, y) => 4 - x * x - y * y, cc = 2, rc = Math.sqrt(4 - cc);
   const dome = (S, c, al) => S.psurf((r, t) => [r * Math.cos(t), r * Math.sin(t), 4 - r * r], [0, 2], [0, 2 * Math.PI], { nu: 10, nv: 36, color: c.sig, colorBy: "z", alpha: al, mesh: 0 });
@@ -226,11 +226,11 @@ function isoSegs(G, ur, vr, n = 60) {
     const cv = cOf();
     setText("o3c", fx(cv, 2));
     let s;
-    if (mode === "dome") s = cv < 4 ? tr(`c = ${fx(cv, 2)}: 4 − x² − y² = c → x² + y² = ${fx(4 - cv, 3)} → 반지름 ${fx(Math.sqrt(4 - cv), 3)}인 원`, `c = ${fx(cv, 2)}: 4 − x² − y² = c → x² + y² = ${fx(4 - cv, 3)} → a circle of radius ${fx(Math.sqrt(4 - cv), 3)}`) : tr("c = 4: 꼭대기 점 하나 (0, 0)", "c = 4: the single top point (0, 0)");
-    else if (mode === "hills") s = tr(`c = ${fx(cv, 2)}: 낮은 c에서는 두 peak를 함께 감싸는 고리, 높은 c에서는 peak마다 따로 닫힌 고리. 고리가 둘로 갈라지는 높이에 안장이 있습니다.`, `c = ${fx(cv, 2)}: at low c one loop surrounds both peaks; at high c each peak has its own closed loop. Where the loop splits in two there is a saddle.`);
-    else s = Math.abs(cv) < 0.01 ? tr("c = 0: y² − x² = 0 → 두 직선 y = ±x (안장점에서 교차)", "c = 0: y² − x² = 0 → the two lines y = ±x crossing at the saddle point")
-      : cv > 0 ? tr(`c = ${fx(cv, 2)} > 0: y² − x² = ${fx(2 * cv, 2)} → y 방향으로 열린 쌍곡선`, `c = ${fx(cv, 2)} > 0: y² − x² = ${fx(2 * cv, 2)} → hyperbolas opening along y`)
-        : tr(`c = ${fx(cv, 2)} < 0: x² − y² = ${fx(-2 * cv, 2)} → x 방향으로 열린 쌍곡선`, `c = ${fx(cv, 2)} < 0: x² − y² = ${fx(-2 * cv, 2)} → hyperbolas opening along x`);
+    if (mode === "dome") s = cv < 4 ? tr(`c${eqT(cv, 2)}${fx(cv, 2)}: 4 − x² − y² = c → x² + y²${eqT(4 - cv, 3)}${fx(4 - cv, 3)} → 반지름 ${fx(Math.sqrt(4 - cv), 3)}인 원`, `c${eqT(cv, 2)}${fx(cv, 2)}: 4 − x² − y² = c → x² + y²${eqT(4 - cv, 3)}${fx(4 - cv, 3)} → a circle of radius ${fx(Math.sqrt(4 - cv), 3)}`) : tr("c = 4: 꼭대기 점 하나 (0, 0)", "c = 4: the single top point (0, 0)");
+    else if (mode === "hills") s = tr(`c${eqT(cv, 2)}${fx(cv, 2)}: 낮은 c에서는 두 peak를 함께 감싸는 고리, 높은 c에서는 peak마다 따로 닫힌 고리. 고리가 둘로 갈라지는 높이에 saddle이 있습니다.`, `c${eqT(cv, 2)}${fx(cv, 2)}: at low c one loop surrounds both peaks; at high c each peak has its own closed loop. Where the loop splits in two there is a saddle.`);
+    else s = Math.abs(cv) < 0.01 ? tr("c = 0: y² − x² = 0 → 두 직선 y = ±x (saddle point에서 교차)", "c = 0: y² − x² = 0 → the two lines y = ±x crossing at the saddle point")
+      : cv > 0 ? tr(`c${eqT(cv, 2)}${fx(cv, 2)} > 0: y² − x²${eqT(2 * cv, 2)}${fx(2 * cv, 2)} → y 방향으로 열린 hyperbola`, `c${eqT(cv, 2)}${fx(cv, 2)} > 0: y² − x²${eqT(2 * cv, 2)}${fx(2 * cv, 2)} → hyperbolas opening along y`)
+        : tr(`c${eqT(cv, 2)}${fx(cv, 2)} < 0: x² − y²${eqT(-2 * cv, 2)}${fx(-2 * cv, 2)} → x 방향으로 열린 hyperbola`, `c${eqT(cv, 2)}${fx(cv, 2)} < 0: x² − y²${eqT(-2 * cv, 2)}${fx(-2 * cv, 2)} → hyperbolas opening along x`);
     setText("r3", s); f1.repaint(); paint(f2);
   }
   const sl = document.getElementById("i3c");
@@ -252,7 +252,7 @@ function isoSegs(G, ur, vr, n = 60) {
       const R = Math.sqrt(100 / cv - 1);
       sphere(S, c, R, rampc(c, c.fa, 0.35 + 0.65 * (cv - 10) / 80), 0.55);
       S.point(O3, { r: 4.5, fill: c.fa });
-      S.label([0, R * 0.6, R * 0.8], "T = " + fx(cv, 1), { color: c.fa, size: 12.5, w: "700" });
+      S.label([0, R * 0.6, R * 0.8], "T" + eqT(cv, 1) + fx(cv, 1), { color: c.fa, size: 12.5, w: "700" });
     } else {
       const col = c.sig, Z = 2.5;
       if (Math.abs(cv) < 0.03) S.psurf((zz, q) => [Math.abs(zz) * Math.cos(q), Math.abs(zz) * Math.sin(q), zz], [-Z, Z], [0, 2 * Math.PI], { nu: 24, nv: 32, color: col, alpha: 0.55, mesh: 3 });
@@ -264,12 +264,12 @@ function isoSegs(G, ur, vr, n = 60) {
     }
   }, { az: 30, el: 20, range: 3.7 });
   function upd() {
-    const cv = cOf(); setText("o4c", mode === "temp" ? "T = " + fx(cv, 1) : fx(cv, 2));
+    const cv = cOf(); setText("o4c", mode === "temp" ? "T" + eqT(cv, 1) + fx(cv, 1) : fx(cv, 2));
     let s;
-    if (mode === "temp") { const R2 = 100 / cv - 1; s = tr(`T = ${fx(cv, 1)}: x² + y² + z² = 100/${fx(cv, 1)} − 1 = ${fx(R2, 3)} → 반지름 ${fx(Math.sqrt(R2), 3)}인 구 (원점은 T = 100, 점선 = T 10, 20, 50의 적도)`, `T = ${fx(cv, 1)}: x² + y² + z² = 100/${fx(cv, 1)} − 1 = ${fx(R2, 3)} → a sphere of radius ${fx(Math.sqrt(R2), 3)} (T = 100 at the origin; dashed = equators of T = 10, 20, 50)`); }
+    if (mode === "temp") { const R2 = 100 / cv - 1; s = tr(`T${eqT(cv, 1)}${fx(cv, 1)}: x² + y² + z² = 100/${fx(cv, 1)} − 1${eqT(R2, 3)}${fx(R2, 3)} → 반지름 ${abt(Math.sqrt(R2), 3)}${fx(Math.sqrt(R2), 3)}인 구 (원점은 T = 100, 점선 = T 10, 20, 50의 적도)`, `T${eqT(cv, 1)}${fx(cv, 1)}: x² + y² + z² = 100/${fx(cv, 1)} − 1${eqT(R2, 3)}${fx(R2, 3)} → a sphere of radius ${abt(Math.sqrt(R2), 3)}${fx(Math.sqrt(R2), 3)} (T = 100 at the origin; dashed = equators of T = 10, 20, 50)`); }
     else if (Math.abs(cv) < 0.03) s = tr("c = 0: z = ±√(x² + y²), 45°로 벌어진 원뿔 (cone)", "c = 0: z = ±√(x² + y²), a cone opening at 45°");
-    else if (cv > 0) s = tr(`c = ${fx(cv, 2)} > 0: 한 장 (hyperboloid of one sheet), 허리 반지름 √c = ${fx(Math.sqrt(cv), 3)}`, `c = ${fx(cv, 2)} > 0: one sheet (hyperboloid of one sheet), waist radius √c = ${fx(Math.sqrt(cv), 3)}`);
-    else s = tr(`c = ${fx(cv, 2)} < 0: 두 장 (hyperboloid of two sheets), 꼭짓점 z = ±√|c| = ±${fx(Math.sqrt(-cv), 3)}`, `c = ${fx(cv, 2)} < 0: two sheets (hyperboloid of two sheets), tips at z = ±√|c| = ±${fx(Math.sqrt(-cv), 3)}`);
+    else if (cv > 0) s = tr(`c${eqT(cv, 2)}${fx(cv, 2)} > 0: 한 장 (hyperboloid of one sheet), 허리 반지름 √c${eqT(Math.sqrt(cv), 3)}${fx(Math.sqrt(cv), 3)}`, `c${eqT(cv, 2)}${fx(cv, 2)} > 0: one sheet (hyperboloid of one sheet), waist radius √c${eqT(Math.sqrt(cv), 3)}${fx(Math.sqrt(cv), 3)}`);
+    else s = tr(`c${eqT(cv, 2)}${fx(cv, 2)} < 0: 두 장 (hyperboloid of two sheets), 꼭짓점 z = ±√|c|${eqT(Math.sqrt(-cv), 3)}±${fx(Math.sqrt(-cv), 3)}`, `c${eqT(cv, 2)}${fx(cv, 2)} < 0: two sheets (hyperboloid of two sheets), tips at z = ±√|c|${eqT(Math.sqrt(-cv), 3)}±${fx(Math.sqrt(-cv), 3)}`);
     setText("r4", s); f.repaint();
   }
   const sl = document.getElementById("i4c");
@@ -278,7 +278,7 @@ function isoSegs(G, ur, vr, n = 60) {
   sl.value = t; upd();
 })();
 
-/* ---------- §5 안장 곡면 유도 띠 / saddle derivation strip ---------- */
+/* ---------- §5 saddle 곡면 유도 그림 / saddle derivation figure ---------- */
 (function () {
   const F = (x, y) => y * y - x * x, L = 1.4, K = [-1, 0, 1];
   const opt = { az: 32, el: 22, range: 2.45, center: [0, 0, 0], hint: false };
@@ -351,13 +351,13 @@ function isoSegs(G, ur, vr, n = 60) {
       if (q === "h2") return ell(K * K / c2 - 1, "x", "y");
       if (q === "cone") return Math.abs(K) < 1e-9 ? tr("점 하나 (꼭짓점)", "a single point (the tip)") : tr("타원", "an ellipse");
       if (q === "ep") return K > 1e-9 ? tr("타원", "an ellipse") : Math.abs(K) <= 1e-9 ? tr("점 하나 (바닥점)", "a single point (the bottom)") : tr("단면 없음", "no trace");
-      if (q === "hp") return Math.abs(K) < 1e-9 ? tr("두 직선 (saddle point에서 교차)", "two lines crossing at the saddle point") : K > 0 ? tr("y 방향으로 열린 쌍곡선", "a hyperbola opening along y") : tr("x 방향으로 열린 쌍곡선", "a hyperbola opening along x");
+      if (q === "hp") return Math.abs(K) < 1e-9 ? tr("두 직선 (saddle point에서 교차)", "two lines crossing at the saddle point") : K > 0 ? tr("y 방향으로 열린 hyperbola", "a hyperbola opening along y") : tr("x 방향으로 열린 hyperbola", "a hyperbola opening along x");
     }
     const sideA = tp === "x" ? a2 : b2, other = tp === "x" ? "y" : "x";
     if (q === "ell") return ell(1 - K * K / sideA, other, "z");
-    if (q === "h1") { const r = 1 - K * K / sideA; return Math.abs(r) < 1e-9 ? tr("두 직선", "two lines") : r > 0 ? tr(`${other} 방향으로 열린 쌍곡선`, `a hyperbola opening along ${other}`) : tr("z 방향으로 열린 쌍곡선", "a hyperbola opening along z"); }
-    if (q === "h2") return tr("z 방향으로 열린 쌍곡선", "a hyperbola opening along z");
-    if (q === "cone") return Math.abs(K) < 1e-9 ? tr("두 직선 (꼭짓점을 지남)", "two lines through the tip") : tr("z 방향으로 열린 쌍곡선", "a hyperbola opening along z");
+    if (q === "h1") { const r = 1 - K * K / sideA; return Math.abs(r) < 1e-9 ? tr("두 직선", "two lines") : r > 0 ? tr(`${other} 방향으로 열린 hyperbola`, `a hyperbola opening along ${other}`) : tr("z 방향으로 열린 hyperbola", "a hyperbola opening along z"); }
+    if (q === "h2") return tr("z 방향으로 열린 hyperbola", "a hyperbola opening along z");
+    if (q === "cone") return Math.abs(K) < 1e-9 ? tr("두 직선 (꼭짓점을 지남)", "two lines through the tip") : tr("z 방향으로 열린 hyperbola", "a hyperbola opening along z");
     if (q === "ep") return tr("위로 열린 포물선", "a parabola opening upward");
     if (q === "hp") return tp === "x" ? tr("위로 열린 포물선", "a parabola opening upward") : tr("아래로 열린 포물선", "a parabola opening downward");
     return "";
@@ -370,10 +370,10 @@ function isoSegs(G, ur, vr, n = 60) {
     const G = tp === "x" ? (u, v) => IMP[q](k, u, v) : tp === "y" ? (u, v) => IMP[q](u, k, v) : (u, v) => IMP[q](u, v, k);
     const to3 = tp === "x" ? p => [k, p[0], p[1]] : tp === "y" ? p => [p[0], k, p[1]] : p => [p[0], p[1], k];
     isoSegs(G, [-BOX, BOX], [-3, 3], 70).forEach(([a, b]) => S.seg(to3(a), to3(b), { color: c.fa, lw: 3, bias: 0.4 }));
-    S.label(V3.add(V3.mul(n, k), V3.mul(tp === "z" ? [1, -1, 0] : tp === "x" ? [0, -1, 1] : [1, 0, 1], BOX * 0.72)), `${tp} = ${fx(k, 1)}`, { color: col, size: 12.5, w: "700" });
+    S.label(V3.add(V3.mul(n, k), V3.mul(tp === "z" ? [1, -1, 0] : tp === "x" ? [0, -1, 1] : [1, 0, 1], BOX * 0.72)), `${tp}${eqT(k, 1)}${fx(k, 1)}`, { color: col, size: 12.5, w: "700" });
   }, { az: 34, el: 20, range: 4.1 });
   function upd() {
-    setText("r5", `${NAME[q]}: ${EQ[q]()}\n` + tr(`단면 ${tp} = ${fx(k, 1)} → ${traceKind()}`, `trace ${tp} = ${fx(k, 1)} → ${traceKind()}`));
+    setText("r5", `${NAME[q]}: ${EQ[q]()}\n` + tr(`단면 ${tp}${eqT(k, 1)}${fx(k, 1)} → ${traceKind()}`, `trace ${tp}${eqT(k, 1)}${fx(k, 1)} → ${traceKind()}`));
     f.repaint();
   }
   bindSeg("i5q", v => { q = v; upd(); });
@@ -413,7 +413,7 @@ function isoSegs(G, ur, vr, n = 60) {
   }, { az: 22, el: 38, range: 2.3, center: [0, 0, 0] });
   function upd() {
     const g = FN[fn], vals = [1, 0.1, 0.01, 0.001].map(s => { const p = pathPt(s); return g(p[0], p[1]); });
-    const pn = path === "line" ? `y = ${fx(m, 1)}x` : `y = ${fx(m, 1)}x²`;
+    const pn = path === "line" ? `y${eqT(m, 1)}${fx(m, 1)}x` : `y${eqT(m, 1)}${fx(m, 1)}x²`;
     const limv = (() => { const p = pathPt(1e-7); return g(p[0], p[1]); })();
     let verdict;
     if (fn === "f1") verdict = tr("길마다 값이 다름 (직선에서 m/(1 + m²)) → limit 없음", "the value depends on the path (m/(1 + m²) on lines) → no limit");

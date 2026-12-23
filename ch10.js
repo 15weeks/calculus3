@@ -4,7 +4,7 @@
 "use strict";
 
 const H3 = w => Math.round(Math.min(470, Math.max(300, w * 0.64)));   // 3D 그림 높이 / 3D figure height
-const HS = w => Math.round(Math.min(230, Math.max(180, w * 0.86)));   // 유도 띠 그림 높이 / derivation-strip picture height
+const HS = w => Math.round(Math.min(230, Math.max(180, w * 0.86)));   // 유도 그림 그림 높이 / derivation-strip picture height
 const H2 = w => Math.round(Math.min(420, Math.max(300, w * 0.55)));   // 2D 그림 높이 / 2D figure height
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const O3 = [0, 0, 0];
@@ -45,8 +45,8 @@ function sliceY(y0, k = 24) { return [[0, y0, 0]].concat(lin(0, 2, k).map(x => [
     s *= hx * hy;
     const nm = { mid: tr("중점", "midpoint"), ll: tr("왼쪽 아래 모서리", "lower-left corner"), ur: tr("오른쪽 위 모서리", "upper-right corner") }[samp];
     setText("r1", tr(
-      `m × n = ${m} × ${n} = ${m * n}칸 · Δx = ${fx(hx, 4)}, Δy = ${fx(hy, 4)}, ΔA = ${fx(hx * hy, 4)} · sample point = ${nm} (빨간 점)\n합 Σ f ΔA = ${fx(s, 5)} · 참 부피 12 · 오차 ${s >= 12 ? "+" : "−"}${fx(Math.abs(s - 12), 5)}`,
-      `m × n = ${m} × ${n} = ${m * n} cells · Δx = ${fx(hx, 4)}, Δy = ${fx(hy, 4)}, ΔA = ${fx(hx * hy, 4)} · sample = ${nm} (red dots)\nsum Σ f ΔA = ${fx(s, 5)} · true volume 12 · error ${s >= 12 ? "+" : "−"}${fx(Math.abs(s - 12), 5)}`));
+      `m × n = ${m} × ${n} = ${m * n}칸 · Δx${eqT(hx, 4)}${fx(hx, 4)}, Δy${eqT(hy, 4)}${fx(hy, 4)}, ΔA${eqT(hx * hy, 4)}${fx(hx * hy, 4)} · sample point = ${nm} (빨간 점)\n합 Σ f ΔA${eqT(s, 5)}${fx(s, 5)} · 참 부피 12 · 오차 ${s >= 12 ? "+" : "−"}${fx(Math.abs(s - 12), 5)}`,
+      `m × n = ${m} × ${n} = ${m * n} cells · Δx${eqT(hx, 4)}${fx(hx, 4)}, Δy${eqT(hy, 4)}${fx(hy, 4)}, ΔA${eqT(hx * hy, 4)}${fx(hx * hy, 4)} · sample = ${nm} (red dots)\nsum Σ f ΔA${eqT(s, 5)}${fx(s, 5)} · true volume 12 · error ${s >= 12 ? "+" : "−"}${fx(Math.abs(s - 12), 5)}`));
     f.repaint();
   }
   bindRange("i1m", "o1m", v => String(v), v => { m = v; upd(); });
@@ -55,7 +55,7 @@ function sliceY(y0, k = 24) { return [[0, y0, 0]].concat(lin(0, 2, k).map(x => [
   upd();
 })();
 
-/* ---------- §2 Fubini 유도 띠 / Fubini derivation strip ---------- */
+/* ---------- §2 Fubini 유도 그림 / Fubini derivation figure ---------- */
 (function () {
   const N = 4, h = 2 / N, I = 1, xi = (I + 0.5) * h;   // 강조하는 줄 i = 1 (x = 0.75) / the highlighted row i = 1 (x = 0.75)
   const opt = { az: 45, el: 25, range: 2.5, center: [1.0, 1.0, 1.6], hint: false };
@@ -128,8 +128,8 @@ function sliceY(y0, k = 24) { return [[0, y0, 0]].concat(lin(0, 2, k).map(x => [
   function upd() {
     const F = dir === "x" ? Ax : By, cum = dir === "x" ? cumA(t) : cumB(t);
     setText("r2", dir === "x"
-      ? tr(`x = ${fx(t, 2)}: A(x) = 20/3 − x²/2 = ${fx(F(t), 4)} · 지금까지 쌓인 부피 ∫₀ˣ A = ${fx(cum, 4)} · 끝까지 12`, `x = ${fx(t, 2)}: A(x) = 20/3 − x²/2 = ${fx(F(t), 4)} · volume so far ∫₀ˣ A = ${fx(cum, 4)} · all the way 12`)
-      : tr(`y = ${fx(t, 2)}: B(y) = 22/3 − y² = ${fx(F(t), 4)} · 지금까지 쌓인 부피 ∫₀ʸ B = ${fx(cum, 4)} · 끝까지 12`, `y = ${fx(t, 2)}: B(y) = 22/3 − y² = ${fx(F(t), 4)} · volume so far ∫₀ʸ B = ${fx(cum, 4)} · all the way 12`));
+      ? tr(`x${eqT(t, 2)}${fx(t, 2)}: A(x) = 20/3 − x²/2${eqT(F(t), 4)}${fx(F(t), 4)} · 지금까지 쌓인 부피 ∫₀ˣ A${eqT(cum, 4)}${fx(cum, 4)} · 끝까지 12`, `x${eqT(t, 2)}${fx(t, 2)}: A(x) = 20/3 − x²/2${eqT(F(t), 4)}${fx(F(t), 4)} · volume so far ∫₀ˣ A${eqT(cum, 4)}${fx(cum, 4)} · all the way 12`)
+      : tr(`y${eqT(t, 2)}${fx(t, 2)}: B(y) = 22/3 − y²${eqT(F(t), 4)}${fx(F(t), 4)} · 지금까지 쌓인 부피 ∫₀ʸ B${eqT(cum, 4)}${fx(cum, 4)} · 끝까지 12`, `y${eqT(t, 2)}${fx(t, 2)}: B(y) = 22/3 − y²${eqT(F(t), 4)}${fx(F(t), 4)} · volume so far ∫₀ʸ B${eqT(cum, 4)}${fx(cum, 4)} · all the way 12`));
     f.repaint(); paint(g);
   }
   bindSeg("i2d", v => { dir = v; upd(); });
@@ -185,15 +185,15 @@ function sliceY(y0, k = 24) { return [[0, y0, 0]].concat(lin(0, 2, k).map(x => [
       const xv = r.a + t * (r.b - r.a), dx = (r.b - r.a) / 26, lo = r.g1(xv), hi = r.g2(xv);
       poly2(ctx, [[X(xv - dx / 2), Y(lo)], [X(xv + dx / 2), Y(lo)], [X(xv + dx / 2), Y(hi)], [X(xv - dx / 2), Y(hi)]], alphac(c.miss, 0.55), c.miss, 1.4);
       dot(ctx, X(xv), Y(lo), 5, c.ok, c.bg); dot(ctx, X(xv), Y(hi), 5, c.ok, c.bg);
-      txt(ctx, "y = " + fx(hi, 3), X(xv) + 10, Y(hi) - 6, { color: c.ok, size: 12, w: "700", halo: c.bg });
-      txt(ctx, "y = " + fx(lo, 3), X(xv) + 10, Y(lo) + 16, { color: c.ok, size: 12, w: "700", halo: c.bg });
+      txt(ctx, "y" + eqT(hi, 3) + fx(hi, 3), X(xv) + 10, Y(hi) - 6, { color: c.ok, size: 12, w: "700", halo: c.bg });
+      txt(ctx, "y" + eqT(lo, 3) + fx(lo, 3), X(xv) + 10, Y(lo) + 16, { color: c.ok, size: 12, w: "700", halo: c.bg });
       txt(ctx, "dx", X(xv), Math.min(h - 6, Y(lo) + 32), { color: c.miss, size: 12, w: "700", align: "center", it: true, halo: c.bg });
     } else {
       const yv = r.c + t * (r.d - r.c), dy = (r.d - r.c) / 26, lo = r.h1(yv), hi = r.h2(yv);
       poly2(ctx, [[X(lo), Y(yv - dy / 2)], [X(hi), Y(yv - dy / 2)], [X(hi), Y(yv + dy / 2)], [X(lo), Y(yv + dy / 2)]], alphac(c.ok, 0.55), c.ok, 1.4);
       dot(ctx, X(lo), Y(yv), 5, c.miss, c.bg); dot(ctx, X(hi), Y(yv), 5, c.miss, c.bg);
-      txt(ctx, "x = " + fx(lo, 3), X(lo) - 8, Y(yv) - 9, { color: c.miss, size: 12, w: "700", align: "right", halo: c.bg });
-      txt(ctx, "x = " + fx(hi, 3), X(hi) + 8, Y(yv) - 9, { color: c.miss, size: 12, w: "700", halo: c.bg });
+      txt(ctx, "x" + eqT(lo, 3) + fx(lo, 3), X(lo) - 8, Y(yv) - 9, { color: c.miss, size: 12, w: "700", align: "right", halo: c.bg });
+      txt(ctx, "x" + eqT(hi, 3) + fx(hi, 3), X(hi) + 8, Y(yv) - 9, { color: c.miss, size: 12, w: "700", halo: c.bg });
       txt(ctx, "dy", X(Math.max(hi, 0)) + 14, Y(yv) + 18, { color: c.ok, size: 12, w: "700", it: true, halo: c.bg });
     }
   });
@@ -202,13 +202,13 @@ function sliceY(y0, k = 24) { return [[0, y0, 0]].concat(lin(0, 2, k).map(x => [
     let s;
     if (strip === "v") {
       const xv = r.a + t * (r.b - r.a);
-      s = tr(`세로 띠 x = ${fx(xv, 3)}: y는 ${fx(r.g1(xv), 3)}에서 ${fx(r.g2(xv), 3)}까지 (아래 경계 y = ${r.gname[0]}, 위 경계 y = ${r.gname[1]})\ntype I: D = {${r.I}}\n∬ f dA = ${r.intI}`,
-        `vertical strip x = ${fx(xv, 3)}: y runs from ${fx(r.g1(xv), 3)} to ${fx(r.g2(xv), 3)} (lower edge y = ${r.gname[0]}, upper edge y = ${r.gname[1]})\ntype I: D = {${r.I}}\n∬ f dA = ${r.intI}`);
+      s = tr(`세로 띠 x${eqT(xv, 3)}${fx(xv, 3)}: y는 ${fx(r.g1(xv), 3)}에서 ${fx(r.g2(xv), 3)}까지 (아래 경계 y = ${r.gname[0]}, 위 경계 y = ${r.gname[1]})\ntype I: D = {${r.I}}\n∬ f dA = ${r.intI}`,
+        `vertical strip x${eqT(xv, 3)}${fx(xv, 3)}: y runs from ${fx(r.g1(xv), 3)} to ${fx(r.g2(xv), 3)} (lower edge y = ${r.gname[0]}, upper edge y = ${r.gname[1]})\ntype I: D = {${r.I}}\n∬ f dA = ${r.intI}`);
       if (reg === 2) s += tr(`\n⚠ 아래 경계가 x = 1에서 y = −√x → y = x − 2로 바뀝니다 (지금 ${xv <= 1 ? "y = −√x" : "y = x − 2"}): type I은 integral 두 개`, `\n⚠ the lower edge switches at x = 1 from y = −√x to y = x − 2 (now ${xv <= 1 ? "y = −√x" : "y = x − 2"}): type I needs two integrals`);
     } else {
       const yv = r.c + t * (r.d - r.c);
-      s = tr(`가로 띠 y = ${fx(yv, 3)}: x는 ${fx(r.h1(yv), 3)}에서 ${fx(r.h2(yv), 3)}까지 (왼쪽 x = ${r.hname[0]}, 오른쪽 x = ${r.hname[1]})\ntype II: D = {${r.II}}\n∬ f dA = ${r.intII}`,
-        `horizontal strip y = ${fx(yv, 3)}: x runs from ${fx(r.h1(yv), 3)} to ${fx(r.h2(yv), 3)} (left x = ${r.hname[0]}, right x = ${r.hname[1]})\ntype II: D = {${r.II}}\n∬ f dA = ${r.intII}`);
+      s = tr(`가로 띠 y${eqT(yv, 3)}${fx(yv, 3)}: x는 ${fx(r.h1(yv), 3)}에서 ${fx(r.h2(yv), 3)}까지 (왼쪽 x = ${r.hname[0]}, 오른쪽 x = ${r.hname[1]})\ntype II: D = {${r.II}}\n∬ f dA = ${r.intII}`,
+        `horizontal strip y${eqT(yv, 3)}${fx(yv, 3)}: x runs from ${fx(r.h1(yv), 3)} to ${fx(r.h2(yv), 3)} (left x = ${r.hname[0]}, right x = ${r.hname[1]})\ntype II: D = {${r.II}}\n∬ f dA = ${r.intII}`);
     }
     setText("r3", s); paint(f);
   }
@@ -252,15 +252,15 @@ function sliceY(y0, k = 24) { return [[0, y0, 0]].concat(lin(0, 2, k).map(x => [
   function upd() {
     const left = simpson(ey, t, 1), right = t * ey(t);
     setText("r4", tr(
-      `왼쪽 x = ${fx(t, 2)}: 안쪽 ∫ e^(y²) dy (y: ${fx(t, 2)} → 1) ≈ ${fx(left, 4)} — 원시함수가 없어 수치로만\n오른쪽 y = ${fx(t, 2)}: 안쪽 ∫ e^(y²) dx (x: 0 → ${fx(t, 2)}) = y·e^(y²) = ${fx(right, 4)} — e^(y²)은 x에 대해 상수\n두 순서 모두 전체 = (e − 1)/2 = 0.8591`,
-      `left x = ${fx(t, 2)}: inner ∫ e^(y²) dy (y: ${fx(t, 2)} → 1) ≈ ${fx(left, 4)}, numerically only (no antiderivative)\nright y = ${fx(t, 2)}: inner ∫ e^(y²) dx (x: 0 → ${fx(t, 2)}) = y·e^(y²) = ${fx(right, 4)}, since e^(y²) is constant in x\nboth orders give the total (e − 1)/2 = 0.8591`));
+      `왼쪽 x${eqT(t, 2)}${fx(t, 2)}: 안쪽 ∫ e^(y²) dy (y: ${fx(t, 2)} → 1) ≈ ${fx(left, 4)} — 원시함수가 없어 수치로만\n오른쪽 y${eqT(t, 2)}${fx(t, 2)}: 안쪽 ∫ e^(y²) dx (x: 0 → ${fx(t, 2)}) = y·e^(y²)${eqT(right, 4)}${fx(right, 4)} — e^(y²)은 x에 대해 상수\n두 순서 모두 전체 = (e − 1)/2 ≈ 0.8591`,
+      `left x${eqT(t, 2)}${fx(t, 2)}: inner ∫ e^(y²) dy (y: ${fx(t, 2)} → 1) ≈ ${fx(left, 4)}, numerically only (no antiderivative)\nright y${eqT(t, 2)}${fx(t, 2)}: inner ∫ e^(y²) dx (x: 0 → ${fx(t, 2)}) = y·e^(y²)${eqT(right, 4)}${fx(right, 4)}, since e^(y²) is constant in x\nboth orders give the total (e − 1)/2 ≈ 0.8591`));
     paint(f);
   }
   bindRange("i4t", "o4t", v => fx(v, 2), v => { t = v; upd(); });
   upd();
 })();
 
-/* ---------- §5 polar coordinates 넓이 유도 띠 (2D) / polar-area derivation strip (2D) ---------- */
+/* ---------- §5 polar coordinates 넓이 유도 그림 (2D) / polar-area derivation figure (2D) ---------- */
 (function () {
   const D2R = Math.PI / 180;
   const sector = (ctx, X, Y, r0, r1, a0, a1, fill, stroke, lw = 1.4) => {
@@ -356,8 +356,8 @@ function sliceY(y0, k = 24) { return [[0, y0, 0]].concat(lin(0, 2, k).map(x => [
     for (let i = 0; i < n; i++) { const r0 = k.R * i / n, r1 = k.R * (i + 1) / n; s += k.f((r0 + r1) / 2) * Math.PI * (r1 * r1 - r0 * r0); }
     const d = s - k.ex;
     setText("r5", tr(
-      `${k.name}, 고리 n = ${n}개: Σ f(r̄)·π(r₂² − r₁²) = ${fx(s, 4)} · 참 부피 ${k.exs} = ${fx(k.ex, 4)} · 차이 ${d >= 0 ? "+" : "−"}${fx(Math.abs(d), 4)}\n고리 하나의 바닥 = π(r₂² − r₁²) = 2π·r̄·Δr (둘레 × 폭)` + (kind === "gauss" ? "\n그림은 r ≤ 2.5까지, 평면 전체 (r → ∞)로는 π = 3.1416" : ""),
-      `${k.name}, n = ${n} rings: Σ f(r̄)·π(r₂² − r₁²) = ${fx(s, 4)} · true volume ${k.exs} = ${fx(k.ex, 4)} · difference ${d >= 0 ? "+" : "−"}${fx(Math.abs(d), 4)}\none ring's base = π(r₂² − r₁²) = 2π·r̄·Δr (circumference × width)` + (kind === "gauss" ? "\nthe picture stops at r = 2.5; over the whole plane (r → ∞) the volume is π = 3.1416" : "")));
+      `${k.name}, 고리 n = ${n}개: Σ f(r̄)·π(r₂² − r₁²)${eqT(s, 4)}${fx(s, 4)} · 참 부피 ${k.exs}${eqT(k.ex, 4)}${fx(k.ex, 4)} · 차이 ${d >= 0 ? "+" : "−"}${fx(Math.abs(d), 4)}\n고리 하나의 바닥 = π(r₂² − r₁²) = 2π·r̄·Δr (둘레 × 폭)` + (kind === "gauss" ? "\n그림은 r ≤ 2.5까지, 평면 전체 (r → ∞)로는 π = 3.1416" : ""),
+      `${k.name}, n = ${n} rings: Σ f(r̄)·π(r₂² − r₁²)${eqT(s, 4)}${fx(s, 4)} · true volume ${k.exs}${eqT(k.ex, 4)}${fx(k.ex, 4)} · difference ${d >= 0 ? "+" : "−"}${fx(Math.abs(d), 4)}\none ring's base = π(r₂² − r₁²) = 2π·r̄·Δr (circumference × width)` + (kind === "gauss" ? "\nthe picture stops at r = 2.5; over the whole plane (r → ∞) the volume is π = 3.1416" : "")));
     f.repaint();
   }
   bindSeg("i5s", v => { kind = v; upd(); });
@@ -406,9 +406,9 @@ function sliceY(y0, k = 24) { return [[0, y0, 0]].concat(lin(0, 2, k).map(x => [
   function upd() {
     const v = VIEW[mode]; f.view.range = v.range; f.view.center = v.center;
     let s;
-    if (mode === "avg") s = tr(`고르기 t = ${fx(lev, 2)}: 높이 = (1 − t)·f + t·3 → 부피 = (1 − t)·12 + t·12 = 12 (그대로)\n바닥 넓이 4 → 평균 높이 f_avg = 12 / 4 = 3 (점선 = 높이 3)`, `levelling t = ${fx(lev, 2)}: height = (1 − t)·f + t·3 → volume = (1 − t)·12 + t·12 = 12 (unchanged)\nbase area 4 → average height f_avg = 12 / 4 = 3 (dashed = height 3)`);
-    else if (mode === "btw") s = tr("위 z = 2 − r², 아래 z = r², r = 1 (z = 1)에서 만남\nV = ∫∫ (2 − 2r²) r dr dθ = 2π · ½ = π = 3.1416", "top z = 2 − r², bottom z = r², meeting at r = 1 (z = 1)\nV = ∫∫ (2 − 2r²) r dr dθ = 2π · ½ = π = 3.1416");
-    else s = tr("D: y = x²와 y = 2x 사이, 높이 1인 판 → 부피의 숫자 = 넓이 = ∫₀² (2x − x²) dx = 4/3 = 1.3333", "D between y = x² and y = 2x, a slab of height 1 → the volume's number = the area = ∫₀² (2x − x²) dx = 4/3 = 1.3333");
+    if (mode === "avg") s = tr(`고르기 t${eqT(lev, 2)}${fx(lev, 2)}: 높이 = (1 − t)·f + t·3 → 부피 = (1 − t)·12 + t·12 = 12 (그대로)\n바닥 넓이 4 → 평균 높이 f_avg = 12 / 4 = 3 (점선 = 높이 3)`, `levelling t${eqT(lev, 2)}${fx(lev, 2)}: height = (1 − t)·f + t·3 → volume = (1 − t)·12 + t·12 = 12 (unchanged)\nbase area 4 → average height f_avg = 12 / 4 = 3 (dashed = height 3)`);
+    else if (mode === "btw") s = tr("위 z = 2 − r², 아래 z = r², r = 1 (z = 1)에서 만남\nV = ∫∫ (2 − 2r²) r dr dθ = 2π · ½ = π ≈ 3.1416", "top z = 2 − r², bottom z = r², meeting at r = 1 (z = 1)\nV = ∫∫ (2 − 2r²) r dr dθ = 2π · ½ = π ≈ 3.1416");
+    else s = tr("D: y = x²와 y = 2x 사이, 높이 1인 판 → 부피의 숫자 = 넓이 = ∫₀² (2x − x²) dx = 4/3 ≈ 1.3333", "D between y = x² and y = 2x, a slab of height 1 → the volume's number = the area = ∫₀² (2x − x²) dx = 4/3 ≈ 1.3333");
     setText("r6", s); f.repaint();
   }
   bindSeg("i6m", v => { mode = v; const w = VIEW[v]; f.view.az = w.az; f.view.el = w.el; f.view.az0 = w.az; f.view.el0 = w.el; upd(); });

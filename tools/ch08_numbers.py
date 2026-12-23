@@ -153,3 +153,13 @@ Fx6, Fy6, Fz6 = [FE6.diff(v).subs({x: 1, y: 1, z: 1}) for v in (x, y, z)]
 print("    F_x, F_y, F_z =", Fx6, Fy6, Fz6, " dz/dx =", -Fx6 / Fz6, " dz/dy =", -Fy6 / Fz6, " estimate z(1.1, 0.95) =", 1 - 1 * 0.1 - 1 * (-0.05))
 zz = [float(v) for v in sp.solve(FE6.subs({x: sp.Rational(11, 10), y: sp.Rational(95, 100)}), z)]
 print("    actual z(1.1, 0.95) =", [round(v, 4) for v in zz])
+
+# 학습자 검토 (2026-12-23) 때 고친 값 / values touched in the learner review (2026-12-23)
+print("review")
+zt = lambda t: 1 + 0.5 * np.sin(2 * t); t0 = np.pi / 6
+print(" s1 secants:", [round((zt(t0 + d) - zt(t0)) / d, 4) for d in (0.5, 0.25, 0.1)], " orange", (np.sqrt(3) + 0.5) * -0.5, " green", (np.sqrt(3) / 2 + 1) * np.sqrt(3) / 2)
+print(" s2 ∂z/∂r =", 4 + np.sqrt(3), " ∂z/∂θ =", -(2 * np.sqrt(3) + 1) + (3 + 2 * np.sqrt(3)))
+g = lambda s_: 2 + 1.6 * s_ - 0.52 * s_**2; print(" s3 g(1) − g(0) =", g(1) - g(0))
+print(" s5 2.373/√5 =", 2.373 / np.sqrt(5))
+gF = np.array([2, 4, 6]); print(" s6 slice tangents · ∇F:", gF @ [3, 0, -1], gF @ [0, 3, -2])
+x, y, z = 1, 1, -2; print(" E6(c) at z = −2: F_x, F_y, F_z =", 2 * x + y * z, 2 * y + x * z, 2 * z + x * y)

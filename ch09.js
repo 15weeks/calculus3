@@ -4,7 +4,7 @@
 "use strict";
 
 const H3 = w => Math.round(Math.min(470, Math.max(300, w * 0.64)));   // 3D 그림 높이 / 3D figure height
-const HS = w => Math.round(Math.min(230, Math.max(180, w * 0.86)));   // 유도 띠 그림 높이 / derivation-strip picture height
+const HS = w => Math.round(Math.min(230, Math.max(180, w * 0.86)));   // 유도 그림 그림 높이 / derivation-strip picture height
 const HR = w => Math.round(Math.min(430, Math.max(280, w * 0.86)));   // 두 칸 그림 높이 / height of side-by-side canvases
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const setText = (id, s) => { const el = document.getElementById(id); if (el) el.textContent = s; };
@@ -17,7 +17,7 @@ function mapBox(w, h, xr, yr, pad) {
   const bw = s * (xr[1] - xr[0]), bh = s * (yr[1] - yr[0]);
   return { l: pad.l + (W - bw) / 2, t: pad.t + (H - bh) / 2, w: bw, h: bh, s };
 }
-/* 2D 등고선 (marching squares) / 2D contour lines (marching squares) */
+/* 2D level curve (marching squares) / 2D contour lines (marching squares) */
 function contour2(ctx, f, levels, xr, yr, X, Y, o = {}) {
   const n = o.n || 70, hx = (xr[1] - xr[0]) / n, hy = (yr[1] - yr[0]) / n, Z = [];
   for (let i = 0; i <= n; i++) { const row = new Float64Array(n + 1); for (let j = 0; j <= n; j++) row[j] = f(xr[0] + i * hx, yr[0] + j * hy); Z.push(row); }
@@ -41,7 +41,7 @@ function rmark2(ctx, x, y, u, v, s, color) {
 /* ---------- §1 네 critical point와 2차 근사 / four critical points and their quadratic approximations ---------- */
 (function () {
   const ZS = 0.55, CP = [[1, 1], [-1, -1], [1, -1], [-1, 1]];
-  const KIND = [tr("최소", "min"), tr("최대", "max"), tr("안장", "saddle"), tr("안장", "saddle")];
+  const KIND = [tr("극소", "local min"), tr("극대", "local max"), tr("saddle", "saddle"), tr("saddle", "saddle")];
   let k = 0;
   const f = fig3("cv1", H3, (S, c) => {
     const col = [c.ok, c.fa, c.miss, c.miss];
@@ -61,15 +61,15 @@ function rmark2(ctx, x, y, u, v, s, color) {
     const [x0, y0] = CP[k], A = 6 * x0, C = 6 * y0, D = A * C, z0 = fC(x0, y0);
     const q = `${fx(z0, 0)} ${A > 0 ? "+" : "−"} ${Math.abs(A / 2)}h² ${C > 0 ? "+" : "−"} ${Math.abs(C / 2)}k²`;
     setText("r1", tr(
-      `점 ${pt2(CP[k], 0)} · f = ${fx(z0, 0)} · f_x = f_y = 0 (tangent plane 수평)\nf_xx = ${A}, f_yy = ${C}, f_xy = 0 → D = ${D} → ${KIND[k]}\n2차 근사: f ≈ ${q}  (h = x − ${fx(x0, 0)}, k = y − ${fx(y0, 0)})`,
-      `point ${pt2(CP[k], 0)} · f = ${fx(z0, 0)} · f_x = f_y = 0 (horizontal tangent plane)\nf_xx = ${A}, f_yy = ${C}, f_xy = 0 → D = ${D} → ${KIND[k]}\nquadratic approximation: f ≈ ${q}  (h = x − ${fx(x0, 0)}, k = y − ${fx(y0, 0)})`));
+      `점 ${pt2(CP[k], 0)} · f${eqT(z0, 0)}${fx(z0, 0)} · f_x = f_y = 0 (tangent plane 수평)\nf_xx = ${A}, f_yy = ${C}, f_xy = 0 → D = ${D} → ${KIND[k]}\n2차 근사: f ≈ ${q}  (h = x − ${fx(x0, 0)}, k = y − ${fx(y0, 0)})`,
+      `point ${pt2(CP[k], 0)} · f${eqT(z0, 0)}${fx(z0, 0)} · f_x = f_y = 0 (horizontal tangent plane)\nf_xx = ${A}, f_yy = ${C}, f_xy = 0 → D = ${D} → ${KIND[k]}\nquadratic approximation: f ≈ ${q}  (h = x − ${fx(x0, 0)}, k = y − ${fx(y0, 0)})`));
     f.repaint();
   }
   bindSeg("i1s", v => { k = +v; upd(); });
   upd();
 })();
 
-/* ---------- §2 2계 판정 유도 띠 / second-derivative-test strip ---------- */
+/* ---------- §2 2계 판정 유도 그림 / second-derivative-test strip ---------- */
 (function () {
   fig3("d2a", HS, (S, c) => {
     const P = [1, -1];
@@ -95,7 +95,7 @@ function rmark2(ctx, x, y, u, v, s, color) {
     txt(ctx, "g″(0) = 6 cos 2θ", w - 8, 16, { color: c.ink, size: 11.5, align: "right" });
   });
   fig("d2c", HS, (ctx, w, h, c) => {
-    const items = [[1, 1, "D > 0, A > 0", tr("최소", "min")], [-1, -1, "D > 0, A < 0", tr("최대", "max")], [1, -1, "D < 0", tr("안장", "saddle")]];
+    const items = [[1, 1, "D > 0, A > 0", tr("극소", "local min")], [-1, -1, "D > 0, A < 0", tr("극대", "local max")], [1, -1, "D < 0", tr("saddle", "saddle")]];
     const pw = (w - 16) / 3;
     items.forEach(([sx, sy, rule, name], i) => {
       const s = pw * 0.36, cx = 8 + pw * i + pw / 2, cy = h * 0.42 + (sx + sy) / 2 * s * 0.35;
@@ -138,8 +138,8 @@ function rmark2(ctx, x, y, u, v, s, color) {
     line(ctx, pts.map(p => [X(p[0]), Y(p[1])]), c.ink, 2.4);
     line(ctx, [[X(st.th), box.t], [X(st.th), box.t + box.h]], c.vio, 1.2, [3, 3]);
     dot(ctx, X(st.th), Y(q(st.th * DEG)), 5.5, c.vio, c.bg);
-    const D = st.A * st.C - st.B * st.B, verdict = D > 0 ? (st.A > 0 ? tr("최소 (그릇)", "minimum (bowl)") : tr("최대 (엎은 그릇)", "maximum (dome)")) : D < 0 ? tr("안장", "saddle") : tr("판정 불가 (D = 0)", "no conclusion (D = 0)");
-    txt(ctx, `D = AC − B² = ${fx(D, 2)} → ${verdict}`, box.l, 16, { color: D < 0 ? c.fa : D > 0 ? c.sig : c.muted, size: 12, w: "700" });
+    const D = st.A * st.C - st.B * st.B, verdict = D > 0 ? (st.A > 0 ? tr("극소 (그릇)", "local minimum (bowl)") : tr("극대 (엎은 그릇)", "local maximum (dome)")) : D < 0 ? tr("saddle", "saddle") : tr("판정 불가 (D = 0)", "no conclusion (D = 0)");
+    txt(ctx, `D = AC − B²${eqT(D, 2)}${fx(D, 2)} → ${verdict}`, box.l, 16, { color: D < 0 ? c.fa : D > 0 ? c.sig : c.muted, size: 12, w: "700" });
     txt(ctx, tr("방향 θ의 단면 휘어짐 g″(0)", "slice curvature g″(0) in direction θ"), box.l + box.w, box.t + 14, { color: c.muted, size: 11, align: "right", halo: c.bg });
   });
   function upd() {
@@ -147,8 +147,8 @@ function rmark2(ctx, x, y, u, v, s, color) {
     const [lo, hi] = range(), D = st.A * st.C - st.B * st.B, t = st.th * DEG;
     const tmax = ((0.5 * Math.atan2(2 * st.B, st.A - st.C) / DEG) + 180) % 180, tmin = (tmax + 90) % 180;
     setText("r2", tr(
-      `A = ${fx(st.A, 1)}, B = ${fx(st.B, 1)}, C = ${fx(st.C, 1)} → D = AC − B² = ${fx(D, 2)}\n단면의 휘어짐: θ = ${fx(tmin, 0)}°에서 ${fx(lo, 2)} … θ = ${fx(tmax, 0)}°에서 ${fx(hi, 2)}\nθ = ${st.th}°: g″(0) = A cos²θ + 2B cos θ sin θ + C sin²θ = ${fx(q(t), 3)}`,
-      `A = ${fx(st.A, 1)}, B = ${fx(st.B, 1)}, C = ${fx(st.C, 1)} → D = AC − B² = ${fx(D, 2)}\nslice curvature: ${fx(lo, 2)} at θ = ${fx(tmin, 0)}° … ${fx(hi, 2)} at θ = ${fx(tmax, 0)}°\nθ = ${st.th}°: g″(0) = A cos²θ + 2B cos θ sin θ + C sin²θ = ${fx(q(t), 3)}`));
+      `A${eqT(st.A, 1)}${fx(st.A, 1)}, B${eqT(st.B, 1)}${fx(st.B, 1)}, C${eqT(st.C, 1)}${fx(st.C, 1)} → D = AC − B²${eqT(D, 2)}${fx(D, 2)}\n단면의 휘어짐: θ${eqT(tmin, 0)}${fx(tmin, 0)}°에서 ${fx(lo, 2)} … θ${eqT(tmax, 0)}${fx(tmax, 0)}°에서 ${fx(hi, 2)}\nθ = ${st.th}°: g″(0) = A cos²θ + 2B cos θ sin θ + C sin²θ${eqT(q(t), 3)}${fx(q(t), 3)}`,
+      `A${eqT(st.A, 1)}${fx(st.A, 1)}, B${eqT(st.B, 1)}${fx(st.B, 1)}, C${eqT(st.C, 1)}${fx(st.C, 1)} → D = AC − B²${eqT(D, 2)}${fx(D, 2)}\nslice curvature: ${fx(lo, 2)} at θ${eqT(tmin, 0)}${fx(tmin, 0)}° … ${fx(hi, 2)} at θ${eqT(tmax, 0)}${fx(tmax, 0)}°\nθ = ${st.th}°: g″(0) = A cos²θ + 2B cos θ sin θ + C sin²θ${eqT(q(t), 3)}${fx(q(t), 3)}`));
     f1.repaint(); paint(f2);
   }
   [["i2a", "o2a", "A"], ["i2b", "o2b", "B"], ["i2c", "o2c", "C"]].forEach(([i, o, k]) => bindRange(i, o, v => fx(v, 1), v => { st[k] = v; upd(); }));
@@ -215,7 +215,7 @@ function rmark2(ctx, x, y, u, v, s, color) {
     });
     const W = onB(s);
     dot(ctx, X(s), Y(fT(W[0], W[1])), 6, c.bg, c.vio);
-    txt(ctx, `f = ${fx(fT(W[0], W[1]), 2)}`, X(s) + 8, Y(fT(W[0], W[1])) - 8, { color: c.vio, size: 11.5, w: "600", halo: c.bg });
+    txt(ctx, `f${eqT(fT(W[0], W[1]), 2)}${fx(fT(W[0], W[1]), 2)}`, X(s) + 8, Y(fT(W[0], W[1])) - 8, { color: c.vio, size: 11.5, w: "600", halo: c.bg });
     txt(ctx, tr("경계를 걸을 때의 높이", "height along the boundary"), box.l, 16, { color: c.ink, size: 11.5, w: "600" });
   });
   function upd() {
@@ -224,8 +224,8 @@ function rmark2(ctx, x, y, u, v, s, color) {
     const ins = C.out.filter(o => o.kind === "in"), edg = C.out.filter(o => o.kind === "edge"), cor = C.out.filter(o => o.kind === "corner");
     const mx = C.out.filter(o => o.max).map(o => pt2(o.p, 0)).join(", "), mn = C.out.filter(o => o.min).map(o => pt2(o.p, 0)).join(", ");
     setText("r3", tr(
-      `a = ${fx(a, 1)} · 꼭대기 (${fx(a, 1)}, ${fx(a, 1)})는 ${2 * a < 4 ? "밭 안" : "밭 밖"}\n안쪽: ${ins.length ? ins.map(nm).join(" · ") : "없음"} · 변: ${edg.map(nm).join(" · ")} · 꼭짓점: ${cor.map(nm).join(" · ")}\n최댓값 ${fx(C.vmax, 2)} at ${mx} · 최솟값 ${fx(C.vmin, 2)} at ${mn} · 걷는 점 ${pt2(W, 2)}`,
-      `a = ${fx(a, 1)} · the summit (${fx(a, 1)}, ${fx(a, 1)}) is ${2 * a < 4 ? "inside" : "outside"} the field\ninterior: ${ins.length ? ins.map(nm).join(" · ") : "none"} · edges: ${edg.map(nm).join(" · ")} · corners: ${cor.map(nm).join(" · ")}\nmaximum ${fx(C.vmax, 2)} at ${mx} · minimum ${fx(C.vmin, 2)} at ${mn} · walker at ${pt2(W, 2)}`));
+      `a${eqT(a, 1)}${fx(a, 1)} · 꼭대기 (${fx(a, 1)}, ${fx(a, 1)})는 ${2 * a < 4 ? "밭 안" : "밭 밖"}\n안쪽: ${ins.length ? ins.map(nm).join(" · ") : "없음"} · 변: ${edg.map(nm).join(" · ")} · 꼭짓점: ${cor.map(nm).join(" · ")}\n최댓값 ${fx(C.vmax, 2)} at ${mx} · 최솟값 ${fx(C.vmin, 2)} at ${mn} · 걷는 점 ${pt2(W, 2)}`,
+      `a${eqT(a, 1)}${fx(a, 1)} · the summit (${fx(a, 1)}, ${fx(a, 1)}) is ${2 * a < 4 ? "inside" : "outside"} the field\ninterior: ${ins.length ? ins.map(nm).join(" · ") : "none"} · edges: ${edg.map(nm).join(" · ")} · corners: ${cor.map(nm).join(" · ")}\nmaximum ${fx(C.vmax, 2)} at ${mx} · minimum ${fx(C.vmin, 2)} at ${mn} · walker at ${pt2(W, 2)}`));
     f1.repaint(); paint(f2);
   }
   bindRange("i3a", "o3a", v => fx(v, 1), v => { a = v; upd(); });
@@ -255,8 +255,8 @@ function rmark2(ctx, x, y, u, v, s, color) {
     line(ctx, [[X(xr[0]), Y(m * xr[0] + b)], [X(xr[1]), Y(m * xr[1] + b)]], c.fa, 2.6);
     ctx.restore();
     XD.forEach((x, i) => dot(ctx, X(x), Y(YD[i]), 5.5, c.ink, c.bg));
-    txt(ctx, `y = ${fx(m, 2)}x ${b < 0 ? "−" : "+"} ${fx(Math.abs(b), 2)}`, box.l + 6, box.t + 16, { color: c.fa, size: 12, w: "600", halo: c.bg });
-    txt(ctx, `S = ${tr("빨간 넓이의 합", "total red area")} = ${fx(S(m, b), 3)}`, box.l + box.w - 6, box.t + box.h - 8, { color: c.ink, size: 12, w: "600", align: "right", halo: c.bg });
+    txt(ctx, `y${eqT(m, 2)}${fx(m, 2)}x ${b < 0 ? "−" : "+"} ${fx(Math.abs(b), 2)}`, box.l + 6, box.t + 16, { color: c.fa, size: 12, w: "600", halo: c.bg });
+    txt(ctx, `S = ${tr("빨간 넓이의 합", "total red area")}${eqT(S(m, b), 3)}${fx(S(m, b), 3)}`, box.l + box.w - 6, box.t + box.h - 8, { color: c.ink, size: 12, w: "600", align: "right", halo: c.bg });
   });
   const f2 = fig3("cv4b", HR, (Sc, c) => {
     Sc.axes({ x: [0, 2.3], y: [-0.4, 2.5], z: [0, 2.4], ticks: 0, labels: false, names: ["m", "b", "S"] });
@@ -271,8 +271,8 @@ function rmark2(ctx, x, y, u, v, s, color) {
     const res = XD.map((x, i) => YD[i] - m * x - b);
     document.getElementById("i4m").value = m; document.getElementById("i4b").value = b; setText("o4m", fx(m, 2)); setText("o4b", fx(b, 2));
     setText("r4", tr(
-      `m = ${fx(m, 2)}, b = ${fx(b, 2)} · residual ${res.map(r => fx(r, 2)).join(", ")} · S = ${fx(S(m, b), 3)}\n가장 좋은 직선: m = b = 1.1, S = 2.7 (정규방정식 14m + 6b = 22, 6m + 4b = 11)`,
-      `m = ${fx(m, 2)}, b = ${fx(b, 2)} · residuals ${res.map(r => fx(r, 2)).join(", ")} · S = ${fx(S(m, b), 3)}\nbest line: m = b = 1.1, S = 2.7 (normal equations 14m + 6b = 22, 6m + 4b = 11)`));
+      `m${eqT(m, 2)}${fx(m, 2)}, b${eqT(b, 2)}${fx(b, 2)} · residual ${res.map(r => fx(r, 2)).join(", ")} · S${eqT(S(m, b), 3)}${fx(S(m, b), 3)}\n가장 좋은 직선: m = b = 1.1, S = 2.7 (정규방정식 14m + 6b = 22, 6m + 4b = 11)`,
+      `m${eqT(m, 2)}${fx(m, 2)}, b${eqT(b, 2)}${fx(b, 2)} · residuals ${res.map(r => fx(r, 2)).join(", ")} · S${eqT(S(m, b), 3)}${fx(S(m, b), 3)}\nbest line: m = b = 1.1, S = 2.7 (normal equations 14m + 6b = 22, 6m + 4b = 11)`));
     paint(f1); f2.repaint();
   }
   bindRange("i4m", "o4m", v => fx(v, 2), v => { m = v; upd(); });
@@ -281,7 +281,7 @@ function rmark2(ctx, x, y, u, v, s, color) {
   upd();
 })();
 
-/* ---------- §5 Lagrange 유도 띠 / Lagrange derivation strip ---------- */
+/* ---------- §5 Lagrange 유도 그림 / Lagrange derivation figure ---------- */
 (function () {
   const ax = Math.sqrt(8), ay = Math.sqrt(2), xr = [-3.2, 3.2], yr = [-1.9, 1.9];
   const ell = () => { const p = []; for (let i = 0; i <= 120; i++) { const t = 2 * Math.PI * i / 120; p.push([ax * Math.cos(t), ay * Math.sin(t)]); } return p; };
@@ -377,10 +377,10 @@ function rmark2(ctx, x, y, u, v, s, color) {
   function upd() {
     const a = t * DEG, P = [ax * Math.cos(a), ay * Math.sin(a)], gf = [P[1], P[0]], gg = [2 * P[0], 8 * P[1]];
     const cr = gf[0] * gg[1] - gf[1] * gg[0], dt = gf[0] * gg[0] + gf[1] * gg[1], ang = Math.atan2(Math.abs(cr), dt) / DEG;
-    const lam = Math.abs(cr) < 1e-6 * (1 + Math.hypot(...gf) * Math.hypot(...gg)) || ang < 0.6 || ang > 179.4 ? `λ = ${fx(dt / (gg[0] * gg[0] + gg[1] * gg[1]), 3)}` : tr("나란하지 않음", "not parallel");
+    const lam = Math.abs(cr) < 1e-6 * (1 + Math.hypot(...gf) * Math.hypot(...gg)) || ang < 0.6 || ang > 179.4 ? `λ${eqT(dt / (gg[0] * gg[0] + gg[1] * gg[1]), 3)}${fx(dt / (gg[0] * gg[0] + gg[1] * gg[1]), 3)}` : tr("나란하지 않음", "not parallel");
     setText("r5", tr(
-      `t = ${fx(t, 1)}° · P = ${pt2(P, 3)} · f = xy = ${fx(P[0] * P[1], 3)}\n∇f = (y, x) = ${pt2(gf, 3)} · ∇g = (2x, 8y) = ${pt2(gg, 3)} · 사이각 ${fx(ang, 1)}° → ${lam}\n최대 2 at (2, 1), (−2, −1) · 최소 −2 at (2, −1), (−2, 1)`,
-      `t = ${fx(t, 1)}° · P = ${pt2(P, 3)} · f = xy = ${fx(P[0] * P[1], 3)}\n∇f = (y, x) = ${pt2(gf, 3)} · ∇g = (2x, 8y) = ${pt2(gg, 3)} · angle ${fx(ang, 1)}° → ${lam}\nmaximum 2 at (2, 1), (−2, −1) · minimum −2 at (2, −1), (−2, 1)`));
+      `t${eqT(t, 1)}${fx(t, 1)}° · P = ${pt2(P, 3)} · f = xy${eqT(P[0] * P[1], 3)}${fx(P[0] * P[1], 3)}\n∇f = (y, x) = ${pt2(gf, 3)} · ∇g = (2x, 8y) = ${pt2(gg, 3)} · 사이각 ${fx(ang, 1)}° → ${lam}\n최대 2 at (2, 1), (−2, −1) · 최소 −2 at (2, −1), (−2, 1)`,
+      `t${eqT(t, 1)}${fx(t, 1)}° · P = ${pt2(P, 3)} · f = xy${eqT(P[0] * P[1], 3)}${fx(P[0] * P[1], 3)}\n∇f = (y, x) = ${pt2(gf, 3)} · ∇g = (2x, 8y) = ${pt2(gg, 3)} · angle ${fx(ang, 1)}° → ${lam}\nmaximum 2 at (2, 1), (−2, −1) · minimum −2 at (2, −1), (−2, 1)`));
     paint(f);
   }
   upd();
@@ -442,8 +442,8 @@ function rmark2(ctx, x, y, u, v, s, color) {
     const a = t * DEG, P = E(a), Tr = [-Math.sin(a), Math.cos(a), -Math.sin(a) + 2 * Math.cos(a)], T = V3.unit(Tr), d = T[2];
     const at = Math.abs(a - ts) < 0.6 * DEG || Math.abs(a - ts - Math.PI) < 0.6 * DEG;
     setText("r7", tr(
-      `t = ${fx(t, 1)}° · 점 ${pt2(P, 3)} · 높이 z = ${fx(P[2], 3)}\n∇f · T = ${fx(d, 3)} ${at ? "→ 0: extremum (∇f가 ∇g, ∇h의 평면 안)" : "≠ 0: 더 오르거나 내릴 수 있음"}\n최고점 (0.447, 0.894, 2.236), λ = 1.118, μ = −1: λ∇g + μ∇h = (1, 2, 0) + (−1, −2, 1) = (0, 0, 1) = ∇f`,
-      `t = ${fx(t, 1)}° · point ${pt2(P, 3)} · height z = ${fx(P[2], 3)}\n∇f · T = ${fx(d, 3)} ${at ? "→ 0: an extremum (∇f lies in the plane of ∇g and ∇h)" : "≠ 0: you can still go up or down"}\nhighest point (0.447, 0.894, 2.236), λ = 1.118, μ = −1: λ∇g + μ∇h = (1, 2, 0) + (−1, −2, 1) = (0, 0, 1) = ∇f`));
+      `t${eqT(t, 1)}${fx(t, 1)}° · 점 ${pt2(P, 3)} · 높이 z${eqT(P[2], 3)}${fx(P[2], 3)}\n∇f · T${eqT(d, 3)}${fx(d, 3)} ${at ? "→ 0: extremum (∇f가 ∇g, ∇h의 평면 안)" : "≠ 0: 더 오르거나 내릴 수 있음"}\n최고점 ≈ (0.447, 0.894, 2.236), λ = √5/2 ≈ 1.118, μ = −1: λ∇g + μ∇h = (1, 2, 0) + (−1, −2, 1) = (0, 0, 1) = ∇f`,
+      `t${eqT(t, 1)}${fx(t, 1)}° · point ${pt2(P, 3)} · height z${eqT(P[2], 3)}${fx(P[2], 3)}\n∇f · T${eqT(d, 3)}${fx(d, 3)} ${at ? "→ 0: an extremum (∇f lies in the plane of ∇g and ∇h)" : "≠ 0: you can still go up or down"}\nhighest point ≈ (0.447, 0.894, 2.236), λ = √5/2 ≈ 1.118, μ = −1: λ∇g + μ∇h = (1, 2, 0) + (−1, −2, 1) = (0, 0, 1) = ∇f`));
     f.repaint();
   }
   bindRange("i7t", "o7t", v => fx(v, 1) + "°", v => { t = v; upd(); });

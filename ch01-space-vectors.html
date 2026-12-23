@@ -13,7 +13,7 @@
 <div class="page">
 <main>
 <header class="ch-head">
-  <p class="kicker">MATH241 CALCULUS III · CHAPTER 1 · PART I · WEEK 1</p>
+  <p class="kicker">MATH241 CALCULUS III · CHAPTER 1 · PART I</p>
   <h1>Space and Vectors</h1>
   <p class="topic">3D coordinates, the distance formula, spheres and cylinders, vector components, addition and scalar multiples, length and unit vectors, forces in equilibrium</p>
   <p class="lead">A point in the plane takes two numbers; a point in space takes three. This chapter starts from one picture: from the origin, <b>walk in x, walk in y, walk up</b>, three walks. The distance formula is these three walks with Pythagoras applied twice, and vector addition, scalar multiples and length are all computed 'one component at a time'. Throughout the chapter the x component is <span class="c-miss"><span class="ck"></span>orange</span>, the y component <span class="c-ok"><span class="ck"></span>green</span> and the z component <span class="c-sig"><span class="ck"></span>blue</span>, in figures and formulas alike. At the end, one vector equation tells how hard each of three cables pulls on a hanging lamp. Lines and dots called 'black' in the figures appear white in dark mode.</p>
@@ -63,7 +63,7 @@
   <div class="eq" data-tex="P(\Co{x},\Cg{y},\Cb{z}) \;\longrightarrow\; (\Co{x},\Cg{y},0), \quad (0,\Cg{y},\Cb{z}), \quad (\Co{x},0,\Cb{z})"></div>
   <p class="say">In words: walk <span class="m" data-tex="\Co{x}">\Co{x}</span> along the x axis, <span class="m" data-tex="\Cg{y}">\Cg{y}</span> parallel to the y axis and <span class="m" data-tex="\Cb{z}">\Cb{z}</span> up, and you reach P. The three directions are perpendicular, so no walk can stand in for another; that is why exactly three numbers are needed. Shine light straight onto a coordinate plane and P casts a shadow there: only the coordinate perpendicular to that plane becomes 0.</p>
   <div class="ex"><p class="tag">WORKED EXAMPLE</p>
-    <p>The shadows of P(2, 3, 4) are (2, 3, 0) on the xy-plane, (0, 3, 4) on the yz-plane and (2, 0, 4) on the xz-plane. The distance from P to the xy-plane is <span class="m" data-tex="|z| = 4">|z| = 4</span>; the distance to the z axis is the distance from the floor shadow (2, 3, 0) to the origin, <span class="m" data-tex="\sqrt{2^2 + 3^2} = \sqrt{13} \approx 3.61">\sqrt{2^2 + 3^2} = \sqrt{13} \approx 3.61</span> (the z axis stands over the origin of the floor).</p></div>
+    <p>The shadows of P(2, 3, 4) are (2, 3, 0) on the xy-plane, (0, 3, 4) on the yz-plane and (2, 0, 4) on the xz-plane. The distance from P to the xy-plane is <span class="m" data-tex="|z| = 4">|z| = 4</span>; the distance to the z axis is the distance from the floor shadow (2, 3, 0) to the origin, <span class="m" data-tex="\sqrt{2^2 + 3^2} = \sqrt{13} \approx 3.61">\sqrt{2^2 + 3^2} = \sqrt{13} \approx 3.61</span>. The horizontal segment from P to the z axis joins P to (0, 0, 4); it is the floor segment from (2, 3, 0) to (0, 0, 0) lifted to height 4, so it has the same length.</p></div>
   <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §2.2</b> (Three-Dimensional Coordinate Systems).</p>
   <p class="key"><b>One line to remember.</b> A point in space = three perpendicular walks <span class="m" data-tex="(x, y, z)">(x, y, z)</span>; set one coordinate to 0 and you get its shadow on that coordinate plane.</p>
 </section>
@@ -78,7 +78,7 @@
     <dt>sphere</dt><dd>All points at distance <span class="m" data-tex="r">r</span> (the radius) from a center <span class="m" data-tex="C(a, b, c)">C(a, b, c)</span>.</dd>
     <dt>completing the square</dt><dd>Writing <span class="m" data-tex="x^2 - 2x = (x - 1)^2 - 1">x^2 - 2x = (x - 1)^2 - 1</span> and so on to read off the center and radius.</dd>
   </dl></div>
-  <div class="derive" aria-label="Distance-formula derivation strip: floor diagonal, the upright right triangle, the space diagonal">
+  <div class="derive" aria-label="Distance-formula derivation figure: floor diagonal, the upright right triangle, the space diagonal">
     <div class="dstep"><span class="dn">1</span><canvas id="d2a" aria-label="The right triangle on the floor"></canvas>
       <p class="dt">On the floor: the walks <span class="m" data-tex="\Co{\Delta x}">\Co{\Delta x}</span> and <span class="m" data-tex="\Cg{\Delta y}">\Cg{\Delta y}</span> meet at a right angle, so the floor diagonal is plane Pythagoras.</p>
       <div class="dm" data-tex="\Cr{d_{xy}^2} = \Co{\Delta x^2} + \Cg{\Delta y^2}"></div></div>
@@ -123,11 +123,12 @@
     <dt>surface</dt><dd>All points of space satisfying one equation; two free directions remain.</dd>
     <dt>cylinder</dt><dd>A surface made by sliding a curve endlessly along the direction of the missing variable (the circular cylinder is one example).</dd>
     <dt>trace</dt><dd>The curve where a plane cuts a surface.</dd>
+    <dt>inequality</dt><dd>An inequality draws one whole side of a surface (a region): <span class="m" data-tex="x^2 + y^2 + z^2 \le 9">x^2 + y^2 + z^2 \le 9</span> is a solid ball, <span class="m" data-tex="1 \le x^2 + y^2 + z^2 \le 4">1 \le x^2 + y^2 + z^2 \le 4</span> the shell between two spheres.</dd>
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
       <li>Press 'x² + y² = 4'. The red circle is the answer in the plane, the blue cylinder the answer in space: z is missing from the equation, so any z works.</li>
-      <li>In 'sphere ∩ plane', move k: the circle where the two surfaces meet (two equations = a curve) grows and shrinks, and vanishes when |k| > 3.</li>
+      <li>In 'sphere ∩ plane', move k: the circle where the two surfaces meet (two equations = a curve) grows and shrinks, and vanishes when |k| > 3 (the sphere in the figure has radius 3; the one in the example below has radius 5).</li>
     </ol></div>
     <div class="ctl">
       <div class="seg" id="i3s"><span>Equation</span>
@@ -144,9 +145,9 @@
     <div class="read" id="r3" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="z = k \qquad x^2 + y^2 = 4 \qquad \begin{cases} x^2 + y^2 + z^2 = 25 \\ z = 3 \end{cases} \Rightarrow\; x^2 + y^2 = 16,\ z = 3"></div>
-  <p class="say">In words: space has three freedoms. One equation ties one of them, leaving two: a surface. Two equations leave one: a curve. Three usually leave a point. A variable missing from the equation is an untied freedom, so the surface runs on forever in that direction.</p>
+  <p class="say">In words: a point of space is fixed by three numbers. One equation pins down one of them, leaving two free choices: a surface. Two equations leave one: a curve. Three usually leave a point. A variable missing from the equation can take any value, so the surface runs on forever in that direction.</p>
   <div class="ex"><p class="tag">WORKED EXAMPLE</p>
-    <p>The intersection of the sphere <span class="m" data-tex="x^2 + y^2 + z^2 = 25">x^2 + y^2 + z^2 = 25</span> with the plane <span class="m" data-tex="z = 3">z = 3</span>: substituting gives <span class="m" data-tex="x^2 + y^2 = 25 - 9 = 16">x^2 + y^2 = 25 - 9 = 16</span>, a circle of radius 4 floating at height 3. For <span class="m" data-tex="z = 5">z = 5</span> it is the single point (0, 0, 5); for <span class="m" data-tex="z = 6">z = 6</span> there is no intersection.</p></div>
+    <p>The curve where the sphere <span class="m" data-tex="x^2 + y^2 + z^2 = 25">x^2 + y^2 + z^2 = 25</span> meets the plane <span class="m" data-tex="z = 3">z = 3</span> (a trace of the sphere): substituting gives <span class="m" data-tex="x^2 + y^2 = 25 - 9 = 16">x^2 + y^2 = 25 - 9 = 16</span>, a circle of radius 4 floating at height 3. For <span class="m" data-tex="z = 5">z = 5</span> it is the single point (0, 0, 5); for <span class="m" data-tex="z = 6">z = 6</span> there is no intersection.</p></div>
   <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §2.2</b> (planes parallel to the coordinate planes), <b>§2.6</b> (cylindrical surfaces, traces).</p>
   <p class="key"><b>One line to remember.</b> In space one equation = a surface, two equations = a curve; the surface runs on forever along any missing variable.</p>
 </section>
@@ -160,6 +161,8 @@
     <dt>component</dt><dd>The walk in each of the three directions, <span class="m" data-tex="\langle v_1, v_2, v_3\rangle">\langle v_1, v_2, v_3\rangle</span>; angle brackets ⟨ ⟩ keep it apart from a point's coordinates ( ).</dd>
     <dt>position vector</dt><dd>The vector from the origin to a point P; its components are P's coordinates.</dd>
     <dt>zero vector</dt><dd><span class="m" data-tex="\mathbf{0} = \langle 0, 0, 0\rangle">\mathbf{0} = \langle 0, 0, 0\rangle</span>: the move that goes nowhere.</dd>
+    <dt>|v|</dt><dd>The length of the vector = the length of its arrow (§6).</dd>
+    <dt>point + vector</dt><dd>The point you reach by walking that vector from the point: <span class="m" data-tex="P + \overrightarrow{PQ} = Q">P + \overrightarrow{PQ} = Q</span>.</dd>
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
@@ -187,7 +190,7 @@
     <dt>linear combination</dt><dd><span class="m" data-tex="s\mathbf{a} + t\mathbf{b}">s\mathbf{a} + t\mathbf{b}</span>: stretch two vectors and add. If a and b are not parallel, these cover one plane through the origin.</dd>
     <dt>parallel</dt><dd><span class="m" data-tex="\mathbf{u}">\mathbf{u}</span> and <span class="m" data-tex="\mathbf{v}">\mathbf{v}</span> are parallel when <span class="m" data-tex="\mathbf{u} = c\,\mathbf{v}">\mathbf{u} = c\,\mathbf{v}</span> for some c (all component ratios equal).</dd>
   </dl></div>
-  <div class="derive" aria-label="Addition derivation strip: a's three walks, b's three walks, regrouping by direction">
+  <div class="derive" aria-label="Addition derivation figure: a's three walks, b's three walks, regrouping by direction">
     <div class="dstep"><span class="dn">1</span><canvas id="d5a" aria-label="a as three walks"></canvas>
       <p class="dt">a = three walks: 3 in x, 1 in y, 0 in z.</p>
       <div class="dm" data-tex="\Cr{\mathbf a} = \langle \Co{3}, \Cg{1}, \Cb{0} \rangle"></div></div>
@@ -216,7 +219,7 @@
     <canvas id="cv5" aria-label="The parallelogram of vector addition, scalar multiples and the plane covered by two vectors"></canvas>
     <div class="read" id="r5" aria-live="polite"></div>
   </div>
-  <p class="say">In words: moves made one after another = the walks merged by direction, so components add. <span class="m" data-tex="c\mathbf a">c\mathbf a</span> multiplies every walk by c, so each component is multiplied by c. The difference <span class="m" data-tex="\mathbf a - \mathbf b">\mathbf a - \mathbf b</span> is the vector from b's tip to a's tip.</p>
+  <p class="say">In words: moves made one after another = the walks merged by direction, so components add. <span class="m" data-tex="c\mathbf a">c\mathbf a</span> multiplies every walk by c, so each component is multiplied by c. The difference is <span class="m" data-tex="\mathbf a - \mathbf b = \mathbf a + (-1)\mathbf b">\mathbf a - \mathbf b = \mathbf a + (-1)\mathbf b</span>; with both vectors starting at the same point, it is the vector from b's tip to a's tip (<span class="m" data-tex="\mathbf b + (\mathbf a - \mathbf b) = \mathbf a">\mathbf b + (\mathbf a - \mathbf b) = \mathbf a</span>).</p>
   <div class="ex"><p class="tag">WORKED EXAMPLE</p>
     <p><span class="m" data-tex="\mathbf a = \langle 3, 1, 0\rangle">\mathbf a = \langle 3, 1, 0\rangle</span>, <span class="m" data-tex="\mathbf b = \langle 1, 2, 2\rangle">\mathbf b = \langle 1, 2, 2\rangle</span>: <span class="m" data-tex="\mathbf a + \mathbf b = \langle 4, 3, 2\rangle">\mathbf a + \mathbf b = \langle 4, 3, 2\rangle</span>, <span class="m" data-tex="2\mathbf a - \mathbf b = \langle 5, 0, -2\rangle">2\mathbf a - \mathbf b = \langle 5, 0, -2\rangle</span>. Lengths: <span class="m" data-tex="|\mathbf a + \mathbf b| = \sqrt{29} \approx 5.385">|\mathbf a + \mathbf b| = \sqrt{29} \approx 5.385</span>, <span class="m" data-tex="|\mathbf a| + |\mathbf b| = \sqrt{10} + 3 \approx 6.162">|\mathbf a| + |\mathbf b| = \sqrt{10} + 3 \approx 6.162</span>. One side of a triangle is shorter than the other two together, so always <span class="m" data-tex="|\mathbf a + \mathbf b| \le |\mathbf a| + |\mathbf b|">|\mathbf a + \mathbf b| \le |\mathbf a| + |\mathbf b|</span> (the triangle inequality).</p></div>
   <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §2.1</b> (vector operations and their properties), <b>§2.2</b>.</p>
@@ -231,7 +234,7 @@
     <dt>|v|</dt><dd>The length of a vector (magnitude, norm): the distance formula itself.</dd>
     <dt>unit vector</dt><dd>A vector of length 1; <span class="m" data-tex="\mathbf u = \mathbf v / |\mathbf v|">\mathbf u = \mathbf v / |\mathbf v|</span> is the unit vector in v's direction.</dd>
     <dt>i, j, k</dt><dd>Standard basis vectors <span class="m" data-tex="\mathbf i = \langle 1, 0, 0\rangle">\mathbf i = \langle 1, 0, 0\rangle</span>, <span class="m" data-tex="\mathbf j = \langle 0, 1, 0\rangle">\mathbf j = \langle 0, 1, 0\rangle</span>, <span class="m" data-tex="\mathbf k = \langle 0, 0, 1\rangle">\mathbf k = \langle 0, 0, 1\rangle</span>: one step along each axis.</dd>
-    <dt>α, β, γ</dt><dd>Direction angles between v and the x, y, z axes; the components of the unit vector are <span class="m" data-tex="\cos\alpha, \cos\beta, \cos\gamma">\cos\alpha, \cos\beta, \cos\gamma</span> (the direction cosines).</dd>
+    <dt>α, β, γ</dt><dd>Direction angles between v and the positive x, y, z axes (0°–180°); the components of the unit vector are <span class="m" data-tex="\cos\alpha, \cos\beta, \cos\gamma">\cos\alpha, \cos\beta, \cos\gamma</span> (the direction cosines).</dd>
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
@@ -242,7 +245,7 @@
     <div class="read" id="r6" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="|\mathbf v| = \sqrt{\Co{v_1}^2 + \Cg{v_2}^2 + \Cb{v_3}^2}, \qquad \mathbf u = \frac{\mathbf v}{|\mathbf v|} = \langle \cos\alpha, \cos\beta, \cos\gamma \rangle, \qquad \mathbf v = \Co{v_1}\,\mathbf i + \Cg{v_2}\,\mathbf j + \Cb{v_3}\,\mathbf k"></div>
-  <p class="say">In words: dividing by the length shrinks every walk by the same ratio, so the direction stays and the length becomes 1. The unit vector's x component is how far an arrow of length 1 goes along x, which is <span class="m" data-tex="\cos\alpha">\cos\alpha</span> (a right triangle with hypotenuse 1). Writing with i, j, k shows directly how many steps go along each axis.</p>
+  <p class="say">In words: dividing by the length shrinks every walk by the same ratio, so the direction stays and the length becomes 1. The unit vector's x component is how far an arrow of length 1 goes along x, which is <span class="m" data-tex="\cos\alpha">\cos\alpha</span> (the right triangle formed by the origin, u's tip and the foot <span class="m" data-tex="(u_1, 0, 0)">(u_1, 0, 0)</span> dropped from the tip to the x axis: hypotenuse 1, side next to α equal to <span class="m" data-tex="u_1">u_1</span>). Writing with i, j, k shows directly how many steps go along each axis.</p>
   <div class="ex"><p class="tag">WORKED EXAMPLE</p>
     <p><span class="m" data-tex="\mathbf v = \langle 2, -1, 2\rangle = 2\mathbf i - \mathbf j + 2\mathbf k">\mathbf v = \langle 2, -1, 2\rangle = 2\mathbf i - \mathbf j + 2\mathbf k</span>: <span class="m" data-tex="|\mathbf v| = \sqrt{4 + 1 + 4} = 3">|\mathbf v| = \sqrt{4 + 1 + 4} = 3</span>, <span class="m" data-tex="\mathbf u = \langle 2/3, -1/3, 2/3\rangle">\mathbf u = \langle 2/3, -1/3, 2/3\rangle</span>. The vector of length 10 in the same direction is <span class="m" data-tex="10\mathbf u \approx \langle 6.667, -3.333, 6.667\rangle">10\mathbf u \approx \langle 6.667, -3.333, 6.667\rangle</span>. Direction angles: <span class="m" data-tex="\alpha = \gamma = \arccos(2/3) \approx 48.19°">\alpha = \gamma = \arccos(2/3) \approx 48.19°</span>, <span class="m" data-tex="\beta = \arccos(-1/3) \approx 109.47°">\beta = \arccos(-1/3) \approx 109.47°</span> (more than 90° because the y component is negative).</p></div>
   <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §2.1–2.2</b> (unit vectors, standard unit vectors), <b>§2.3</b> (direction angles).</p>
@@ -255,8 +258,10 @@
   <div class="ask"><p class="tag">QUESTION</p><p>An 80 N lamp hangs from three cables tied to the ceiling. How hard does each cable pull?</p></div>
   <div class="abbr"><p class="tag">SYMBOLS AND TERMS IN THIS SECTION</p><dl>
     <dt>force (N)</dt><dd>A vector with size and direction, measured in newtons.</dd>
+    <dt>set-up</dt><dd>Put the ring where the three cables meet at the origin, with z pointing up. The anchors are A(−2, −1, 2), B(2, −1, 2), C(1, 2, 2) (m); every cable is 3 m long, so <span class="m" data-tex="\mathbf u_A = \langle -2, -1, 2\rangle/3">\mathbf u_A = \langle -2, -1, 2\rangle/3</span> and the 1/3 and 2/3 appear. The weight points down: <span class="m" data-tex="\mathbf W = \langle 0, 0, -80\rangle">\mathbf W = \langle 0, 0, -80\rangle</span> N.</dd>
     <dt>tension</dt><dd>The size <span class="m" data-tex="T">T</span> of the pull a cable exerts along itself; a cable cannot push, so <span class="m" data-tex="T \ge 0">T \ge 0</span>.</dd>
     <dt>equilibrium</dt><dd>At rest: the forces add up to the zero vector.</dd>
+    <dt>force polygon</dt><dd>The forces drawn tip to tail; when they add to 0 the path returns to its start and closes.</dd>
   </dl></div>
   <div class="row2">
     <div class="stage">
@@ -269,6 +274,7 @@
   <div class="stage">
     <div class="guide"><p class="tag">THINGS TO TRY</p><ol class="try">
       <li>Drag the anchors A, B, C (square dots) on the ceiling. The force polygon on the right always closes (sum = 0). The two pictures rotate together.</li>
+      <li>In this section the colours tell the cables apart: red A, violet B, green C, blue the weight (not the x, y, z colours).</li>
       <li>Move C toward A and B and some tension turns negative: that cable would have to push, which is impossible (red warning).</li>
     </ol></div>
     <div class="ctl"><label>weight W <input type="range" id="i7w" min="20" max="120" step="5" value="80"><output id="o7w"></output></label> <button type="button" id="b7r">Reset anchors</button></div>
@@ -279,8 +285,8 @@
   <div class="ex"><p class="tag">WORKED EXAMPLE</p>
     <ol>
       <li>From the ring to the anchors: A(−2, −1, 2), B(2, −1, 2), C(1, 2, 2) (m). All three lengths are <span class="m" data-tex="\sqrt{4 + 1 + 4} = 3">\sqrt{4 + 1 + 4} = 3</span>, so <span class="m" data-tex="\mathbf u_A = \langle -2, -1, 2\rangle / 3">\mathbf u_A = \langle -2, -1, 2\rangle / 3</span> and so on.</li>
-      <li>z equation: <span class="m" data-tex="T_A + T_B + T_C = 120">T_A + T_B + T_C = 120</span>. y equation: <span class="m" data-tex="T_A + T_B = 2T_C">T_A + T_B = 2T_C</span> → <span class="m" data-tex="3T_C = 120">3T_C = 120</span>, <span class="m" data-tex="T_C = 40">T_C = 40</span> N, <span class="m" data-tex="T_A + T_B = 80">T_A + T_B = 80</span>.</li>
-      <li>x equation: <span class="m" data-tex="-2T_A + 2T_B + 40 = 0">-2T_A + 2T_B + 40 = 0</span> → <span class="m" data-tex="T_B - T_A = -20">T_B - T_A = -20</span> → <span class="m" data-tex="T_A = 50">T_A = 50</span> N, <span class="m" data-tex="T_B = 30">T_B = 30</span> N.</li>
+      <li>z equation: <span class="m" data-tex="\tfrac23(T_A + T_B + T_C) = 80">\tfrac23(T_A + T_B + T_C) = 80</span> N → <span class="m" data-tex="T_A + T_B + T_C = 120">T_A + T_B + T_C = 120</span> N. y equation: <span class="m" data-tex="T_A + T_B = 2T_C">T_A + T_B = 2T_C</span> → <span class="m" data-tex="3T_C = 120">3T_C = 120</span> N, <span class="m" data-tex="T_C = 40">T_C = 40</span> N, <span class="m" data-tex="T_A + T_B = 80">T_A + T_B = 80</span> N.</li>
+      <li>x equation: <span class="m" data-tex="-2T_A + 2T_B + 40\ \text{N} = 0">-2T_A + 2T_B + 40\ \text{N} = 0</span> → <span class="m" data-tex="T_B - T_A = -20">T_B - T_A = -20</span> N → <span class="m" data-tex="T_A = 50">T_A = 50</span> N, <span class="m" data-tex="T_B = 30">T_B = 30</span> N.</li>
       <li>The tensions add to 120 N, more than the 80 N weight: the cables are slanted, so part of each pull goes sideways, and the sideways parts cancel one another.</li>
     </ol></div>
   <p class="ref">Read more: <b>OpenStax Calculus Vol. 3 §2.1–2.2</b> (applications of vectors: forces).</p>
@@ -312,19 +318,19 @@
   <div class="tip"><p class="tag">WHAT EXAMS USUALLY ASK FROM THIS CHAPTER</p><ul class="plain">
     <li>Center and radius of a sphere by completing squares, a sphere from the two ends of a diameter, where a sphere meets a coordinate plane or axis.</li>
     <li>Describing in words the surface or region given by an equation or inequality (a missing variable = a cylinder, spherical shells).</li>
-    <li>Distance, midpoints and division points, a vector with a given length and direction (unit vectors).</li>
+    <li>Distance, midpoints and points a given fraction along a segment, a vector with a given length and direction (unit vectors).</li>
     <li>Tensions in two or three ropes holding a weight (sum of forces = 0, per component).</li>
   </ul></div>
-  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: sphere from a diameter + intersections</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: sphere from a diameter + traces</span><span class="chip lvl">★★</span><span class="chip">about 8 min</span></p>
     <p class="q"><b>E1.</b> A sphere has the points A(1, −2, 3) and B(5, 4, −1) as the ends of a diameter.</p>
     <ol class="parts"><li>Write the equation of the sphere.</li><li>Find the curve where the sphere meets the xz-plane.</li><li>Find every point where the sphere meets the z axis.</li></ol>
     <details><summary>Show the solution</summary><ol class="stepsol">
-      <li>Center = midpoint of the diameter = ((1 + 5)/2, (−2 + 4)/2, (3 − 1)/2) = (3, 1, 1). <span class="m" data-tex="|AB|^2 = 16 + 36 + 16 = 68">|AB|^2 = 16 + 36 + 16 = 68</span>, and the radius is half of <span class="m" data-tex="|AB|">|AB|</span>, so <span class="m" data-tex="r^2 = 68/4 = 17">r^2 = 68/4 = 17</span>.</li>
+      <li>Center = midpoint of the diameter = ((1 + 5)/2, (−2 + 4)/2, (3 − 1)/2) = (3, 1, 1). <span class="m" data-tex="|AB|^2 = 16 + 36 + 16 = 68">|AB|^2 = 16 + 36 + 16 = 68</span>, and the radius is half of <span class="m" data-tex="|AB|">|AB|</span>, so <span class="m" data-tex="r^2 = (|AB|/2)^2 = 68/4 = 17">r^2 = (|AB|/2)^2 = 68/4 = 17</span>.</li>
       <li>(a) <span class="m" data-tex="(x - 3)^2 + (y - 1)^2 + (z - 1)^2 = 17">(x - 3)^2 + (y - 1)^2 + (z - 1)^2 = 17</span>.</li>
       <li>(b) Put <span class="m" data-tex="y = 0">y = 0</span>: <span class="m" data-tex="(x - 3)^2 + (z - 1)^2 = 17 - 1 = 16">(x - 3)^2 + (z - 1)^2 = 17 - 1 = 16</span>, a circle in the xz-plane with center (3, 0, 1) and radius 4.</li>
-      <li>(c) The z axis is <span class="m" data-tex="x = y = 0">x = y = 0</span>: <span class="m" data-tex="9 + 1 + (z - 1)^2 = 17">9 + 1 + (z - 1)^2 = 17</span> → <span class="m" data-tex="(z - 1)^2 = 7">(z - 1)^2 = 7</span> → <span class="m" data-tex="z = 1 \pm \sqrt7">z = 1 \pm \sqrt7</span>, the points (0, 0, 3.646) and (0, 0, −1.646).</li>
+      <li>(c) The z axis is <span class="m" data-tex="x = y = 0">x = y = 0</span>: <span class="m" data-tex="9 + 1 + (z - 1)^2 = 17">9 + 1 + (z - 1)^2 = 17</span> → <span class="m" data-tex="(z - 1)^2 = 7">(z - 1)^2 = 7</span> → <span class="m" data-tex="z = 1 \pm \sqrt7">z = 1 \pm \sqrt7</span>, the points <span class="m" data-tex="(0, 0, 1 + \sqrt7) \approx (0, 0, 3.646)">(0, 0, 1 + \sqrt7) \approx (0, 0, 3.646)</span> and <span class="m" data-tex="(0, 0, 1 - \sqrt7) \approx (0, 0, -1.646)">(0, 0, 1 - \sqrt7) \approx (0, 0, -1.646)</span>.</li>
     </ol><p class="pitfall"><b>Common mistake</b> Using |AB| as the radius (<span class="m" data-tex="r^2 = 68">r^2 = 68</span>). |AB| is the diameter.</p></details></div>
-  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: unit vectors, division points, scaling to a length</span><span class="chip lvl">★</span><span class="chip">about 5 min</span></p>
+  <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: unit vectors, a point along a segment, scaling to a length</span><span class="chip lvl">★</span><span class="chip">about 5 min</span></p>
     <p class="q"><b>E2.</b> For P(2, −1, 0) and Q(4, 3, 4)</p>
     <ol class="parts"><li>find the unit vector pointing from P toward Q;</li><li>find the point R on segment PQ one quarter of the way from P to Q;</li><li>find the vector of length 9 pointing from Q toward P.</li></ol>
     <details><summary>Show the solution</summary><ol class="stepsol">
@@ -346,7 +352,7 @@
       <li><span class="m" data-tex="\mathbf T_1 = T_1\langle -\cos30°, \sin30°\rangle">\mathbf T_1 = T_1\langle -\cos30°, \sin30°\rangle</span>, <span class="m" data-tex="\mathbf T_2 = T_2\langle \cos45°, \sin45°\rangle">\mathbf T_2 = T_2\langle \cos45°, \sin45°\rangle</span>, <span class="m" data-tex="\mathbf W = \langle 0, -100\rangle">\mathbf W = \langle 0, -100\rangle</span>; they add to 0.</li>
       <li>x: <span class="m" data-tex="T_1\cos30° = T_2\cos45°">T_1\cos30° = T_2\cos45°</span> → <span class="m" data-tex="T_2 = T_1\sqrt3/\sqrt2">T_2 = T_1\sqrt3/\sqrt2</span>.</li>
       <li>y: <span class="m" data-tex="T_1\sin30° + T_2\sin45° = 100">T_1\sin30° + T_2\sin45° = 100</span> → <span class="m" data-tex="T_1(\tfrac12 + \tfrac{\sqrt3}{2}) = 100">T_1(\tfrac12 + \tfrac{\sqrt3}{2}) = 100</span> → <span class="m" data-tex="T_1 = \dfrac{200}{1 + \sqrt3} = 100(\sqrt3 - 1) \approx 73.21">T_1 = \dfrac{200}{1 + \sqrt3} = 100(\sqrt3 - 1) \approx 73.21</span> N.</li>
-      <li><span class="m" data-tex="T_2 = 150\sqrt2 - 50\sqrt6 \approx 89.66">T_2 = 150\sqrt2 - 50\sqrt6 \approx 89.66</span> N. The steeper rope carries more.</li>
+      <li><span class="m" data-tex="T_2 = T_1\sqrt3/\sqrt2 = 100(\sqrt3 - 1)\sqrt3/\sqrt2 = 50\sqrt2\,(3 - \sqrt3) = 150\sqrt2 - 50\sqrt6 \approx 89.66">T_2 = T_1\sqrt3/\sqrt2 = 100(\sqrt3 - 1)\sqrt3/\sqrt2 = 50\sqrt2\,(3 - \sqrt3) = 150\sqrt2 - 50\sqrt6 \approx 89.66</span> N. The steeper rope carries more.</li>
     </ol><p class="pitfall"><b>Common mistake</b> Using sin for the horizontal component when the angle is measured from the horizontal. Mark where each angle is measured on a sketch first.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">Type: a right triangle from distances</span><span class="chip lvl">★</span><span class="chip">about 5 min</span></p>
     <p class="q"><b>E5.</b> Show that A(1, 1, 1), B(3, 2, 3), C(2, −1, 1) are the vertices of a right triangle, and find the vertex with the right angle and the area.</p>
@@ -360,14 +366,14 @@
     <details><summary>Show the solution</summary><ol class="stepsol">
       <li><span class="m" data-tex="(x - 1)^2 + y^2 + (z - 2)^2 = (x - 3)^2 + (y - 4)^2 + z^2">(x - 1)^2 + y^2 + (z - 2)^2 = (x - 3)^2 + (y - 4)^2 + z^2</span>; the squares <span class="m" data-tex="x^2, y^2, z^2">x^2, y^2, z^2</span> cancel on both sides.</li>
       <li>What remains: <span class="m" data-tex="4x + 8y - 4z - 20 = 0">4x + 8y - 4z - 20 = 0</span> → <span class="m" data-tex="x + 2y - z = 5">x + 2y - z = 5</span>.</li>
-      <li>A plane (the perpendicular bisector plane of AB). Check: the midpoint (2, 2, 1) gives 2 + 4 − 1 = 5. The coefficients ⟨1, 2, −1⟩ are parallel to <span class="m" data-tex="\overrightarrow{AB} = \langle 2, 4, -2\rangle">\overrightarrow{AB} = \langle 2, 4, -2\rangle</span> (the normal of chapter 3).</li>
+      <li>The plane through the midpoint M(2, 2, 1) of AB perpendicular to AB (the perpendicular bisector plane). That one linear equation in x, y, z draws a plane is shown in chapter 3. Check: the midpoint gives 2 + 4 − 1 = 5. The coefficients ⟨1, 2, −1⟩ are parallel to <span class="m" data-tex="\overrightarrow{AB} = \langle 2, 4, -2\rangle">\overrightarrow{AB} = \langle 2, 4, -2\rangle</span> (chapter 3 calls this vector the plane's normal).</li>
     </ol><p class="pitfall"><b>Common mistake</b> Sign errors while expanding; always check that the midpoint satisfies the result.</p></details></div>
 </section>
 
 <!-- 10 -->
 <section id="sm">
   <h2 data-short="MATLAB practice"><span class="no">10</span>MATLAB practice</h2>
-  <p class="note">UMD MATH 241 uses MATLAB in every section. Copy the code below into MATLAB. The expected values were checked by doing the same calculation in Python (tools/ch01_numbers.py); MATLAB itself was not available here, so check the plots yourself.</p>
+  <p class="note">UMD MATH 241 uses MATLAB. Copy the code below into MATLAB. The expected values were checked by doing the same calculation in Python; check the plots in MATLAB yourself.</p>
   <div class="prob"><p class="q"><b>M1.</b> <b class="qt">Two points, three walks, a distance</b> Draw the segment between two points with its three walks and compute the distance.</p>
     <div class="codebox"><pre>P1 = [1 0 -1];  P2 = [3 3 5];
 d  = norm(P2 - P1)          % distance
@@ -379,7 +385,7 @@ axis equal; grid on; xlabel x; ylabel y; zlabel z; view(35, 25)</pre></div>
   <div class="prob"><p class="q"><b>M2.</b> <b class="qt">Vector addition and unit vectors</b> Draw a, b and a + b tip to tail with quiver3 and compute a unit vector.</p>
     <div class="codebox"><pre>a = [3 1 0];  b = [1 2 2];
 s = a + b
-quiver3(0,0,0, a(1),a(2),a(3), 0, 'r', 'LineWidth', 2); hold on
+quiver3(0,0,0, a(1),a(2),a(3), 0, 'r', 'LineWidth', 2); hold on   % 0 = no auto-scaling
 quiver3(a(1),a(2),a(3), b(1),b(2),b(3), 0, 'm', 'LineWidth', 2)
 quiver3(0,0,0, s(1),s(2),s(3), 0, 'k', 'LineWidth', 2)
 axis equal; grid on; view(35, 25)
@@ -390,13 +396,13 @@ check = norm(a + b) <= norm(a) + norm(b)   % triangle inequality</pre></div>
 nb = 3
 ub = 0.3333 0.6667 0.6667
 check = 1 (true: 5.3852 ≤ 6.1623)</p></details></div>
-  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">Three cable tensions</b> Solve the equilibrium of §7 as the matrix equation <span class="m" data-tex="U\,\mathbf T = (0, 0, W)">U\,\mathbf T = (0, 0, W)</span>, whose columns are the three cables' unit vectors.</p>
+  <div class="prob"><p class="q"><b>M3.</b> <b class="qt">Three cable tensions</b> Solve the equilibrium of §7 as the matrix equation <span class="m" data-tex="U\,\mathbf T = (0, 0, W)">U\,\mathbf T = (0, 0, W)</span>. The columns of U are the three cables' unit vectors and <span class="m" data-tex="\mathbf T = (T_A, T_B, T_C)">\mathbf T = (T_A, T_B, T_C)</span>, so <span class="m" data-tex="U\mathbf T = T_A\mathbf u_A + T_B\mathbf u_B + T_C\mathbf u_C">U\mathbf T = T_A\mathbf u_A + T_B\mathbf u_B + T_C\mathbf u_C</span> (the sum of the tensions), which must equal (0, 0, W), the push that holds up the weight. W is the size of the weight (N). <code>U \ b</code> is MATLAB's command for solving this system.</p>
     <div class="codebox"><pre>A = [-2 -1 2];  B = [2 -1 2];  C = [1 2 2];  W = 80;
 U = [A/norm(A); B/norm(B); C/norm(C)]';   % columns = unit vectors
 T = U \ [0; 0; W]                          % tensions TA, TB, TC
 closing = U*T - [0; 0; W]                  % does the polygon close?</pre></div>
     <details><summary>Expected results</summary><p class="mlout">T = 50  30  40   (N)
-closing = 0 0 0  (up to round-off)</p><p>Try C = (−1, −2, 2) instead of (1, 2, 2): one tension comes out negative (a cable cannot push, so that layout cannot hold the lamp).</p></details></div>
+closing = 0 0 0  (up to round-off)</p><p>Try C = (−1, −2, 2) instead of (1, 2, 2): one tension comes out negative, T = 150, 90, −120 (a cable cannot push, so that layout cannot hold the lamp).</p></details></div>
 </section>
 
 <!-- 11 -->
@@ -434,7 +440,7 @@ closing = 0 0 0  (up to round-off)</p><p>Try C = (−1, −2, 2) instead of (1, 
       <tr><td>T</td><td>tension</td><td>the size of a cable's pull</td></tr>
     </tbody>
   </table></div>
-  <p class="note">Next: chapter 2, dot and cross products. Two products that measure 'how much in the same direction' (dot) and 'how much across, and which way' (cross), derived from this chapter's distance formula.</p>
+  <p class="note">Next: chapter 2, dot and cross products. Two products that measure 'how much in the same direction' (dot) and 'how much across, and which way' (cross), the dot product derived from this chapter's distance formula and the law of cosines, the cross product from parallelogram areas and shadows.</p>
 </section>
 </main>
 </div>

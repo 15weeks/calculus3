@@ -4,7 +4,7 @@
 "use strict";
 
 const H3 = w => Math.round(Math.min(470, Math.max(300, w * 0.64)));   // 3D 그림 높이 / 3D figure height
-const HS = w => Math.round(Math.min(230, Math.max(180, w * 0.86)));   // 유도 띠 그림 높이 / derivation-strip picture height
+const HS = w => Math.round(Math.min(230, Math.max(180, w * 0.86)));   // 유도 그림 그림 높이 / derivation-strip picture height
 const snap = (v, st = 0.5) => Math.round(v / st) * st;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const O3 = [0, 0, 0];
@@ -58,19 +58,19 @@ function eqStr(n, d) {
     const mag = Math.abs(Math.abs(a) - 1) < 1e-9 ? "" : fx(Math.abs(a), 2);
     s += (s ? (a > 0 ? " + " : " − ") : (a > 0 ? "" : "−")) + mag + nm;
   });
-  return (s || "0") + " = " + fx(d, 2);
+  return (s || "0") + "" + eqT(d, 2) + fx(d, 2);
 }
-/* 대칭 방정식 글자 / symmetric equations as text */
+/* symmetric equations 글자 / symmetric equations as text */
 function symStr(P, v) {
   const nm = ["x", "y", "z"], parts = [], fixed = [];
   nm.forEach((s, k) => {
-    if (Math.abs(v[k]) < 1e-9) { fixed.push(`${s} = ${fx(P[k], 2)}`); return; }
+    if (Math.abs(v[k]) < 1e-9) { fixed.push(`${s}${eqT(P[k], 2)}${fx(P[k], 2)}`); return; }
     const num = Math.abs(P[k]) < 1e-9 ? s : `(${s} ${P[k] > 0 ? "−" : "+"} ${fx(Math.abs(P[k]), 2)})`;
     parts.push(Math.abs(v[k] - 1) < 1e-9 ? num : `${num}/${v[k] < 0 ? "(" + fx(v[k], 2) + ")" : fx(v[k], 2)}`);
   });
   return parts.join(" = ") + (fixed.length ? (parts.length ? ", " : "") + fixed.join(", ") : "");
 }
-/* 원점에서 나가는 연한 세 축 (유도 띠용) / faint axis stubs from the origin (for strips) */
+/* 원점에서 나가는 연한 세 축 (유도 그림용) / faint axis stubs from the origin (for strips) */
 function stubs(S, c, L = [4.2, 2.6, 3.2]) {
   const g = { color: c.line, lw: 1, bias: -50 };
   S.curve([O3, [L[0], 0, 0]], g); S.curve([O3, [0, L[1], 0]], g); S.curve([O3, [0, 0, L[2]]], g);
@@ -80,7 +80,7 @@ function stubs(S, c, L = [4.2, 2.6, 3.2]) {
   S.point(O3, { r: 3, fill: c.muted });
 }
 
-/* ---------- §1 직선 식 유도 띠 / line-equation derivation strip ---------- */
+/* ---------- §1 직선 식 유도 그림 / line-equation derivation figure ---------- */
 (function () {
   const P0 = [1, 0, 2], v = [2, 1, -1], at = t => V3.add(P0, V3.mul(v, t));
   const opt = { az: -60, el: 18, range: 3.3, center: [2.4, 0.9, 1.1], hint: false };
@@ -104,7 +104,7 @@ function stubs(S, c, L = [4.2, 2.6, 3.2]) {
     S.curve([at(-1.2), at(0), at(1), at(2.4)], { color: c.ink, lw: 2.4 });
     S.arrow(O3, P0, { color: c.fa, lw: 2.2, head: 9, alpha: 0.5 });
     S.arrow(O3, at(2), { color: c.muted, lw: 1.4, head: 8, dash: [4, 3] });
-    [-1, 0, 1, 2].forEach(t => { S.point(at(t), { r: 4, fill: t === 0 ? c.fa : c.ink }); S.label(at(t), "t = " + fx(t, 0), { color: c.ink, size: 11, dx: 4, dy: -10 }); });
+    [-1, 0, 1, 2].forEach(t => { S.point(at(t), { r: 4, fill: t === 0 ? c.fa : c.ink }); S.label(at(t), "t" + eqT(t, 0) + fx(t, 0), { color: c.ink, size: 11, dx: 4, dy: -10 }); });
   }, opt);
   link3([fa, fb, fc]);
 })();
@@ -136,10 +136,10 @@ function stubs(S, c, L = [4.2, 2.6, 3.2]) {
   });
   function upd() {
     const P = V3.add(P0, V3.mul(v, t)), nm = ["x", "y", "z"];
-    const par = nm.map((s, k) => `${s} = ${fx(P0[k], 2)} ${v[k] < 0 ? "−" : "+"} ${fx(Math.abs(v[k]), 2)}t`).join(", ");
+    const par = nm.map((s, k) => `${s}${eqT(P0[k], 2)}${fx(P0[k], 2)} ${v[k] < 0 ? "−" : "+"} ${fx(Math.abs(v[k]), 2)}t`).join(", ");
     setText("r1", tr(
-      `r(t) = ${vtxt(P0)} + t ${vtxt(v)} → t = ${fx(t, 1)}: P = ${pt(P)}\nparametric: ${par}\nsymmetric: ${symStr(P0, v)}`,
-      `r(t) = ${vtxt(P0)} + t ${vtxt(v)} → t = ${fx(t, 1)}: P = ${pt(P)}\nparametric: ${par}\nsymmetric: ${symStr(P0, v)}`));
+      `r(t) = ${vtxt(P0)} + t ${vtxt(v)} → t${eqT(t, 1)}${fx(t, 1)}: P = ${pt(P)}\nparametric: ${par}\nsymmetric: ${symStr(P0, v)}`,
+      `r(t) = ${vtxt(P0)} + t ${vtxt(v)} → t${eqT(t, 1)}${fx(t, 1)}: P = ${pt(P)}\nparametric: ${par}\nsymmetric: ${symStr(P0, v)}`));
     f.repaint();
   }
   bindRange("i1t", "o1t", s => fx(s, 1), s => { t = s; upd(); });
@@ -172,7 +172,7 @@ function stubs(S, c, L = [4.2, 2.6, 3.2]) {
     if (R.kind === "meet") { S.point(R.A, { r: 7, fill: c.bg, stroke: c.ink, ring: true, bias: 0.5 }); S.label(R.A, pt(R.A, 2), { color: c.ink, size: 12, w: "700" }); }
     else if (R.kind !== "same") {
       S.seg(R.A, R.B, { color: c.ink, lw: 2.6, dash: [5, 3], bias: 0.5 }); S.point(R.A, { r: 4, fill: c.ink }); S.point(R.B, { r: 4, fill: c.ink });
-      S.label(V3.lerp(R.A, R.B, 0.5), "d = " + fx(R.dist, 3), { color: c.ink, size: 12.5, w: "700" });
+      S.label(V3.lerp(R.A, R.B, 0.5), "D" + eqT(R.dist, 3) + fx(R.dist, 3), { color: c.ink, size: 12.5, w: "700" });
     }
   }, {
     az: -40, el: 20, range: 4.5, center: [1.2, 0.8, 0.8],
@@ -187,17 +187,17 @@ function stubs(S, c, L = [4.2, 2.6, 3.2]) {
   function upd() {
     const R = rel(), head = `L₁: ${vtxt(L1.P)} + t ${vtxt(L1.v)} · L₂: ${vtxt(L2.P)} + s ${vtxt(L2.v)}\n`;
     let s;
-    if (R.kind === "same") s = tr("방향이 평행하고 viscosity 겹침: 같은 직선입니다.", "Parallel directions and a shared point: the same line.");
+    if (R.kind === "same") s = tr("방향이 평행하고 한 점을 함께 지남: 같은 직선입니다.", "Parallel directions and a shared point: the same line.");
     else if (R.kind === "par") s = tr(`v₁ × v₂ = 0 → 평행. 두 직선 사이 거리 ${fx(R.dist, 3)}`, `v₁ × v₂ = 0 → parallel; distance between the lines ${fx(R.dist, 3)}`);
-    else if (R.kind === "meet") s = tr(`v₁ × v₂ = ${vtxt(R.m)} ≠ 0, 거리 0 → 만남: t = ${fx(R.t, 3)}, s = ${fx(R.s, 3)}, 교점 ${pt(R.A)}, 사이각 ${fx(R.ang, 2)}°`, `v₁ × v₂ = ${vtxt(R.m)} ≠ 0, distance 0 → intersecting: t = ${fx(R.t, 3)}, s = ${fx(R.s, 3)}, point ${pt(R.A)}, angle ${fx(R.ang, 2)}°`);
-    else s = tr(`v₁ × v₂ = ${vtxt(R.m)} ≠ 0, 거리 ${fx(R.dist, 3)} > 0 → 꼬인 위치. 가장 가까운 점 ${pt(R.A)} (L₁), ${pt(R.B)} (L₂)`, `v₁ × v₂ = ${vtxt(R.m)} ≠ 0, distance ${fx(R.dist, 3)} > 0 → skew. Closest points ${pt(R.A)} (L₁), ${pt(R.B)} (L₂)`);
+    else if (R.kind === "meet") s = tr(`v₁ × v₂ = ${vtxt(R.m)} ≠ 0, 거리 0 → 만남: t${eqT(R.t, 3)}${fx(R.t, 3)}, s${eqT(R.s, 3)}${fx(R.s, 3)}, 교점 ${pt(R.A)}, 사이각 ${fx(R.ang, 2)}°`, `v₁ × v₂ = ${vtxt(R.m)} ≠ 0, distance 0 → intersecting: t${eqT(R.t, 3)}${fx(R.t, 3)}, s${eqT(R.s, 3)}${fx(R.s, 3)}, point ${pt(R.A)}, angle ${fx(R.ang, 2)}°`);
+    else s = tr(`v₁ × v₂ = ${vtxt(R.m)} ≠ 0, 거리 ${fx(R.dist, 3)} > 0 → skew. 가장 가까운 점 ${pt(R.A)} (L₁), ${pt(R.B)} (L₂)`, `v₁ × v₂ = ${vtxt(R.m)} ≠ 0, distance ${fx(R.dist, 3)} > 0 → skew. Closest points ${pt(R.A)} (L₁), ${pt(R.B)} (L₂)`);
     setText("r2", head + s); f.repaint();
   }
   bindSeg("i2p", k => { L2 = { P: PRE[k].P.slice(), v: PRE[k].v.slice() }; upd(); });
   upd();
 })();
 
-/* ---------- §3 평면 식 유도 띠 / plane-equation derivation strip ---------- */
+/* ---------- §3 평면 식 유도 그림 / plane-equation derivation figure ---------- */
 (function () {
   const n = [2, 1, 2], P0 = [1, 1, 1], nh = V3.unit(n), e1 = V3.unit(V3.cross(n, [0, 0, 1])), e2 = V3.unit(V3.cross(n, e1));
   const dir = a => V3.add(V3.mul(e1, Math.cos(a)), V3.mul(e2, Math.sin(a)));
@@ -234,7 +234,7 @@ function stubs(S, c, L = [4.2, 2.6, 3.2]) {
     const F0 = V3.mul(n, d / V3.dot(n, n));
     if (V3.len(F0) > 1e-6) {
       S.seg(O3, F0, { color: c.ink, lw: 2.2, dash: [5, 3], bias: 0.3 }); S.point(F0, { r: 4, fill: c.ink });
-      S.label(V3.mul(F0, 0.5), "|d|/|n| = " + fx(Math.abs(d) / V3.len(n), 3), { color: c.ink, size: 12, w: "700", dx: -8, dy: 16, align: "right" });
+      S.label(V3.mul(F0, 0.5), "|d|/|n|" + eqT(Math.abs(d) / V3.len(n), 3) + fx(Math.abs(d) / V3.len(n), 3), { color: c.ink, size: 12, w: "700", dx: -8, dy: 16, align: "right" });
     }
     S.arrow(P0, V3.add(P0, n), { color: c.vio, lw: 3, head: 12, bias: 0.4 });
     S.point(P0, { r: 6, fill: c.fa, bias: 0.4 }); S.point(V3.add(P0, n), { r: 5.5, fill: c.vio, bias: 0.4 });
@@ -252,8 +252,8 @@ function stubs(S, c, L = [4.2, 2.6, 3.2]) {
   function upd() {
     const d = V3.dot(n, P0);
     setText("r3", tr(
-      `n = ${vtxt(n)} · P₀ = ${pt(P0)} → d = n · r₀ = ${fx(d, 2)}\n평면: ${eqStr(n, d)} (coefficient = normal의 component)\n원점에서 평면까지 |d|/|n| = ${fx(Math.abs(d), 2)}/${fx(V3.len(n), 3)} = ${fx(Math.abs(d) / V3.len(n), 3)}`,
-      `n = ${vtxt(n)} · P₀ = ${pt(P0)} → d = n · r₀ = ${fx(d, 2)}\nplane: ${eqStr(n, d)} (coefficients = the normal's components)\ndistance from the origin |d|/|n| = ${fx(Math.abs(d), 2)}/${fx(V3.len(n), 3)} = ${fx(Math.abs(d) / V3.len(n), 3)}`));
+      `n = ${vtxt(n)} · P₀ = ${pt(P0)} → d = n · r₀${eqT(d, 2)}${fx(d, 2)}\n평면: ${eqStr(n, d)} (coefficient = normal의 component)\n원점에서 평면까지 |d|/|n|${isRound(Math.abs(d), 2) && isRound(V3.len(n), 3) ? " = " : " ≈ "}${fx(Math.abs(d), 2)}/${fx(V3.len(n), 3)}${eqT(Math.abs(d) / V3.len(n), 3)}${fx(Math.abs(d) / V3.len(n), 3)}`,
+      `n = ${vtxt(n)} · P₀ = ${pt(P0)} → d = n · r₀${eqT(d, 2)}${fx(d, 2)}\nplane: ${eqStr(n, d)} (coefficients = the normal's components)\ndistance from the origin |d|/|n|${isRound(Math.abs(d), 2) && isRound(V3.len(n), 3) ? " = " : " ≈ "}${fx(Math.abs(d), 2)}/${fx(V3.len(n), 3)}${eqT(Math.abs(d) / V3.len(n), 3)}${fx(Math.abs(d) / V3.len(n), 3)}`));
     f.repaint();
   }
   upd();
@@ -329,10 +329,10 @@ function stubs(S, c, L = [4.2, 2.6, 3.2]) {
     let s;
     if (G.par) {
       const k = V3.len(n2) / V3.len(n1), D = Math.abs(d2 / k - d1) / V3.len(n1);
-      s = tr(`n₁ × n₂ = 0 → 평행. 두 평면 사이 거리 |${fx(d2, 2)} − ${fx(d1, 2)}|/|n| = ${fx(D, 3)}`, `n₁ × n₂ = 0 → parallel; distance between the planes |${fx(d2, 2)} − ${fx(d1, 2)}|/|n| = ${fx(D, 3)}`);
+      s = tr(`n₁ × n₂ = 0 → 평행. 두 평면 사이 거리 |${fx(d2, 2)} − ${fx(d1, 2)}|/|n|${eqT(D, 3)}${fx(D, 3)}`, `n₁ × n₂ = 0 → parallel; distance between the planes |${fx(d2, 2)} − ${fx(d1, 2)}|/|n|${eqT(D, 3)}${fx(D, 3)}`);
     } else s = tr(
-      `사이각: cos θ = |n₁ · n₂|/(|n₁||n₂|) = ${fx(Math.abs(V3.dot(n1, n2)), 2)}/${fx(V3.len(n1) * V3.len(n2), 3)} → θ = ${fx(G.th, 2)}°\n교선 방향 u = n₁ × n₂ = ${vtxt(G.u)} · 원점에 가장 가까운 점 ${pt(G.M, 3)}`,
-      `angle: cos θ = |n₁ · n₂|/(|n₁||n₂|) = ${fx(Math.abs(V3.dot(n1, n2)), 2)}/${fx(V3.len(n1) * V3.len(n2), 3)} → θ = ${fx(G.th, 2)}°\nline direction u = n₁ × n₂ = ${vtxt(G.u)} · point nearest the origin ${pt(G.M, 3)}`);
+      `사이각: cos θ = |n₁ · n₂|/(|n₁||n₂|)${isRound(V3.len(n1) * V3.len(n2), 3) ? " = " : " ≈ "}${fx(Math.abs(V3.dot(n1, n2)), 2)}/${fx(V3.len(n1) * V3.len(n2), 3)} → θ${eqT(G.th, 2)}${fx(G.th, 2)}°\nline of intersection 방향 u = n₁ × n₂ = ${vtxt(G.u)} · 원점에 가장 가까운 점 ${pt(G.M, 3)} (z = 0으로 구한 점과 다른 점이어도 같은 직선 위)`,
+      `angle: cos θ = |n₁ · n₂|/(|n₁||n₂|)${eqT(Math.abs(V3.dot(n1, n2)), 2)}${fx(Math.abs(V3.dot(n1, n2)), 2)}/${fx(V3.len(n1) * V3.len(n2), 3)} → θ${eqT(G.th, 2)}${fx(G.th, 2)}°\nline direction u = n₁ × n₂ = ${vtxt(G.u)} · point nearest the origin ${pt(G.M, 3)}`);
     setText("r5", `${eqStr(n1, d1)} · ${e2}\n` + s); f.repaint();
   }
   const D2 = { ex: 1, perp: 0, par: 4 };
@@ -341,7 +341,7 @@ function stubs(S, c, L = [4.2, 2.6, 3.2]) {
   upd();
 })();
 
-/* ---------- §6 점과 평면 사이 거리 유도 띠 / point-to-plane distance strip ---------- */
+/* ---------- §6 점과 평면 사이 거리 유도 그림 / point-to-plane distance strip ---------- */
 (function () {
   const n = [1, 2, 2], nh = V3.unit(n), P0 = [0, 1, 1], P1 = [2, 1, 3], F = [4 / 3, -1 / 3, 5 / 3], S2 = V3.add(P0, V3.mul(nh, 2));
   const opt = { az: -20, el: 20, range: 2.2, center: [1.1, 1, 1.8], hint: false };
@@ -353,7 +353,7 @@ function stubs(S, c, L = [4.2, 2.6, 3.2]) {
   };
   const fa = fig3("d6a", HS, (S, c) => {
     base(S, c);
-    S.arrow(P0, P1, { color: c.fa, lw: 2.8, head: 10, bias: 0.2 }); S.label(V3.lerp(P0, P1, 0.5), "b", { color: c.fa, bold: true, size: 14, dx: -14 });
+    S.arrow(P0, P1, { color: c.fa, lw: 2.8, head: 10, bias: 0.2 }); S.label(V3.lerp(P0, P1, 0.5), "w", { color: c.fa, bold: true, size: 14, dx: -14 });
     S.arrow(P0, V3.add(P0, V3.mul(nh, 1.3)), { color: c.vio, lw: 2.8, head: 10, bias: 0.2 }); S.label(V3.add(P0, V3.mul(nh, 1.3)), "n", { color: c.vio, bold: true, size: 14 });
   }, opt);
   const fb = fig3("d6b", HS, (S, c) => {
@@ -369,7 +369,7 @@ function stubs(S, c, L = [4.2, 2.6, 3.2]) {
     base(S, c, false);
     S.seg(P1, F, { color: c.ink, lw: 4.2, bias: 0.4 }); S.point(F, { r: 4, fill: c.ink, bias: 0.5 });
     rightMark(S, c, F, nh, V3.unit(V3.sub(P0, F)), 0.2, c.ink);
-    S.label(F, tr("수선의 발", "foot"), { color: c.ink, size: 11.5, dx: -10, dy: 16, align: "right" });
+    S.label(F, tr("foot of the perpendicular", "foot"), { color: c.ink, size: 11.5, dx: -10, dy: 16, align: "right" });
     S.label(V3.lerp(P1, F, 0.5), "D = 2", { color: c.ink, size: 12.5, w: "700" });
     S.text2d(S.v.w - 8, S.v.h - 10, "|2 + 2 + 6 − 4| / 3 = 2", { color: c.ink, size: 12, align: "right", halo: true });
   }, opt);
@@ -389,7 +389,7 @@ function stubs(S, c, L = [4.2, 2.6, 3.2]) {
       S.seg(P1, Fp, { color: c.ink, lw: 3.6, bias: 0.4 }); S.point(Fp, { r: 4, fill: c.ink, bias: 0.5 });
       rightMark(S, c, Fp, V3.mul(V3.unit(n), Math.sign(s) || 1), V3.unit(V3.cross(n, [0, 0, 1])), 0.25, c.ink);
       S.point(P1, { r: 6.5, fill: c.fa, bias: 0.6 }); S.label(P1, "P₁" + pt(P1, 1), { color: c.fa, size: 13, w: "700" });
-      S.label(V3.lerp(P1, Fp, 0.5), "D = " + fx(Math.abs(V3.dot(n, P1) - d) / V3.len(n), 3), { color: c.ink, size: 12.5, w: "700", dx: 8 });
+      S.label(V3.lerp(P1, Fp, 0.5), "D" + eqT(Math.abs(V3.dot(n, P1) - d) / V3.len(n), 3) + fx(Math.abs(V3.dot(n, P1) - d) / V3.len(n), 3), { color: c.ink, size: 12.5, w: "700", dx: 8 });
     } else if (mode === "line") {
       const foot = V3.mul(v, V3.dot(Q, v) / V3.dot(v, v));
       S.poly([O3, v, V3.add(v, Q), Q], { fill: c.sig, alpha: 0.16, shade: false, stroke: c.sig, lw: 1, salpha: 0.6 });
@@ -399,7 +399,7 @@ function stubs(S, c, L = [4.2, 2.6, 3.2]) {
       S.seg(Q, foot, { color: c.ink, lw: 3.6, bias: 0.4 }); S.point(foot, { r: 4, fill: c.ink, bias: 0.5 });
       if (V3.len(V3.sub(Q, foot)) > 1e-6) rightMark(S, c, foot, V3.unit(v), V3.unit(V3.sub(Q, foot)), 0.25, c.ink);
       S.point(Q, { r: 6.5, fill: c.fa, bias: 0.6 }); S.label(Q, "Q" + pt(Q, 1), { color: c.fa, size: 13, w: "700" });
-      S.label(V3.lerp(Q, foot, 0.5), "D = " + fx(V3.len(V3.cross(Q, v)) / V3.len(v), 3), { color: c.ink, size: 12.5, w: "700", dx: 8 });
+      S.label(V3.lerp(Q, foot, 0.5), "D" + eqT(V3.len(V3.cross(Q, v)) / V3.len(v), 3) + fx(V3.len(V3.cross(Q, v)) / V3.len(v), 3), { color: c.ink, size: 12.5, w: "700", dx: 8 });
     } else {
       drawLine(S, L1.P, L1.v, 4.2, { color: c.fa, lw: 2.6 }); drawLine(S, L3.P, L3.v, 4.2, { color: c.vio, lw: 2.6 });
       S.seg(A, B, { color: c.ink, lw: 3.6, bias: 0.4 }); S.point(A, { r: 5, fill: c.fa, bias: 0.5 }); S.point(B, { r: 5, fill: c.vio, bias: 0.5 });
@@ -420,13 +420,13 @@ function stubs(S, c, L = [4.2, 2.6, 3.2]) {
     let s;
     if (mode === "plane") {
       const val = V3.dot(n, P1) - d;
-      s = tr(`평면 x + 2y + 2z = 4, P₁ = ${pt(P1, 1)}\n(n · P₁ − d)/|n| = (${fx(V3.dot(n, P1), 2)} − 4)/3 = ${fx(val / 3, 3)} (부호 = normal 쪽 +, 반대쪽 −) → 거리 D = ${fx(Math.abs(val) / 3, 3)}`,
-        `plane x + 2y + 2z = 4, P₁ = ${pt(P1, 1)}\n(n · P₁ − d)/|n| = (${fx(V3.dot(n, P1), 2)} − 4)/3 = ${fx(val / 3, 3)} (sign: + on the normal's side, − on the other) → distance D = ${fx(Math.abs(val) / 3, 3)}`);
+      s = tr(`평면 x + 2y + 2z = 4, P₁ = ${pt(P1, 1)}\n(n · P₁ − d)/|n| = (${fx(V3.dot(n, P1), 2)} − 4)/3${eqT(val / 3, 3)}${fx(val / 3, 3)} (부호 = normal 쪽 +, 반대쪽 −) → 거리 D${eqT(Math.abs(val) / 3, 3)}${fx(Math.abs(val) / 3, 3)}`,
+        `plane x + 2y + 2z = 4, P₁ = ${pt(P1, 1)}\n(n · P₁ − d)/|n| = (${fx(V3.dot(n, P1), 2)} − 4)/3${eqT(val / 3, 3)}${fx(val / 3, 3)} (sign: + on the normal's side, − on the other) → distance D${eqT(Math.abs(val) / 3, 3)}${fx(Math.abs(val) / 3, 3)}`);
     } else if (mode === "line") {
       const cr = V3.cross(Q, v), foot = V3.mul(v, V3.dot(Q, v) / V3.dot(v, v));
-      s = tr(`직선 t⟨1, 1, 1⟩, Q = ${pt(Q, 1)}: Q × v = ${vtxt(cr)}, |Q × v| = ${fx(V3.len(cr), 3)} (평행사변형 넓이)\n÷ |v| = ${fx(V3.len(v), 3)} → 거리 ${fx(V3.len(cr) / V3.len(v), 3)} · 가장 가까운 점 ${pt(foot, 3)}`,
-        `line t⟨1, 1, 1⟩, Q = ${pt(Q, 1)}: Q × v = ${vtxt(cr)}, |Q × v| = ${fx(V3.len(cr), 3)} (parallelogram area)\n÷ |v| = ${fx(V3.len(v), 3)} → distance ${fx(V3.len(cr) / V3.len(v), 3)} · closest point ${pt(foot, 3)}`);
-    } else s = tr("§2의 꼬인 두 직선: 공통 수선의 방향 = v₁ × v₂ = ⟨1, −2, −1⟩, 길이 3/√6 = 1.225 (양 끝에서 두 직선과 직각)", "The skew lines of §2: the common perpendicular points along v₁ × v₂ = ⟨1, −2, −1⟩ and has length 3/√6 = 1.225 (at right angles to both lines)");
+      s = tr(`직선 t⟨1, 1, 1⟩, Q = ${pt(Q, 1)}: Q × v = ${vtxt(cr)}, |Q × v|${eqT(V3.len(cr), 3)}${fx(V3.len(cr), 3)} (평행사변형 넓이)\n÷ |v|${eqT(V3.len(v), 3)}${fx(V3.len(v), 3)} → 거리 ${fx(V3.len(cr) / V3.len(v), 3)} · 가장 가까운 점 ${pt(foot, 3)}`,
+        `line t⟨1, 1, 1⟩, Q = ${pt(Q, 1)}: Q × v = ${vtxt(cr)}, |Q × v|${eqT(V3.len(cr), 3)}${fx(V3.len(cr), 3)} (parallelogram area)\n÷ |v|${eqT(V3.len(v), 3)}${fx(V3.len(v), 3)} → distance ${fx(V3.len(cr) / V3.len(v), 3)} · closest point ${pt(foot, 3)}`);
+    } else s = tr("§2의 skew인 두 직선: common perpendicular의 방향 = v₁ × v₂ = ⟨1, −2, −1⟩, 길이 3/√6 ≈ 1.225 (양 끝에서 두 직선과 직각)", "The skew lines of §2: the common perpendicular points along v₁ × v₂ = ⟨1, −2, −1⟩ and has length 3/√6 ≈ 1.225 (at right angles to both lines)");
     setText("r6", s); f.repaint();
   }
   // 보기마다 잘 보이는 각도 (점–직선은 평행사변형을 정면에서) / a good view per mode (point–line faces the parallelogram)

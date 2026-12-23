@@ -13,7 +13,7 @@
 <div class="page">
 <main>
 <header class="ch-head">
-  <p class="kicker">MATH241 CALCULUS III · 6장 · PART III · WEEK 6</p>
+  <p class="kicker">MATH241 CALCULUS III · 6장 · PART III</p>
   <h1>다변수 함수와 quadric surface</h1>
   <p class="topic">두·세 변수 함수, 그래프 곡면, level curve와 contour map, level surface, quadric surface 6가지와 trace, limit과 연속 (길마다 다른 limit)</p>
   <p class="lead">5장까지는 점, vector, 곡선을 다뤘습니다. 이제 <b>입력이 둘 (또는 셋)</b>인 함수입니다. 지도의 높이처럼 바닥의 점 <span class="m" data-tex="(x, y)">(x, y)</span>마다 숫자 하나 <span class="m" data-tex="f(x, y)">f(x, y)</span>가 붙습니다. 그 숫자를 막대 높이로 세우면 그래프는 <b>곡면</b>이 되고, 같은 높이를 이은 선을 모으면 등산 지도 (<b>contour map</b>)가 됩니다. 이 장은 곡면과 contour map을 오가며 읽는 눈을 기르고, 단면 (trace) 세 개만 보고 quadric surface를 알아본 뒤, 다변수 limit이 왜 '들어오는 모든 길'을 따져야 하는지 봅니다. 색은 1장과 같습니다: x 방향 <span class="c-miss"><span class="ck"></span>주황</span>, y 방향 <span class="c-ok"><span class="ck"></span>초록</span>, 높이 z <span class="c-sig"><span class="ck"></span>파랑</span>.</p>
@@ -41,9 +41,9 @@
   <div class="ask"><p class="tag">질문</p><p>온도 지도처럼 바닥의 점마다 숫자 하나가 붙어 있습니다. 함수는 어느 점에서 정의되고 (domain), 어떤 값들이 나올까요 (range)?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt>f(x, y)</dt><dd>function of two variables: 입력 두 개 <span class="m" data-tex="(x, y)">(x, y)</span>, 출력 숫자 하나 <span class="m" data-tex="z">z</span>.</dd>
-    <dt>domain D</dt><dd>정의역: 식이 뜻을 갖는 입력 전체 (√ 안 ≥ 0, log 안 &gt; 0, 분모 ≠ 0).</dd>
-    <dt>range</dt><dd>치역: 실제로 나오는 출력 값 전체.</dd>
-    <dt>독립·종속 변수</dt><dd><span class="m" data-tex="x, y">x, y</span>는 마음대로 고르는 입력, <span class="m" data-tex="z">z</span>는 그에 따라 정해지는 출력.</dd>
+    <dt>domain D</dt><dd>식이 뜻을 갖는 입력 전체 (√ 안 ≥ 0, log 안 &gt; 0, 분모 ≠ 0).</dd>
+    <dt>range</dt><dd>실제로 나오는 출력 값 전체.</dd>
+    <dt>∈, ⊂, ℝ, ℝ², ⟼</dt><dd>아래 식을 읽는 기호: ∈ '… 안에 있다', ⊂ '…의 일부', ℝ 실수 전체, ℝ² 실수 쌍 (x, y) 전체 (= 평면), ⟼ '…를 …로 보낸다'.</dd>
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
@@ -114,10 +114,10 @@
   <div class="ask"><p class="tag">질문</p><p>등산 지도는 3D 산을 2D 종이에 어떻게 담을까요? 선이 촘촘한 곳은 왜 가파를까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt>level curve</dt><dd>높이가 같은 c인 입력 점 전체: 바닥의 곡선 <span class="m" data-tex="f(x, y) = c">f(x, y) = c</span>.</dd>
-    <dt>contour map</dt><dd>c를 같은 간격으로 바꾸며 그린 level curve 묶음 (등고선 지도).</dd>
+    <dt>contour map</dt><dd>c를 같은 간격으로 바꾸며 그린 level curve 묶음 (contour map).</dd>
     <dt>horizontal trace</dt><dd>그래프를 수평 평면 <span class="m" data-tex="z = c">z = c</span>로 자른 단면 (공중에 뜬 곡선).</dd>
   </dl></div>
-  <div class="derive" aria-label="contour map 유도 띠: 수평으로 자르기, 바닥에 내리기, 같은 간격으로 모으기">
+  <div class="derive" aria-label="contour map 유도 그림: 수평으로 자르기, 바닥에 내리기, 같은 간격으로 모으기">
     <div class="dstep"><span class="dn">1</span><canvas id="d3a" aria-label="곡면을 높이 c의 수평 평면으로 자른 그림"></canvas>
       <p class="dt">높이 <span class="m" data-tex="c">c</span>의 수평 평면 (파랑)으로 곡면을 자르면 단면 곡선 (빨강)이 생깁니다.</p>
       <div class="dm" data-tex="\Cb{z = c}\ \cap\ \{ z = f(x,y) \}"></div></div>
@@ -128,7 +128,7 @@
       <p class="dt">c = 0, 1, 2, 3을 모두 내리면 contour map. <span class="m" data-tex="f = 4 - x^2 - y^2">f = 4 - x^2 - y^2</span>에서 반지름 2, 1.73, 1.41, 1: 바깥 원들이 촘촘 = 가파름.</p>
       <div class="dm" data-tex="x^2 + y^2 = 4 - \Cr{c}"></div></div>
   </div>
-  <p class="derive-cap">①과 ②는 함께 돕니다. ③은 바닥을 바로 위에서 본 것입니다 (지도).</p>
+  <p class="derive-cap">①과 ②는 함께 돌아갑니다. ③은 바닥을 바로 위에서 본 것입니다 (지도).</p>
   <div class="eq" data-tex="\Cr{f(x,y) = c} \iff (x, y, c) \in \text{graph}(f) \cap \{\Cb{z = c}\}, \qquad f = 4 - x^2 - y^2:\ \ x^2 + y^2 = 4 - c,\ \ r = \sqrt{4 - c}"></div>
   <div class="row2">
     <div class="stage">
@@ -141,7 +141,7 @@
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
       <li>c를 움직이면 왼쪽의 파란 평면이 오르내리고, 그 단면 (빨강)이 아래 바닥과 오른쪽 지도에 같은 곡선으로 나타납니다.</li>
-      <li>'두 peak'에서는 peak마다 닫힌 고리가 생기고, 두 고리가 처음 만나는 높이에 안장 (saddle)이 있습니다.</li>
+      <li>'두 peak'에서는 peak마다 닫힌 고리가 생기고, 두 고리가 처음 만나는 높이에 saddle point가 있습니다: 두 peak 사이의 고개처럼, 능선을 따라서는 가장 낮고 두 골짜기를 잇는 방향으로는 가장 높은 점.</li>
     </ol></div>
     <div class="ctl">
       <div class="seg" id="i3f"><span>함수</span>
@@ -155,7 +155,7 @@
   </div>
   <p class="say">쉽게 말하면: 높이 c에서 수평으로 자른 단면을 바닥에 떨어뜨린 것이 level curve입니다. 높이를 같은 간격으로 바꿔 가며 모으면 contour map. 선 사이가 좁다는 것은 짧은 거리를 가는 동안 같은 높이 차이만큼 오른다는 뜻이니 가파릅니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
-    <p><span class="m" data-tex="f(x, y) = 4 - x^2 - y^2">f(x, y) = 4 - x^2 - y^2</span>: <span class="m" data-tex="f = c">f = c</span> → <span class="m" data-tex="x^2 + y^2 = 4 - c">x^2 + y^2 = 4 - c</span>. c = 0, 1, 2, 3이면 반지름 2, 1.732, 1.414, 1 (c = 4는 꼭대기 점 하나). 이웃한 원 사이 간격은 바깥부터 0.268, 0.318, 0.414, 1: 바깥이 좁습니다. 실제로 반지름 r에서 경사의 크기는 <span class="m" data-tex="|d(4 - r^2)/dr| = 2r">|d(4 - r^2)/dr| = 2r</span>이라 가장자리 (r = 2)는 4, r = 1에서는 2입니다.</p></div>
+    <p><span class="m" data-tex="f(x, y) = 4 - x^2 - y^2">f(x, y) = 4 - x^2 - y^2</span>: <span class="m" data-tex="f = c">f = c</span> → <span class="m" data-tex="x^2 + y^2 = 4 - c">x^2 + y^2 = 4 - c</span>. c = 0, 1, 2, 3이면 반지름 2, <span class="m" data-tex="\sqrt3 \approx 1.732">\sqrt3 \approx 1.732</span>, <span class="m" data-tex="\sqrt2 \approx 1.414">\sqrt2 \approx 1.414</span>, 1 (c = 4는 꼭대기 점 하나). 이웃한 원 사이 간격은 바깥부터 약 0.268, 0.318, 0.414, 1: 바깥이 좁습니다. 실제로 반지름 r에서 경사의 크기는 <span class="m" data-tex="|d(4 - r^2)/dr| = 2r">|d(4 - r^2)/dr| = 2r</span>이라 가장자리 (r = 2)는 4, r = 1에서는 2입니다.</p></div>
   <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §4.1</b> (Level Curves).</p>
   <p class="key"><b>기억할 한 줄.</b> level curve = 높이 c의 수평 단면을 바닥에 내린 것. contour map에서 선이 촘촘하면 가파르다.</p>
 </section>
@@ -167,11 +167,11 @@
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt>f(x, y, z)</dt><dd>function of three variables: 공간의 점마다 숫자 하나.</dd>
     <dt>level surface</dt><dd>값이 같은 c인 점 전체 <span class="m" data-tex="f(x, y, z) = c">f(x, y, z) = c</span>: 식 하나 = 곡면.</dd>
-    <dt>등온면</dt><dd>온도가 같은 점들의 곡면 (온도 함수의 level surface).</dd>
+    <dt>T가 같은 곡면</dt><dd>온도 T가 같은 점들의 곡면 (온도 함수 T의 level surface).</dd>
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
-      <li>'온도 T'에서 T를 올려 보세요. 등온면은 원점 (가장 뜨거운 곳)을 감싸는 구이고, 뜨거울수록 작아집니다.</li>
+      <li>'온도 T'에서 T를 올려 보세요. T가 같은 곡면은 원점 (가장 뜨거운 곳)을 감싸는 구이고, 뜨거울수록 작아집니다.</li>
       <li>'x² + y² − z²'에서 c를 +에서 −로 내려 보세요: 한 장 (허리가 있는 모래시계) → c = 0에서 원뿔 → 두 장으로 갈라집니다.</li>
     </ol></div>
     <div class="ctl">
@@ -189,7 +189,7 @@
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
       <li><span class="m" data-tex="T = 100/(1 + x^2 + y^2 + z^2)">T = 100/(1 + x^2 + y^2 + z^2)</span>: T = 20이면 <span class="m" data-tex="x^2 + y^2 + z^2 = 100/20 - 1 = 4">x^2 + y^2 + z^2 = 100/20 - 1 = 4</span>, 반지름 2인 구. T = 50 → 반지름 1, T = 10 → 반지름 3. 원점에서는 T = 100.</li>
-      <li><span class="m" data-tex="x^2 + y^2 - z^2 = 1">x^2 + y^2 - z^2 = 1</span>: z = 0에서 허리 반지름 1, z = ±2에서 반지름 <span class="m" data-tex="\sqrt{1 + 4} = \sqrt 5 \approx 2.236">\sqrt{1 + 4} = \sqrt 5 \approx 2.236</span>. c = 0이면 <span class="m" data-tex="z = \pm\sqrt{x^2 + y^2}">z = \pm\sqrt{x^2 + y^2}</span>, 45°로 벌어진 원뿔. c = −1이면 <span class="m" data-tex="z^2 = x^2 + y^2 + 1 \ge 1">z^2 = x^2 + y^2 + 1 \ge 1</span>이라 <span class="m" data-tex="|z| \ge 1">|z| \ge 1</span>: 꼭짓점 <span class="m" data-tex="z = \pm 1">z = \pm 1</span>인 두 장.</li>
+      <li><span class="m" data-tex="x^2 + y^2 - z^2 = 1">x^2 + y^2 - z^2 = 1</span>: z = 0에서 허리 (가장 좁은 곳) 반지름 1, z = ±2에서 반지름 <span class="m" data-tex="\sqrt{1 + 4} = \sqrt 5 \approx 2.236">\sqrt{1 + 4} = \sqrt 5 \approx 2.236</span>. c = 0이면 <span class="m" data-tex="z = \pm\sqrt{x^2 + y^2}">z = \pm\sqrt{x^2 + y^2}</span>, 45°로 벌어진 원뿔. c = −1이면 <span class="m" data-tex="z^2 = x^2 + y^2 + 1 \ge 1">z^2 = x^2 + y^2 + 1 \ge 1</span>이라 <span class="m" data-tex="|z| \ge 1">|z| \ge 1</span>: 꼭짓점 <span class="m" data-tex="z = \pm 1">z = \pm 1</span>인 두 장.</li>
     </ol></div>
   <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §4.1</b> (Functions of More Than Two Variables).</p>
   <p class="key"><b>기억할 한 줄.</b> 세 변수 함수는 level surface <span class="m" data-tex="f(x, y, z) = c">f(x, y, z) = c</span>의 묶음으로 본다.</p>
@@ -198,51 +198,51 @@
 <!-- 5 -->
 <section id="s5">
   <h2 data-short="quadric surface"><span class="no">5</span>quadric surface: 단면으로 알아보기</h2>
-  <div class="ask"><p class="tag">질문</p><p><span class="m" data-tex="x, y, z">x, y, z</span>의 2차식 하나가 그리는 곡면은 (위치와 방향을 빼면) 여섯 가지 꼴뿐입니다. 식만 보고 어떻게 알아볼까요?</p></div>
+  <div class="ask"><p class="tag">질문</p><p><span class="m" data-tex="x, y, z">x, y, z</span>의 2차식 하나가 그리는 곡면은 (위치와 방향을 빼면) 주로 여섯 가지 꼴입니다 (그 밖에 원기둥, 평면 두 장, 점 같은 특수한 경우). 식만 보고 어떻게 알아볼까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt>quadric surface</dt><dd>x, y, z의 2차 방정식이 그리는 곡면.</dd>
-    <dt>trace</dt><dd>좌표평면과 나란한 평면 <span class="m" data-tex="x = k">x = k</span>, <span class="m" data-tex="y = k">y = k</span>, <span class="m" data-tex="z = k">z = k</span>로 자른 단면 곡선 (타원, 쌍곡선, 포물선).</dd>
-    <dt>a, b, c</dt><dd>각 축 방향의 크기 (반지름처럼 읽는 수).</dd>
+    <dt>trace</dt><dd>좌표평면과 나란한 평면 <span class="m" data-tex="x = k">x = k</span>, <span class="m" data-tex="y = k">y = k</span>, <span class="m" data-tex="z = k">z = k</span>로 자른 단면 곡선 (타원 <span class="m" data-tex="\frac{u^2}{p^2} + \frac{v^2}{q^2} = 1">\frac{u^2}{p^2} + \frac{v^2}{q^2} = 1</span>, hyperbola <span class="m" data-tex="\frac{u^2}{p^2} - \frac{v^2}{q^2} = \pm 1">\frac{u^2}{p^2} - \frac{v^2}{q^2} = \pm 1</span>, 포물선 <span class="m" data-tex="v = p u^2">v = p u^2</span>; u, v는 그 평면의 두 좌표).</dd>
+    <dt>a, b, c</dt><dd>각 축 방향의 크기. ellipsoid에서는 semi-axis (중심에서 곡면까지 그 축을 따라 잰 거리): <span class="m" data-tex="x^2/9 = x^2/3^2">x^2/9 = x^2/3^2</span>이면 x 방향 semi-axis는 3.</dd>
     <dt>축</dt><dd>부호가 다른 변수나 1차인 변수의 방향: 곡면이 그 축을 따라 열리거나 벌어집니다.</dd>
   </dl></div>
-  <div class="derive" aria-label="안장 곡면 유도 띠: x = k 단면, y = k 단면, z = k 단면">
+  <div class="derive" aria-label="saddle 곡면 유도 그림: x = k 단면, y = k 단면, z = k 단면">
     <div class="dstep"><span class="dn">1</span><canvas id="d5a" aria-label="x = k 평면들로 자른 위로 열린 포물선들"></canvas>
       <p class="dt"><span class="m" data-tex="x = k">x = k</span>로 자르면 <span class="m" data-tex="z = y^2 - k^2">z = y^2 - k^2</span>: 위로 열린 포물선 (꼭짓점이 <span class="m" data-tex="k^2">k^2</span>만큼 내려감).</p>
       <div class="dm" data-tex="\Co{x = k}:\ z = y^2 - k^2"></div></div>
     <div class="dstep"><span class="dn">2</span><canvas id="d5b" aria-label="y = k 평면들로 자른 아래로 열린 포물선들"></canvas>
       <p class="dt"><span class="m" data-tex="y = k">y = k</span>로 자르면 <span class="m" data-tex="z = k^2 - x^2">z = k^2 - x^2</span>: 아래로 열린 포물선. 한 방향은 오르고 다른 방향은 내려감.</p>
       <div class="dm" data-tex="\Cg{y = k}:\ z = k^2 - x^2"></div></div>
-    <div class="dstep last"><span class="dn">3</span><canvas id="d5c" aria-label="z = k 평면들로 자른 쌍곡선들과 안장 곡면"></canvas>
-      <p class="dt"><span class="m" data-tex="z = k">z = k</span>로 자르면 <span class="m" data-tex="y^2 - x^2 = k">y^2 - x^2 = k</span>: 쌍곡선 (k = 0이면 두 직선 <span class="m" data-tex="y = \pm x">y = \pm x</span>). 세 단면을 합치면 안장 = hyperbolic paraboloid.</p>
+    <div class="dstep last"><span class="dn">3</span><canvas id="d5c" aria-label="z = k 평면들로 자른 hyperbola들과 saddle 곡면"></canvas>
+      <p class="dt"><span class="m" data-tex="z = k">z = k</span>로 자르면 <span class="m" data-tex="y^2 - x^2 = k">y^2 - x^2 = k</span>: hyperbola (k = 0이면 두 직선 <span class="m" data-tex="y = \pm x">y = \pm x</span>). 세 단면을 합치면 saddle = hyperbolic paraboloid.</p>
       <div class="dm" data-tex="\Cb{z = k}:\ y^2 - x^2 = k"></div></div>
   </div>
-  <p class="derive-cap">세 그림은 함께 돕니다. 같은 곡면 <span class="m" data-tex="z = y^2 - x^2">z = y^2 - x^2</span>를 세 방향의 평면으로 잘랐습니다.</p>
+  <p class="derive-cap">세 그림은 함께 돌아갑니다. 같은 곡면 <span class="m" data-tex="z = y^2 - x^2">z = y^2 - x^2</span>를 세 방향의 평면으로 잘랐습니다.</p>
   <div class="eq" data-tex="z = y^2 - x^2:\quad \Co{x = k} \to \text{parabola} \uparrow,\quad \Cg{y = k} \to \text{parabola} \downarrow,\quad \Cb{z = k} \to \text{hyperbola} \;\Longrightarrow\; \text{hyperbolic paraboloid}"></div>
   <div class="tbl"><table>
-    <caption>quadric surface 여섯 가지 (z가 축인 표준형)</caption>
+    <caption>quadric surface 여섯 가지 (z가 축인 표준형, a, b, c &gt; 0)</caption>
     <thead><tr><th>이름</th><th>식</th><th>단면 z = k</th><th>단면 x = k, y = k</th></tr></thead>
     <tbody>
-      <tr><td>ellipsoid</td><td><span class="m" data-tex="\frac{x^2}{a^2} + \frac{y^2}{b^2} + \frac{z^2}{c^2} = 1">\frac{x^2}{a^2} + \frac{y^2}{b^2} + \frac{z^2}{c^2} = 1</span></td><td>타원</td><td>타원</td></tr>
-      <tr><td>hyperboloid of one sheet</td><td><span class="m" data-tex="\frac{x^2}{a^2} + \frac{y^2}{b^2} - \frac{z^2}{c^2} = 1">\frac{x^2}{a^2} + \frac{y^2}{b^2} - \frac{z^2}{c^2} = 1</span></td><td>타원 (늘 있음)</td><td>쌍곡선</td></tr>
-      <tr><td>hyperboloid of two sheets</td><td><span class="m" data-tex="-\frac{x^2}{a^2} - \frac{y^2}{b^2} + \frac{z^2}{c^2} = 1">-\frac{x^2}{a^2} - \frac{y^2}{b^2} + \frac{z^2}{c^2} = 1</span></td><td>타원 (<span class="m" data-tex="|k| \ge c">|k| \ge c</span>일 때만)</td><td>쌍곡선</td></tr>
-      <tr><td>elliptic cone</td><td><span class="m" data-tex="\frac{z^2}{c^2} = \frac{x^2}{a^2} + \frac{y^2}{b^2}">\frac{z^2}{c^2} = \frac{x^2}{a^2} + \frac{y^2}{b^2}</span></td><td>타원 (k = 0이면 점)</td><td>쌍곡선 (k = 0이면 두 직선)</td></tr>
-      <tr><td>elliptic paraboloid</td><td><span class="m" data-tex="\frac{z}{c} = \frac{x^2}{a^2} + \frac{y^2}{b^2}">\frac{z}{c} = \frac{x^2}{a^2} + \frac{y^2}{b^2}</span></td><td>타원</td><td>위로 열린 포물선</td></tr>
-      <tr><td>hyperbolic paraboloid</td><td><span class="m" data-tex="\frac{z}{c} = \frac{y^2}{b^2} - \frac{x^2}{a^2}">\frac{z}{c} = \frac{y^2}{b^2} - \frac{x^2}{a^2}</span></td><td>쌍곡선</td><td>위·아래로 열린 포물선</td></tr>
+      <tr><td>ellipsoid</td><td><span class="m" data-tex="\frac{x^2}{a^2} + \frac{y^2}{b^2} + \frac{z^2}{c^2} = 1">\frac{x^2}{a^2} + \frac{y^2}{b^2} + \frac{z^2}{c^2} = 1</span></td><td>타원 (<span class="m" data-tex="|k| &lt; c">|k| &lt; c</span>), <span class="m" data-tex="|k| = c">|k| = c</span>이면 점</td><td>타원</td></tr>
+      <tr><td>hyperboloid of one sheet</td><td><span class="m" data-tex="\frac{x^2}{a^2} + \frac{y^2}{b^2} - \frac{z^2}{c^2} = 1">\frac{x^2}{a^2} + \frac{y^2}{b^2} - \frac{z^2}{c^2} = 1</span></td><td>타원 (늘 있음)</td><td>hyperbola</td></tr>
+      <tr><td>hyperboloid of two sheets</td><td><span class="m" data-tex="-\frac{x^2}{a^2} - \frac{y^2}{b^2} + \frac{z^2}{c^2} = 1">-\frac{x^2}{a^2} - \frac{y^2}{b^2} + \frac{z^2}{c^2} = 1</span></td><td>타원 (<span class="m" data-tex="|k| &gt; c">|k| &gt; c</span>), <span class="m" data-tex="|k| = c">|k| = c</span>이면 점, <span class="m" data-tex="|k| &lt; c">|k| &lt; c</span>이면 없음</td><td>hyperbola</td></tr>
+      <tr><td>elliptic cone</td><td><span class="m" data-tex="\frac{z^2}{c^2} = \frac{x^2}{a^2} + \frac{y^2}{b^2}">\frac{z^2}{c^2} = \frac{x^2}{a^2} + \frac{y^2}{b^2}</span></td><td>타원 (k = 0이면 점)</td><td>hyperbola (k = 0이면 두 직선)</td></tr>
+      <tr><td>elliptic paraboloid</td><td><span class="m" data-tex="\frac{z}{c} = \frac{x^2}{a^2} + \frac{y^2}{b^2}">\frac{z}{c} = \frac{x^2}{a^2} + \frac{y^2}{b^2}</span></td><td>타원 (<span class="m" data-tex="k &gt; 0">k &gt; 0</span>), <span class="m" data-tex="k = 0">k = 0</span>이면 점, <span class="m" data-tex="k &lt; 0">k &lt; 0</span>이면 없음</td><td>위로 열린 포물선</td></tr>
+      <tr><td>hyperbolic paraboloid</td><td><span class="m" data-tex="\frac{z}{c} = \frac{y^2}{b^2} - \frac{x^2}{a^2}">\frac{z}{c} = \frac{y^2}{b^2} - \frac{x^2}{a^2}</span></td><td>hyperbola (<span class="m" data-tex="k = 0">k = 0</span>이면 두 직선)</td><td>위·아래로 열린 포물선</td></tr>
     </tbody>
   </table></div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
-      <li>곡면을 고르고 단면 평면 (x = k 주황, y = k 초록, z = k 파랑)을 골라 k를 움직이세요. 빨간 단면 곡선이 타원·쌍곡선·포물선 중 무엇인지 아래 칸에 나옵니다.</li>
+      <li>곡면을 고르고 단면 평면 (x = k 주황, y = k 초록, z = k 파랑)을 골라 k를 움직이세요. 빨간 단면 곡선이 타원·hyperbola·포물선 중 무엇인지 아래 칸에 나옵니다.</li>
       <li>a, b, c를 바꾸면 각 축 방향으로 늘고 줄 뿐 종류는 그대로입니다.</li>
     </ol></div>
     <div class="ctl">
       <div class="seg" id="i5q"><span>곡면</span>
         <button type="button" data-v="ell" aria-pressed="true">ellipsoid</button>
-        <button type="button" data-v="h1" aria-pressed="false">한 장</button>
-        <button type="button" data-v="h2" aria-pressed="false">두 장</button>
+        <button type="button" data-v="h1" aria-pressed="false">one sheet</button>
+        <button type="button" data-v="h2" aria-pressed="false">two sheets</button>
         <button type="button" data-v="cone" aria-pressed="false">cone</button>
-        <button type="button" data-v="ep" aria-pressed="false">타원 paraboloid</button>
-        <button type="button" data-v="hp" aria-pressed="false">안장</button>
+        <button type="button" data-v="ep" aria-pressed="false">elliptic paraboloid</button>
+        <button type="button" data-v="hp" aria-pressed="false">saddle</button>
       </div>
     </div>
     <div class="ctl">
@@ -259,14 +259,14 @@
     <canvas id="cv5" aria-label="quadric surface 모음과 단면 평면, 단면 곡선"></canvas>
     <div class="read" id="r5" aria-live="polite"></div>
   </div>
-  <p class="say">쉽게 말하면: 단면 세 종류만 보면 됩니다. 수평 단면이 타원이면 축 둘레를 감싸고, 쌍곡선이면 안장처럼 엇갈리며, 포물선이면 그 방향으로 열립니다. 식에서는 부호가 다른 변수 (또는 1차인 변수)가 축입니다. 우변이 1이면 한 장 또는 ellipsoid, 다른 부호 변수 쪽을 1로 두면 두 장, 우변이 0이면 원뿔.</p>
+  <p class="say">쉽게 말하면: 단면 세 종류만 보면 됩니다. 수평 단면이 타원이면 축 둘레를 감싸고, hyperbola이면 saddle처럼 엇갈리며, 포물선이면 그 방향으로 열립니다. 식에서는 부호가 다른 변수 (또는 1차인 변수)가 축입니다. 제곱항이 셋이고 우변이 1일 때: 셋 다 +면 ellipsoid, − 항이 하나면 hyperboloid of one sheet, − 항이 둘이면 hyperboloid of two sheets. 우변이 0이면 (+ 둘, − 하나) elliptic cone. 한 변수가 1차면 paraboloid: 나머지 두 제곱항이 같은 부호면 elliptic, 다른 부호면 hyperbolic.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
-      <li><span class="m" data-tex="x^2/9 + y^2/4 + z^2 = 1">x^2/9 + y^2/4 + z^2 = 1</span>: 세 제곱항이 모두 +, 우변 1 → ellipsoid, 반축 3, 2, 1. <span class="m" data-tex="z = 0.5">z = 0.5</span>로 자르면 <span class="m" data-tex="x^2/9 + y^2/4 = 0.75">x^2/9 + y^2/4 = 0.75</span>: 반축 <span class="m" data-tex="3\sqrt{0.75} \approx 2.598">3\sqrt{0.75} \approx 2.598</span>, <span class="m" data-tex="2\sqrt{0.75} \approx 1.732">2\sqrt{0.75} \approx 1.732</span>인 타원. <span class="m" data-tex="|k| &gt; 1">|k| &gt; 1</span>이면 단면이 없습니다.</li>
-      <li><span class="m" data-tex="z = y^2 - x^2">z = y^2 - x^2</span> (위 유도 띠): x = k → 위로 열린 포물선, y = k → 아래로 열린 포물선, z = k → 쌍곡선. 원점은 y 방향으로는 가장 낮고 x 방향으로는 가장 높은 'saddle point'입니다 (9장의 saddle point).</li>
+      <li><span class="m" data-tex="x^2/9 + y^2/4 + z^2 = 1">x^2/9 + y^2/4 + z^2 = 1</span>: 세 제곱항이 모두 +, 우변 1 → ellipsoid, semi-axis 3, 2, 1. <span class="m" data-tex="z = 0.5">z = 0.5</span>로 자르면 <span class="m" data-tex="x^2/9 + y^2/4 = 0.75">x^2/9 + y^2/4 = 0.75</span>: semi-axis <span class="m" data-tex="3\sqrt{0.75} \approx 2.598">3\sqrt{0.75} \approx 2.598</span>, <span class="m" data-tex="2\sqrt{0.75} \approx 1.732">2\sqrt{0.75} \approx 1.732</span>인 타원. <span class="m" data-tex="|k| &gt; 1">|k| &gt; 1</span>이면 단면이 없습니다.</li>
+      <li><span class="m" data-tex="z = y^2 - x^2">z = y^2 - x^2</span> (위 유도 그림): x = k → 위로 열린 포물선, y = k → 아래로 열린 포물선, z = k → hyperbola. 원점은 y 방향으로는 가장 낮고 x 방향으로는 가장 높은 'saddle point'입니다 (9장의 saddle point).</li>
     </ol></div>
   <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §2.6</b> (Quadric Surfaces).</p>
-  <p class="key"><b>기억할 한 줄.</b> quadric은 단면 (타원·쌍곡선·포물선)으로 알아본다. 부호가 다르거나 1차인 변수가 축.</p>
+  <p class="key"><b>기억할 한 줄.</b> quadric은 단면 (타원·hyperbola·포물선)으로 알아본다. 부호가 다르거나 1차인 변수가 축.</p>
 </section>
 
 <!-- 6 -->
@@ -275,15 +275,16 @@
   <div class="ask"><p class="tag">질문</p><p>한 변수에서는 왼쪽과 오른쪽, 두 길만 확인하면 limit을 알 수 있었습니다. 평면에서는 한 점으로 들어오는 길이 무한히 많습니다. 무엇을 확인해야 할까요?</p></div>
   <div class="abbr"><p class="tag">이 절의 기호와 용어</p><dl>
     <dt>lim f = L</dt><dd><span class="m" data-tex="(x, y) \to (a, b)">(x, y) \to (a, b)</span>일 때 <b>어떤 길로</b> 다가가도 <span class="m" data-tex="f">f</span>가 L에 가까워짐.</dd>
-    <dt>path</dt><dd>점으로 들어오는 길: 직선 <span class="m" data-tex="y = mx">y = mx</span>, 포물선 <span class="m" data-tex="y = kx^2">y = kx^2</span> 등.</dd>
+    <dt>path</dt><dd>점으로 들어오는 길: 직선 <span class="m" data-tex="y = mx">y = mx</span>, 포물선 <span class="m" data-tex="y = mx^2">y = mx^2</span> 등 (m은 그림의 slider).</dd>
+    <dt>∄ lim</dt><dd>limit이 존재하지 않는다 (there is no limit).</dd>
     <dt>continuous</dt><dd>연속: limit이 있고 함숫값과 같음, <span class="m" data-tex="\lim f = f(a, b)">\lim f = f(a, b)</span>.</dd>
-    <dt>r, θ</dt><dd>원점까지의 거리와 각 (polar coordinates). limit이 있음을 보일 때 <span class="m" data-tex="|f| \le">|f| \le</span> (r만의 식)으로 누릅니다.</dd>
+    <dt>r, θ</dt><dd>polar coordinates: 원점까지의 거리 <span class="m" data-tex="r = \sqrt{x^2 + y^2}">r = \sqrt{x^2 + y^2}</span>와 x축에서 잰 각 θ, <span class="m" data-tex="x = r\cos\theta">x = r\cos\theta</span>, <span class="m" data-tex="y = r\sin\theta">y = r\sin\theta</span>. 원점으로 가는 것은 어느 길이든 r → 0입니다.</dd>
   </dl></div>
   <div class="stage">
     <div class="guide"><p class="tag">해 볼 것</p><ol class="try">
       <li>첫 함수에서 기울기 m을 바꿔 보세요. 직선 <span class="m" data-tex="y = mx">y = mx</span>를 따라 원점으로 가면 높이가 늘 <span class="m" data-tex="m/(1 + m^2)">m/(1 + m^2)</span>로 일정합니다. m마다 다르니 limit이 없습니다.</li>
       <li>둘째 함수는 어느 길로 와도 0으로 내려앉습니다 (limit 0).</li>
-      <li>셋째 함수는 모든 직선에서 0인데, 길을 '포물선'으로 바꾸면 1/2입니다: 직선만으로는 부족합니다.</li>
+      <li>셋째 함수는 모든 직선에서 0인데, 길을 포물선 <span class="m" data-tex="y = mx^2">y = mx^2</span>로 바꾸면 높이가 <span class="m" data-tex="m/(1 + m^2)">m/(1 + m^2)</span>, m = 1이면 1/2입니다: 직선만으로는 부족합니다.</li>
     </ol></div>
     <div class="ctl">
       <div class="seg" id="i6f"><span>함수</span>
@@ -301,11 +302,11 @@
     <div class="read" id="r6" aria-live="polite"></div>
   </div>
   <div class="eq" data-tex="f = \frac{xy}{x^2 + y^2},\quad \Cr{y = mx}:\ f(x, mx) = \frac{m x^2}{x^2 + m^2 x^2} = \frac{m}{1 + m^2} \quad (m = 0 \to 0,\ \ m = 1 \to \tfrac12) \;\Rightarrow\; \nexists \lim_{(x,y)\to(0,0)} f"></div>
-  <p class="say">쉽게 말하면: limit이 있다는 것은 '어느 길로 오든 같은 값'이라는 뜻입니다. 그래서 두 길에서 값이 다르면 그것만으로 limit이 없다고 말할 수 있습니다. 반대로 limit이 있음을 보이려면 길을 몇 개 확인해서는 안 되고 (셋째 함수!), 원점까지의 거리 r만으로 <span class="m" data-tex="|f|">|f|</span>를 위에서 눌러 0으로 보내야 합니다. 연속은 'limit = 함숫값'이고, 다항식과 분모가 0이 아닌 분수식은 정의된 곳에서 연속입니다.</p>
+  <p class="say">쉽게 말하면: limit이 있다는 것은 '어느 길로 오든 같은 값'이라는 뜻입니다. 그래서 두 길에서 값이 다르면 그것만으로 limit이 없다고 말할 수 있습니다. 반대로 limit이 있음을 보이려면 길을 몇 개 확인해서는 안 되고 (셋째 함수!), 흔한 방법은 <span class="m" data-tex="|f - L| \le g(r)">|f - L| \le g(r)</span>, <span class="m" data-tex="g(r) \to 0">g(r) \to 0</span>처럼 r만의 식으로 위에서 누르는 것입니다 (squeeze theorem: 사이에 낀 값도 같은 limit으로 감). 인수분해한 뒤 대입하는 방법도 있습니다. 연속은 'limit = 함숫값'이고, 다항식과 분모가 0이 아닌 분수식은 정의된 곳에서 연속입니다.</p>
   <div class="ex"><p class="tag">계산 예제</p>
     <ol>
-      <li><span class="m" data-tex="xy/(x^2 + y^2)">xy/(x^2 + y^2)</span>: <span class="m" data-tex="y = 0">y = 0</span>에서 0, <span class="m" data-tex="y = x">y = x</span>에서 1/2, <span class="m" data-tex="y = -x">y = -x</span>에서 −1/2. 두 길의 값이 다르니 limit이 없습니다 (<span class="m" data-tex="m">m</span>과 <span class="m" data-tex="1/m">1/m</span>은 같은 값: m = 2와 m = 0.5 모두 0.4).</li>
-      <li><span class="m" data-tex="x^2 y/(x^2 + y^2)">x^2 y/(x^2 + y^2)</span>: polar coordinates로 <span class="m" data-tex="r\cos^2\theta\sin\theta">r\cos^2\theta\sin\theta</span>이고 <span class="m" data-tex="|r\cos^2\theta\sin\theta| \le r">|r\cos^2\theta\sin\theta| \le r</span>. r → 0이면 0으로 눌리므로 limit 0. <span class="m" data-tex="f(0, 0) = 0">f(0, 0) = 0</span>으로 정하면 연속입니다.</li>
+      <li><span class="m" data-tex="xy/(x^2 + y^2)">xy/(x^2 + y^2)</span>: <span class="m" data-tex="y = 0">y = 0</span>에서 0, <span class="m" data-tex="y = x">y = x</span>에서 1/2, <span class="m" data-tex="y = -x">y = -x</span>에서 −1/2. 두 길의 값이 다르니 limit이 없습니다.</li>
+      <li><span class="m" data-tex="x^2 y/(x^2 + y^2)">x^2 y/(x^2 + y^2)</span>: 분자 <span class="m" data-tex="x^2 y = r^3\cos^2\theta\sin\theta">x^2 y = r^3\cos^2\theta\sin\theta</span>, 분모 <span class="m" data-tex="x^2 + y^2 = r^2">x^2 + y^2 = r^2</span>이라 <span class="m" data-tex="f = r\cos^2\theta\sin\theta">f = r\cos^2\theta\sin\theta</span>이고 <span class="m" data-tex="|r\cos^2\theta\sin\theta| \le r">|r\cos^2\theta\sin\theta| \le r</span>. r → 0이면 0으로 눌리므로 limit 0. <span class="m" data-tex="f(0, 0) = 0">f(0, 0) = 0</span>으로 정하면 연속입니다.</li>
       <li><span class="m" data-tex="\lim_{(x,y)\to(1,2)} (x^2 + xy)/(x + y)">\lim_{(x,y)\to(1,2)} (x^2 + xy)/(x + y)</span>: (1, 2)에서 분모 3 ≠ 0이라 연속이므로 대입: <span class="m" data-tex="(1 + 2)/3 = 1">(1 + 2)/3 = 1</span>.</li>
     </ol></div>
   <p class="ref">더 읽기: <b>OpenStax Calculus Vol. 3 §4.2</b> (Limits and Continuity).</p>
@@ -316,13 +317,13 @@
 <section id="s7">
   <h2 data-short="연습 문제"><span class="no">7</span>연습 문제</h2>
   <div class="prob"><p class="q"><b>P1.</b> <span class="m" data-tex="f(x, y) = \sqrt{16 - x^2 - 4y^2}">f(x, y) = \sqrt{16 - x^2 - 4y^2}</span>의 domain과 range를 쓰고 <span class="m" data-tex="f(2, 1)">f(2, 1)</span>을 구하세요.</p>
-    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="16 - x^2 - 4y^2 \ge 0">16 - x^2 - 4y^2 \ge 0</span> → <span class="m" data-tex="x^2/16 + y^2/4 \le 1">x^2/16 + y^2/4 \le 1</span>: 반축 4, 2인 타원 판.</li><li>range <span class="m" data-tex="[0, 4]">[0, 4]</span> (가장자리 0, 원점 4).</li><li><span class="m" data-tex="f(2, 1) = \sqrt{16 - 4 - 4} = \sqrt 8 \approx 2.828">f(2, 1) = \sqrt{16 - 4 - 4} = \sqrt 8 \approx 2.828</span>.</li></ol></details></div>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="16 - x^2 - 4y^2 \ge 0">16 - x^2 - 4y^2 \ge 0</span> → <span class="m" data-tex="x^2/16 + y^2/4 \le 1">x^2/16 + y^2/4 \le 1</span>: semi-axis 4, 2인 타원 판.</li><li>range <span class="m" data-tex="[0, 4]">[0, 4]</span> (가장자리 0, 원점 4).</li><li><span class="m" data-tex="f(2, 1) = \sqrt{16 - 4 - 4} = \sqrt 8 \approx 2.828">f(2, 1) = \sqrt{16 - 4 - 4} = \sqrt 8 \approx 2.828</span>.</li></ol></details></div>
   <div class="prob"><p class="q"><b>P2.</b> <span class="m" data-tex="f(x, y) = y - x^2">f(x, y) = y - x^2</span>의 level curve를 c = −1, 0, 1, 2에 대해 그리세요. 어떤 모양이고, 간격은 어떤가요?</p>
-    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="y - x^2 = c">y - x^2 = c</span> → <span class="m" data-tex="y = x^2 + c">y = x^2 + c</span>: 같은 포물선을 위아래로 c만큼 옮긴 것.</li><li>세로 간격이 늘 1이라 y 방향 경사는 어디서나 같습니다.</li></ol></details></div>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="y - x^2 = c">y - x^2 = c</span> → <span class="m" data-tex="y = x^2 + c">y = x^2 + c</span>: 같은 포물선을 위아래로 c만큼 옮긴 것.</li><li>y 방향 (세로)으로 잰 간격이 늘 1이라 y 방향 경사는 어디서나 1입니다. 곡선에 수직으로 잰 간격은 다릅니다: 포물선이 가파른 곳 (|x|가 큰 곳)일수록 좁아집니다.</li></ol></details></div>
   <div class="prob"><p class="q"><b>P3.</b> <span class="m" data-tex="f(x, y) = x^2 + 4y^2">f(x, y) = x^2 + 4y^2</span>의 level curve <span class="m" data-tex="f = 4">f = 4</span>는 어떤 곡선인가요?</p>
-    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="x^2 + 4y^2 = 4">x^2 + 4y^2 = 4</span> → <span class="m" data-tex="x^2/4 + y^2 = 1">x^2/4 + y^2 = 1</span>: x 방향 반축 2, y 방향 반축 1인 타원.</li></ol></details></div>
-  <div class="prob"><p class="q"><b>P4.</b> <span class="m" data-tex="4x^2 + 9y^2 + z^2 = 36">4x^2 + 9y^2 + z^2 = 36</span>은 어떤 quadric인가요? 반축과 <span class="m" data-tex="z = 0">z = 0</span> 단면을 쓰세요.</p>
-    <details><summary>풀이 보기</summary><ol class="stepsol"><li>36으로 나누면 <span class="m" data-tex="x^2/9 + y^2/4 + z^2/36 = 1">x^2/9 + y^2/4 + z^2/36 = 1</span>: 모두 +, 우변 1 → ellipsoid, 반축 3, 2, 6.</li><li><span class="m" data-tex="z = 0">z = 0</span>: <span class="m" data-tex="x^2/9 + y^2/4 = 1">x^2/9 + y^2/4 = 1</span>, 반축 3, 2인 타원.</li></ol></details></div>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li><span class="m" data-tex="x^2 + 4y^2 = 4">x^2 + 4y^2 = 4</span> → <span class="m" data-tex="x^2/4 + y^2 = 1">x^2/4 + y^2 = 1</span>: x 방향 semi-axis 2, y 방향 semi-axis 1인 타원.</li></ol></details></div>
+  <div class="prob"><p class="q"><b>P4.</b> <span class="m" data-tex="4x^2 + 9y^2 + z^2 = 36">4x^2 + 9y^2 + z^2 = 36</span>은 어떤 quadric인가요? semi-axis와 <span class="m" data-tex="z = 0">z = 0</span> 단면을 쓰세요.</p>
+    <details><summary>풀이 보기</summary><ol class="stepsol"><li>36으로 나누면 <span class="m" data-tex="x^2/9 + y^2/4 + z^2/36 = 1">x^2/9 + y^2/4 + z^2/36 = 1</span>: 모두 +, 우변 1 → ellipsoid, semi-axis 3, 2, 6.</li><li><span class="m" data-tex="z = 0">z = 0</span>: <span class="m" data-tex="x^2/9 + y^2/4 = 1">x^2/9 + y^2/4 = 1</span>, semi-axis 3, 2인 타원.</li></ol></details></div>
   <div class="prob"><p class="q"><b>P5.</b> <span class="m" data-tex="x^2 - y^2 + z^2 = 1">x^2 - y^2 + z^2 = 1</span>은 어떤 곡면이고, 축은 무엇인가요?</p>
     <details><summary>풀이 보기</summary><ol class="stepsol"><li>부호가 다른 변수는 y → 축은 y축. 우변이 1이고 + 항이 둘 → hyperboloid of one sheet.</li><li><span class="m" data-tex="y = k">y = k</span> 단면은 <span class="m" data-tex="x^2 + z^2 = 1 + k^2">x^2 + z^2 = 1 + k^2</span>: 늘 원. <span class="m" data-tex="y = 2">y = 2</span>에서 반지름 <span class="m" data-tex="\sqrt 5 \approx 2.236">\sqrt 5 \approx 2.236</span>.</li></ol></details></div>
   <div class="prob"><p class="q"><b>P6.</b> <span class="m" data-tex="x^2 + y^2 - z^2 = -4">x^2 + y^2 - z^2 = -4</span>는 어떤 곡면인가요? <span class="m" data-tex="z = 3">z = 3</span> 단면의 반지름은?</p>
@@ -336,41 +337,41 @@
   <h2 data-short="시험 대비"><span class="no">8</span>시험 대비 문제</h2>
   <div class="tip"><p class="tag">시험에 잘 나오는 것</p><ul class="plain">
     <li>domain 찾고 그리기: √, ln, 분모의 조건을 한꺼번에 (경계를 넣는지 빼는지까지).</li>
-    <li>level curve·contour map 그리기, contour map과 곡면 matching (간격 = 경사).</li>
+    <li>level curve·contour map 그리기, contour map과 곡면 matching (간격이 좁을수록 가파름).</li>
     <li>완전제곱으로 quadric의 이름, 중심, 축, 단면 쓰기.</li>
     <li>두 길로 limit이 없음을 보이기; polar coordinates·인수분해·치환으로 limit 구하기.</li>
     <li>연속이 되도록 상수 정하기.</li>
   </ul></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: domain</span><span class="chip lvl">★★</span><span class="chip">약 6분</span></p>
     <p class="q"><b>E1.</b> <span class="m" data-tex="f(x, y) = \dfrac{\sqrt{y - x^2}}{\ln(4 - x^2 - y^2)}">f(x, y) = \dfrac{\sqrt{y - x^2}}{\ln(4 - x^2 - y^2)}</span>에 대해:</p>
-    <ol class="parts"><li>domain을 부등식으로 쓰세요.</li><li>domain을 말로 그려 보세요 (어떤 영역에서 무엇을 뺐나).</li><li>(1, 1)과 (0, √3)은 domain에 들어가나요? 들어가면 함숫값은?</li></ol>
+    <ol class="parts"><li>domain을 부등식으로 쓰세요.</li><li>domain을 글로 설명해 보세요 (어떤 영역에서 무엇을 뺐나).</li><li>(1, 1)과 (0, √3)은 domain에 들어가나요? 들어가면 함숫값은?</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li>√: <span class="m" data-tex="y - x^2 \ge 0">y - x^2 \ge 0</span>. ln: <span class="m" data-tex="4 - x^2 - y^2 &gt; 0">4 - x^2 - y^2 &gt; 0</span>. 분모 ≠ 0: <span class="m" data-tex="\ln(4 - x^2 - y^2) \ne 0">\ln(4 - x^2 - y^2) \ne 0</span> → <span class="m" data-tex="x^2 + y^2 \ne 3">x^2 + y^2 \ne 3</span>.</li>
       <li>포물선 <span class="m" data-tex="y = x^2">y = x^2</span> 위쪽 (포물선 포함)과 열린 원판 <span class="m" data-tex="x^2 + y^2 &lt; 4">x^2 + y^2 &lt; 4</span>의 겹치는 부분에서 원 <span class="m" data-tex="x^2 + y^2 = 3">x^2 + y^2 = 3</span>을 뺀 영역.</li>
-      <li>(1, 1): <span class="m" data-tex="1 - 1 = 0 \ge 0">1 - 1 = 0 \ge 0</span>, <span class="m" data-tex="x^2 + y^2 = 2">x^2 + y^2 = 2</span> → 들어감, <span class="m" data-tex="f = 0/\ln 2 = 0">f = 0/\ln 2 = 0</span>. (0, √3): <span class="m" data-tex="x^2 + y^2 = 3">x^2 + y^2 = 3</span> → 분모가 <span class="m" data-tex="\ln 1 = 0">\ln 1 = 0</span>이라 빠집니다. (참고: <span class="m" data-tex="f(0, 1) = 1/\ln 3 \approx 0.910">f(0, 1) = 1/\ln 3 \approx 0.910</span>.)</li>
+      <li>(1, 1): <span class="m" data-tex="1 - 1 = 0 \ge 0">1 - 1 = 0 \ge 0</span>, <span class="m" data-tex="x^2 + y^2 = 2">x^2 + y^2 = 2</span> → 들어감, <span class="m" data-tex="f = 0/\ln 2 = 0">f = 0/\ln 2 = 0</span>. (0, √3): <span class="m" data-tex="x^2 + y^2 = 3">x^2 + y^2 = 3</span> → 분모가 <span class="m" data-tex="\ln 1 = 0">\ln 1 = 0</span>이라 빠집니다.</li>
     </ol><p class="pitfall"><b>자주 하는 실수</b> ln이 분모에 있으면 ln = 0인 곳 (여기서는 원 <span class="m" data-tex="x^2 + y^2 = 3">x^2 + y^2 = 3</span>)도 빼야 합니다. 또 √ 안이 0인 경계 <span class="m" data-tex="y = x^2">y = x^2</span>는 들어갑니다.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: contour map matching</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
     <p class="q"><b>E2.</b> <span class="m" data-tex="f(x, y) = \sqrt{x^2 + y^2}">f(x, y) = \sqrt{x^2 + y^2}</span>와 <span class="m" data-tex="g(x, y) = x^2 + y^2">g(x, y) = x^2 + y^2</span>.</p>
-    <ol class="parts"><li>c = 0, 1, 2, 3, 4에서 두 함수의 level curve 반지름을 쓰세요.</li><li>간격이 일정한 지도는 어느 함수의 것인가요? 다른 지도는 바깥으로 갈수록 어떻게 되나요?</li><li>두 그래프를 말로 설명하세요.</li></ol>
+    <ol class="parts"><li>c = 0, 1, 2, 3, 4에서 두 함수의 level curve 반지름을 쓰세요.</li><li>간격이 일정한 지도는 어느 함수의 것인가요? 다른 지도는 바깥으로 갈수록 어떻게 되나요?</li><li>두 그래프를 글로 설명하세요.</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
-      <li>f: <span class="m" data-tex="\sqrt{x^2 + y^2} = c">\sqrt{x^2 + y^2} = c</span> → 반지름 c = 0, 1, 2, 3, 4. g: 반지름 <span class="m" data-tex="\sqrt c">\sqrt c</span> = 0, 1, 1.414, 1.732, 2.</li>
+      <li>f: <span class="m" data-tex="\sqrt{x^2 + y^2} = c">\sqrt{x^2 + y^2} = c</span> → 반지름 c = 0, 1, 2, 3, 4. g: 반지름 <span class="m" data-tex="\sqrt c">\sqrt c</span> = 0, 1, <span class="m" data-tex="\sqrt2 \approx 1.414">\sqrt2 \approx 1.414</span>, <span class="m" data-tex="\sqrt3 \approx 1.732">\sqrt3 \approx 1.732</span>, 2.</li>
       <li>f의 원은 간격 1로 일정 → 경사가 어디서나 같음. g는 간격이 1, 0.414, 0.318, 0.268로 바깥이 촘촘 → 바깥으로 갈수록 가파름.</li>
       <li>f: 원뿔 (cone) <span class="m" data-tex="z = \sqrt{x^2 + y^2}">z = \sqrt{x^2 + y^2}</span>, 옆면이 곧은 깔때기. g: paraboloid, 바닥은 평평하고 위로 갈수록 가팔라지는 그릇.</li>
     </ol><p class="pitfall"><b>자주 하는 실수</b> level curve의 '모양'이 같으면 곡면도 같다고 보는 것. 모양은 같아도 간격 (얼마나 빨리 오르나)이 곡면을 구별합니다.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: level surface</span><span class="chip lvl">★★</span><span class="chip">약 6분</span></p>
-    <p class="q"><b>E3.</b> <span class="m" data-tex="w = x^2 + 4y^2 + 9z^2">w = x^2 + 4y^2 + 9z^2</span>의 level surface를 설명하세요.</p>
-    <ol class="parts"><li>c &gt; 0, c = 0, c &lt; 0일 때 각각 무엇인가요?</li><li>c = 36일 때 반축 세 개를 쓰세요.</li><li>c = 36인 곡면은 z축과 어디서 만나나요?</li></ol>
+    <p class="q"><b>E3.</b> <span class="m" data-tex="w = x^2 + 4y^2 + 9z^2">w = x^2 + 4y^2 + 9z^2</span>의 level surface <span class="m" data-tex="w = c">w = c</span>를 설명하세요.</p>
+    <ol class="parts"><li>c &gt; 0, c = 0, c &lt; 0일 때 각각 무엇인가요?</li><li>c = 36일 때 semi-axis 세 개를 쓰세요.</li><li>c = 36인 곡면은 z축과 어디서 만나나요?</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li>c &gt; 0: <span class="m" data-tex="\frac{x^2}{c} + \frac{y^2}{c/4} + \frac{z^2}{c/9} = 1">\frac{x^2}{c} + \frac{y^2}{c/4} + \frac{z^2}{c/9} = 1</span>, ellipsoid. c = 0: 원점 한 점. c &lt; 0: 제곱의 합이 음수일 수 없으니 빈 집합.</li>
-      <li>c = 36: <span class="m" data-tex="\frac{x^2}{36} + \frac{y^2}{9} + \frac{z^2}{4} = 1">\frac{x^2}{36} + \frac{y^2}{9} + \frac{z^2}{4} = 1</span> → 반축 6, 3, 2.</li>
+      <li>c = 36: <span class="m" data-tex="\frac{x^2}{36} + \frac{y^2}{9} + \frac{z^2}{4} = 1">\frac{x^2}{36} + \frac{y^2}{9} + \frac{z^2}{4} = 1</span> → semi-axis 6, 3, 2.</li>
       <li><span class="m" data-tex="x = y = 0">x = y = 0</span>: <span class="m" data-tex="9z^2 = 36">9z^2 = 36</span> → <span class="m" data-tex="z = \pm 2">z = \pm 2</span>.</li>
-    </ol><p class="pitfall"><b>자주 하는 실수</b> 반축을 coefficient 그대로 (1, 4, 9) 읽는 것. 반축은 <span class="m" data-tex="\sqrt{c/k}">\sqrt{c/k}</span> (k = 그 항의 coefficient): coefficient가 클수록 그 방향이 짧습니다.</p></details></div>
+    </ol><p class="pitfall"><b>자주 하는 실수</b> semi-axis를 coefficient 그대로 (1, 4, 9) 읽는 것. semi-axis는 <span class="m" data-tex="\sqrt{c/q}">\sqrt{c/q}</span> (q = 그 항의 coefficient): coefficient가 클수록 그 방향이 짧습니다.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: quadric 알아보기</span><span class="chip lvl">★★★</span><span class="chip">약 10분</span></p>
     <p class="q"><b>E4.</b> <span class="m" data-tex="x^2 - 4y^2 + z^2 - 2x + 8y - 2z = 2">x^2 - 4y^2 + z^2 - 2x + 8y - 2z = 2</span>.</p>
     <ol class="parts"><li>x, y, z마다 완전제곱을 만드세요.</li><li>곡면의 이름, 중심 (꼭짓점), 축을 쓰세요.</li><li><span class="m" data-tex="y = 2">y = 2</span>와 <span class="m" data-tex="y = 3">y = 3</span> 단면을 쓰세요.</li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li><span class="m" data-tex="x^2 - 2x = (x - 1)^2 - 1">x^2 - 2x = (x - 1)^2 - 1</span>, <span class="m" data-tex="-4y^2 + 8y = -4(y - 1)^2 + 4">-4y^2 + 8y = -4(y - 1)^2 + 4</span>, <span class="m" data-tex="z^2 - 2z = (z - 1)^2 - 1">z^2 - 2z = (z - 1)^2 - 1</span>.</li>
-      <li>대입: <span class="m" data-tex="(x - 1)^2 - 4(y - 1)^2 + (z - 1)^2 = 2 + 1 - 4 + 1 = 0">(x - 1)^2 - 4(y - 1)^2 + (z - 1)^2 = 2 + 1 - 4 + 1 = 0</span>. 우변 0 → 원뿔 (cone): <span class="m" data-tex="(x - 1)^2 + (z - 1)^2 = 4(y - 1)^2">(x - 1)^2 + (z - 1)^2 = 4(y - 1)^2</span>. 꼭짓점 (1, 1, 1), 부호가 다른 y 방향이 축.</li>
+      <li>대입: <span class="m" data-tex="(x - 1)^2 - 4(y - 1)^2 + (z - 1)^2 = 2 + 1 - 4 + 1 = 0">(x - 1)^2 - 4(y - 1)^2 + (z - 1)^2 = 2 + 1 - 4 + 1 = 0</span>. 우변 0 → 원뿔 (cone): <span class="m" data-tex="(x - 1)^2 + (z - 1)^2 = 4(y - 1)^2">(x - 1)^2 + (z - 1)^2 = 4(y - 1)^2</span>. 꼭짓점 (1, 1, 1), 축은 부호가 다른 y 방향: 꼭짓점을 지나 y축과 나란한 직선 <span class="m" data-tex="x = 1">x = 1</span>, <span class="m" data-tex="z = 1">z = 1</span>.</li>
       <li><span class="m" data-tex="y = 2">y = 2</span>: <span class="m" data-tex="(x - 1)^2 + (z - 1)^2 = 4">(x - 1)^2 + (z - 1)^2 = 4</span>, 중심 (1, 2, 1) 반지름 2인 원. <span class="m" data-tex="y = 3">y = 3</span>: 반지름 4 (반지름 = <span class="m" data-tex="2|y - 1|">2|y - 1|</span>).</li>
     </ol><p class="pitfall"><b>자주 하는 실수</b> <span class="m" data-tex="-4(y - 1)^2">-4(y - 1)^2</span>를 만들 때 상수를 <span class="m" data-tex="-1">-1</span>로 두는 것. 괄호 밖의 −4가 상수에도 곱해져 <span class="m" data-tex="+4">+4</span>가 됩니다.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: limit 세 개</span><span class="chip lvl">★★</span><span class="chip">약 8분</span></p>
@@ -378,7 +379,7 @@
     <ol class="parts"><li><span class="m" data-tex="\lim_{(x,y)\to(0,0)} \dfrac{x^2 - y^2}{x^2 + y^2}">\lim_{(x,y)\to(0,0)} \dfrac{x^2 - y^2}{x^2 + y^2}</span></li><li><span class="m" data-tex="\lim_{(x,y)\to(0,0)} \dfrac{x^3 + y^3}{x^2 + y^2}">\lim_{(x,y)\to(0,0)} \dfrac{x^3 + y^3}{x^2 + y^2}</span></li><li><span class="m" data-tex="\lim_{(x,y)\to(2,1)} \dfrac{x^2 - 4y^2}{x - 2y}">\lim_{(x,y)\to(2,1)} \dfrac{x^2 - 4y^2}{x - 2y}</span></li></ol>
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li>(a) x축 (<span class="m" data-tex="y = 0">y = 0</span>)을 따라 1, y축 (<span class="m" data-tex="x = 0">x = 0</span>)을 따라 −1 → limit 없음.</li>
-      <li>(b) polar coordinates: <span class="m" data-tex="\frac{r^3(\cos^3\theta + \sin^3\theta)}{r^2} = r(\cos^3\theta + \sin^3\theta)">\frac{r^3(\cos^3\theta + \sin^3\theta)}{r^2} = r(\cos^3\theta + \sin^3\theta)</span>, 절댓값 ≤ 2r → 0. limit 0.</li>
+      <li>(b) polar coordinates: <span class="m" data-tex="\frac{r^3(\cos^3\theta + \sin^3\theta)}{r^2} = r(\cos^3\theta + \sin^3\theta)">\frac{r^3(\cos^3\theta + \sin^3\theta)}{r^2} = r(\cos^3\theta + \sin^3\theta)</span>. <span class="m" data-tex="|\cos^3\theta| \le 1">|\cos^3\theta| \le 1</span>, <span class="m" data-tex="|\sin^3\theta| \le 1">|\sin^3\theta| \le 1</span>이라 절댓값 ≤ 2r → 0. limit 0.</li>
       <li>(c) 대입하면 0/0. 인수분해 <span class="m" data-tex="\frac{(x - 2y)(x + 2y)}{x - 2y} = x + 2y">\frac{(x - 2y)(x + 2y)}{x - 2y} = x + 2y</span> (<span class="m" data-tex="x \ne 2y">x \ne 2y</span>) → <span class="m" data-tex="2 + 2 = 4">2 + 2 = 4</span>.</li>
     </ol><p class="pitfall"><b>자주 하는 실수</b> (b)에서 직선 몇 개만 확인하고 'limit 0'이라고 쓰는 것. 있다는 것은 r로 누르는 부등식으로 보여야 합니다.</p></details></div>
   <div class="prob exam"><p class="xmeta"><span class="chip ty">유형: 연속이 되게 상수 정하기</span><span class="chip lvl">★★★</span><span class="chip">약 7분</span></p>
@@ -387,14 +388,14 @@
     <details><summary>풀이 보기</summary><ol class="stepsol">
       <li>(x, y) → (0, 0)이면 <span class="m" data-tex="u = r^2 \to 0^+">u = r^2 \to 0^+</span>이고 어느 길로 오든 u만으로 정해지므로 <span class="m" data-tex="\lim_{u\to0^+} \frac{\sin u}{u} = 1">\lim_{u\to0^+} \frac{\sin u}{u} = 1</span>.</li>
       <li>c = 1 (limit = 함숫값).</li>
-      <li>원점 밖에서는 continuous function의 몫이고 분모가 0이 아니라 연속, 원점에서는 (b)로 연속 → 모든 곳에서 연속.</li>
+      <li>원점 밖에서: 분자 <span class="m" data-tex="\sin(x^2 + y^2)">\sin(x^2 + y^2)</span>는 연속인 sin에 다항식 <span class="m" data-tex="x^2 + y^2">x^2 + y^2</span>를 넣은 합성 (composition)이라 연속, 분모 <span class="m" data-tex="x^2 + y^2">x^2 + y^2</span>도 연속이고 0이 아니라 그 몫이 연속. 원점에서는 (b)로 연속 → 모든 곳에서 연속.</li>
     </ol><p class="pitfall"><b>자주 하는 실수</b> '원점에서 0/0이니 c = 0'으로 두는 것. c는 식의 값이 아니라 limit과 같아야 합니다.</p></details></div>
 </section>
 
 <!-- MATLAB -->
 <section id="sm">
   <h2 data-short="MATLAB 실습"><span class="no">9</span>MATLAB 실습</h2>
-  <p class="note">아래 code를 복사해 MATLAB에 붙여 넣으세요. 예상 결과는 같은 계산을 Python (tools/ch06_numbers.py)으로 해서 확인했습니다 (이 Mac에는 MATLAB이 없어 그림 모양은 직접 확인하세요).</p>
+  <p class="note">아래 code를 복사해 MATLAB에 붙여 넣으세요. 예상 결과는 같은 계산을 Python으로 해서 확인한 값입니다. 그림 모양은 MATLAB에서 직접 확인하세요.</p>
   <div class="prob"><p class="q"><b>M1.</b> <b class="qt">곡면과 contour map</b> fsurf와 fcontour로 §3의 돔을 나란히 그리고, level curve의 반지름과 간격을 계산합니다.</p>
     <div class="codebox"><pre>f = @(x,y) 4 - x.^2 - y.^2;
 subplot(1,2,1); fsurf(f, [-2 2 -2 2]); zlim([0 4])        % 곡면 / the surface
@@ -410,8 +411,8 @@ for i = 1:3
     fimplicit3(@(x,y,z) x.^2 + y.^2 - z.^2 - cs(i), [-2 2]);
     title("c = " + cs(i)); axis equal
 end
-waist_at_z2 = sqrt(1 + 2^2)   % c = 1, z = 2에서의 반지름 / radius at z = 2 for c = 1</pre></div>
-    <details><summary>예상 결과</summary><p class="mlout">waist_at_z2 = 2.2361</p><p>그림: 한 장 (허리 반지름 1) → 원뿔 → 두 장 (꼭짓점 z = ±1).</p></details></div>
+radius_at_z2 = sqrt(1 + 2^2)   % c = 1, z = 2에서의 반지름 / radius at z = 2 for c = 1</pre></div>
+    <details><summary>예상 결과</summary><p class="mlout">radius_at_z2 = 2.2361</p><p>그림: 한 장 (허리 반지름 1) → 원뿔 → 두 장 (꼭짓점 z = ±1).</p></details></div>
   <div class="prob"><p class="q"><b>M3.</b> <b class="qt">길마다 다른 limit</b> <span class="m" data-tex="xy/(x^2 + y^2)">xy/(x^2 + y^2)</span>를 세 직선을 따라 원점 가까이에서 계산합니다.</p>
     <div class="codebox"><pre>f = @(x,y) x.*y ./ (x.^2 + y.^2);
 t = 10.^-(1:6);              % 원점으로 가는 거리 / distances toward the origin
@@ -434,7 +435,7 @@ along_y2x = 0.4000  0.4000  0.4000  0.4000  0.4000  0.4000</p><p>세 값이 원�
       <tr><td class="num">2</td><td>그래프 = 막대 꼭대기의 모임 = 곡면 <span class="m" data-tex="z = f(x, y)">z = f(x, y)</span>.</td></tr>
       <tr><td class="num">3</td><td>level curve <span class="m" data-tex="f = c">f = c</span> = 수평 단면을 바닥에 내린 것; 촘촘하면 가파르다.</td></tr>
       <tr><td class="num">4</td><td>세 변수 함수는 level surface <span class="m" data-tex="f(x, y, z) = c">f(x, y, z) = c</span>의 묶음으로 본다.</td></tr>
-      <tr><td class="num">5</td><td>quadric = 단면 (타원·쌍곡선·포물선)으로 알아본다; 부호가 다르거나 1차인 변수가 축.</td></tr>
+      <tr><td class="num">5</td><td>quadric = 단면 (타원·hyperbola·포물선)으로 알아본다; 부호가 다르거나 1차인 변수가 축.</td></tr>
       <tr><td class="num">6</td><td>limit = 모든 길에서 같은 값; 두 길이 다르면 없음, 있음은 r로 눌러서; 연속 = limit = 값.</td></tr>
     </tbody>
   </table></div>

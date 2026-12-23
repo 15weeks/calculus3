@@ -4,7 +4,7 @@
 "use strict";
 
 const H3 = w => Math.round(Math.min(470, Math.max(300, w * 0.64)));   // 3D 그림 높이 / 3D figure height
-const HS = w => Math.round(Math.min(230, Math.max(180, w * 0.86)));   // 유도 띠 그림 높이 / derivation-strip picture height
+const HS = w => Math.round(Math.min(230, Math.max(180, w * 0.86)));   // 유도 그림 그림 높이 / derivation-strip picture height
 const SIDE = 290;                                                       // 두 칸을 옆으로 놓는 최소 폭 / minimum panel width for side by side
 const H2P = w => (w >= 2 * SIDE + 16 ? Math.round(Math.min(420, Math.max(280, w * 0.46))) : Math.round(Math.min(680, w * 1.45)));
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -43,7 +43,7 @@ function axes2(ctx, c, F, names, o = {}) {
   }
 }
 function pl(ctx, pts, color, lw = 1.5, alpha = 1, dash = null) { ctx.save(); ctx.globalAlpha = alpha; line(ctx, pts, color, lw, dash); ctx.restore(); }
-/* 등고선 (marching squares, 2D) / contour lines (marching squares, 2D) */
+/* level curve (marching squares, 2D) / contour lines (marching squares, 2D) */
 function contour2(ctx, F, f, levels, n, colorOf, lw = 1.2) {
   const xr = F.xr, yr = F.yr, hx = (xr[1] - xr[0]) / n, hy = (yr[1] - yr[0]) / n, Z = [];
   for (let i = 0; i <= n; i++) { Z.push([]); for (let j = 0; j <= n; j++) Z[i].push(f(xr[0] + i * hx, yr[0] + j * hy)); }
@@ -133,8 +133,8 @@ const dotf = (fld, P) => s => { const p = P.r(s), d = P.d(s), v = fld(p[0], p[1]
     (on, x, y) => { probe = [clamp(snap(geo.ix(x)), -3, 3), clamp(snap(geo.iy(y)), -3, 3)]; upd(); });
   function upd() {
     const v = FIELDS[key].F(probe[0], probe[1]);
-    setText("r1", tr(`${FIELDS[key].f}\nprobe ${pt2(probe, 1)}: F = ${vecStr(v, 2)} · |F| = ${fx(Math.hypot(v[0], v[1]), 3)} · F · (위치 vector) = ${fx(v[0] * probe[0] + v[1] * probe[1], 2)}`,
-      `${FIELDS[key].f}\nprobe ${pt2(probe, 1)}: F = ${vecStr(v, 2)} · |F| = ${fx(Math.hypot(v[0], v[1]), 3)} · F · (position vector) = ${fx(v[0] * probe[0] + v[1] * probe[1], 2)}`));
+    setText("r1", tr(`${FIELDS[key].f}\nprobe ${pt2(probe, 1)}: F${eqV(v, 2)}${vecStr(v, 2)} · |F|${eqT(Math.hypot(v[0], v[1]), 3)}${fx(Math.hypot(v[0], v[1]), 3)} · F · (위치 vector)${eqT(v[0] * probe[0] + v[1] * probe[1], 2)}${fx(v[0] * probe[0] + v[1] * probe[1], 2)}`,
+      `${FIELDS[key].f}\nprobe ${pt2(probe, 1)}: F${eqV(v, 2)}${vecStr(v, 2)} · |F|${eqT(Math.hypot(v[0], v[1]), 3)}${fx(Math.hypot(v[0], v[1]), 3)} · F · (position vector)${eqT(v[0] * probe[0] + v[1] * probe[1], 2)}${fx(v[0] * probe[0] + v[1] * probe[1], 2)}`));
     paint(f);
   }
   bindSeg("i1f", v => { key = v; mx = maxNorm(FIELDS[key].F); parts = Array.from({ length: NP }, spawn); upd(); });
@@ -164,12 +164,12 @@ const dotf = (fld, P) => s => { const p = P.r(s), d = P.d(s), v = fld(p[0], p[1]
   }, { az: 28, el: 18, range: 2.5, center: [1.1, 1.1, 1.2] });
   function upd() {
     let s = "";
-    if (mode === "fence") s = tr(`C 위에서 ∫ f ds = ∫₀^(π/2) (1 + 4 cos t sin t)·2 dt = π + 4 = ${fx(Math.PI + 4, 4)}\n(f = 1이면 길이 π = ${fx(Math.PI, 4)})`,
-      `∫ f ds over C = ∫₀^(π/2) (1 + 4 cos t sin t)·2 dt = π + 4 = ${fx(Math.PI + 4, 4)}\n(with f = 1 it is the length π = ${fx(Math.PI, 4)})`);
+    if (mode === "fence") s = tr(`C 위에서 ∫ f ds = ∫₀^(π/2) (1 + 4 cos t sin t)·2 dt = π + 4${eqT(Math.PI + 4, 4)}${fx(Math.PI + 4, 4)}\n(f = 1이면 길이 π${eqT(Math.PI, 4)}${fx(Math.PI, 4)})`,
+      `∫ f ds over C = ∫₀^(π/2) (1 + 4 cos t sin t)·2 dt = π + 4${eqT(Math.PI + 4, 4)}${fx(Math.PI + 4, 4)}\n(with f = 1 it is the length π${eqT(Math.PI, 4)}${fx(Math.PI, 4)})`);
     else {
       let sum = 0; const ds = 2 * (Math.PI / 2) / n;
       for (let i = 0; i < n; i++) { const tm = Math.PI / 2 * (i + 0.5) / n; sum += fz(2 * Math.cos(tm), 2 * Math.sin(tm)) * ds; }
-      s = tr(`n = ${n}: Σ f(가운데) Δs = ${fx(sum, 4)} (Δs = ${fx(ds, 4)}) · 정확한 값 π + 4 = ${fx(Math.PI + 4, 4)}`, `n = ${n}: Σ f(middle) Δs = ${fx(sum, 4)} (Δs = ${fx(ds, 4)}) · exact π + 4 = ${fx(Math.PI + 4, 4)}`);
+      s = tr(`n = ${n}: Σ f(가운데) Δs${eqT(sum, 4)}${fx(sum, 4)} (Δs${eqT(ds, 4)}${fx(ds, 4)}) · 정확한 값 π + 4${eqT(Math.PI + 4, 4)}${fx(Math.PI + 4, 4)}`, `n = ${n}: Σ f(middle) Δs${eqT(sum, 4)}${fx(sum, 4)} (Δs${eqT(ds, 4)}${fx(ds, 4)}) · exact π + 4${eqT(Math.PI + 4, 4)}${fx(Math.PI + 4, 4)}`);
     }
     setText("r2", s); f.repaint();
   }
@@ -178,7 +178,7 @@ const dotf = (fld, P) => s => { const p = P.r(s), d = P.d(s), v = fld(p[0], p[1]
   upd();
 })();
 
-/* ---------- §3 일의 유도 띠 / work derivation strip ---------- */
+/* ---------- §3 일의 유도 그림 / work derivation figure ---------- */
 (function () {
   fig("d3a", HS, (ctx, w, h, c) => {
     const F = frame({ l: 12, t: 30, w: w - 24, h: h - 40 }, [-0.4, 4.6], [-0.9, 2.5], 0.02);
@@ -245,7 +245,7 @@ const dotf = (fld, P) => s => { const p = P.r(s), d = P.d(s), v = fld(p[0], p[1]
     let lo = Math.min(0, ...gs), hi = Math.max(0, ...gs); if (hi - lo < 1e-6) { hi += 1; lo -= 1; }
     const pad = (hi - lo) * 0.12; lo -= lo < 0 ? pad : 0; hi += pad;
     const box = { l: pb.x + 46, t: pb.y + 50, w: pb.w - 60, h: pb.h - 90 };
-    const ax = axes(ctx, c, box, [0, 1], [lo, hi], { xt: [0, 0.5, 1], yt: [lo, 0, hi].filter((v, i, a) => a.indexOf(v) === i).map(v => [v, fx(v, 2)]), xlabel: "s", ylabel: "F(r(s)) · r′(s)" });
+    const ax = axes(ctx, c, box, [0, 1], [lo, hi], { xt: [0, 0.5, 1], yt: [lo, 0, hi].filter((v, i, a) => a.indexOf(v) === i).map(v => [v, fx(v, 2)]), xlabel: "t", ylabel: "F(r(t)) · r′(t)" });
     const m = Math.round(tau * N);
     const fillPart = (sign, col) => {
       ctx.save(); ctx.globalAlpha = 0.3; ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(ax.X(0), ax.Y(0));
@@ -260,8 +260,8 @@ const dotf = (fld, P) => s => { const p = P.r(s), d = P.d(s), v = fld(p[0], p[1]
   function upd() {
     const fld = FLD[fk].F, P = PATHS[pk], g = dotf(fld, P), W = simpson(g, 0, 1), Wt = simpson(g, 0, tau, 120);
     const a = P.r(0), b = P.r(1);
-    setText("r3", tr(`${FLD[fk].name} · ${P.ko}\n지금까지 (s = ${fx(tau, 2)}) ${fx(Wt, 4)} · 전체 일 W = ${fx(W, 4)}`,
-      `${FLD[fk].name} · ${P.en}\nso far (s = ${fx(tau, 2)}) ${fx(Wt, 4)} · total work W = ${fx(W, 4)}`) + (FLD[fk].f ? tr(`\nf(B) − f(A) = ${fx(FLD[fk].f(b[0], b[1]) - FLD[fk].f(a[0], a[1]), 4)} (potential ${FLD[fk].pot})`, `\nf(B) − f(A) = ${fx(FLD[fk].f(b[0], b[1]) - FLD[fk].f(a[0], a[1]), 4)} (potential ${FLD[fk].pot})`) : ""));
+    setText("r3", tr(`${FLD[fk].name} · ${P.ko}\n지금까지 (s${eqT(tau, 2)}${fx(tau, 2)}) ${fx(Wt, 4)} · 전체 일 W${eqT(W, 4)}${fx(W, 4)}`,
+      `${FLD[fk].name} · ${P.en}\nso far (s${eqT(tau, 2)}${fx(tau, 2)}) ${fx(Wt, 4)} · total work W${eqT(W, 4)}${fx(W, 4)}`) + (FLD[fk].f ? tr(`\nf(B) − f(A)${eqT(FLD[fk].f(b[0], b[1]) - FLD[fk].f(a[0], a[1]), 4)}${fx(FLD[fk].f(b[0], b[1]) - FLD[fk].f(a[0], a[1]), 4)} (potential ${FLD[fk].pot})`, `\nf(B) − f(A)${eqT(FLD[fk].f(b[0], b[1]) - FLD[fk].f(a[0], a[1]), 4)}${fx(FLD[fk].f(b[0], b[1]) - FLD[fk].f(a[0], a[1]), 4)} (potential ${FLD[fk].pot})`) : ""));
     paint(f);
   }
   bindSeg("i3f", v => { fk = v; upd(); });
@@ -288,9 +288,9 @@ const dotf = (fld, P) => s => { const p = P.r(s), d = P.d(s), v = fld(p[0], p[1]
     arrow(ctx, F.X(p[0]), F.Y(p[1]), F.X(p[0] + G[0] * 0.28), F.Y(p[1] + G[1] * 0.28), c.fa, 2.4, 9);
     if (Math.hypot(...vel) > 1e-6) arrow(ctx, F.X(p[0]), F.Y(p[1]), F.X(p[0] + vel[0] * 0.18), F.Y(p[1] + vel[1] * 0.18), c.vio, 3, 11);
     dot(ctx, F.X(p[0]), F.Y(p[1]), 6, c.ink, c.bg);
-    txt(ctx, tr("보라 = 속도 r′(s), 빨강 = G", "violet = velocity r′(s), red = G"), pa.x + 8, pa.y + 16, { color: c.muted, size: 11.5 });
+    txt(ctx, tr("보라 = 속도 dr/du, 빨강 = G", "violet = velocity dr/du, red = G"), pa.x + 8, pa.y + 16, { color: c.muted, size: 11.5 });
     const box = { l: pb.x + 46, t: pb.y + 50, w: pb.w - 60, h: pb.h - 90 };
-    const ax = axes(ctx, c, box, [0, 1], [-7, 13], { xt: [0, 0.5, 1], yt: [[-2 * Math.PI, "−2π"], [0, "0"], [2 * Math.PI, "2π"], [4 * Math.PI, "4π"]], xlabel: "s", ylabel: "G · r′(s)" });
+    const ax = axes(ctx, c, box, [0, 1], [-7, 13], { xt: [0, 0.5, 1], yt: [[-2 * Math.PI, "−2π"], [0, "0"], [2 * Math.PI, "2π"], [4 * Math.PI, "4π"]], xlabel: "u", ylabel: "G · dr/du" });
     const N = 100, m = Math.round(s * N);
     ctx.save(); ctx.globalAlpha = 0.3; ctx.fillStyle = mode === "rev" ? c.miss : c.ok; ctx.beginPath(); ctx.moveTo(ax.X(0), ax.Y(0));
     for (let i = 0; i <= m; i++) ctx.lineTo(ax.X(i / N), ax.Y(g(i / N)));
@@ -301,9 +301,9 @@ const dotf = (fld, P) => s => { const p = P.r(s), d = P.d(s), v = fld(p[0], p[1]
   });
   function upd() {
     const W = simpson(g, 0, s, 100), Wt = simpson(g, 0, 1, 100), Ls = simpson(sp, 0, s, 100);
-    const name = { steady: tr("일정하게 t = (π/2)s", "steady t = (π/2)s"), accel: tr("점점 빨리 t = (π/2)s²", "speeding up t = (π/2)s²"), rev: tr("거꾸로 t = (π/2)(1 − s)", "reversed t = (π/2)(1 − s)") }[mode];
-    setText("r4", tr(`${name}\ns = ${fx(s, 2)}까지: 일 ${fx(W, 4)} · 걸은 길이 ${fx(Ls, 4)}\n끝까지: 일 ${fx(Wt, 4)} (2π = ${fx(2 * Math.PI, 4)}) · 길이 π = ${fx(Math.PI, 4)}`,
-      `${name}\nup to s = ${fx(s, 2)}: work ${fx(W, 4)} · length walked ${fx(Ls, 4)}\nwhole path: work ${fx(Wt, 4)} (2π = ${fx(2 * Math.PI, 4)}) · length π = ${fx(Math.PI, 4)}`));
+    const name = { steady: tr("일정하게 t = (π/2)u", "steady t = (π/2)u"), accel: tr("점점 빨리 t = (π/2)u²", "speeding up t = (π/2)u²"), rev: tr("거꾸로 t = (π/2)(1 − u)", "reversed t = (π/2)(1 − u)") }[mode];
+    setText("r4", tr(`${name}\nu${eqT(s, 2)}${fx(s, 2)}까지: 일 ${fx(W, 4)} · 걸은 길이 ${fx(Ls, 4)}\n끝까지: 일 ${fx(Wt, 4)} (2π${eqT(2 * Math.PI, 4)}${fx(2 * Math.PI, 4)}) · 길이 π${eqT(Math.PI, 4)}${fx(Math.PI, 4)}`,
+      `${name}\nup to u${eqT(s, 2)}${fx(s, 2)}: work ${fx(W, 4)} · length walked ${fx(Ls, 4)}\nwhole path: work ${fx(Wt, 4)} (2π${eqT(2 * Math.PI, 4)}${fx(2 * Math.PI, 4)}) · length π${eqT(Math.PI, 4)}${fx(Math.PI, 4)}`));
     document.getElementById("i4s").value = s; setText("o4s", fx(s, 2));
     paint(f);
   }
@@ -314,7 +314,7 @@ const dotf = (fld, P) => s => { const p = P.r(s), d = P.d(s), v = fld(p[0], p[1]
   upd();
 })();
 
-/* ---------- §5 line integral의 기본 정리 유도 띠 / fundamental-theorem derivation strip ---------- */
+/* ---------- §5 line integral의 기본 정리 유도 그림 / fundamental-theorem derivation figure ---------- */
 (function () {
   const f = FLD.F.f, lv = [0.5, 1, 2, 3, 4, 5, 6, 7, 8];
   const frameC = (w, h) => frame({ l: 12, t: 30, w: w - 24, h: h - 40 }, [-0.35, 1.6], [-0.3, 2.45], 0.02);
@@ -329,7 +329,7 @@ const dotf = (fld, P) => s => { const p = P.r(s), d = P.d(s), v = fld(p[0], p[1]
     dot(ctx, F.X(p[0]), F.Y(p[1]), 4, c.ink);
     txt(ctx, "∇f", F.X(p[0] + 0.4) + 6, F.Y(p[1] + 0.45) + 4, { color: c.fa, size: 13, w: "700", halo: c.bg });
     txt(ctx, "r′", F.X(p[0] + 0.2) - 6, F.Y(p[1] + 0.4) - 2, { color: c.vio, size: 13, w: "700", align: "right", halo: c.bg });
-    txt(ctx, tr("등고선 = f의 높이", "contours = heights of f"), w - 8, 16, { color: c.muted, size: 11, align: "right" });
+    txt(ctx, tr("level curve = f의 높이", "contours = heights of f"), w - 8, 16, { color: c.muted, size: 11, align: "right" });
   });
   fig("d5b", HS, (ctx, w, h, c) => {
     const box = { l: 40, t: 34, w: w - 56, h: h - 64 };
@@ -382,8 +382,8 @@ const dotf = (fld, P) => s => { const p = P.r(s), d = P.d(s), v = fld(p[0], p[1]
     const fld = FLD[fk].F;
     const W1 = simpson(s => { const v = fld(s, 2 * s); return v[0] + 2 * v[1]; }, 0, 1);
     const W2 = simpson(s => { const p = bez(Cp, s), d = dbez(Cp, s), v = fld(p[0], p[1]); return v[0] * d[0] + v[1] * d[1]; }, 0, 1);
-    setText("r5", tr(`${FLD[fk].name}\n직선 A → B: ${fx(W1, 4)} · 보라 길 A → B: ${fx(W2, 4)}\n닫힌 길 (보라로 가서 직선으로 돌아옴): ∮ = ${fx(W2 - W1, 4)}`,
-      `${FLD[fk].name}\nstraight A → B: ${fx(W1, 4)} · violet path A → B: ${fx(W2, 4)}\nclosed loop (out along violet, back along the line): ∮ = ${fx(W2 - W1, 4)}`) + (FLD[fk].f ? tr(` · f(B) − f(A) = ${fx(FLD[fk].f(1, 2) - FLD[fk].f(0, 0), 4)}`, ` · f(B) − f(A) = ${fx(FLD[fk].f(1, 2) - FLD[fk].f(0, 0), 4)}`) : ""));
+    setText("r5", tr(`${FLD[fk].name}\n직선 A → B: ${fx(W1, 4)} · 보라 길 A → B: ${fx(W2, 4)}\n닫힌 길 (보라로 가서 직선으로 돌아옴): ∮${eqT(W2 - W1, 4)}${fx(W2 - W1, 4)}`,
+      `${FLD[fk].name}\nstraight A → B: ${fx(W1, 4)} · violet path A → B: ${fx(W2, 4)}\nclosed loop (out along violet, back along the line): ∮${eqT(W2 - W1, 4)}${fx(W2 - W1, 4)}`) + (FLD[fk].f ? tr(` · f(B) − f(A)${eqT(FLD[fk].f(1, 2) - FLD[fk].f(0, 0), 4)}${fx(FLD[fk].f(1, 2) - FLD[fk].f(0, 0), 4)}`, ` · f(B) − f(A)${eqT(FLD[fk].f(1, 2) - FLD[fk].f(0, 0), 4)}${fx(FLD[fk].f(1, 2) - FLD[fk].f(0, 0), 4)}`) : ""));
     paint(f);
   }
   bindSeg("i5f", v => { fk = v; upd(); });
@@ -413,7 +413,7 @@ const dotf = (fld, P) => s => { const p = P.r(s), d = P.d(s), v = fld(p[0], p[1]
     ctx.restore();
     dot(ctx, F.X(probe[0]), F.Y(probe[1]), 6.5, c.fa, c.bg);
     txt(ctx, fd.name, 10, 16, { color: c.ink, size: 12.5, w: "600" });
-    if (fd.f) txt(ctx, tr(`등고선 = potential ${fd.pot}`, `contours = potential ${fd.pot}`), w - 10, 16, { color: c.fa, size: 11.5, align: "right" });
+    if (fd.f) txt(ctx, tr(`level curve = potential ${fd.pot}`, `contours = potential ${fd.pot}`), w - 10, 16, { color: c.fa, size: 11.5, align: "right" });
   });
   dragOn(f, (x, y) => (geo && Math.hypot(x - geo.X(probe[0]), y - geo.Y(probe[1])) < 20 ? 1 : null),
     (on, x, y) => { probe = [clamp(snap(geo.ix(x), 0.25), -2, 2), clamp(snap(geo.iy(y), 0.25), -2, 2)]; upd(); });
@@ -422,7 +422,7 @@ const dotf = (fld, P) => s => { const p = P.r(s), d = P.d(s), v = fld(p[0], p[1]
     const Py = (fd.F(x, y + h)[0] - fd.F(x, y - h)[0]) / (2 * h), Qx = (fd.F(x + h, y)[1] - fd.F(x - h, y)[1]) / (2 * h);
     const verdict = fd.f ? tr(`어디서나 P_y = Q_x → conservative, potential ${fd.pot}`, `P_y = Q_x everywhere → conservative, potential ${fd.pot}`)
       : tr("P_y ≠ Q_x (어딘가에서) → conservative 아님: potential 없음", "P_y ≠ Q_x (somewhere) → not conservative: no potential");
-    setText("r6", tr(`${fd.name}\nprobe ${pt2(probe, 2)}: P_y = ${fx(Py, 3)} · Q_x = ${fx(Qx, 3)}\n${verdict}`, `${fd.name}\nprobe ${pt2(probe, 2)}: P_y = ${fx(Py, 3)} · Q_x = ${fx(Qx, 3)}\n${verdict}`));
+    setText("r6", tr(`${fd.name}\nprobe ${pt2(probe, 2)}: P_y${eqT(Py, 3)}${fx(Py, 3)} · Q_x${eqT(Qx, 3)}${fx(Qx, 3)}\n${verdict}`, `${fd.name}\nprobe ${pt2(probe, 2)}: P_y${eqT(Py, 3)}${fx(Py, 3)} · Q_x${eqT(Qx, 3)}${fx(Qx, 3)}\n${verdict}`));
     paint(f);
   }
   bindSeg("i6f", v => { fk = v; upd(); });

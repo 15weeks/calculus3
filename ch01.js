@@ -4,7 +4,7 @@
 "use strict";
 
 const H3 = w => Math.round(Math.min(470, Math.max(300, w * 0.64)));   // 3D 그림 높이 / 3D figure height
-const HS = w => Math.round(Math.min(230, Math.max(180, w * 0.86)));   // 유도 띠 그림 높이 / derivation-strip picture height
+const HS = w => Math.round(Math.min(230, Math.max(180, w * 0.86)));   // 유도 그림 그림 높이 / derivation-strip picture height
 const snap = (v, st = 0.5) => Math.round(v / st) * st;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const O3 = [0, 0, 0];
@@ -63,15 +63,15 @@ function dragView(f, p, sx, sy) { const n = f.view.d; return f.pickPlane(sx, sy,
     ax.forEach((id, k) => { document.getElementById(id).value = P[k]; setText(out[k], fx(P[k], 1)); });
     const sg = P.map(v => (v > 0 ? "+" : v < 0 ? "−" : "0")).join(", ");
     setText("r1", tr(
-      `P = ${pt(P)}   부호 (${sg})\n그림자: xy-평면 ${pt([P[0], P[1], 0])} · yz-평면 ${pt([0, P[1], P[2]])} · xz-평면 ${pt([P[0], 0, P[2]])}\nxy-평면까지 |z| = ${fx(Math.abs(P[2]), 2)} · z축까지 √(x² + y²) = ${fx(Math.hypot(P[0], P[1]), 2)} · 원점까지 ${fx(V3.len(P), 2)}`,
-      `P = ${pt(P)}   signs (${sg})\nshadows: xy-plane ${pt([P[0], P[1], 0])} · yz-plane ${pt([0, P[1], P[2]])} · xz-plane ${pt([P[0], 0, P[2]])}\nto the xy-plane |z| = ${fx(Math.abs(P[2]), 2)} · to the z axis √(x² + y²) = ${fx(Math.hypot(P[0], P[1]), 2)} · to the origin ${fx(V3.len(P), 2)}`));
+      `P = ${pt(P)}   부호 (${sg})\n그림자: xy-평면 ${pt([P[0], P[1], 0])} · yz-평면 ${pt([0, P[1], P[2]])} · xz-평면 ${pt([P[0], 0, P[2]])}\nxy-평면까지 |z|${eqT(Math.abs(P[2]), 2)}${fx(Math.abs(P[2]), 2)} · z축까지 √(x² + y²)${eqT(Math.hypot(P[0], P[1]), 2)}${fx(Math.hypot(P[0], P[1]), 2)} · 원점까지 ${fx(V3.len(P), 2)}`,
+      `P = ${pt(P)}   signs (${sg})\nshadows: xy-plane ${pt([P[0], P[1], 0])} · yz-plane ${pt([0, P[1], P[2]])} · xz-plane ${pt([P[0], 0, P[2]])}\nto the xy-plane |z|${eqT(Math.abs(P[2]), 2)}${fx(Math.abs(P[2]), 2)} · to the z axis √(x² + y²)${eqT(Math.hypot(P[0], P[1]), 2)}${fx(Math.hypot(P[0], P[1]), 2)} · to the origin ${fx(V3.len(P), 2)}`));
     f.repaint();
   }
   ax.forEach((id, k) => bindRange(id, out[k], v => fx(v, 1), v => { P[k] = v; upd(); }));
   upd();
 })();
 
-/* ---------- §2 거리 공식 유도 띠 / distance-formula derivation strip ---------- */
+/* ---------- §2 거리 공식 유도 그림 / distance-formula derivation figure ---------- */
 (function () {
   // 그림의 예: 세 걸음 (4, 4, 2) → 바닥 대각선 √32, 거리 6 / pictured example: walks (4, 4, 2) → floor diagonal √32, distance 6
   const D = [4, 4, 2], F = [4, 4, 0], X1 = [4, 0, 0];
@@ -121,21 +121,21 @@ function dragView(f, p, sx, sy) { const n = f.view.d; return f.pickPlane(sx, sy,
     const Q = V3.add(C, V3.mul(V3.unit([0.6, 1, 0.75]), r));
     S.seg(C, Q, { color: c.fa, lw: 2.8, bias: 20 });
     S.point(C, { r: 5, fill: c.ink, bias: 20 }); S.point(Q, { r: 4, fill: c.fa, bias: 20 });
-    S.label(V3.lerp(C, Q, 0.55), "r = " + fx(r, 1), { color: c.fa, size: 12.5 });
+    S.label(V3.lerp(C, Q, 0.55), "r" + eqT(r, 1) + fx(r, 1), { color: c.fa, size: 12.5 });
     S.label(C, "C" + pt(C), { color: c.ink, dx: -8, dy: 18, align: "right", size: 12 });
   }, { az: 32, el: 20, range: 5.3 });
   const sq = (v, a) => (a === 0 ? `${v}^2` : `(${v} ${a > 0 ? "-" : "+"} ${fx(Math.abs(a), 1)})^2`);
   const lin = (k, v) => (k === 0 ? "" : ` ${k > 0 ? "+" : "-"} ${Math.abs(k) === 1 ? "" : fx(Math.abs(k), 1)}${v}`);
   function upd() {
     const { a, b, c: cc, r } = st, k0 = a * a + b * b + cc * cc - r * r;
-    const std = `${sq("x", a)} + ${sq("y", b)} + ${sq("z", cc)} = ${fx(r * r, 2)}`;
+    const std = `${sq("x", a)} + ${sq("y", b)} + ${sq("z", cc)}${eqT(r * r, 2)}${fx(r * r, 2)}`;
     const exp = `x^2 + y^2 + z^2${lin(-2 * a, "x")}${lin(-2 * b, "y")}${lin(-2 * cc, "z")}${k0 === 0 ? "" : ` ${k0 > 0 ? "+" : "-"} ${fx(Math.abs(k0), 2)}`} = 0`;
     const el = document.getElementById("r2"); el.innerHTML = '<span class="t1"></span><br><span class="t2"></span><br><span class="t3"></span>';
     texInto(el.querySelector(".t1"), std); texInto(el.querySelector(".t2"), exp);
     const d0 = Math.hypot(a, b, cc);
     el.querySelector(".t3").textContent = tr(
-      `원점에서 중심까지 ${fx(d0, 2)} ${d0 < r ? "<" : d0 > r ? ">" : "="} r = ${fx(r, 1)} → 원점은 구의 ${d0 < r ? "안" : d0 > r ? "밖" : "위"}`,
-      `origin to center ${fx(d0, 2)} ${d0 < r ? "<" : d0 > r ? ">" : "="} r = ${fx(r, 1)} → the origin is ${d0 < r ? "inside" : d0 > r ? "outside" : "on"} the sphere`);
+      `원점에서 중심까지 ${fx(d0, 2)} ${d0 < r ? "<" : d0 > r ? ">" : "="} r${eqT(r, 1)}${fx(r, 1)} → 원점은 구의 ${d0 < r ? "안" : d0 > r ? "밖" : "위"}`,
+      `origin to center ${fx(d0, 2)} ${d0 < r ? "<" : d0 > r ? ">" : "="} r${eqT(r, 1)}${fx(r, 1)} → the origin is ${d0 < r ? "inside" : d0 > r ? "outside" : "on"} the sphere`);
     f.repaint();
   }
   [["i2a", "o2a", "a"], ["i2b", "o2b", "b"], ["i2c", "o2c", "c"], ["i2r", "o2r", "r"]].forEach(([i, o, k]) => bindRange(i, o, v => fx(v, 1), v => { st[k] = v; upd(); }));
@@ -171,14 +171,14 @@ function dragView(f, p, sx, sy) { const n = f.view.d; return f.pickPlane(sx, sy,
     }
   }, { az: 35, el: 22, range: 4.7 });
   const TXT = {
-    plane: () => tr(`z = ${fx(k, 2)}: 높이 ${fx(k, 2)}에 놓인 수평 평면. x와 y는 아무 값이나 (자유 둘).`, `z = ${fx(k, 2)}: the horizontal plane at height ${fx(k, 2)}; x and y are free (two freedoms).`),
+    plane: () => tr(`z${eqT(k, 2)}${fx(k, 2)}: 높이 ${fx(k, 2)}에 놓인 수평 평면. x와 y는 아무 값이나 (자유 둘).`, `z${eqT(k, 2)}${fx(k, 2)}: the horizontal plane at height ${fx(k, 2)}; x and y are free (two freedoms).`),
     diag: () => tr("y = x: 평면에서는 직선 (빨강)이던 식. z가 없으니 z 방향으로 뻗어 z축을 품은 수직 평면이 됩니다.", "y = x: a line in the plane (red). z is missing, so it extends along z into a vertical plane containing the z axis."),
     cyl: () => tr("x² + y² = 4: 평면에서는 반지름 2인 원 (빨강). z가 식에 없으니 z 방향으로 끝없이 → 원기둥 (cylinder).", "x² + y² = 4: a circle of radius 2 in the plane (red). z is missing, so it runs on forever along z → a cylinder."),
-    pcyl: () => tr("y = x²: 평면의 포물선 (빨강)을 z 방향으로 민 포물 원기둥 (parabolic cylinder).", "y = x²: the plane parabola (red) slid along z, a parabolic cylinder."),
+    pcyl: () => tr("y = x²: 평면의 포물선 (빨강)을 z 방향으로 민 parabolic cylinder.", "y = x²: the plane parabola (red) slid along z, a parabolic cylinder."),
     sphere: () => tr("x² + y² + z² = 9: 원점까지 거리가 3인 점 전체 = 반지름 3인 구 (§2).", "x² + y² + z² = 9: every point at distance 3 from the origin = the sphere of radius 3 (§2)."),
     cut: () => Math.abs(k) < 3
-      ? tr(`구 ∩ 평면 z = ${fx(k, 2)}: x² + y² = 9 − ${fx(k * k, 4)} = ${fx(9 - k * k, 4)} → 반지름 ${fx(Math.sqrt(9 - k * k), 3)}인 원 (식 두 개 = 곡선).`, `sphere ∩ plane z = ${fx(k, 2)}: x² + y² = 9 − ${fx(k * k, 4)} = ${fx(9 - k * k, 4)} → a circle of radius ${fx(Math.sqrt(9 - k * k), 3)} (two equations = a curve).`)
-      : Math.abs(k) === 3 ? tr(`z = ${fx(k, 2)}: 구와 한 점에서만 닿습니다 (0, 0, ${fx(k, 2)}).`, `z = ${fx(k, 2)}: the plane touches the sphere at one point (0, 0, ${fx(k, 2)}).`)
+      ? tr(`구 ∩ 평면 z${eqT(k, 2)}${fx(k, 2)}: x² + y² = 9 − ${fx(k * k, 4)}${eqT(9 - k * k, 4)}${fx(9 - k * k, 4)} → 반지름 ${fx(Math.sqrt(9 - k * k), 3)}인 원 (식 두 개 = 곡선).`, `sphere ∩ plane z${eqT(k, 2)}${fx(k, 2)}: x² + y² = 9 − ${fx(k * k, 4)}${eqT(9 - k * k, 4)}${fx(9 - k * k, 4)} → a circle of radius ${fx(Math.sqrt(9 - k * k), 3)} (two equations = a curve).`)
+      : Math.abs(k) === 3 ? tr(`z${eqT(k, 2)}${fx(k, 2)}: 구와 한 점에서만 닿습니다 (0, 0, ${fx(k, 2)}).`, `z${eqT(k, 2)}${fx(k, 2)}: the plane touches the sphere at one point (0, 0, ${fx(k, 2)}).`)
         : tr(`|k| > 3: 평면이 구 밖에 있어 만나지 않습니다.`, `|k| > 3: the plane misses the sphere entirely.`)
   };
   function upd() { setText("r3", TXT[mode]()); f.repaint(); }
@@ -210,14 +210,14 @@ function dragView(f, p, sx, sy) { const n = f.view.d; return f.pickPlane(sx, sy,
   function upd() {
     const v = V3.sub(Q, P), L = V3.len(v);
     setText("r4", tr(
-      `P = ${pt(P)} → Q = ${pt(Q)}\nPQ = Q − P = ${vecStr(v, 1)} · |PQ| = √(${fx(v[0] * v[0], 2)} + ${fx(v[1] * v[1], 2)} + ${fx(v[2] * v[2], 2)}) = ${fx(L, 3)}\n원점에서 시작하면 끝점 ${pt(v)} = 이 vector의 position vector`,
-      `P = ${pt(P)} → Q = ${pt(Q)}\nPQ = Q − P = ${vecStr(v, 1)} · |PQ| = √(${fx(v[0] * v[0], 2)} + ${fx(v[1] * v[1], 2)} + ${fx(v[2] * v[2], 2)}) = ${fx(L, 3)}\nstarted at the origin it ends at ${pt(v)}: the position vector of the same vector`));
+      `P = ${pt(P)} → Q = ${pt(Q)}\nPQ = Q − P${eqV(v, 1)}${vecStr(v, 1)} · |PQ| = √(${fx(v[0] * v[0], 2)} + ${fx(v[1] * v[1], 2)} + ${fx(v[2] * v[2], 2)})${eqT(L, 3)}${fx(L, 3)}\n원점에서 시작하면 끝점 ${pt(v)} = 이 vector의 position vector`,
+      `P = ${pt(P)} → Q = ${pt(Q)}\nPQ = Q − P${eqV(v, 1)}${vecStr(v, 1)} · |PQ| = √(${fx(v[0] * v[0], 2)} + ${fx(v[1] * v[1], 2)} + ${fx(v[2] * v[2], 2)})${eqT(L, 3)}${fx(L, 3)}\nstarted at the origin it ends at ${pt(v)}: the position vector of the same vector`));
     f.repaint();
   }
   upd();
 })();
 
-/* ---------- §5 덧셈 유도 띠 / addition derivation strip ---------- */
+/* ---------- §5 덧셈 유도 그림 / addition derivation figure ---------- */
 (function () {
   const a = [3, 1, 0], b = [1, 2, 2], s = V3.add(a, b);
   const opt = { az: -35, el: 25, range: 2.9, center: [2, 1.5, 0.7], hint: false };
@@ -278,8 +278,8 @@ function dragView(f, p, sx, sy) { const n = f.view.d; return f.pickPlane(sx, sy,
       const n = V3.cross(a, b);
       line3 = V3.len(n) < 1e-9 ? tr("a와 b가 평행: 조합 s a + t b는 직선 하나뿐 (평면이 안 됨)", "a and b are parallel: the combinations s a + t b fill only a line, not a plane")
         : tr("회색 점 = s, t가 0.5 간격일 때의 s a + t b. 모두 원점을 지나는 한 평면 위에 있습니다.", "Grey dots = s a + t b with s, t in steps of 0.5; all lie on one plane through the origin.");
-    } else line3 = tr(`|a + b| = ${fx(L[2], 3)} ≤ |a| + |b| = ${fx(L[0] + L[1], 3)} (삼각 부등식)`, `|a + b| = ${fx(L[2], 3)} ≤ |a| + |b| = ${fx(L[0] + L[1], 3)} (triangle inequality)`);
-    setText("r5", `a = ${vecStr(a, 1)} · b = ${vecStr(b, 1)}\na + b = ${vecStr(s, 1)} · a − b = ${vecStr(d, 1)} · ${fx(cc, 1)}a = ${vecStr(ca, 2)}\n` + line3);
+    } else line3 = tr(`|a + b|${eqT(L[2], 3)}${fx(L[2], 3)} ≤ |a| + |b|${eqT(L[0] + L[1], 3)}${fx(L[0] + L[1], 3)} (삼각 부등식)`, `|a + b|${eqT(L[2], 3)}${fx(L[2], 3)} ≤ |a| + |b|${eqT(L[0] + L[1], 3)}${fx(L[0] + L[1], 3)} (triangle inequality)`);
+    setText("r5", `a${eqV(a, 1)}${vecStr(a, 1)} · b${eqV(b, 1)}${vecStr(b, 1)}\na + b${eqV(s, 1)}${vecStr(s, 1)} · a − b${eqV(d, 1)}${vecStr(d, 1)} · ${fx(cc, 1)}a${eqV(ca, 2)}${vecStr(ca, 2)}\n` + line3);
     f.repaint();
   }
   bindSeg("i5m", v => { mode = v; upd(); });
@@ -314,8 +314,8 @@ function dragView(f, p, sx, sy) { const n = f.view.d; return f.pickPlane(sx, sy,
     const L = V3.len(v), u = V3.mul(v, 1 / L), ang = u.map(x => Math.acos(clamp(x, -1, 1)) * 180 / Math.PI);
     let ijk = (sgn(v[0], "i") + sgn(v[1], "j") + sgn(v[2], "k")).replace(/^ \+ /, "").replace(/^ − /, "−");
     setText("r6", tr(
-      `v = ${vecStr(v, 1)} = ${ijk}\n|v| = √(${fx(v[0] * v[0], 2)} + ${fx(v[1] * v[1], 2)} + ${fx(v[2] * v[2], 2)}) = ${fx(L, 3)} · u = v/|v| = ${vecStr(u, 3)}\n방향각 α = ${fx(ang[0], 1)}°, β = ${fx(ang[1], 1)}°, γ = ${fx(ang[2], 1)}° (u의 component = cos α, cos β, cos γ)`,
-      `v = ${vecStr(v, 1)} = ${ijk}\n|v| = √(${fx(v[0] * v[0], 2)} + ${fx(v[1] * v[1], 2)} + ${fx(v[2] * v[2], 2)}) = ${fx(L, 3)} · u = v/|v| = ${vecStr(u, 3)}\ndirection angles α = ${fx(ang[0], 1)}°, β = ${fx(ang[1], 1)}°, γ = ${fx(ang[2], 1)}° (u's components = cos α, cos β, cos γ)`));
+      `v${eqV(v, 1)}${vecStr(v, 1)} = ${ijk}\n|v| = √(${fx(v[0] * v[0], 2)} + ${fx(v[1] * v[1], 2)} + ${fx(v[2] * v[2], 2)})${eqT(L, 3)}${fx(L, 3)} · u = v/|v|${eqV(u, 3)}${vecStr(u, 3)}\ndirection angles α${eqT(ang[0], 1)}${fx(ang[0], 1)}°, β${eqT(ang[1], 1)}${fx(ang[1], 1)}°, γ${eqT(ang[2], 1)}${fx(ang[2], 1)}° (u의 component = cos α, cos β, cos γ)`,
+      `v${eqV(v, 1)}${vecStr(v, 1)} = ${ijk}\n|v| = √(${fx(v[0] * v[0], 2)} + ${fx(v[1] * v[1], 2)} + ${fx(v[2] * v[2], 2)})${eqT(L, 3)}${fx(L, 3)} · u = v/|v|${eqV(u, 3)}${vecStr(u, 3)}\ndirection angles α${eqT(ang[0], 1)}${fx(ang[0], 1)}°, β${eqT(ang[1], 1)}${fx(ang[1], 1)}°, γ${eqT(ang[2], 1)}${fx(ang[2], 1)}° (u's components = cos α, cos β, cos γ)`));
     f.repaint();
   }
   upd();
@@ -370,10 +370,10 @@ function dragView(f, p, sx, sy) { const n = f.view.d; return f.pickPlane(sx, sy,
     let s;
     if (!R.ok) s = tr("세 cable이 한 평면 위에 있어 무게를 받칠 수 없습니다 (식 3개가 독립이 아님).", "The three cables lie in one plane and cannot hold the weight (the 3 equations are not independent).");
     else {
-      s = `T_A = ${fx(R.T[0], 1)} N · T_B = ${fx(R.T[1], 1)} N · T_C = ${fx(R.T[2], 1)} N · ` + tr(`합 ${fx(R.T[0] + R.T[1] + R.T[2], 1)} N (W = ${W} N)`, `sum ${fx(R.T[0] + R.T[1] + R.T[2], 1)} N (W = ${W} N)`);
+      s = `T_A${eqT(R.T[0], 1)}${fx(R.T[0], 1)} N · T_B${eqT(R.T[1], 1)}${fx(R.T[1], 1)} N · T_C${eqT(R.T[2], 1)}${fx(R.T[2], 1)} N · ` + tr(`합 ${fx(R.T[0] + R.T[1] + R.T[2], 1)} N (W = ${W} N)`, `sum ${fx(R.T[0] + R.T[1] + R.T[2], 1)} N (W = ${W} N)`);
       s += "\n" + tr("고정점 ", "anchors ") + An.map((p, i) => NM[i] + pt(p, 2)).join(" · ");
       const neg = R.T.map((t, i) => (t < -1e-9 ? NM[i] : null)).filter(Boolean);
-      if (neg.length) s += "\n" + tr(`⚠ cable ${neg.join(", ")}의 장력이 음수: 밀어야 한다는 뜻이라 이 배치로는 매달 수 없습니다.`, `⚠ cable ${neg.join(", ")} has negative tension: it would have to push, so this layout cannot hold the lamp.`);
+      if (neg.length) s += "\n" + tr(`⚠ cable ${neg.join(", ")}의 tension이 음수: 밀어야 한다는 뜻이라 이 배치로는 매달 수 없습니다.`, `⚠ cable ${neg.join(", ")} has negative tension: it would have to push, so this layout cannot hold the lamp.`);
     }
     setText("r7", s); f1.repaint(); f2.repaint();
   }

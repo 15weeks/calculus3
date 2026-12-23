@@ -4,7 +4,7 @@
 "use strict";
 
 const H3 = w => Math.round(Math.min(470, Math.max(300, w * 0.64)));   // 3D 그림 높이 / 3D figure height
-const HS = w => Math.round(Math.min(230, Math.max(180, w * 0.86)));   // 유도 띠 그림 높이 / derivation-strip picture height
+const HS = w => Math.round(Math.min(230, Math.max(180, w * 0.86)));   // 유도 그림 그림 높이 / derivation-strip picture height
 const snap = (v, st = 0.5) => Math.round(v / st) * st;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const O3 = [0, 0, 0];
@@ -46,7 +46,7 @@ function pped(S, c, a, b, cc, o = {}) {
     S.poly(f.map(i => P[i]), { fill: o.color || c.sig, alpha: o.alpha ?? 0.14, stroke: c.ink, lw: 0.9, salpha: o.edge ?? 0.55 }));
 }
 
-/* ---------- §1 cosine 법칙 → dot product 유도 띠 / law of cosines → dot product strip ---------- */
+/* ---------- §1 cosine 법칙 → dot product 유도 그림 / law of cosines → dot product strip ---------- */
 (function () {
   const a = [3, 1, 0], b = [1, 2, 2], F = V3.mul(a, V3.dot(a, b) / V3.dot(a, a));   // 그림자의 발 (1.5, 0.5, 0) / foot of the shadow
   const opt = { az: -58, el: 26, range: 2.45, center: [1.4, 1.1, 0.8], hint: false };
@@ -110,8 +110,8 @@ function pped(S, c, a, b, cc, o = {}) {
     const d = V3.dot(a, b), La = V3.len(a), Lb = V3.len(b), cs = d / (La * Lb), th = Math.acos(clamp(cs, -1, 1)) * DEGR;
     const terms = [0, 1, 2].map(i => fx(a[i], 1) + "·" + fx(b[i], 1)).join(" + ");
     const kind = Math.abs(d) < 1e-9 ? tr("직각: a · b = 0 (b가 회색 평면 위)", "right angle: a · b = 0 (b lies in the grey plane)")
-      : d > 0 ? tr("예각: b가 a 쪽 반공간 (초록)", "acute: b is on a's side (green)") : tr("둔각: b가 반대쪽 반공간 (주황)", "obtuse: b is on the far side (orange)");
-    setText("r2", `a = ${vtxt(a)} · b = ${vtxt(b)}\na · b = ${terms} = ${fx(d, 2)} · |a||b| cos θ = ${fx(La, 3)} × ${fx(Lb, 3)} × ${fx(cs, 3)} = ${fx(La * Lb * cs, 2)}\nθ = ${fx(th, 1)}° → ` + kind);
+      : d > 0 ? tr("예각: b가 a 쪽 (초록)", "acute: b is on a's side (green)") : tr("둔각: b가 a 반대쪽 (주황)", "obtuse: b is on the far side (orange)");
+    setText("r2", `a = ${vtxt(a)} · b = ${vtxt(b)}\na · b = ${terms}${eqT(d, 2)}${fx(d, 2)} · |a||b| cos θ${eqT(La, 3)}${fx(La, 3)} × ${fx(Lb, 3)} × ${fx(cs, 3)}${eqT(La * Lb * cs, 2)}${fx(La * Lb * cs, 2)}\nθ${eqT(th, 1)}${fx(th, 1)}° → ` + kind);
     f.repaint();
   }
   upd();
@@ -142,8 +142,8 @@ function pped(S, c, a, b, cc, o = {}) {
   function upd() {
     const d = V3.dot(a, b), La = V3.len(a), F = V3.mul(a, d / (La * La)), bp = V3.sub(b, F);
     setText("r3", tr(
-      `comp = a · b / |a| = ${fx(d, 2)} / ${fx(La, 3)} = ${fx(d / La, 3)}\nb∥ = proj = ${vtxt(F, 3)} · b⊥ = b − proj = ${vtxt(bp, 3)}\n확인: b⊥ · a = ${fx(V3.dot(bp, a), 6)} · |b|² = ${fx(V3.dot(b, b), 2)} = |b∥|² + |b⊥|² = ${fx(V3.dot(F, F), 3)} + ${fx(V3.dot(bp, bp), 3)}`,
-      `comp = a · b / |a| = ${fx(d, 2)} / ${fx(La, 3)} = ${fx(d / La, 3)}\nb∥ = proj = ${vtxt(F, 3)} · b⊥ = b − proj = ${vtxt(bp, 3)}\ncheck: b⊥ · a = ${fx(V3.dot(bp, a), 6)} · |b|² = ${fx(V3.dot(b, b), 2)} = |b∥|² + |b⊥|² = ${fx(V3.dot(F, F), 3)} + ${fx(V3.dot(bp, bp), 3)}`));
+      `comp = a · b / |a|${eqT(d, 2)}${fx(d, 2)} / ${fx(La, 3)}${eqT(d / La, 3)}${fx(d / La, 3)}\nb∥ = proj = ${vtxt(F, 3)} · b⊥ = b − proj = ${vtxt(bp, 3)}\n확인: b⊥ · a${eqT(V3.dot(bp, a), 6)}${fx(V3.dot(bp, a), 6)} · |b|²${eqT(V3.dot(b, b), 2)}${fx(V3.dot(b, b), 2)} = |b∥|² + |b⊥|²${eqT(V3.dot(F, F), 3)}${fx(V3.dot(F, F), 3)} + ${fx(V3.dot(bp, bp), 3)}`,
+      `comp = a · b / |a|${eqT(d, 2)}${fx(d, 2)} / ${fx(La, 3)}${eqT(d / La, 3)}${fx(d / La, 3)}\nb∥ = proj = ${vtxt(F, 3)} · b⊥ = b − proj = ${vtxt(bp, 3)}\ncheck: b⊥ · a${eqT(V3.dot(bp, a), 6)}${fx(V3.dot(bp, a), 6)} · |b|²${eqT(V3.dot(b, b), 2)}${fx(V3.dot(b, b), 2)} = |b∥|² + |b⊥|²${eqT(V3.dot(F, F), 3)}${fx(V3.dot(F, F), 3)} + ${fx(V3.dot(bp, bp), 3)}`));
     f.repaint();
   }
   upd();
@@ -171,21 +171,21 @@ function pped(S, c, a, b, cc, o = {}) {
     ctx.save(); ctx.strokeStyle = c.ink; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.arc(ox, oy, 24, -rad, 0); ctx.stroke(); ctx.restore();
     txt(ctx, "θ", ox + 30 * Math.cos(rad / 2), oy - 30 * Math.sin(rad / 2) + 4, { color: c.ink, size: 13, it: true });
     txt(ctx, `F = ${F} N`, fx1 + (Math.cos(rad) >= 0 ? 6 : -6), fy1 - 6, { color: c.fa, size: 12.5, w: "600", align: Math.cos(rad) >= 0 ? "left" : "right" });
-    txt(ctx, `F cos θ = ${fx(F * Math.cos(rad), 1)} N`, px + (Math.cos(rad) >= 0 ? 8 : -8), oy + 4, { color: c.ink, size: 11.5, align: Math.cos(rad) >= 0 ? "left" : "right", halo: c.bg });
-    txt(ctx, tr("앞으로 끄는 몫 (검정) · 들어 올리는 몫 (점선)", "forward part (black) · lifting part (dashed)"), L.x + 6, L.y + 16, { color: c.muted, size: 11.5 });
+    txt(ctx, `F cos θ${eqT(F * Math.cos(rad), 1)}${fx(F * Math.cos(rad), 1)} N`, px + (Math.cos(rad) >= 0 ? 8 : -8), oy + 4, { color: c.ink, size: 11.5, align: Math.cos(rad) >= 0 ? "left" : "right", halo: c.bg });
+    txt(ctx, tr("앞으로 끄는 부분 (검정) · 들어 올리는 부분 (점선)", "forward part (black) · lifting part (dashed)"), L.x + 6, L.y + 16, { color: c.muted, size: 11.5 });
     // 오른쪽: 일 = 직사각형 넓이 / right: work = area of a rectangle
     const box = { l: R.x + 52, t: R.y + 26, w: R.w - 70, h: R.h - 70 };
     const ax = axes(ctx, c, box, [0, 20], [-100, 100], { xt: [0, 5, 10, 15, 20], yt: [-100, -50, 0, 50, 100], xlabel: tr("거리 (m)", "distance (m)"), ylabel: tr("D 방향 힘 F cos θ (N)", "force along D, F cos θ (N)") });
     const Fp = F * Math.cos(rad), X0 = ax.X(0), X1 = ax.X(D), Y0 = ax.Y(0), Y1 = ax.Y(Fp);
     poly2(ctx, [[X0, Y0], [X1, Y0], [X1, Y1], [X0, Y1]], alphac(Fp >= 0 ? c.ok : c.miss, 0.28), c.ink, 1.6);
     line(ctx, [[X0, Y0], [box.l + box.w, Y0]], c.muted, 1);
-    txt(ctx, `W = ${fx(Fp * D, 1)} J`, (X0 + X1) / 2, (Y0 + Y1) / 2 + 4, { color: c.ink, size: 13, w: "700", align: "center", halo: c.bg });
+    txt(ctx, `W${eqT(Fp * D, 1)}${fx(Fp * D, 1)} J`, (X0 + X1) / 2, (Y0 + Y1) / 2 + 4, { color: c.ink, size: 13, w: "700", align: "center", halo: c.bg });
   });
   function upd() {
     const rad = th * Math.PI / 180;
     setText("r4", tr(
-      `W = |F| |D| cos θ = ${F} × ${D} × cos ${th}° = ${fx(F * D * Math.cos(rad), 1)} J\n앞으로 끄는 몫 F cos θ = ${fx(F * Math.cos(rad), 1)} N · 들어 올리는 몫 F sin θ = ${fx(F * Math.sin(rad), 1)} N (일 0)`,
-      `W = |F| |D| cos θ = ${F} × ${D} × cos ${th}° = ${fx(F * D * Math.cos(rad), 1)} J\nforward part F cos θ = ${fx(F * Math.cos(rad), 1)} N · lifting part F sin θ = ${fx(F * Math.sin(rad), 1)} N (no work)`));
+      `W = |F| |D| cos θ = ${F} × ${D} × cos ${th}°${eqT(F * D * Math.cos(rad), 1)}${fx(F * D * Math.cos(rad), 1)} J\n앞으로 끄는 부분 F cos θ${eqT(F * Math.cos(rad), 1)}${fx(F * Math.cos(rad), 1)} N · 들어 올리는 부분 F sin θ${eqT(F * Math.sin(rad), 1)}${fx(F * Math.sin(rad), 1)} N (일 0)`,
+      `W = |F| |D| cos θ = ${F} × ${D} × cos ${th}°${eqT(F * D * Math.cos(rad), 1)}${fx(F * D * Math.cos(rad), 1)} J\nforward part F cos θ${eqT(F * Math.cos(rad), 1)}${fx(F * Math.cos(rad), 1)} N · lifting part F sin θ${eqT(F * Math.sin(rad), 1)}${fx(F * Math.sin(rad), 1)} N (no work)`));
     paint(f);
   }
   bindRange("i4t", "o4t", v => v + "°", v => { th = v; upd(); });
@@ -219,8 +219,8 @@ function pped(S, c, a, b, cc, o = {}) {
     const th = Math.acos(clamp(V3.dot(a, b) / (La * Lb), -1, 1));
     const nm = ord === "ab" ? "a × b" : "b × a";
     setText("r5", tr(
-      `${nm} = ${vtxt(n, 2)} · |${nm}| = ${fx(V3.len(n), 3)} = 평행사변형 넓이\n|a||b| sin θ = ${fx(La, 3)} × ${fx(Lb, 3)} × sin ${fx(th * DEGR, 1)}° = ${fx(La * Lb * Math.sin(th), 3)}\n수직 확인: (${nm}) · a = ${fx(V3.dot(n, a), 6)}, (${nm}) · b = ${fx(V3.dot(n, b), 6)}`,
-      `${nm} = ${vtxt(n, 2)} · |${nm}| = ${fx(V3.len(n), 3)} = parallelogram area\n|a||b| sin θ = ${fx(La, 3)} × ${fx(Lb, 3)} × sin ${fx(th * DEGR, 1)}° = ${fx(La * Lb * Math.sin(th), 3)}\nperpendicular check: (${nm}) · a = ${fx(V3.dot(n, a), 6)}, (${nm}) · b = ${fx(V3.dot(n, b), 6)}`));
+      `${nm} = ${vtxt(n, 2)} · |${nm}|${eqT(V3.len(n), 3)}${fx(V3.len(n), 3)} = 평행사변형 넓이\n|a||b| sin θ${eqT(La, 3)}${fx(La, 3)} × ${fx(Lb, 3)} × sin ${fx(th * DEGR, 1)}°${eqT(La * Lb * Math.sin(th), 3)}${fx(La * Lb * Math.sin(th), 3)}\n수직 확인: (${nm}) · a${eqT(V3.dot(n, a), 6)}${fx(V3.dot(n, a), 6)}, (${nm}) · b${eqT(V3.dot(n, b), 6)}${fx(V3.dot(n, b), 6)}`,
+      `${nm} = ${vtxt(n, 2)} · |${nm}|${eqT(V3.len(n), 3)}${fx(V3.len(n), 3)} = parallelogram area\n|a||b| sin θ${eqT(La, 3)}${fx(La, 3)} × ${fx(Lb, 3)} × sin ${fx(th * DEGR, 1)}°${eqT(La * Lb * Math.sin(th), 3)}${fx(La * Lb * Math.sin(th), 3)}\nperpendicular check: (${nm}) · a${eqT(V3.dot(n, a), 6)}${fx(V3.dot(n, a), 6)}, (${nm}) · b${eqT(V3.dot(n, b), 6)}${fx(V3.dot(n, b), 6)}`));
     f.repaint();
   }
   bindSeg("i5o", v => { ord = v; upd(); });
@@ -284,7 +284,7 @@ const ctrOf = Q => V3.mul(Q.reduce((s, p) => V3.add(s, p), O3), 1 / Q.length);
   link3([fa, fb, fc]);
 })();
 
-/* ---------- §6 그림자 셋과 넓이 vector (끌기) / three shadows and the area vector (drag) ---------- */
+/* ---------- §6 그림자 셋과 area vector (끌기) / three shadows and the area vector (drag) ---------- */
 (function () {
   let a = [2, 1, -2], b = [1, 3, -2];
   const f = fig3("cv6", H3, (S, c) => {
@@ -296,10 +296,10 @@ const ctrOf = Q => V3.mul(Q.reduce((s, p) => V3.add(s, p), O3), 1 / Q.length);
     if (V3.len(n) > 1e-9) { const nh = V3.mul(n, 0.45); S.arrow(C, V3.add(C, nh), { color: c.ink, lw: 3, head: 11, bias: 2 }); S.label(V3.add(C, nh), "a × b", { color: c.ink, bold: true, size: 12.5 }); }
     S.point(V3.add(P6, a), { r: 5.5, fill: c.fa }); S.point(V3.add(P6, b), { r: 5.5, fill: c.vio });
     S.label(V3.add(P6, a), "a", { color: c.fa, bold: true, size: 14 }); S.label(V3.add(P6, b), "b", { color: c.vio, bold: true, size: 14 });
-    S.label(ctrOf(Q.map(SHADOW.xy)), "A_xy = " + fx(n[2], 2), { color: c.sig, size: 12, w: "700" });
-    S.label(ctrOf(Q.map(SHADOW.yz)), "A_yz = " + fx(n[0], 2), { color: c.miss, size: 12, w: "700" });
-    S.label(ctrOf(Q.map(SHADOW.zx)), "A_zx = " + fx(n[1], 2), { color: c.ok, size: 12, w: "700" });
-    S.text2d(10, 18, tr("넓이 vector는 ½ 길이로 그림", "area vector drawn at half length"), { color: c.muted, size: 11 });
+    S.label(ctrOf(Q.map(SHADOW.xy)), "A_xy" + eqT(n[2], 2) + fx(n[2], 2), { color: c.sig, size: 12, w: "700" });
+    S.label(ctrOf(Q.map(SHADOW.yz)), "A_yz" + eqT(n[0], 2) + fx(n[0], 2), { color: c.miss, size: 12, w: "700" });
+    S.label(ctrOf(Q.map(SHADOW.zx)), "A_zx" + eqT(n[1], 2) + fx(n[1], 2), { color: c.ok, size: 12, w: "700" });
+    S.text2d(10, 18, tr("area vector는 ½ 길이로 그림", "area vector drawn at half length"), { color: c.muted, size: 11 });
   }, {
     az: 45, el: 26, range: 3.9, center: [2.5, 2.5, 2.4],
     pick: (x, y, f) => nearest3(f, [V3.add(P6, a), V3.add(P6, b)], x, y, 22),
@@ -312,8 +312,8 @@ const ctrOf = Q => V3.mul(Q.reduce((s, p) => V3.add(s, p), O3), 1 / Q.length);
   function upd() {
     const n = V3.cross(a, b);
     setText("r6", tr(
-      `a = ${vtxt(a)} · b = ${vtxt(b)}\n그림자: yz 벽 A_yz = ${fx(n[0], 2)} · zx 벽 A_zx = ${fx(n[1], 2)} · 바닥 A_xy = ${fx(n[2], 2)} → a × b = ${vtxt(n, 2)}\n넓이 = √(${fx(n[0] * n[0], 2)} + ${fx(n[1] * n[1], 2)} + ${fx(n[2] * n[2], 2)}) = ${fx(V3.len(n), 3)} (넓이판 피타고라스; 음수 = 그림자가 시계 방향으로 돎)`,
-      `a = ${vtxt(a)} · b = ${vtxt(b)}\nshadows: yz wall A_yz = ${fx(n[0], 2)} · zx wall A_zx = ${fx(n[1], 2)} · floor A_xy = ${fx(n[2], 2)} → a × b = ${vtxt(n, 2)}\narea = √(${fx(n[0] * n[0], 2)} + ${fx(n[1] * n[1], 2)} + ${fx(n[2] * n[2], 2)}) = ${fx(V3.len(n), 3)} (Pythagoras for areas; negative = the shadow turns clockwise)`));
+      `a = ${vtxt(a)} · b = ${vtxt(b)}\n그림자: yz 벽 A_yz${eqT(n[0], 2)}${fx(n[0], 2)} · zx 벽 A_zx${eqT(n[1], 2)}${fx(n[1], 2)} · 바닥 A_xy${eqT(n[2], 2)}${fx(n[2], 2)} → a × b = ${vtxt(n, 2)}\n넓이 = √(${fx(n[0] * n[0], 2)} + ${fx(n[1] * n[1], 2)} + ${fx(n[2] * n[2], 2)})${eqT(V3.len(n), 3)}${fx(V3.len(n), 3)} (넓이에 대한 피타고라스; 음수 = 그림자가 시계 방향으로 돎)`,
+      `a = ${vtxt(a)} · b = ${vtxt(b)}\nshadows: yz wall A_yz${eqT(n[0], 2)}${fx(n[0], 2)} · zx wall A_zx${eqT(n[1], 2)}${fx(n[1], 2)} · floor A_xy${eqT(n[2], 2)}${fx(n[2], 2)} → a × b = ${vtxt(n, 2)}\narea = √(${fx(n[0] * n[0], 2)} + ${fx(n[1] * n[1], 2)} + ${fx(n[2] * n[2], 2)})${eqT(V3.len(n), 3)}${fx(V3.len(n), 3)} (Pythagoras for areas; negative = the shadow turns clockwise)`));
     f.repaint();
   }
   upd();
@@ -352,8 +352,8 @@ const ctrOf = Q => V3.mul(Q.reduce((s, p) => V3.add(s, p), O3), 1 / Q.length);
     const th = Lf > 1e-9 ? Math.acos(clamp(F[0] / Lf, -1, 1)) * DEGR : 0;
     const sense = Math.abs(tau[2]) < 1e-9 ? tr("bolt는 돌지 않음", "the bolt does not turn") : tau[2] > 0 ? tr("위에서 보면 시계 반대 방향", "counterclockwise seen from above") : tr("위에서 보면 시계 방향", "clockwise seen from above");
     setText("r7", tr(
-      `r = ⟨${fx(r, 2)}, 0, 0⟩ m · F = ${vtxt(F)} N (|F| = ${fx(Lf, 2)}, r과의 각 ${fx(th, 1)}°)\nτ = r × F = ⟨0, −r F_z, r F_y⟩ = ${vtxt(tau, 2)} N·m · |τ| = ${fx(V3.len(tau), 3)} = |r||F| sin θ\nbolt를 돌리는 몫 τ_z = ${fx(tau[2], 2)} N·m (${sense}) · 휘게 하는 몫 τ_y = ${fx(tau[1], 2)} N·m`,
-      `r = ⟨${fx(r, 2)}, 0, 0⟩ m · F = ${vtxt(F)} N (|F| = ${fx(Lf, 2)}, angle with r ${fx(th, 1)}°)\nτ = r × F = ⟨0, −r F_z, r F_y⟩ = ${vtxt(tau, 2)} N·m · |τ| = ${fx(V3.len(tau), 3)} = |r||F| sin θ\nturning part τ_z = ${fx(tau[2], 2)} N·m (${sense}) · bending part τ_y = ${fx(tau[1], 2)} N·m`));
+      `r = ⟨${fx(r, 2)}, 0, 0⟩ m · F = ${vtxt(F)} N (|F|${eqT(Lf, 2)}${fx(Lf, 2)}, r과의 각 ${fx(th, 1)}°)\nτ = r × F = ⟨0, −r F_z, r F_y⟩ = ${vtxt(tau, 2)} N·m · |τ|${eqT(V3.len(tau), 3)}${fx(V3.len(tau), 3)} = |r||F| sin θ\nbolt를 돌리는 부분 τ_z${eqT(tau[2], 2)}${fx(tau[2], 2)} N·m (${sense}) · 휘게 하는 부분 τ_y${eqT(tau[1], 2)}${fx(tau[1], 2)} N·m`,
+      `r = ⟨${fx(r, 2)}, 0, 0⟩ m · F = ${vtxt(F)} N (|F|${eqT(Lf, 2)}${fx(Lf, 2)}, angle with r ${fx(th, 1)}°)\nτ = r × F = ⟨0, −r F_z, r F_y⟩ = ${vtxt(tau, 2)} N·m · |τ|${eqT(V3.len(tau), 3)}${fx(V3.len(tau), 3)} = |r||F| sin θ\nturning part τ_z${eqT(tau[2], 2)}${fx(tau[2], 2)} N·m (${sense}) · bending part τ_y${eqT(tau[1], 2)}${fx(tau[1], 2)} N·m`));
     f.repaint();
   }
   bindRange("i7x", "o7x", v => v + " N", v => { F[0] = v; upd(); });
@@ -363,7 +363,7 @@ const ctrOf = Q => V3.mul(Q.reduce((s, p) => V3.add(s, p), O3), 1 / Q.length);
   upd();
 })();
 
-/* ---------- §8 부피 유도 띠 / volume derivation strip ---------- */
+/* ---------- §8 부피 유도 그림 / volume derivation figure ---------- */
 (function () {
   const a = [1, 1, 2], b = [2, 0, 0], cc = [1, 3, 0], H = [0, 0, 2];
   const opt = { az: -42, el: 22, range: 3.15, center: [2, 2, 0.8], hint: false };
@@ -425,8 +425,8 @@ const ctrOf = Q => V3.mul(Q.reduce((s, p) => V3.add(s, p), O3), 1 / Q.length);
     const n = V3.cross(b, cc), T = V3.dot(a, n), Ln = V3.len(n);
     const sg = Math.abs(T) < 1e-9 ? tr("0: 세 vector가 한 평면 (납작한 상자)", "0: the three vectors are coplanar (a flat box)") : T > 0 ? tr("+: a가 b × c 쪽 (오른손 순서)", "+: a is on the side of b × c (right-handed order)") : tr("−: a가 반대쪽 (왼손 순서)", "−: a is on the other side (left-handed order)");
     setText("r8", tr(
-      `a = ${vtxt(a)} · b = ${vtxt(b)} · c = ${vtxt(cc)}\nb × c = ${vtxt(n, 2)} (밑넓이 ${fx(Ln, 3)}) · 높이 a · (b × c)/|b × c| = ${Ln > 1e-9 ? fx(T / Ln, 3) : "—"}\na · (b × c) = det = ${fx(T, 3)} → 부피 ${fx(Math.abs(T), 3)} · 부호 ${sg}`,
-      `a = ${vtxt(a)} · b = ${vtxt(b)} · c = ${vtxt(cc)}\nb × c = ${vtxt(n, 2)} (base ${fx(Ln, 3)}) · height a · (b × c)/|b × c| = ${Ln > 1e-9 ? fx(T / Ln, 3) : "—"}\na · (b × c) = det = ${fx(T, 3)} → volume ${fx(Math.abs(T), 3)} · sign ${sg}`));
+      `a = ${vtxt(a)} · b = ${vtxt(b)} · c = ${vtxt(cc)}\nb × c = ${vtxt(n, 2)} (밑넓이 ${fx(Ln, 3)}) · 높이 a · (b × c)/|b × c| = ${Ln > 1e-9 ? fx(T / Ln, 3) : "—"}\na · (b × c) = det${eqT(T, 3)}${fx(T, 3)} → 부피 ${fx(Math.abs(T), 3)} · 부호 ${sg}`,
+      `a = ${vtxt(a)} · b = ${vtxt(b)} · c = ${vtxt(cc)}\nb × c = ${vtxt(n, 2)} (base ${fx(Ln, 3)}) · height a · (b × c)/|b × c| = ${Ln > 1e-9 ? fx(T / Ln, 3) : "—"}\na · (b × c) = det${eqT(T, 3)}${fx(T, 3)} → volume ${fx(Math.abs(T), 3)} · sign ${sg}`));
     f.repaint();
   }
   bindSeg("i8p", v => { a = PRE[v].slice(); upd(); });

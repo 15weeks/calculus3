@@ -236,6 +236,12 @@ function fx(v, d = 2) {
   return s.replace(/^-/, "−");
 }
 const vecStr = (v, d = 2) => "⟨" + v.map(x => fx(x, d)).join(", ") + "⟩";
+// 보인 자릿수로 정확한 값이면 '=', 반올림한 값이면 '≈' / '=' only when the shown digits are exact, else '≈'
+const isRound = (v, d = 2) => Math.abs(v * 10 ** d - Math.round(v * 10 ** d)) < 1e-6;
+const eqs = (v, d = 2) => (isRound(v, d) ? " = " : " \\approx ");   // TeX 안 / inside TeX
+const eqT = (v, d = 2) => (isRound(v, d) ? " = " : " ≈ ");          // 글자 / plain text
+const abt = (v, d = 2) => (isRound(v, d) ? "" : tr("약 ", "about "));
+const eqV = (a, d = 2) => (a.every(x => isRound(x, d)) ? " = " : " ≈ ");   // vector / 벡터 readout
 function fmtNum(v) {
   const a = Math.abs(v);
   if (a === 0) return "0";

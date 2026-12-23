@@ -1,10 +1,10 @@
-/* 11장 triple integral과 질량 중심: 그림 code (c3.js, c3d.js 다음에 읽는다)
+/* 11장 triple integral과 center of mass: 그림 code (c3.js, c3d.js 다음에 읽는다)
    Chapter 11, Triple Integrals and Mass: figure code (loaded after c3.js and c3d.js)
-   색 약속 / colour code: 조각의 세 변 = 주황 (x, Δr, Δρ) · 초록 (y, rΔθ, ρΔφ) · 파랑 (z, Δz, ρ sin φ Δθ); 확대 인자 (r, ρ² sin φ)·판 = 빨강 (c.fa); 질량 = 보라 (c.vio) */
+   색 약속 / colour code: 조각의 세 변 = 주황 (x, Δr, Δρ) · 초록 (y, rΔθ, ρΔφ) · 파랑 (z, Δz, ρ sin φ Δθ); 부피에 곱해지는 r, ρ² sin φ·판 = 빨강 (c.fa); 질량 = 보라 (c.vio) */
 "use strict";
 
 const H3 = w => Math.round(Math.min(470, Math.max(300, w * 0.64)));   // 3D 그림 높이 / 3D figure height
-const HS = w => Math.round(Math.min(230, Math.max(180, w * 0.86)));   // 유도 띠 그림 높이 / derivation-strip picture height
+const HS = w => Math.round(Math.min(230, Math.max(180, w * 0.86)));   // 유도 그림 그림 높이 / derivation-strip picture height
 const H2 = w => Math.round(Math.min(420, Math.max(300, w * 0.52)));   // 2D 그림 높이 / 2D figure height
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const O3 = [0, 0, 0];
@@ -56,8 +56,8 @@ const sph = (r, p, t) => [r * Math.sin(p) * Math.cos(t), r * Math.sin(p) * Math.
   function upd() {
     const r = count(), V = 16 * Math.PI / 3, M = 12 * Math.PI;
     setText("r1", dens === "one"
-      ? tr(`k = ${k}: 한 변 h = ${fx(r.h, 3)}, 상자 ${r.n}개 · Σ ΔV = ${fx(r.s1, 4)} · 참 부피 16π/3 = ${fx(V, 4)}`, `k = ${k}: side h = ${fx(r.h, 3)}, ${r.n} boxes · Σ ΔV = ${fx(r.s1, 4)} · true volume 16π/3 = ${fx(V, 4)}`)
-      : tr(`k = ${k}: 한 변 h = ${fx(r.h, 3)}, 상자 ${r.n}개 · Σ (3 − z) ΔV = ${fx(r.s2, 4)} · 참 질량 12π = ${fx(M, 4)}\n진한 색 = 무거움 (바닥 δ = 3, 꼭대기 δ = 1)`, `k = ${k}: side h = ${fx(r.h, 3)}, ${r.n} boxes · Σ (3 − z) ΔV = ${fx(r.s2, 4)} · true mass 12π = ${fx(M, 4)}\ndarker = heavier (δ = 3 at the bottom, 1 at the top)`));
+      ? tr(`k = ${k}: 한 변 h${eqT(r.h, 3)}${fx(r.h, 3)}, 상자 ${r.n}개 · Σ ΔV${eqT(r.s1, 4)}${fx(r.s1, 4)} · 참 부피 16π/3${eqT(V, 4)}${fx(V, 4)}`, `k = ${k}: side h${eqT(r.h, 3)}${fx(r.h, 3)}, ${r.n} boxes · Σ ΔV${eqT(r.s1, 4)}${fx(r.s1, 4)} · true volume 16π/3${eqT(V, 4)}${fx(V, 4)}`)
+      : tr(`k = ${k}: 한 변 h${eqT(r.h, 3)}${fx(r.h, 3)}, 상자 ${r.n}개 · Σ (3 − z) ΔV${eqT(r.s2, 4)}${fx(r.s2, 4)} · 참 질량 12π${eqT(M, 4)}${fx(M, 4)}\n진한 색 = 무거움 (바닥 δ = 3, 꼭대기 δ = 1)`, `k = ${k}: side h${eqT(r.h, 3)}${fx(r.h, 3)}, ${r.n} boxes · Σ (3 − z) ΔV${eqT(r.s2, 4)}${fx(r.s2, 4)} · true mass 12π${eqT(M, 4)}${fx(M, 4)}\ndarker = heavier (δ = 3 at the bottom, 1 at the top)`));
     f.repaint();
   }
   bindRange("i1k", "o1k", v => String(v), v => { k = v; upd(); });
@@ -90,9 +90,9 @@ const sph = (r, p, t) => [r * Math.sin(p) * Math.cos(t), r * Math.sin(p) * Math.
   }, { az: 38, el: 22, range: 1.75, center: [0.45, 0.9, 0.8] });
   function upd() {
     let s;
-    if (ord === "zyx") { const x0 = u, m = 2 - 2 * x0, y0 = v * m; s = `dz dy dx: x = ${fx(x0, 2)} (0 → 1) · y = ${fx(y0, 3)} (0 → 2 − 2x = ${fx(m, 3)}) · z: 0 → 2 − 2x − y = ${fx(m - y0, 3)}\n∫₀¹ ∫₀^(2−2x) ∫₀^(2−2x−y) dz dy dx = 2/3`; }
-    else if (ord === "yzx") { const x0 = u, m = 2 - 2 * x0, z0 = v * m; s = `dy dz dx: x = ${fx(x0, 2)} (0 → 1) · z = ${fx(z0, 3)} (0 → 2 − 2x = ${fx(m, 3)}) · y: 0 → 2 − 2x − z = ${fx(m - z0, 3)}\n∫₀¹ ∫₀^(2−2x) ∫₀^(2−2x−z) dy dz dx = 2/3`; }
-    else { const z0 = 2 * u, m = 2 - z0, y0 = v * m; s = `dx dy dz: z = ${fx(z0, 2)} (0 → 2) · y = ${fx(y0, 3)} (0 → 2 − z = ${fx(m, 3)}) · x: 0 → (2 − y − z)/2 = ${fx((m - y0) / 2, 3)}\n∫₀² ∫₀^(2−z) ∫₀^((2−y−z)/2) dx dy dz = 2/3`; }
+    if (ord === "zyx") { const x0 = u, m = 2 - 2 * x0, y0 = v * m; s = `dz dy dx: x${eqT(x0, 2)}${fx(x0, 2)} (0 → 1) · y${eqT(y0, 3)}${fx(y0, 3)} (0 → 2 − 2x${eqT(m, 3)}${fx(m, 3)}) · z: 0 → 2 − 2x − y${eqT(m - y0, 3)}${fx(m - y0, 3)}\n∫₀¹ ∫₀^(2−2x) ∫₀^(2−2x−y) dz dy dx = 2/3`; }
+    else if (ord === "yzx") { const x0 = u, m = 2 - 2 * x0, z0 = v * m; s = `dy dz dx: x${eqT(x0, 2)}${fx(x0, 2)} (0 → 1) · z${eqT(z0, 3)}${fx(z0, 3)} (0 → 2 − 2x${eqT(m, 3)}${fx(m, 3)}) · y: 0 → 2 − 2x − z${eqT(m - z0, 3)}${fx(m - z0, 3)}\n∫₀¹ ∫₀^(2−2x) ∫₀^(2−2x−z) dy dz dx = 2/3`; }
+    else { const z0 = 2 * u, m = 2 - z0, y0 = v * m; s = `dx dy dz: z${eqT(z0, 2)}${fx(z0, 2)} (0 → 2) · y${eqT(y0, 3)}${fx(y0, 3)} (0 → 2 − z${eqT(m, 3)}${fx(m, 3)}) · x: 0 → (2 − y − z)/2${eqT((m - y0) / 2, 3)}${fx((m - y0) / 2, 3)}\n∫₀² ∫₀^(2−z) ∫₀^((2−y−z)/2) dx dy dz = 2/3`; }
     setText("r2", s + tr("\n굵은 선 = 가장 안쪽 변수, 판 위의 가는 선 = 가운데 변수, 축 위의 굵은 선 = 바깥 변수의 범위", "\nthick segment = innermost variable, thin line on the slab = middle variable, thick line on an axis = outer range"));
     f.repaint();
   }
@@ -131,8 +131,8 @@ const sph = (r, p, t) => [r * Math.sin(p) * Math.cos(t), r * Math.sin(p) * Math.
   function upd() {
     const dr = 0.4 * s, dt = 0.5 * s, dz = 0.6 * s, rb = R + dr / 2;
     setText("r3", tr(
-      `P: r = ${fx(R, 2)}, θ = ${fx(TH, 2)} rad (${fx(TH / DEG, 1)}°), z = ${fx(Z, 2)} → x = r cos θ = ${fx(R * Math.cos(TH), 3)}, y = r sin θ = ${fx(R * Math.sin(TH), 3)}\n조각: Δr = ${fx(dr, 3)}, Δθ = ${fx(dt, 3)}, Δz = ${fx(dz, 3)} → r Δr Δθ Δz = ${fx(R * dr * dt * dz, 4)} · 정확한 부피 r̄ Δr Δθ Δz = ${fx(rb * dr * dt * dz, 4)} (r̄ = ${fx(rb, 3)})`,
-      `P: r = ${fx(R, 2)}, θ = ${fx(TH, 2)} rad (${fx(TH / DEG, 1)}°), z = ${fx(Z, 2)} → x = r cos θ = ${fx(R * Math.cos(TH), 3)}, y = r sin θ = ${fx(R * Math.sin(TH), 3)}\npiece: Δr = ${fx(dr, 3)}, Δθ = ${fx(dt, 3)}, Δz = ${fx(dz, 3)} → r Δr Δθ Δz = ${fx(R * dr * dt * dz, 4)} · exact volume r̄ Δr Δθ Δz = ${fx(rb * dr * dt * dz, 4)} (r̄ = ${fx(rb, 3)})`));
+      `P: r${eqT(R, 2)}${fx(R, 2)}, θ${eqT(TH, 2)}${fx(TH, 2)} rad (${fx(TH / DEG, 1)}°), z${eqT(Z, 2)}${fx(Z, 2)} → x = r cos θ${eqT(R * Math.cos(TH), 3)}${fx(R * Math.cos(TH), 3)}, y = r sin θ${eqT(R * Math.sin(TH), 3)}${fx(R * Math.sin(TH), 3)}\n조각: Δr${eqT(dr, 3)}${fx(dr, 3)}, Δθ${eqT(dt, 3)}${fx(dt, 3)}, Δz${eqT(dz, 3)}${fx(dz, 3)} → r Δr Δθ Δz${eqT(R * dr * dt * dz, 4)}${fx(R * dr * dt * dz, 4)} · 정확한 부피 r̄ Δr Δθ Δz${eqT(rb * dr * dt * dz, 4)}${fx(rb * dr * dt * dz, 4)} (r̄${eqT(rb, 3)}${fx(rb, 3)})`,
+      `P: r${eqT(R, 2)}${fx(R, 2)}, θ${eqT(TH, 2)}${fx(TH, 2)} rad (${fx(TH / DEG, 1)}°), z${eqT(Z, 2)}${fx(Z, 2)} → x = r cos θ${eqT(R * Math.cos(TH), 3)}${fx(R * Math.cos(TH), 3)}, y = r sin θ${eqT(R * Math.sin(TH), 3)}${fx(R * Math.sin(TH), 3)}\npiece: Δr${eqT(dr, 3)}${fx(dr, 3)}, Δθ${eqT(dt, 3)}${fx(dt, 3)}, Δz${eqT(dz, 3)}${fx(dz, 3)} → r Δr Δθ Δz${eqT(R * dr * dt * dz, 4)}${fx(R * dr * dt * dz, 4)} · exact volume r̄ Δr Δθ Δz${eqT(rb * dr * dt * dz, 4)}${fx(rb * dr * dt * dz, 4)} (r̄${eqT(rb, 3)}${fx(rb, 3)})`));
     f.repaint();
   }
   bindRange("i3r", "o3r", val => fx(val, 2), val => { R = val; upd(); });
@@ -142,7 +142,7 @@ const sph = (r, p, t) => [r * Math.sin(p) * Math.cos(t), r * Math.sin(p) * Math.
   upd();
 })();
 
-/* ---------- §4 spherical coordinates 조각 유도 띠 / spherical-piece derivation strip ---------- */
+/* ---------- §4 spherical coordinates 조각 유도 그림 / spherical-piece derivation figure ---------- */
 (function () {
   const R0 = 2, P0 = 50 * DEG, T0 = 35 * DEG, dR = 0.45, dP = 16 * DEG, dT = 24 * DEG;
   const P = sph(R0, P0, T0);
@@ -217,8 +217,8 @@ const sph = (r, p, t) => [r * Math.sin(p) * Math.cos(t), r * Math.sin(p) * Math.
   function upd() {
     const P0 = p0 * DEG, Vv = 2 * Math.PI / 3 * a ** 3 * (1 - Math.cos(P0));
     setText("r4", tr(
-      `φ₀ = ${p0}°, a = ${fx(a, 1)}: V = ∫₀^(2π) ∫₀^(φ₀) ∫₀^a ρ² sin φ dρ dφ dθ = (2π/3)·a³·(1 − cos φ₀) = ${fx(Vv, 4)}\n` + (p0 === 90 ? "φ₀ = 90°: 반구 (2/3)πa³" : p0 === 180 ? "φ₀ = 180°: 공 전체 (4/3)πa³" : "φ₀ = 90°면 반구, 180°면 공 전체"),
-      `φ₀ = ${p0}°, a = ${fx(a, 1)}: V = ∫₀^(2π) ∫₀^(φ₀) ∫₀^a ρ² sin φ dρ dφ dθ = (2π/3)·a³·(1 − cos φ₀) = ${fx(Vv, 4)}\n` + (p0 === 90 ? "φ₀ = 90°: the hemisphere (2/3)πa³" : p0 === 180 ? "φ₀ = 180°: the whole ball (4/3)πa³" : "φ₀ = 90° gives the hemisphere, 180° the whole ball")));
+      `φ₀ = ${p0}°, a${eqT(a, 1)}${fx(a, 1)}: V = ∫₀^(2π) ∫₀^(φ₀) ∫₀^a ρ² sin φ dρ dφ dθ = (2π/3)·a³·(1 − cos φ₀)${eqT(Vv, 4)}${fx(Vv, 4)}\n` + (p0 === 90 ? "φ₀ = 90°: 반구 (2/3)πa³" : p0 === 180 ? "φ₀ = 180°: 공 전체 (4/3)πa³" : "φ₀ = 90°면 반구, 180°면 공 전체"),
+      `φ₀ = ${p0}°, a${eqT(a, 1)}${fx(a, 1)}: V = ∫₀^(2π) ∫₀^(φ₀) ∫₀^a ρ² sin φ dρ dφ dθ = (2π/3)·a³·(1 − cos φ₀)${eqT(Vv, 4)}${fx(Vv, 4)}\n` + (p0 === 90 ? "φ₀ = 90°: the hemisphere (2/3)πa³" : p0 === 180 ? "φ₀ = 180°: the whole ball (4/3)πa³" : "φ₀ = 90° gives the hemisphere, 180° the whole ball")));
     f.repaint();
   }
   bindRange("i4p", "o4p", val => val + "°", val => { p0 = val; upd(); });
@@ -226,7 +226,7 @@ const sph = (r, p, t) => [r * Math.sin(p) * Math.cos(t), r * Math.sin(p) * Math.
   upd();
 })();
 
-/* ---------- §5 질량 중심 유도 띠 (2D) / centre-of-mass derivation strip (2D) ---------- */
+/* ---------- §5 center of mass 유도 그림 (2D) / centre-of-mass derivation figure (2D) ---------- */
 (function () {
   const pin = (ctx, x, y, col, bg) => { poly2(ctx, [[x, y], [x - 9, y + 16], [x + 9, y + 16]], col, bg, 1.5); };
   fig("d5a", HS, (ctx, w, h, c) => {
@@ -267,7 +267,7 @@ const sph = (r, p, t) => [r * Math.sin(p) * Math.cos(t), r * Math.sin(p) * Math.
   });
 })();
 
-/* ---------- §5 판의 질량 중심 / the centre of mass of a plate ---------- */
+/* ---------- §5 판의 center of mass / the centre of mass of a plate ---------- */
 (function () {
   let shape = "half", dens = "one";
   const SH = {
@@ -306,7 +306,7 @@ const sph = (r, p, t) => [r * Math.sin(p) * Math.cos(t), r * Math.sin(p) * Math.
     for (let k = Math.ceil(x0); k <= x1; k++) if (k) txt(ctx, k < 0 ? "−" + (-k) : String(k), X(k), Y(0) + 15, { color: c.muted, size: 10.5, mono: true, align: "center" });
     for (let k = Math.ceil(y0); k <= y1; k++) if (k) txt(ctx, String(k), X(0) - 6, Y(k) + 4, { color: c.muted, size: 10.5, mono: true, align: "right" });
     line(ctx, outline.concat([outline[0]]), c.ink, 1.6);
-    // centroid (빈 원)와 질량 중심 (빨간 받침) / centroid (hollow) and centre of mass (red pin)
+    // centroid (빈 원)와 center of mass (빨간 받침) / centroid (hollow) and centre of mass (red pin)
     const G = moments(sh, DEN.one), M = moments(sh, dn);
     dot(ctx, X(G.xb), Y(G.yb), 6, null, c.ink);
     line(ctx, [[X(M.xb), Y(0)], [X(M.xb), Y(M.yb)]], c.fa, 1.2, [4, 3]); line(ctx, [[X(0), Y(M.yb)], [X(M.xb), Y(M.yb)]], c.fa, 1.2, [4, 3]);
@@ -318,8 +318,8 @@ const sph = (r, p, t) => [r * Math.sin(p) * Math.cos(t), r * Math.sin(p) * Math.
     const sh = SH[shape], M = moments(sh, DEN[dens]), G = moments(sh, DEN.one);
     const dname = { one: "δ = 1", y: "δ = 1 + y", x: "δ = 3 + x" }[dens];
     setText("r5", tr(
-      `${dname}: m = ${fx(M.m, 4)}, M_y = ${fx(M.My, 4)}, M_x = ${fx(M.Mx, 4)} → (x̄, ȳ) = (M_y/m, M_x/m) = (${fx(M.xb, 4)}, ${fx(M.yb, 4)})\n빈 원 = 고른 밀도의 centroid (${fx(G.xb, 4)}, ${fx(G.yb, 4)})`,
-      `${dname}: m = ${fx(M.m, 4)}, M_y = ${fx(M.My, 4)}, M_x = ${fx(M.Mx, 4)} → (x̄, ȳ) = (M_y/m, M_x/m) = (${fx(M.xb, 4)}, ${fx(M.yb, 4)})\nhollow circle = the centroid for uniform density (${fx(G.xb, 4)}, ${fx(G.yb, 4)})`));
+      `${dname}: m${eqT(M.m, 4)}${fx(M.m, 4)}, M_y${eqT(M.My, 4)}${fx(M.My, 4)}, M_x${eqT(M.Mx, 4)}${fx(M.Mx, 4)} → (x̄, ȳ) = (M_y/m, M_x/m)${eqV([M.xb, M.yb], 4)}(${fx(M.xb, 4)}, ${fx(M.yb, 4)})\n빈 원 = 고른 밀도의 centroid (${fx(G.xb, 4)}, ${fx(G.yb, 4)})`,
+      `${dname}: m${eqT(M.m, 4)}${fx(M.m, 4)}, M_y${eqT(M.My, 4)}${fx(M.My, 4)}, M_x${eqT(M.Mx, 4)}${fx(M.Mx, 4)} → (x̄, ȳ) = (M_y/m, M_x/m)${eqV([M.xb, M.yb], 4)}(${fx(M.xb, 4)}, ${fx(M.yb, 4)})\nhollow circle = the centroid for uniform density (${fx(G.xb, 4)}, ${fx(G.yb, 4)})`));
     paint(f);
   }
   bindSeg("i5s", val => { shape = val; upd(); });
@@ -354,15 +354,15 @@ const sph = (r, p, t) => [r * Math.sin(p) * Math.cos(t), r * Math.sin(p) * Math.
       const rot = u / R + 0.4;   // 미끄러지지 않고 구름: 각 = 거리 / 반지름 / rolling without slipping: angle = distance / radius
       line(ctx, [C, [C[0] + (R - 2) * Math.cos(rot), C[1] + (R - 2) * Math.sin(rot)]], o.kind === "ball" || o.kind === "cyl" ? c.bg : col, 2);
       if (o.kind === "ball") dot(ctx, C[0] - R * 0.35, C[1] - R * 0.35, 2.6, alphac("#ffffff", 0.7));
-      const lab = tr(o.ko, o.en) + "  k = " + fx(o.k, 3);
+      const lab = tr(o.ko, o.en) + "  k" + eqT(o.k, 3) + fx(o.k, 3);
       txt(ctx, lab, Ei[0] + 12, Ei[1] + n[1] * R + 4, { color: col, size: 12, w: "700" });
       if (s >= L) txt(ctx, fx(tEnd(o.k), 3) + " s", Ei[0] + 12, Ei[1] + n[1] * R + 19, { color: c.ink, size: 11.5, mono: true });
     });
-    txt(ctx, tr(`경사 ${al}° · 길이 2 m · 느린 화면 ×0.5 · t = ${fx(t, 2)} s`, `slope ${al}° · length 2 m · slow motion ×0.5 · t = ${fx(t, 2)} s`), w - 10, h - 10, { color: c.muted, size: 11.5, align: "right" });
+    txt(ctx, tr(`경사 ${al}° · 길이 2 m · 느린 화면 ×0.5 · t${eqT(t, 2)}${fx(t, 2)} s`, `slope ${al}° · length 2 m · slow motion ×0.5 · t${eqT(t, 2)}${fx(t, 2)} s`), w - 10, h - 10, { color: c.muted, size: 11.5, align: "right" });
   });
   const run = anim(f, dt => { t += dt * SLOW; const tm = Math.max(...OBJ.map(o => tEnd(o.k))); if (t >= tm) { t = tm + 1e-6; return false; } return true; });
   function upd() {
-    setText("r6", OBJ.map(o => tr(`${o.ko} (k = ${fx(o.k, 3)}): a = g sin α/(1 + k) = ${fx(acc(o.k), 3)} m/s², 2 m에 ${fx(tEnd(o.k), 3)} s`, `${o.en} (k = ${fx(o.k, 3)}): a = g sin α/(1 + k) = ${fx(acc(o.k), 3)} m/s², 2 m in ${fx(tEnd(o.k), 3)} s`)).join("\n"));
+    setText("r6", OBJ.map(o => tr(`${o.ko} (k${eqT(o.k, 3)}${fx(o.k, 3)}): a = g sin α/(1 + k)${eqT(acc(o.k), 3)}${fx(acc(o.k), 3)} m/s², 2 m에 ${fx(tEnd(o.k), 3)} s`, `${o.en} (k${eqT(o.k, 3)}${fx(o.k, 3)}): a = g sin α/(1 + k)${eqT(acc(o.k), 3)}${fx(acc(o.k), 3)} m/s², 2 m in ${fx(tEnd(o.k), 3)} s`)).join("\n"));
     paint(f);
   }
   bindRange("i6a", "o6a", val => val + "°", val => { al = val; t = 0; run.pause(); upd(); });

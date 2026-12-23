@@ -4,7 +4,7 @@
 "use strict";
 
 const H3 = w => Math.round(Math.min(470, Math.max(300, w * 0.64)));   // 3D 그림 높이 / 3D figure height
-const HS = w => Math.round(Math.min(230, Math.max(180, w * 0.86)));   // 유도 띠 그림 높이 / derivation-strip picture height
+const HS = w => Math.round(Math.min(230, Math.max(180, w * 0.86)));   // 유도 그림 그림 높이 / derivation-strip picture height
 const SIDE = 290;                                                       // 두 칸을 옆으로 놓는 최소 폭 / minimum panel width for side by side
 const H2P = w => (w >= 2 * SIDE + 16 ? Math.round(Math.min(420, Math.max(280, w * 0.46))) : Math.round(Math.min(680, w * 1.45)));
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -103,7 +103,7 @@ function gridImage(ctx, c, F, P, S, N, o = {}) {
     ctx.save(); ctx.globalAlpha = 0.45; poly2(ctx, cell.map(F.P), c.sig, null); ctx.restore();
     poly2(ctx, cell.map(F.P), null, c.ink, 1.6);
     const lab = t < 0.02 ? tr(`t = 0: (${M.nm[0]}, ${M.nm[1]}) 평면의 반듯한 격자`, `t = 0: the straight grid of the (${M.nm[0]}, ${M.nm[1]})-plane`)
-      : t > 0.98 ? tr("t = 1: xy 평면의 상", "t = 1: the image in the xy-plane") : `t = ${fx(t, 2)}`;
+      : t > 0.98 ? tr("t = 1: xy 평면의 상", "t = 1: the image in the xy-plane") : `t${eqT(t, 2)}${fx(t, 2)}`;
     txt(ctx, lab, 12, 16, { color: c.muted, size: 12 });
     txt(ctx, tr(`빨강: ${M.nm[1]} 일정 · 보라: ${M.nm[0]} 일정`, `red: ${M.nm[1]} fixed · violet: ${M.nm[0]} fixed`), w - 10, 16, { color: c.muted, size: 11.5, align: "right" });
   });
@@ -111,8 +111,8 @@ function gridImage(ctx, c, F, P, S, N, o = {}) {
     const M = MAPS[key], S = M.S, du = (S[0][1] - S[0][0]) / N, dv = (S[1][1] - S[1][0]) / N, u0 = S[0][0] + 4 * du, v0 = S[1][0] + 4 * dv;
     const A1 = shoelace(cellPoly(M, u0, v0, du, dv, 24)), A0 = du * dv, Jc = Math.abs(M.J(u0 + du / 2, v0 + dv / 2));
     setText("r1", tr(
-      `${M.f} · ${M.jt}\n파란 칸: (${M.nm[0]}, ${M.nm[1]}) 넓이 ${fx(A0, 4)} → xy 넓이 ${fx(A1, 4)} (t = 1), 배율 ${fx(A1 / A0, 3)} ≈ 칸 가운데의 |J| = ${fx(Jc, 3)}`,
-      `${M.f} · ${M.jt}\nblue cell: (${M.nm[0]}, ${M.nm[1]}) area ${fx(A0, 4)} → xy area ${fx(A1, 4)} (t = 1), factor ${fx(A1 / A0, 3)} ≈ |J| at the cell centre = ${fx(Jc, 3)}`));
+      `${M.f} · ${M.jt}\n파란 칸: (${M.nm[0]}, ${M.nm[1]}) 넓이 ${fx(A0, 4)} → xy 넓이 ${fx(A1, 4)} (t = 1), 배율 ${fx(A1 / A0, 3)} ≈ 칸 가운데의 |J|${eqT(Jc, 3)}${fx(Jc, 3)}`,
+      `${M.f} · ${M.jt}\nblue cell: (${M.nm[0]}, ${M.nm[1]}) area ${fx(A0, 4)} → xy area ${fx(A1, 4)} (t = 1), factor ${fx(A1 / A0, 3)} ≈ |J| at the cell centre${eqT(Jc, 3)}${fx(Jc, 3)}`));
     document.getElementById("i1t").value = t; setText("o1t", fx(t, 2));
     paint(f);
   }
@@ -123,7 +123,7 @@ function gridImage(ctx, c, F, P, S, N, o = {}) {
   upd();
 })();
 
-/* ---------- §2 Jacobian 유도 띠 / Jacobian derivation strip (제곱 사상, (1, 0.5), Δ = 0.2 / squaring map) ---------- */
+/* ---------- §2 Jacobian 유도 그림 / Jacobian derivation figure (squaring map, (1, 0.5), Δ = 0.2 / squaring map) ---------- */
 (function () {
   const M = MAPS.square, u0 = 1, v0 = 0.5, D = 0.2, Tu = [2, 1], Tv = [-1, 2], O2 = M.T(u0, v0);
   const ticks = (ctx, c, F, us, vs, names) => {
@@ -218,8 +218,8 @@ function gridImage(ctx, c, F, P, S, N, o = {}) {
     const M = MAPS[key], [Tu, Tv] = partials(M, cu, cv), J = Tu[0] * Tv[1] - Tv[0] * Tu[1];
     const A = shoelace(cellPoly(M, cu, cv, D, D, 40)), ap = Math.abs(J) * D * D;
     setText("r2", tr(
-      `${M.f} · 칸 모서리 (${M.nm[0]}, ${M.nm[1]}) = ${pt2([cu, cv])}, Δ = ${fx(D, 2)}\nT_u = ${vecStr(Tu, 3)} · T_v = ${vecStr(Tv, 3)} · J = ${fx(J, 4)}\n진짜 넓이 ${fx(A, 5)} · |J|ΔuΔv = ${fx(ap, 5)} · 비율 ${fx(A / ap, 4)}`,
-      `${M.f} · cell corner (${M.nm[0]}, ${M.nm[1]}) = ${pt2([cu, cv])}, Δ = ${fx(D, 2)}\nT_u = ${vecStr(Tu, 3)} · T_v = ${vecStr(Tv, 3)} · J = ${fx(J, 4)}\ntrue area ${fx(A, 5)} · |J|ΔuΔv = ${fx(ap, 5)} · ratio ${fx(A / ap, 4)}`));
+      `${M.f} · 칸 모서리 (${M.nm[0]}, ${M.nm[1]}) = ${pt2([cu, cv])}, Δ${eqT(D, 2)}${fx(D, 2)}\nT_u${eqV(Tu, 3)}${vecStr(Tu, 3)} · T_v${eqV(Tv, 3)}${vecStr(Tv, 3)} · J${eqT(J, 4)}${fx(J, 4)}\n진짜 넓이 ${fx(A, 5)} · |J|ΔuΔv${eqT(ap, 5)}${fx(ap, 5)} · 비율 ${fx(A / ap, 4)}`,
+      `${M.f} · cell corner (${M.nm[0]}, ${M.nm[1]}) = ${pt2([cu, cv])}, Δ${eqT(D, 2)}${fx(D, 2)}\nT_u${eqV(Tu, 3)}${vecStr(Tu, 3)} · T_v${eqV(Tv, 3)}${vecStr(Tv, 3)} · J${eqT(J, 4)}${fx(J, 4)}\ntrue area ${fx(A, 5)} · |J|ΔuΔv${eqT(ap, 5)}${fx(ap, 5)} · ratio ${fx(A / ap, 4)}`));
     paint(f);
   }
   bindSeg("i2m", v => { key = v; [cu, cv] = MAPS[v].start; fit(); upd(); });
@@ -227,7 +227,7 @@ function gridImage(ctx, c, F, P, S, N, o = {}) {
   upd();
 })();
 
-/* ---------- §3 변수 변환 공식 유도 띠 (쌍곡선 영역, f = xy) / change-of-variables strip (hyperbola region, f = xy) ---------- */
+/* ---------- §3 변수 변환 공식 유도 그림 (hyperbola 영역, f = xy) / change-of-variables strip (hyperbola region, f = xy) ---------- */
 (function () {
   const M = MAPS.hyper, S = M.S;
   let n = 6;
@@ -268,8 +268,8 @@ function gridImage(ctx, c, F, P, S, N, o = {}) {
     let suv = 0, sxy = 0;
     cells((u, v, du, dv) => { const um = u + du / 2, vm = v + dv / 2; suv += um / (2 * vm) * du * dv; sxy += um * shoelace(cellPoly(M, u, v, du, dv, 8)); });
     setText("r3", tr(
-      `${n} × ${n} 칸: (u, v)로 센 합 Σ f(T)|J|ΔuΔv = ${fx(suv, 4)} · xy 칸 넓이로 센 합 Σ f·ΔA = ${fx(sxy, 4)} · 정확한 값 ln 16 = ${fx(Math.log(16), 4)}`,
-      `${n} × ${n} cells: sum over (u, v), Σ f(T)|J|ΔuΔv = ${fx(suv, 4)} · sum with xy cell areas, Σ f·ΔA = ${fx(sxy, 4)} · exact ln 16 = ${fx(Math.log(16), 4)}`));
+      `${n} × ${n} 칸: (u, v)로 센 합 Σ f(T)|J|ΔuΔv${eqT(suv, 4)}${fx(suv, 4)} · xy 칸 넓이로 센 합 Σ f·ΔA${eqT(sxy, 4)}${fx(sxy, 4)} · 정확한 값 ln 16${eqT(Math.log(16), 4)}${fx(Math.log(16), 4)}`,
+      `${n} × ${n} cells: sum over (u, v), Σ f(T)|J|ΔuΔv${eqT(suv, 4)}${fx(suv, 4)} · sum with xy cell areas, Σ f·ΔA${eqT(sxy, 4)}${fx(sxy, 4)} · exact ln 16${eqT(Math.log(16), 4)}${fx(Math.log(16), 4)}`));
     [fA, fB, fC].forEach(paint);
   }
   bindRange("i3n", "o3n", v => String(v), v => { n = v; upd(); });
@@ -315,15 +315,15 @@ function gridImage(ctx, c, F, P, S, N, o = {}) {
       const F2 = frame({ l: pb.x + 34, t: pb.y + 30, w: pb.w - 46, h: pb.h - 60 }, [-3.3, 3.3], [-3.3, 3.3]);
       axes2(ctx, c, F2, ["x", "y"], { step: 1 });
       disk(F2, a, b);
-      txt(ctx, tr(`타원 x = ${fx(a, 2)}u, y = ${fx(b, 2)}v`, `ellipse x = ${fx(a, 2)}u, y = ${fx(b, 2)}v`), pb.x + 8, pb.y + 16, { color: c.muted, size: 12 });
+      txt(ctx, tr(`타원 x${eqT(a, 2)}${fx(a, 2)}u, y${eqT(b, 2)}${fx(b, 2)}v`, `ellipse x${eqT(a, 2)}${fx(a, 2)}u, y${eqT(b, 2)}${fx(b, 2)}v`), pb.x + 8, pb.y + 16, { color: c.muted, size: 12 });
     }
   });
   function upd() {
     setText("r4", mode === "par"
       ? tr("u = 2x − y, v = 2y − x → x = (2u + v)/3, y = (u + 2v)/3, J = 1/3 (모든 칸이 1/3로 줄어듦)\n넓이 = 9 × 1/3 = 3 · ∬(x + y) dA = ∬(u + v)·(1/3) du dv = 9",
         "u = 2x − y, v = 2y − x → x = (2u + v)/3, y = (u + 2v)/3, J = 1/3 (every cell shrinks to 1/3)\narea = 9 × 1/3 = 3 · ∬(x + y) dA = ∬(u + v)·(1/3) du dv = 9")
-      : tr(`x = ${fx(a, 2)}u, y = ${fx(b, 2)}v → J = ab = ${fx(a * b, 4)} (어디서나 같음)\n넓이 = π × ${fx(a * b, 4)} = ${fx(Math.PI * a * b, 3)}`,
-        `x = ${fx(a, 2)}u, y = ${fx(b, 2)}v → J = ab = ${fx(a * b, 4)} (the same everywhere)\narea = π × ${fx(a * b, 4)} = ${fx(Math.PI * a * b, 3)}`));
+      : tr(`x${eqT(a, 2)}${fx(a, 2)}u, y${eqT(b, 2)}${fx(b, 2)}v → J = ab${eqT(a * b, 4)}${fx(a * b, 4)} (어디서나 같음)\n넓이 = π × ${fx(a * b, 4)}${eqT(Math.PI * a * b, 3)}${fx(Math.PI * a * b, 3)}`,
+        `x${eqT(a, 2)}${fx(a, 2)}u, y${eqT(b, 2)}${fx(b, 2)}v → J = ab${eqT(a * b, 4)}${fx(a * b, 4)} (the same everywhere)\narea = π × ${fx(a * b, 4)}${eqT(Math.PI * a * b, 3)}${fx(Math.PI * a * b, 3)}`));
     paint(f);
   }
   bindSeg("i4m", v => { mode = v; upd(); });
@@ -371,7 +371,7 @@ function gridImage(ctx, c, F, P, S, N, o = {}) {
     S.point(P0, { r: 4, fill: c.ink, bias: 0.5 });
     const L = mode === "sph" ? ["Δρ", "ρΔφ", "ρ sin φ Δθ"] : ["Δr", "rΔθ", "Δz"];
     S.label(V3.add(P0, dA), L[0], { color: c.fa, size: 12.5 }); S.label(V3.add(P0, dB), L[1], { color: c.vio, size: 12.5 }); S.label(V3.add(P0, dC), L[2], { color: c.ok, size: 12.5 });
-    S.text2d(10, 18, mode === "sph" ? tr("spherical coordinates: 휜 상자 = parallelepiped (점선)", "spherical: bent box ≈ parallelepiped (dashed)") : tr("cylindrical coordinates: 휜 상자 = parallelepiped (점선)", "cylindrical: bent box ≈ parallelepiped (dashed)"), { size: 11.5 });
+    S.text2d(10, 18, mode === "sph" ? tr("spherical coordinates: 휜 상자 ≈ parallelepiped (점선)", "spherical: bent box ≈ parallelepiped (dashed)") : tr("cylindrical coordinates: 휜 상자 ≈ parallelepiped (점선)", "cylindrical: bent box ≈ parallelepiped (dashed)"), { size: 11.5 });
   }, { az: 105, el: 32, range: 1.85 });
   function upd() {
     const p = ph * DEG, t = th * DEG;
@@ -379,12 +379,12 @@ function gridImage(ctx, c, F, P, S, N, o = {}) {
     if (mode === "sph") {
       const det = R0 * R0 * Math.sin(p), e = [D, R0 * D, R0 * Math.sin(p) * D];
       const exact = ((R0 + D) ** 3 - R0 ** 3) / 3 * (Math.cos(p) - Math.cos(p + D)) * D;
-      s = tr(`(ρ, φ, θ) = (${fx(R0, 2)}, ${ph}°, ${th}°), Δ = ${fx(D, 2)} (각도는 radian)\n세 변 Δρ = ${fx(e[0], 3)} · ρΔφ = ${fx(e[1], 3)} · ρ sin φ Δθ = ${fx(e[2], 3)} → 곱 ${fx(e[0] * e[1] * e[2], 4)}\ndet = ρ² sin φ = ${fx(det, 4)} → det·Δ³ = ${fx(det * D ** 3, 4)} · 휜 상자의 진짜 부피 ${fx(exact, 4)}`,
-        `(ρ, φ, θ) = (${fx(R0, 2)}, ${ph}°, ${th}°), Δ = ${fx(D, 2)} (angles in radians)\nedges Δρ = ${fx(e[0], 3)} · ρΔφ = ${fx(e[1], 3)} · ρ sin φ Δθ = ${fx(e[2], 3)} → product ${fx(e[0] * e[1] * e[2], 4)}\ndet = ρ² sin φ = ${fx(det, 4)} → det·Δ³ = ${fx(det * D ** 3, 4)} · true volume of the bent box ${fx(exact, 4)}`);
+      s = tr(`(ρ, φ, θ) = (${fx(R0, 2)}, ${ph}°, ${th}°), Δ${eqT(D, 2)}${fx(D, 2)} (각도는 radian)\n세 변 Δρ${eqT(e[0], 3)}${fx(e[0], 3)} · ρΔφ${eqT(e[1], 3)}${fx(e[1], 3)} · ρ sin φ Δθ${eqT(e[2], 3)}${fx(e[2], 3)} → 곱 ${fx(e[0] * e[1] * e[2], 4)}\ndet = ρ² sin φ${eqT(det, 4)}${fx(det, 4)} → det·Δ³${eqT(det * D ** 3, 4)}${fx(det * D ** 3, 4)} · 휜 상자의 진짜 부피 ${fx(exact, 4)}`,
+        `(ρ, φ, θ) = (${fx(R0, 2)}, ${ph}°, ${th}°), Δ${eqT(D, 2)}${fx(D, 2)} (angles in radians)\nedges Δρ${eqT(e[0], 3)}${fx(e[0], 3)} · ρΔφ${eqT(e[1], 3)}${fx(e[1], 3)} · ρ sin φ Δθ${eqT(e[2], 3)}${fx(e[2], 3)} → product ${fx(e[0] * e[1] * e[2], 4)}\ndet = ρ² sin φ${eqT(det, 4)}${fx(det, 4)} → det·Δ³${eqT(det * D ** 3, 4)}${fx(det * D ** 3, 4)} · true volume of the bent box ${fx(exact, 4)}`);
     } else {
       const exact = ((R0 + D) ** 2 - R0 ** 2) / 2 * D * D;
-      s = tr(`(r, θ, z) = (${fx(R0, 2)}, ${th}°, ${fx(Z0, 1)}), Δ = ${fx(D, 2)} (φ slider는 쓰지 않음)\n세 변 Δr = ${fx(D, 3)} · rΔθ = ${fx(R0 * D, 3)} · Δz = ${fx(D, 3)} → det = r = ${fx(R0, 2)}, det·Δ³ = ${fx(R0 * D ** 3, 4)} · 진짜 부피 ${fx(exact, 4)}`,
-        `(r, θ, z) = (${fx(R0, 2)}, ${th}°, ${fx(Z0, 1)}), Δ = ${fx(D, 2)} (the φ slider is not used)\nedges Δr = ${fx(D, 3)} · rΔθ = ${fx(R0 * D, 3)} · Δz = ${fx(D, 3)} → det = r = ${fx(R0, 2)}, det·Δ³ = ${fx(R0 * D ** 3, 4)} · true volume ${fx(exact, 4)}`);
+      s = tr(`(r, θ, z) = (${fx(R0, 2)}, ${th}°, ${fx(Z0, 1)}), Δ${eqT(D, 2)}${fx(D, 2)} (φ slider는 쓰지 않음)\n세 변 Δr${eqT(D, 3)}${fx(D, 3)} · rΔθ${eqT(R0 * D, 3)}${fx(R0 * D, 3)} · Δz${eqT(D, 3)}${fx(D, 3)} → det = r${eqT(R0, 2)}${fx(R0, 2)}, det·Δ³${eqT(R0 * D ** 3, 4)}${fx(R0 * D ** 3, 4)} · 진짜 부피 ${fx(exact, 4)}`,
+        `(r, θ, z) = (${fx(R0, 2)}, ${th}°, ${fx(Z0, 1)}), Δ${eqT(D, 2)}${fx(D, 2)} (the φ slider is not used)\nedges Δr${eqT(D, 3)}${fx(D, 3)} · rΔθ${eqT(R0 * D, 3)}${fx(R0 * D, 3)} · Δz${eqT(D, 3)}${fx(D, 3)} → det = r${eqT(R0, 2)}${fx(R0, 2)}, det·Δ³${eqT(R0 * D ** 3, 4)}${fx(R0 * D ** 3, 4)} · true volume ${fx(exact, 4)}`);
     }
     setText("r5", s); f.repaint();
   }
@@ -396,7 +396,7 @@ function gridImage(ctx, c, F, P, S, N, o = {}) {
   upd();
 })();
 
-/* ---------- §6 매개 곡면 모음 / parametric surface gallery ---------- */
+/* ---------- §6 parametric surface 모음 / parametric surface gallery ---------- */
 (function () {
   const TAU = 2 * Math.PI;
   const SURF = {
@@ -431,7 +431,7 @@ function gridImage(ctx, c, F, P, S, N, o = {}) {
     const uS = fmtP(s.nm[0], u), vS = fmtP(s.nm[1], v);
     f.view.range = s.rng;
     const A_ = `r_{${s.nm[0]}}`, B_ = `r_{${s.nm[1]}}`;
-    setText("r6", `${s.f}\n${s.nm[0]} = ${uS}, ${s.nm[1]} = ${vS} → ${tr("점", "point")} ${pt2(P, 3)}\n${A_} = ${vecStr(ru, 3)} · ${B_} = ${vecStr(rv, 3)}\n${A_} × ${B_} = ${vecStr(n, 3)} · |…| = ${fx(V3.len(n), 4)}`);
+    setText("r6", `${s.f}\n${s.nm[0]} = ${uS}, ${s.nm[1]} = ${vS} → ${tr("점", "point")} ${pt2(P, 3)}\n${A_}${eqV(ru, 3)}${vecStr(ru, 3)} · ${B_}${eqV(rv, 3)}${vecStr(rv, 3)}\n${A_} × ${B_}${eqV(n, 3)}${vecStr(n, 3)} · |…|${eqT(V3.len(n), 4)}${fx(V3.len(n), 4)}`);
     f.repaint();
   }
   bindSeg("i6s", v => { key = v; upd(); });
@@ -440,7 +440,7 @@ function gridImage(ctx, c, F, P, S, N, o = {}) {
   upd();
 })();
 
-/* ---------- §7 곡면 넓이 유도 띠 (z = (u² + v²)/2, (1, 0.5), Δ = 0.4) / surface-area derivation strip ---------- */
+/* ---------- §7 곡면 넓이 유도 그림 (z = (u² + v²)/2, (1, 0.5), Δ = 0.4) / surface-area derivation figure ---------- */
 (function () {
   const g = (u, v) => [u, v, (u * u + v * v) / 2], u0 = 1, v0 = 0.5, D = 0.4, P = g(u0, v0);
   const ru = [D, 0, u0 * D], rv = [0, D, v0 * D];
@@ -499,8 +499,8 @@ function gridImage(ctx, c, F, P, S, N, o = {}) {
   }, { az: 32, el: 22, range: 3.2, center: [0, 0, 1.9] });
   function upd() {
     const s = facets(null);
-    setText("r7", tr(`n_r = ${n}, n_{θ} = ${4 * n}: 삼각형 ${2 * n * 4 * n}개의 넓이 합 = ${fx(s, 4)} · 정확한 값 (π/6)(17√17 − 1) = ${fx(EX, 4)} · 모자람 ${fx((EX - s) / EX * 100, 2)}%`,
-      `n_r = ${n}, n_{θ} = ${4 * n}: total area of ${2 * n * 4 * n} triangles = ${fx(s, 4)} · exact (π/6)(17√17 − 1) = ${fx(EX, 4)} · short by ${fx((EX - s) / EX * 100, 2)}%`));
+    setText("r7", tr(`n_r = ${n}, n_{θ} = ${4 * n}: 삼각형 ${2 * n * 4 * n}개의 넓이 합${eqT(s, 4)}${fx(s, 4)} · 정확한 값 (π/6)(17√17 − 1)${eqT(EX, 4)}${fx(EX, 4)} · 모자람 ${fx((EX - s) / EX * 100, 2)}%`,
+      `n_r = ${n}, n_{θ} = ${4 * n}: total area of ${2 * n * 4 * n} triangles${eqT(s, 4)}${fx(s, 4)} · exact (π/6)(17√17 − 1)${eqT(EX, 4)}${fx(EX, 4)} · short by ${fx((EX - s) / EX * 100, 2)}%`));
     f.repaint();
   }
   bindRange("i7n", "o7n", v => String(v), v => { n = v; upd(); });

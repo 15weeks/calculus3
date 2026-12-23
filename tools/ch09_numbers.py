@@ -127,3 +127,11 @@ for s_ in sE5: print("   E5", {k: (sp.nsimplify(v), round(float(v), 4)) for k, v
 a_, b_, c_, d_ = 2, 1, -2, 9
 n2 = a_**2 + b_**2 + c_**2
 print(" E6 plane 2x + y - 2z = 9: closest point", [d_ * v / n2 for v in (a_, b_, c_)], " distance |d|/|n| =", abs(d_) / np.sqrt(n2))
+
+# 학습자 검토 (2026-12-23) 때 고친 값 / values touched in the learner review (2026-12-23)
+print("review")
+for c in (8, 9):
+    y2 = c / 8; print(f" s5 max of xy on x² + 4y² = {c}:", 2 * y2, " c/4 =", c / 4)
+t = np.arctan(2); print(" s6 t* = atan 2 =", np.degrees(t), "°, z =", np.cos(t) + 2 * np.sin(t), " √5 =", np.sqrt(5), " λ = √5/2 =", np.sqrt(5) / 2)
+x = y = 3; z = 1.5; lam = x / 4; print(" P6 g =", x * y + 2 * x * z + 2 * y * z, " V =", x * y * z, " λ =", lam, " check eq1:", y * z, lam * (y + 2 * z))
+print(" P7 dir =", np.cross([1, 1, 1], [1, -1, 0]))

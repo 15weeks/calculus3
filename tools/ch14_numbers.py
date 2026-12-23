@@ -187,3 +187,14 @@ print("    disk r≤2: 24π =", 24 * np.pi, " disk r≤1: 3π/2 =", 1.5 * np.pi)
 F = sp.Matrix([x * z, x * y * z, -y**2])
 print(" E6 curl =", list(curl(F)), " div =", div(F), " at (1,1,1): curl", list(curl(F).subs({x: 1, y: 1, z: 1})), " div", div(F).subs({x: 1, y: 1, z: 1}))
 G = sp.Matrix([x * y, y * z, z * x]); print("    div<xy, yz, zx> =", div(G), " (must be 0 for a curl)")
+
+# 학습자 검토 (2026-12-23) 때 고친 값 / values touched in the learner review (2026-12-23)
+print("review")
+from scipy.integrate import quad as _q
+for cx, cy in [(0, 0), (0.7, -0.4)]:
+    T = lambda t: np.array([-np.sin(t), np.cos(t)]); Pt = lambda t: np.array([cx + np.cos(t), cy + np.sin(t)])
+    rot = lambda p: np.array([-p[1], p[0]]); src = lambda p: p
+    print(f" s1 centre ({cx},{cy}): rot flux", round(_q(lambda t: rot(Pt(t)) @ (Pt(t) - [cx, cy]), 0, 2 * np.pi)[0], 6), " src circ", round(_q(lambda t: src(Pt(t)) @ T(t), 0, 2 * np.pi)[0], 6))
+print(" s2 rotation circle r = 1.5:", 2 * np.pi * 1.5**2)
+xi, yi, xj, yj = 4, 1, 3, 4; print(" s3 edge (4,1)→(3,4):", 0.5 * (xi * yj - xj * yi))
+print(" E2 ∫ −½ sin² 2t:", _q(lambda t: -0.5 * np.sin(2 * t)**2, 0, 2 * np.pi)[0], -np.pi / 2, " E5", 45 * np.pi / 2, 24 * np.pi - 1.5 * np.pi)
